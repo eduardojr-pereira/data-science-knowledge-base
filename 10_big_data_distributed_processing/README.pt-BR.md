@@ -210,7 +210,7 @@ As métricas comuns dos notebooks 12 e 13 coincidem; as contagens e distâncias 
 
 > Laboratórios Spark locais opcionais
 
-[![Apache Spark](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/apache_spark.svg)](https://spark.apache.org/docs/latest/) &nbsp;&nbsp; [![PySpark](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pyspark.svg)](https://spark.apache.org/docs/latest/api/python/) &nbsp;&nbsp; [![Java](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/java.svg)](https://docs.oracle.com/en/java/)
+[![Apache Spark](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/apache_spark.svg)](https://spark.apache.org/docs/latest/) &nbsp;&nbsp; [![PySpark](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pyspark.svg)](https://spark.apache.org/docs/latest/api/python/)
 
 > [!WARNING]
 > As dependências Python estão listadas em `requirements.txt`. Ferramentas adicionais e requisitos de instalação são descritos em Instalação e Configuração.
@@ -397,7 +397,7 @@ Antes de aprovar o commit público de qualquer dataset local ou derivado, docume
 
 <div align="center">
 
-<a href="https://eduardo-pereira.webflow.io/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Vamos nos conectar e trocar ideias e oportunidades.
 
