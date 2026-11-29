@@ -159,7 +159,6 @@ As métricas comuns dos notebooks 12 e 13 coincidem; as contagens e distâncias 
 │   ├── cheat_sheet_spark_streaming_conceitos.pdf
 │   └── cheat_sheet_tfidf_mapreduce.pdf
 ├── datasets/
-│   ├── .gitkeep
 │   ├── airports.csv
 │   ├── crx_data.data
 │   └── flights.csv

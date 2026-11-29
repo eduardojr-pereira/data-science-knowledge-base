@@ -162,7 +162,6 @@ The two classification summaries agree on shared metrics; carrier distances and 
 │   ├── cheat_sheet_spark_streaming_conceitos.pdf
 │   └── cheat_sheet_tfidf_mapreduce.pdf
 ├── datasets/
-│   ├── .gitkeep
 │   ├── airports.csv
 │   ├── crx_data.data
 │   └── flights.csv
