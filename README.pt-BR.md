@@ -85,7 +85,6 @@ data-science-knowledge-base/
 ├── README.md
 ├── README.pt-BR.md
 ├── LICENSE-CODE.txt
-├── LICENSE-CONTENT.md
 ├── 00_supplementary_resources/
 ├── 01_python_programming/
 ├── 02_data_analysis_visualization/
@@ -127,11 +126,11 @@ Estas licenças aplicam-se apenas aos materiais sobre os quais o autor possui os
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="./LICENSE-CODE.txt"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="./LICENSE-CONTENT.md"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Explicações, READMEs, guias e Cheat Sheets originais.</td>
 </tr>
 <tr>

@@ -89,7 +89,7 @@ The three audited input files below are included in the reviewed repository snap
 | `airports.csv` | `5eaf5da8a3a8417a0c8261599ea05813c28eb72976accfa23eec4fc4f192fe8c` |
 | `crx_data.data` | `fff49bc186cbddb3ace7371d40d9fbbb3af4f126019c13ff3f562249b1454f4d` |
 
-**Do not infer a license from a matching filename, schema, row count, or possible upstream project.** The repository's [MIT code license](../LICENSE-CODE.txt) and [CC BY-NC 4.0 content license](../LICENSE-CONTENT.md) do not automatically apply to third-party datasets.
+**Do not infer a license from a matching filename, schema, row count, or possible upstream project.** The repository's [MIT code license](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit) and [CC BY-NC 4.0 content license](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0) do not automatically apply to third-party datasets.
 
 </details>
 
@@ -356,11 +356,11 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="../LICENSE-CODE.txt"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="../LICENSE-CONTENT.md"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs, guides and Cheat Sheets.</td>
 </tr>
 <tr>
