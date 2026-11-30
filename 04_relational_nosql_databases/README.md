@@ -36,18 +36,18 @@ Study relational modeling, normalization, SQL queries and transactions before co
 
 ### Notebooks and Learning Materials
 
-| Notebook | Technical Guide | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - Database Fundamentals](./01_fundamentos_bancos_dados.ipynb) | [PDF](./reference_materials/01_fundamentos_bancos_dados.pdf) | [PDF](./cheat_sheets/cheat_sheet_fundamentos_bancos_dados.pdf) |
-| [02 - Relational Modeling and Normalization](./02_modelagem_relacional_normalizacao.ipynb) | [PDF](./reference_materials/02_modelagem_relacional_normalizacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_modelagem_relacional_normalizacao.pdf) |
-| [03 - SQL Fundamentals and Queries](./03_sql_fundamentos_consultas.ipynb) | [PDF](./reference_materials/03_sql_fundamentos_consultas.pdf) | [PDF](./cheat_sheets/cheat_sheet_sql_fundamentos_consultas.pdf) |
-| [04 - Advanced SQL and Optimization](./04_sql_avancado_otimizacao.ipynb) | [PDF](./reference_materials/04_sql_avancado_otimizacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_sql_avancado_otimizacao.pdf) |
-| [05 - Transactions and PostgreSQL](./05_transacoes_postgresql.ipynb) | [PDF](./reference_materials/05_transacoes_postgresql.pdf) | [PDF](./cheat_sheets/cheat_sheet_transacoes_postgresql.pdf) |
-| [06 - NoSQL and Distributed Systems](./06_nosql_sistemas_distribuidos.ipynb) | [PDF](./reference_materials/06_nosql_sistemas_distribuidos.pdf) | [PDF](./cheat_sheets/cheat_sheet_nosql_sistemas_distribuidos.pdf) |
-| [07 - MongoDB Fundamentals and CRUD](./07_mongodb_fundamentos_crud.ipynb) | [PDF](./reference_materials/07_mongodb_fundamentos_crud.pdf) | [PDF](./cheat_sheets/cheat_sheet_mongodb_fundamentos_crud.pdf) |
-| [08 - MongoDB Aggregations and Indexes](./08_mongodb_agregacoes_indices.ipynb) | [PDF](./reference_materials/08_mongodb_agregacoes_indices.pdf) | [PDF](./cheat_sheets/cheat_sheet_mongodb_agregacoes_indices.pdf) |
-| [09 - MongoDB Replication and Sharding](./09_mongodb_replicacao_sharding.ipynb) | [PDF](./reference_materials/09_mongodb_replicacao_sharding.pdf) | [PDF](./cheat_sheets/cheat_sheet_mongodb_replicacao_sharding.pdf) |
-| [10 - Cassandra Data Modeling and CQL](./10_cassandra_modelagem_cql.ipynb) | [PDF](./reference_materials/10_cassandra_modelagem_cql.pdf) | [PDF](./cheat_sheets/cheat_sheet_cassandra_modelagem_cql.pdf) |
+| Notebook | Technical Guide |
+| --- | :---: |
+| [01 - Database Fundamentals](./01_fundamentos_bancos_dados.ipynb) | [PDF](./reference_materials/01_fundamentos_bancos_dados.pdf) |
+| [02 - Relational Modeling and Normalization](./02_modelagem_relacional_normalizacao.ipynb) | [PDF](./reference_materials/02_modelagem_relacional_normalizacao.pdf) |
+| [03 - SQL Fundamentals and Queries](./03_sql_fundamentos_consultas.ipynb) | [PDF](./reference_materials/03_sql_fundamentos_consultas.pdf) |
+| [04 - Advanced SQL and Optimization](./04_sql_avancado_otimizacao.ipynb) | [PDF](./reference_materials/04_sql_avancado_otimizacao.pdf) |
+| [05 - Transactions and PostgreSQL](./05_transacoes_postgresql.ipynb) | [PDF](./reference_materials/05_transacoes_postgresql.pdf) |
+| [06 - NoSQL and Distributed Systems](./06_nosql_sistemas_distribuidos.ipynb) | [PDF](./reference_materials/06_nosql_sistemas_distribuidos.pdf) |
+| [07 - MongoDB Fundamentals and CRUD](./07_mongodb_fundamentos_crud.ipynb) | [PDF](./reference_materials/07_mongodb_fundamentos_crud.pdf) |
+| [08 - MongoDB Aggregations and Indexes](./08_mongodb_agregacoes_indices.ipynb) | [PDF](./reference_materials/08_mongodb_agregacoes_indices.pdf) |
+| [09 - MongoDB Replication and Sharding](./09_mongodb_replicacao_sharding.ipynb) | [PDF](./reference_materials/09_mongodb_replicacao_sharding.pdf) |
+| [10 - Cassandra Data Modeling and CQL](./10_cassandra_modelagem_cql.ipynb) | [PDF](./reference_materials/10_cassandra_modelagem_cql.pdf) |
 
 > [!TIP]
 > **Recommended Learning Path**
@@ -56,7 +56,7 @@ Study relational modeling, normalization, SQL queries and transactions before co
 > 2. Study relational models and normalization, then execute local SQL queries and inspect their results.
 > 3. Explore transaction rollback and compare relational and NoSQL design choices using the local exercises.
 > 4. Compare document queries, aggregation, indexing, partition keys and CQL using the provided examples.
-> 5. Consult guides and Cheat Sheets; run optional labs only on verified isolated services, following the installation instructions.
+> 5. Consult guides; run optional labs only on verified isolated services, following the installation instructions.
 
 ### Datasets
 
@@ -106,17 +106,6 @@ The ten CSVs are local core results; they are not evidence of the external-servi
 ├── README.pt-BR.md
 ├── requirements-laboratorios.txt
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_cassandra_modelagem_cql.pdf
-│   ├── cheat_sheet_fundamentos_bancos_dados.pdf
-│   ├── cheat_sheet_modelagem_relacional_normalizacao.pdf
-│   ├── cheat_sheet_mongodb_agregacoes_indices.pdf
-│   ├── cheat_sheet_mongodb_fundamentos_crud.pdf
-│   ├── cheat_sheet_mongodb_replicacao_sharding.pdf
-│   ├── cheat_sheet_nosql_sistemas_distribuidos.pdf
-│   ├── cheat_sheet_sql_avancado_otimizacao.pdf
-│   ├── cheat_sheet_sql_fundamentos_consultas.pdf
-│   └── cheat_sheet_transacoes_postgresql.pdf
 ├── datasets/
 │   ├── leituras_sensores.csv
 │   └── usuarios_sinteticos.json
@@ -301,7 +290,7 @@ A MongoDB `ping` proves neither replica-set election nor sharding; PostgreSQL is
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The earlier editorial review corrected and validated ten Technical Guides; ten Cheat Sheets are available, with no new review implied here. PostgreSQL uses a temporary table and rolls back changes. MongoDB notebooks 07–08 create uniquely named persistent lab collections; notebook 09 only inspects the server. Cassandra creates a dedicated persistent keyspace. Inspect and clean up manually only after verifying object names and ownership.
+The earlier editorial review corrected and validated ten Technical Guides. PostgreSQL uses a temporary table and rolls back changes. MongoDB notebooks 07–08 create uniquely named persistent lab collections; notebook 09 only inspects the server. Cassandra creates a dedicated persistent keyspace. Inspect and clean up manually only after verifying object names and ownership.
 
 </details>
 
@@ -340,7 +329,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs, guides and Cheat Sheets.</td>
+<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Third-party terms</td>

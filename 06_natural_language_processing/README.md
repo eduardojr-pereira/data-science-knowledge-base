@@ -36,30 +36,30 @@ Explore natural language processing from text cleaning, tokenization and linguis
 
 ### Notebooks and Learning Materials
 
-| Notebook | Technical Guide | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - NLP Fundamentals](./01_fundamentos_pln.ipynb) | [PDF](./reference_materials/01_fundamentos_pln.pdf) | [PDF](./cheat_sheets/cheat_sheet_fundamentos_pln.pdf) |
-| [02 - Text Processing and Regex](./02_textos_regex.ipynb) | [PDF](./reference_materials/02_textos_regex.pdf) | [PDF](./cheat_sheets/cheat_sheet_textos_regex.pdf) |
-| [03 - Tokenization and Normalization](./03_tokenizacao_normalizacao.ipynb) | [PDF](./reference_materials/03_tokenizacao_normalizacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_tokenizacao_normalizacao.pdf) |
-| [04 - Stemming, Lemmatization and POS](./04_stemming_lematizacao_pos.ipynb) | [PDF](./reference_materials/04_stemming_lematizacao_pos.pdf) | [PDF](./cheat_sheets/cheat_sheet_stemming_lematizacao_pos.pdf) |
-| [05 - Named Entity Recognition](./05_reconhecimento_entidades.ipynb) | [PDF](./reference_materials/05_reconhecimento_entidades.pdf) | [PDF](./cheat_sheets/cheat_sheet_reconhecimento_entidades.pdf) |
-| [06 - Bag of Words, TF-IDF and N-grams](./06_bow_tfidf_ngramas.ipynb) | [PDF](./reference_materials/06_bow_tfidf_ngramas.pdf) | [PDF](./cheat_sheets/cheat_sheet_bow_tfidf_ngramas.pdf) |
-| [07 - Similarity and Retrieval](./07_similaridade_recuperacao.ipynb) | [PDF](./reference_materials/07_similaridade_recuperacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_similaridade_recuperacao.pdf) |
-| [08 - Frequency and Luhn Summarization](./08_sumarizacao_frequencia_luhn.ipynb) | [PDF](./reference_materials/08_sumarizacao_frequencia_luhn.pdf) | [PDF](./cheat_sheets/cheat_sheet_sumarizacao_frequencia_luhn.pdf) |
-| [09 - Graph Summarization and Evaluation](./09_sumarizacao_grafos_avaliacao.ipynb) | [PDF](./reference_materials/09_sumarizacao_grafos_avaliacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_sumarizacao_grafos_avaliacao.pdf) |
-| [10 - Text Classification and Sentiment](./10_classificacao_sentimentos.ipynb) | [PDF](./reference_materials/10_classificacao_sentimentos.pdf) | [PDF](./cheat_sheets/cheat_sheet_classificacao_sentimentos.pdf) |
-| [11 - Word Embeddings](./11_word_embeddings.ipynb) | [PDF](./reference_materials/11_word_embeddings.pdf) | [PDF](./cheat_sheets/cheat_sheet_word_embeddings.pdf) |
-| [12 - Transformers, Attention and BERT](./12_transformers_atencao_bert.ipynb) | [PDF](./reference_materials/12_transformers_atencao_bert.pdf) | [PDF](./cheat_sheets/cheat_sheet_transformers_atencao_bert.pdf) |
-| [13 - Language Models and Generation](./13_modelos_linguagem_geracao.ipynb) | [PDF](./reference_materials/13_modelos_linguagem_geracao.pdf) | [PDF](./cheat_sheets/cheat_sheet_modelos_linguagem_geracao.pdf) |
-| [14 - Sentence Embeddings and Search](./14_sentence_embeddings_busca.ipynb) | [PDF](./reference_materials/14_sentence_embeddings_busca.pdf) | [PDF](./cheat_sheets/cheat_sheet_sentence_embeddings_busca.pdf) |
-| [15 - Retrieval-Augmented Generation (RAG)](./15_rag.ipynb) | [PDF](./reference_materials/15_rag.pdf) | [PDF](./cheat_sheets/cheat_sheet_rag.pdf) |
-| [16 - Chatbots, Memory and Personalization](./16_chatbots_memoria_personalizacao.ipynb) | [PDF](./reference_materials/16_chatbots_memoria_personalizacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_chatbots_memoria_personalizacao.pdf) |
-| [17 - NLP Evaluation and Safety](./17_avaliacao_seguranca_pln.ipynb) | [PDF](./reference_materials/17_avaliacao_seguranca_pln.pdf) | [PDF](./cheat_sheets/cheat_sheet_avaliacao_seguranca_pln.pdf) |
+| Notebook | Technical Guide |
+| --- | :---: |
+| [01 - NLP Fundamentals](./01_fundamentos_pln.ipynb) | [PDF](./reference_materials/01_fundamentos_pln.pdf) |
+| [02 - Text Processing and Regex](./02_textos_regex.ipynb) | [PDF](./reference_materials/02_textos_regex.pdf) |
+| [03 - Tokenization and Normalization](./03_tokenizacao_normalizacao.ipynb) | [PDF](./reference_materials/03_tokenizacao_normalizacao.pdf) |
+| [04 - Stemming, Lemmatization and POS](./04_stemming_lematizacao_pos.ipynb) | [PDF](./reference_materials/04_stemming_lematizacao_pos.pdf) |
+| [05 - Named Entity Recognition](./05_reconhecimento_entidades.ipynb) | [PDF](./reference_materials/05_reconhecimento_entidades.pdf) |
+| [06 - Bag of Words, TF-IDF and N-grams](./06_bow_tfidf_ngramas.ipynb) | [PDF](./reference_materials/06_bow_tfidf_ngramas.pdf) |
+| [07 - Similarity and Retrieval](./07_similaridade_recuperacao.ipynb) | [PDF](./reference_materials/07_similaridade_recuperacao.pdf) |
+| [08 - Frequency and Luhn Summarization](./08_sumarizacao_frequencia_luhn.ipynb) | [PDF](./reference_materials/08_sumarizacao_frequencia_luhn.pdf) |
+| [09 - Graph Summarization and Evaluation](./09_sumarizacao_grafos_avaliacao.ipynb) | [PDF](./reference_materials/09_sumarizacao_grafos_avaliacao.pdf) |
+| [10 - Text Classification and Sentiment](./10_classificacao_sentimentos.ipynb) | [PDF](./reference_materials/10_classificacao_sentimentos.pdf) |
+| [11 - Word Embeddings](./11_word_embeddings.ipynb) | [PDF](./reference_materials/11_word_embeddings.pdf) |
+| [12 - Transformers, Attention and BERT](./12_transformers_atencao_bert.ipynb) | [PDF](./reference_materials/12_transformers_atencao_bert.pdf) |
+| [13 - Language Models and Generation](./13_modelos_linguagem_geracao.ipynb) | [PDF](./reference_materials/13_modelos_linguagem_geracao.pdf) |
+| [14 - Sentence Embeddings and Search](./14_sentence_embeddings_busca.ipynb) | [PDF](./reference_materials/14_sentence_embeddings_busca.pdf) |
+| [15 - Retrieval-Augmented Generation (RAG)](./15_rag.ipynb) | [PDF](./reference_materials/15_rag.pdf) |
+| [16 - Chatbots, Memory and Personalization](./16_chatbots_memoria_personalizacao.ipynb) | [PDF](./reference_materials/16_chatbots_memoria_personalizacao.pdf) |
+| [17 - NLP Evaluation and Safety](./17_avaliacao_seguranca_pln.ipynb) | [PDF](./reference_materials/17_avaliacao_seguranca_pln.pdf) |
 
 > [!TIP]
 > **Recommended Learning Path**
 >
-> 1. Configure the local environment and use the guides and Cheat Sheets throughout the sequence.
+> 1. Configure the local environment and use the guides throughout the sequence.
 > 2. Compare text normalization, tokenization, stemming, lemmatization and entity recognition; preserve meaningful negation.
 > 3. Build bag-of-words and TF-IDF representations; compare retrieval scores and extractive summaries.
 > 4. Evaluate sentiment baselines and explore embeddings, attention, generation and retrieval-augmented examples without requiring external neural models.
@@ -107,24 +107,6 @@ These three CSVs are exported by the notebooks on text representation, retrieval
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_avaliacao_seguranca_pln.pdf
-│   ├── cheat_sheet_bow_tfidf_ngramas.pdf
-│   ├── cheat_sheet_chatbots_memoria_personalizacao.pdf
-│   ├── cheat_sheet_classificacao_sentimentos.pdf
-│   ├── cheat_sheet_fundamentos_pln.pdf
-│   ├── cheat_sheet_modelos_linguagem_geracao.pdf
-│   ├── cheat_sheet_rag.pdf
-│   ├── cheat_sheet_reconhecimento_entidades.pdf
-│   ├── cheat_sheet_sentence_embeddings_busca.pdf
-│   ├── cheat_sheet_similaridade_recuperacao.pdf
-│   ├── cheat_sheet_stemming_lematizacao_pos.pdf
-│   ├── cheat_sheet_sumarizacao_frequencia_luhn.pdf
-│   ├── cheat_sheet_sumarizacao_grafos_avaliacao.pdf
-│   ├── cheat_sheet_textos_regex.pdf
-│   ├── cheat_sheet_tokenizacao_normalizacao.pdf
-│   ├── cheat_sheet_transformers_atencao_bert.pdf
-│   └── cheat_sheet_word_embeddings.pdf
 ├── datasets/
 │   └── corpus_demo.txt
 ├── outputs/
@@ -305,7 +287,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs, guides and Cheat Sheets.</td>
+<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Third-party terms</td>

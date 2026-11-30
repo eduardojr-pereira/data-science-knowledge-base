@@ -36,33 +36,33 @@ Study neural networks from tensor operations, optimization and backpropagation t
 
 ### Notebooks and Learning Materials
 
-| Notebook | Technical Guide | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - Deep Learning Foundations](./01_fundamentos_deep_learning.ipynb) | [PDF](./reference_materials/01_fundamentos_deep_learning.pdf) | [PDF](./cheat_sheets/cheat_sheet_fundamentos_deep_learning.pdf) |
-| [02 - Tensors, TensorFlow and Keras](./02_tensores_tensorflow_keras.ipynb) | [PDF](./reference_materials/02_tensores_tensorflow_keras.pdf) | [PDF](./cheat_sheets/cheat_sheet_tensores_tensorflow_keras.pdf) |
-| [03 - Data Preparation for Neural Networks](./03_preparacao_para_redes.ipynb) | [PDF](./reference_materials/03_preparacao_para_redes.pdf) | [PDF](./cheat_sheets/cheat_sheet_preparacao_para_redes.pdf) |
-| [04 - Neuron Models and the Perceptron](./04_neuronio_perceptron.ipynb) | [PDF](./reference_materials/04_neuronio_perceptron.pdf) | [PDF](./cheat_sheets/cheat_sheet_neuronio_perceptron.pdf) |
-| [05 - Loss Functions, Gradients and Optimization](./05_perdas_gradientes_otimizacao.ipynb) | [PDF](./reference_materials/05_perdas_gradientes_otimizacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_perdas_gradientes_otimizacao.pdf) |
-| [06 - Backpropagation, MLP and XOR](./06_backpropagation_mlp_xor.ipynb) | [PDF](./reference_materials/06_backpropagation_mlp_xor.pdf) | [PDF](./cheat_sheets/cheat_sheet_backpropagation_mlp_xor.pdf) |
-| [07 - Sequential Models with Keras](./07_keras_sequential.ipynb) | [PDF](./reference_materials/07_keras_sequential.pdf) | [PDF](./cheat_sheets/cheat_sheet_keras_sequential.pdf) |
-| [08 - Functional API and Multi-input Models](./08_keras_functional.ipynb) | [PDF](./reference_materials/08_keras_functional.pdf) | [PDF](./cheat_sheets/cheat_sheet_keras_functional.pdf) |
-| [09 - Model Evaluation and Baselines](./09_avaliacao_baselines.ipynb) | [PDF](./reference_materials/09_avaliacao_baselines.pdf) | [PDF](./cheat_sheets/cheat_sheet_avaliacao_baselines.pdf) |
-| [10 - Hyperparameters and Initialization](./10_hiperparametros_inicializacao.ipynb) | [PDF](./reference_materials/10_hiperparametros_inicializacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_hiperparametros_inicializacao.pdf) |
-| [11 - Regularization, Callbacks and Early Stopping](./11_regularizacao_callbacks.ipynb) | [PDF](./reference_materials/11_regularizacao_callbacks.pdf) | [PDF](./cheat_sheets/cheat_sheet_regularizacao_callbacks.pdf) |
-| [12 - Model Persistence and Reproducibility](./12_persistencia_reproducibilidade.ipynb) | [PDF](./reference_materials/12_persistencia_reproducibilidade.pdf) | [PDF](./cheat_sheets/cheat_sheet_persistencia_reproducibilidade.pdf) |
-| [13 - Convolutions and CNN Mathematics](./13_convolucao_cnn_matematica.ipynb) | [PDF](./reference_materials/13_convolucao_cnn_matematica.pdf) | [PDF](./cheat_sheets/cheat_sheet_convolucao_cnn_matematica.pdf) |
-| [14 - Convolutional Networks in Practice](./14_cnn_na_pratica.ipynb) | [PDF](./reference_materials/14_cnn_na_pratica.pdf) | [PDF](./cheat_sheets/cheat_sheet_cnn_na_pratica.pdf) |
-| [15 - Data Augmentation and Robustness](./15_augmentation_robustez.ipynb) | [PDF](./reference_materials/15_augmentation_robustez.pdf) | [PDF](./cheat_sheets/cheat_sheet_augmentation_robustez.pdf) |
-| [16 - Neural Architectures and Transfer Learning](./16_arquiteturas_transfer_learning.ipynb) | [PDF](./reference_materials/16_arquiteturas_transfer_learning.pdf) | [PDF](./cheat_sheets/cheat_sheet_arquiteturas_transfer_learning.pdf) |
-| [17 - Interpretability and Computer Vision](./17_interpretabilidade_visao.ipynb) | [PDF](./reference_materials/17_interpretabilidade_visao.pdf) | [PDF](./cheat_sheets/cheat_sheet_interpretabilidade_visao.pdf) |
-| [18 - Recurrent Networks: RNN, LSTM and GRU](./18_rnn_lstm_gru.ipynb) | [PDF](./reference_materials/18_rnn_lstm_gru.pdf) | [PDF](./cheat_sheets/cheat_sheet_rnn_lstm_gru.pdf) |
-| [19 - Sequences, Time Series and Sentiment](./19_sequencias_series_sentimentos.ipynb) | [PDF](./reference_materials/19_sequencias_series_sentimentos.pdf) | [PDF](./cheat_sheets/cheat_sheet_sequencias_series_sentimentos.pdf) |
-| [20 - Attention Mechanisms and Transformers](./20_atencao_transformers.ipynb) | [PDF](./reference_materials/20_atencao_transformers.pdf) | [PDF](./cheat_sheets/cheat_sheet_atencao_transformers.pdf) |
+| Notebook | Technical Guide |
+| --- | :---: |
+| [01 - Deep Learning Foundations](./01_fundamentos_deep_learning.ipynb) | [PDF](./reference_materials/01_fundamentos_deep_learning.pdf) |
+| [02 - Tensors, TensorFlow and Keras](./02_tensores_tensorflow_keras.ipynb) | [PDF](./reference_materials/02_tensores_tensorflow_keras.pdf) |
+| [03 - Data Preparation for Neural Networks](./03_preparacao_para_redes.ipynb) | [PDF](./reference_materials/03_preparacao_para_redes.pdf) |
+| [04 - Neuron Models and the Perceptron](./04_neuronio_perceptron.ipynb) | [PDF](./reference_materials/04_neuronio_perceptron.pdf) |
+| [05 - Loss Functions, Gradients and Optimization](./05_perdas_gradientes_otimizacao.ipynb) | [PDF](./reference_materials/05_perdas_gradientes_otimizacao.pdf) |
+| [06 - Backpropagation, MLP and XOR](./06_backpropagation_mlp_xor.ipynb) | [PDF](./reference_materials/06_backpropagation_mlp_xor.pdf) |
+| [07 - Sequential Models with Keras](./07_keras_sequential.ipynb) | [PDF](./reference_materials/07_keras_sequential.pdf) |
+| [08 - Functional API and Multi-input Models](./08_keras_functional.ipynb) | [PDF](./reference_materials/08_keras_functional.pdf) |
+| [09 - Model Evaluation and Baselines](./09_avaliacao_baselines.ipynb) | [PDF](./reference_materials/09_avaliacao_baselines.pdf) |
+| [10 - Hyperparameters and Initialization](./10_hiperparametros_inicializacao.ipynb) | [PDF](./reference_materials/10_hiperparametros_inicializacao.pdf) |
+| [11 - Regularization, Callbacks and Early Stopping](./11_regularizacao_callbacks.ipynb) | [PDF](./reference_materials/11_regularizacao_callbacks.pdf) |
+| [12 - Model Persistence and Reproducibility](./12_persistencia_reproducibilidade.ipynb) | [PDF](./reference_materials/12_persistencia_reproducibilidade.pdf) |
+| [13 - Convolutions and CNN Mathematics](./13_convolucao_cnn_matematica.ipynb) | [PDF](./reference_materials/13_convolucao_cnn_matematica.pdf) |
+| [14 - Convolutional Networks in Practice](./14_cnn_na_pratica.ipynb) | [PDF](./reference_materials/14_cnn_na_pratica.pdf) |
+| [15 - Data Augmentation and Robustness](./15_augmentation_robustez.ipynb) | [PDF](./reference_materials/15_augmentation_robustez.pdf) |
+| [16 - Neural Architectures and Transfer Learning](./16_arquiteturas_transfer_learning.ipynb) | [PDF](./reference_materials/16_arquiteturas_transfer_learning.pdf) |
+| [17 - Interpretability and Computer Vision](./17_interpretabilidade_visao.ipynb) | [PDF](./reference_materials/17_interpretabilidade_visao.pdf) |
+| [18 - Recurrent Networks: RNN, LSTM and GRU](./18_rnn_lstm_gru.ipynb) | [PDF](./reference_materials/18_rnn_lstm_gru.pdf) |
+| [19 - Sequences, Time Series and Sentiment](./19_sequencias_series_sentimentos.ipynb) | [PDF](./reference_materials/19_sequencias_series_sentimentos.pdf) |
+| [20 - Attention Mechanisms and Transformers](./20_atencao_transformers.ipynb) | [PDF](./reference_materials/20_atencao_transformers.pdf) |
 
 > [!TIP]
 > **Recommended Learning Path**
 >
-> 1. Configure the core environment; use the guides and Cheat Sheets while progressing from tensors to backpropagation.
+> 1. Configure the core environment; use the guides while progressing from tensors to backpropagation.
 > 2. Compare a simple baseline with neural architectures; control preprocessing, data splits and random seeds.
 > 3. Vary initialization, regularization and callbacks; inspect validation curves before interpreting the test set.
 > 4. Study convolution, augmentation, recurrent networks and attention; preserve temporal ordering in forecasting.
@@ -119,27 +119,6 @@ Nine versioned artifacts: eight core artifacts and the optional CNN training his
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_arquiteturas_transfer_learning.pdf
-│   ├── cheat_sheet_atencao_transformers.pdf
-│   ├── cheat_sheet_augmentation_robustez.pdf
-│   ├── cheat_sheet_avaliacao_baselines.pdf
-│   ├── cheat_sheet_backpropagation_mlp_xor.pdf
-│   ├── cheat_sheet_cnn_na_pratica.pdf
-│   ├── cheat_sheet_convolucao_cnn_matematica.pdf
-│   ├── cheat_sheet_fundamentos_deep_learning.pdf
-│   ├── cheat_sheet_hiperparametros_inicializacao.pdf
-│   ├── cheat_sheet_interpretabilidade_visao.pdf
-│   ├── cheat_sheet_keras_functional.pdf
-│   ├── cheat_sheet_keras_sequential.pdf
-│   ├── cheat_sheet_neuronio_perceptron.pdf
-│   ├── cheat_sheet_perdas_gradientes_otimizacao.pdf
-│   ├── cheat_sheet_persistencia_reproducibilidade.pdf
-│   ├── cheat_sheet_preparacao_para_redes.pdf
-│   ├── cheat_sheet_regularizacao_callbacks.pdf
-│   ├── cheat_sheet_rnn_lstm_gru.pdf
-│   ├── cheat_sheet_sequencias_series_sentimentos.pdf
-│   └── cheat_sheet_tensores_tensorflow_keras.pdf
 ├── outputs/
 │   ├── 07_metricas_sequential.csv
 │   ├── 09_metricas_baselines.csv
@@ -360,7 +339,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs, guides and Cheat Sheets.</td>
+<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Third-party terms</td>

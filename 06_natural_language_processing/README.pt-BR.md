@@ -33,30 +33,30 @@ Explore o processamento de linguagem natural desde a limpeza, tokenização e an
 
 ### Notebooks e Materiais de Estudo
 
-| Notebook | Guia Técnico | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - Fundamentos PLN](./01_fundamentos_pln.ipynb) | [PDF](./reference_materials/01_fundamentos_pln.pdf) | [PDF](./cheat_sheets/cheat_sheet_fundamentos_pln.pdf) |
-| [02 - Textos Regex](./02_textos_regex.ipynb) | [PDF](./reference_materials/02_textos_regex.pdf) | [PDF](./cheat_sheets/cheat_sheet_textos_regex.pdf) |
-| [03 - Tokenizacao Normalizacao](./03_tokenizacao_normalizacao.ipynb) | [PDF](./reference_materials/03_tokenizacao_normalizacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_tokenizacao_normalizacao.pdf) |
-| [04 - Stemming Lematizacao POS](./04_stemming_lematizacao_pos.ipynb) | [PDF](./reference_materials/04_stemming_lematizacao_pos.pdf) | [PDF](./cheat_sheets/cheat_sheet_stemming_lematizacao_pos.pdf) |
-| [05 - Reconhecimento Entidades](./05_reconhecimento_entidades.ipynb) | [PDF](./reference_materials/05_reconhecimento_entidades.pdf) | [PDF](./cheat_sheets/cheat_sheet_reconhecimento_entidades.pdf) |
-| [06 - Bow TF-IDF Ngramas](./06_bow_tfidf_ngramas.ipynb) | [PDF](./reference_materials/06_bow_tfidf_ngramas.pdf) | [PDF](./cheat_sheets/cheat_sheet_bow_tfidf_ngramas.pdf) |
-| [07 - Similaridade Recuperacao](./07_similaridade_recuperacao.ipynb) | [PDF](./reference_materials/07_similaridade_recuperacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_similaridade_recuperacao.pdf) |
-| [08 - Sumarizacao Frequencia Luhn](./08_sumarizacao_frequencia_luhn.ipynb) | [PDF](./reference_materials/08_sumarizacao_frequencia_luhn.pdf) | [PDF](./cheat_sheets/cheat_sheet_sumarizacao_frequencia_luhn.pdf) |
-| [09 - Sumarizacao Grafos Avaliacao](./09_sumarizacao_grafos_avaliacao.ipynb) | [PDF](./reference_materials/09_sumarizacao_grafos_avaliacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_sumarizacao_grafos_avaliacao.pdf) |
-| [10 - Classificacao Sentimentos](./10_classificacao_sentimentos.ipynb) | [PDF](./reference_materials/10_classificacao_sentimentos.pdf) | [PDF](./cheat_sheets/cheat_sheet_classificacao_sentimentos.pdf) |
-| [11 - Word Embeddings](./11_word_embeddings.ipynb) | [PDF](./reference_materials/11_word_embeddings.pdf) | [PDF](./cheat_sheets/cheat_sheet_word_embeddings.pdf) |
-| [12 - Transformers Atencao BERT](./12_transformers_atencao_bert.ipynb) | [PDF](./reference_materials/12_transformers_atencao_bert.pdf) | [PDF](./cheat_sheets/cheat_sheet_transformers_atencao_bert.pdf) |
-| [13 - Modelos Linguagem Geracao](./13_modelos_linguagem_geracao.ipynb) | [PDF](./reference_materials/13_modelos_linguagem_geracao.pdf) | [PDF](./cheat_sheets/cheat_sheet_modelos_linguagem_geracao.pdf) |
-| [14 - Sentence Embeddings Busca](./14_sentence_embeddings_busca.ipynb) | [PDF](./reference_materials/14_sentence_embeddings_busca.pdf) | [PDF](./cheat_sheets/cheat_sheet_sentence_embeddings_busca.pdf) |
-| [15 - RAG](./15_rag.ipynb) | [PDF](./reference_materials/15_rag.pdf) | [PDF](./cheat_sheets/cheat_sheet_rag.pdf) |
-| [16 - Chatbots Memoria Personalizacao](./16_chatbots_memoria_personalizacao.ipynb) | [PDF](./reference_materials/16_chatbots_memoria_personalizacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_chatbots_memoria_personalizacao.pdf) |
-| [17 - Avaliacao Seguranca PLN](./17_avaliacao_seguranca_pln.ipynb) | [PDF](./reference_materials/17_avaliacao_seguranca_pln.pdf) | [PDF](./cheat_sheets/cheat_sheet_avaliacao_seguranca_pln.pdf) |
+| Notebook | Guia Técnico |
+| --- | :---: |
+| [01 - Fundamentos PLN](./01_fundamentos_pln.ipynb) | [PDF](./reference_materials/01_fundamentos_pln.pdf) |
+| [02 - Textos Regex](./02_textos_regex.ipynb) | [PDF](./reference_materials/02_textos_regex.pdf) |
+| [03 - Tokenizacao Normalizacao](./03_tokenizacao_normalizacao.ipynb) | [PDF](./reference_materials/03_tokenizacao_normalizacao.pdf) |
+| [04 - Stemming Lematizacao POS](./04_stemming_lematizacao_pos.ipynb) | [PDF](./reference_materials/04_stemming_lematizacao_pos.pdf) |
+| [05 - Reconhecimento Entidades](./05_reconhecimento_entidades.ipynb) | [PDF](./reference_materials/05_reconhecimento_entidades.pdf) |
+| [06 - Bow TF-IDF Ngramas](./06_bow_tfidf_ngramas.ipynb) | [PDF](./reference_materials/06_bow_tfidf_ngramas.pdf) |
+| [07 - Similaridade Recuperacao](./07_similaridade_recuperacao.ipynb) | [PDF](./reference_materials/07_similaridade_recuperacao.pdf) |
+| [08 - Sumarizacao Frequencia Luhn](./08_sumarizacao_frequencia_luhn.ipynb) | [PDF](./reference_materials/08_sumarizacao_frequencia_luhn.pdf) |
+| [09 - Sumarizacao Grafos Avaliacao](./09_sumarizacao_grafos_avaliacao.ipynb) | [PDF](./reference_materials/09_sumarizacao_grafos_avaliacao.pdf) |
+| [10 - Classificacao Sentimentos](./10_classificacao_sentimentos.ipynb) | [PDF](./reference_materials/10_classificacao_sentimentos.pdf) |
+| [11 - Word Embeddings](./11_word_embeddings.ipynb) | [PDF](./reference_materials/11_word_embeddings.pdf) |
+| [12 - Transformers Atencao BERT](./12_transformers_atencao_bert.ipynb) | [PDF](./reference_materials/12_transformers_atencao_bert.pdf) |
+| [13 - Modelos Linguagem Geracao](./13_modelos_linguagem_geracao.ipynb) | [PDF](./reference_materials/13_modelos_linguagem_geracao.pdf) |
+| [14 - Sentence Embeddings Busca](./14_sentence_embeddings_busca.ipynb) | [PDF](./reference_materials/14_sentence_embeddings_busca.pdf) |
+| [15 - RAG](./15_rag.ipynb) | [PDF](./reference_materials/15_rag.pdf) |
+| [16 - Chatbots Memoria Personalizacao](./16_chatbots_memoria_personalizacao.ipynb) | [PDF](./reference_materials/16_chatbots_memoria_personalizacao.pdf) |
+| [17 - Avaliacao Seguranca PLN](./17_avaliacao_seguranca_pln.ipynb) | [PDF](./reference_materials/17_avaliacao_seguranca_pln.pdf) |
 
 > [!TIP]
 > **Percurso de Aprendizagem Recomendado**
 >
-> 1. Configure o ambiente local e use os guias e Cheat Sheets ao longo da sequência.
+> 1. Configure o ambiente local e use os guias ao longo da sequência.
 > 2. Compare normalização, tokenização, stemming, lematização e reconhecimento de entidades; preserve negações relevantes.
 > 3. Construa representações bag-of-words e TF-IDF; compare escores de recuperação e sumários extrativos.
 > 4. Avalie referências de classificação de sentimentos e explore embeddings, atenção, geração e exemplos com recuperação sem exigir modelos neurais externos.
@@ -104,24 +104,6 @@ Estes três CSVs são exportados pelos notebooks de representação textual, rec
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_avaliacao_seguranca_pln.pdf
-│   ├── cheat_sheet_bow_tfidf_ngramas.pdf
-│   ├── cheat_sheet_chatbots_memoria_personalizacao.pdf
-│   ├── cheat_sheet_classificacao_sentimentos.pdf
-│   ├── cheat_sheet_fundamentos_pln.pdf
-│   ├── cheat_sheet_modelos_linguagem_geracao.pdf
-│   ├── cheat_sheet_rag.pdf
-│   ├── cheat_sheet_reconhecimento_entidades.pdf
-│   ├── cheat_sheet_sentence_embeddings_busca.pdf
-│   ├── cheat_sheet_similaridade_recuperacao.pdf
-│   ├── cheat_sheet_stemming_lematizacao_pos.pdf
-│   ├── cheat_sheet_sumarizacao_frequencia_luhn.pdf
-│   ├── cheat_sheet_sumarizacao_grafos_avaliacao.pdf
-│   ├── cheat_sheet_textos_regex.pdf
-│   ├── cheat_sheet_tokenizacao_normalizacao.pdf
-│   ├── cheat_sheet_transformers_atencao_bert.pdf
-│   └── cheat_sheet_word_embeddings.pdf
 ├── datasets/
 │   └── corpus_demo.txt
 ├── outputs/
@@ -302,7 +284,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs, guias e Cheat Sheets.</td>
+<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Termos de terceiros</td>

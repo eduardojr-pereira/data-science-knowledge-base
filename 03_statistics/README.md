@@ -36,23 +36,23 @@ Develop statistical reasoning from data organization and descriptive measures to
 
 ### Notebooks and Learning Materials
 
-| Notebook | Technical Guide | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - Data Organization and Frequencies](./01_fundamentos_e_organizacao_de_dados.ipynb) | [PDF](./reference_materials/01_fundamentos_e_organizacao_de_dados.pdf) | [PDF](./cheat_sheets/cheat_sheet_fundamentos_e_organizacao_de_dados.pdf) |
-| [02 - Descriptive Statistics and Dispersion](./02_estatistica_descritiva_e_dispersao.ipynb) | [PDF](./reference_materials/02_estatistica_descritiva_e_dispersao.pdf) | [PDF](./cheat_sheets/cheat_sheet_estatistica_descritiva_e_dispersao.pdf) |
-| [03 - Correlation and Variable Relationships](./03_correlacao_e_relacoes_entre_variaveis.ipynb) | [PDF](./reference_materials/03_correlacao_e_relacoes_entre_variaveis.pdf) | [PDF](./cheat_sheets/cheat_sheet_correlacao_e_relacoes_entre_variaveis.pdf) |
-| [04 - Sampling and Experiments](./04_amostragem_e_experimentos.ipynb) | [PDF](./reference_materials/04_amostragem_e_experimentos.pdf) | [PDF](./cheat_sheets/cheat_sheet_amostragem_e_experimentos.pdf) |
-| [05 - Probability Fundamentals](./05_fundamentos_de_probabilidade.ipynb) | [PDF](./reference_materials/05_fundamentos_de_probabilidade.pdf) | [PDF](./cheat_sheets/cheat_sheet_fundamentos_de_probabilidade.pdf) |
-| [06 - Probability Distributions](./06_distribuicoes_de_probabilidade.ipynb) | [PDF](./reference_materials/06_distribuicoes_de_probabilidade.pdf) | [PDF](./cheat_sheets/cheat_sheet_distribuicoes_de_probabilidade.pdf) |
-| [07 - Statistical Inference and Confidence Intervals](./07_inferencia_e_intervalos_de_confianca.ipynb) | [Guide](./reference_materials/07_inferencia_e_intervalos_de_confianca.pdf) · [Student’s t table](./reference_materials/tabela_t.pdf) | [PDF](./cheat_sheets/cheat_sheet_inferencia_e_intervalos_de_confianca.pdf) |
-| [08 - Hypothesis Testing](./08_testes_de_hipoteses.ipynb) | [PDF](./reference_materials/08_testes_de_hipoteses.pdf) | [PDF](./cheat_sheets/cheat_sheet_testes_de_hipoteses.pdf) |
-| [09 - Bayesian Inference](./09_inferencia_bayesiana.ipynb) | [PDF](./reference_materials/09_inferencia_bayesiana.pdf) | [PDF](./cheat_sheets/cheat_sheet_inferencia_bayesiana.pdf) |
-| [10 - Advanced Statistical Models](./10_modelos_estatisticos_avancados.ipynb) | [PDF](./reference_materials/10_modelos_estatisticos_avancados.pdf) | [PDF](./cheat_sheets/cheat_sheet_modelos_estatisticos_avancados.pdf) |
+| Notebook | Technical Guide |
+| --- | :---: |
+| [01 - Data Organization and Frequencies](./01_fundamentos_e_organizacao_de_dados.ipynb) | [PDF](./reference_materials/01_fundamentos_e_organizacao_de_dados.pdf) |
+| [02 - Descriptive Statistics and Dispersion](./02_estatistica_descritiva_e_dispersao.ipynb) | [PDF](./reference_materials/02_estatistica_descritiva_e_dispersao.pdf) |
+| [03 - Correlation and Variable Relationships](./03_correlacao_e_relacoes_entre_variaveis.ipynb) | [PDF](./reference_materials/03_correlacao_e_relacoes_entre_variaveis.pdf) |
+| [04 - Sampling and Experiments](./04_amostragem_e_experimentos.ipynb) | [PDF](./reference_materials/04_amostragem_e_experimentos.pdf) |
+| [05 - Probability Fundamentals](./05_fundamentos_de_probabilidade.ipynb) | [PDF](./reference_materials/05_fundamentos_de_probabilidade.pdf) |
+| [06 - Probability Distributions](./06_distribuicoes_de_probabilidade.ipynb) | [PDF](./reference_materials/06_distribuicoes_de_probabilidade.pdf) |
+| [07 - Statistical Inference and Confidence Intervals](./07_inferencia_e_intervalos_de_confianca.ipynb) | [Guide](./reference_materials/07_inferencia_e_intervalos_de_confianca.pdf) · [Student’s t table](./reference_materials/tabela_t.pdf) |
+| [08 - Hypothesis Testing](./08_testes_de_hipoteses.ipynb) | [PDF](./reference_materials/08_testes_de_hipoteses.pdf) |
+| [09 - Bayesian Inference](./09_inferencia_bayesiana.ipynb) | [PDF](./reference_materials/09_inferencia_bayesiana.pdf) |
+| [10 - Advanced Statistical Models](./10_modelos_estatisticos_avancados.ipynb) | [PDF](./reference_materials/10_modelos_estatisticos_avancados.pdf) |
 
 > [!TIP]
 > **Recommended Learning Path**
 >
-> 1. Configure the Python environment and verify the kernel; review the guides and Cheat Sheets as you progress.
+> 1. Configure the Python environment and verify the kernel; review the guides as you progress.
 > 2. Summarize data and examine dispersion and relationships without confusing correlation with causality.
 > 3. Simulate sampling and probability distributions; compare empirical results with theoretical expectations.
 > 4. Construct confidence intervals, conduct hypothesis tests and distinguish statistical from practical significance.
@@ -137,17 +137,6 @@ The final export sections write 24 CSV tables and 15 PNG figures. The only inten
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_amostragem_e_experimentos.pdf
-│   ├── cheat_sheet_correlacao_e_relacoes_entre_variaveis.pdf
-│   ├── cheat_sheet_distribuicoes_de_probabilidade.pdf
-│   ├── cheat_sheet_estatistica_descritiva_e_dispersao.pdf
-│   ├── cheat_sheet_fundamentos_de_probabilidade.pdf
-│   ├── cheat_sheet_fundamentos_e_organizacao_de_dados.pdf
-│   ├── cheat_sheet_inferencia_bayesiana.pdf
-│   ├── cheat_sheet_inferencia_e_intervalos_de_confianca.pdf
-│   ├── cheat_sheet_modelos_estatisticos_avancados.pdf
-│   └── cheat_sheet_testes_de_hipoteses.pdf
 ├── datasets/
 │   ├── candidatos_reconstruidos.csv
 │   ├── tx_desocupacao_estados_br.csv
@@ -368,7 +357,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs, guides and Cheat Sheets.</td>
+<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Third-party terms</td>

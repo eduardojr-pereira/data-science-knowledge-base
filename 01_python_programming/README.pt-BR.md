@@ -33,14 +33,14 @@ Esta área desenvolve habilidades de programação Python para ciência de dados
 
 ### Notebooks e Materiais de Estudo
 
-| Notebook | Guia Técnico | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - Fundamentos de Python](./01_fundamentos_python.ipynb) | [PDF](./reference_materials/01_fundamentos_python.pdf) | [PDF](./cheat_sheets/cheat_sheet_fundamentos_python.pdf) |
-| [02 - Listas, Tuplas e Laços](./02_listas_tuplas_e_lacos.ipynb) | [PDF](./reference_materials/02_colecoes_e_lacos.pdf) | [PDF](./cheat_sheets/cheat_sheet_colecoes_e_lacos.pdf) |
-| [03 - Dicionários e Funções](./03_dicionarios_e_funcoes.ipynb) | [PDF](./reference_materials/03_dicionarios_e_funcoes.pdf) | [PDF](./cheat_sheets/cheat_sheet_funcoes_python.pdf) |
-| [04 - NumPy e Matplotlib](./04_numpy_e_matplotlib.ipynb) | [NumPy](./reference_materials/04_numpy.pdf) · [Matplotlib](./reference_materials/05_matplotlib.pdf) | [PDF](./cheat_sheets/cheat_sheet_numpy.pdf) |
-| [05 - pandas](./05_pandas.ipynb) | [PDF](./reference_materials/06_pandas.pdf) | [PDF](./cheat_sheets/cheat_sheet_pandas.pdf) |
-| [06 - Classes e Objetos](./06_classes_e_objetos.ipynb) | [PDF](./reference_materials/07_orientacao_a_objetos.pdf) | [PDF](./cheat_sheets/cheat_sheet_orientacao_a_objetos.pdf) |
+| Notebook | Guia Técnico |
+| --- | :---: |
+| [01 - Fundamentos de Python](./01_fundamentos_python.ipynb) | [PDF](./reference_materials/01_fundamentos_python.pdf) |
+| [02 - Listas, Tuplas e Laços](./02_listas_tuplas_e_lacos.ipynb) | [PDF](./reference_materials/02_colecoes_e_lacos.pdf) |
+| [03 - Dicionários e Funções](./03_dicionarios_e_funcoes.ipynb) | [PDF](./reference_materials/03_dicionarios_e_funcoes.pdf) |
+| [04 - NumPy e Matplotlib](./04_numpy_e_matplotlib.ipynb) | [NumPy](./reference_materials/04_numpy.pdf) · [Matplotlib](./reference_materials/05_matplotlib.pdf) |
+| [05 - pandas](./05_pandas.ipynb) | [PDF](./reference_materials/06_pandas.pdf) |
+| [06 - Classes e Objetos](./06_classes_e_objetos.ipynb) | [PDF](./reference_materials/07_orientacao_a_objetos.pdf) |
 
 > [!TIP]
 > **Percurso de Aprendizagem Recomendado**
@@ -49,7 +49,7 @@ Esta área desenvolve habilidades de programação Python para ciência de dados
 > 2. Estude os fundamentos, as coleções e as funções; teste funções com casos-limite.
 > 3. Explore eixos e vetorização no NumPy e compare os gráficos produzidos com Matplotlib.
 > 4. Pratique junções com pandas e processamento de CSV/Excel, conferindo os resultados gerados.
-> 5. Implemente classes e teste suas invariantes; consulte os Guias Técnicos e as Cheat Sheets para revisar cada tópico.
+> 5. Implemente classes e teste suas invariantes; consulte os Guias Técnicos para revisar cada tópico.
 
 ### Conjuntos de Dados
 
@@ -91,13 +91,6 @@ O CSV de vendas simuladas utiliza intencionalmente a codificação Windows-1252 
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_colecoes_e_lacos.pdf
-│   ├── cheat_sheet_funcoes_python.pdf
-│   ├── cheat_sheet_fundamentos_python.pdf
-│   ├── cheat_sheet_numpy.pdf
-│   ├── cheat_sheet_orientacao_a_objetos.pdf
-│   └── cheat_sheet_pandas.pdf
 ├── outputs/
 │   ├── cidades_ponto_virgula.csv
 │   ├── matriz_numerica.csv
@@ -277,7 +270,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs, guias e Cheat Sheets.</td>
+<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Termos de terceiros</td>

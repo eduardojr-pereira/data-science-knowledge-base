@@ -33,29 +33,29 @@ Estude conceitos de dados distribuídos, Hadoop/HDFS e simulações de MapReduce
 
 ### Notebooks e Materiais de Estudo
 
-| Notebook | Guia Técnico | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - Fundamentos de Big Data e Arquiteturas](./01_fundamentos_big_data.ipynb) | [PDF](./reference_materials/01_fundamentos_big_data.pdf) | [PDF](./cheat_sheets/cheat_sheet_fundamentos_big_data.pdf) |
-| [02 - Hadoop, HDFS e Localidade](./02_hdfs_hadoop.ipynb) | [PDF](./reference_materials/02_hdfs_hadoop.pdf) | [PDF](./cheat_sheets/cheat_sheet_hdfs_hadoop.pdf) |
-| [03 - MapReduce: Map, Shuffle e Reduce](./03_mapreduce_fundamentos.ipynb) | [PDF](./reference_materials/03_mapreduce_fundamentos.pdf) | [PDF](./cheat_sheets/cheat_sheet_mapreduce_fundamentos.pdf) |
-| [04 - MapReduce Aplicado a Voos](./04_mapreduce_voos.ipynb) | [PDF](./reference_materials/04_mapreduce_voos.pdf) | [PDF](./cheat_sheets/cheat_sheet_mapreduce_voos.pdf) |
-| [05 - TF-IDF e MapReduce](./05_tfidf_mapreduce.ipynb) | [PDF](./reference_materials/05_tfidf_mapreduce.pdf) | [PDF](./cheat_sheets/cheat_sheet_tfidf_mapreduce.pdf) |
-| [06 - Arquitetura Apache Spark](./06_spark_arquitetura.ipynb) | [PDF](./reference_materials/06_spark_arquitetura.pdf) | [PDF](./cheat_sheets/cheat_sheet_spark_arquitetura.pdf) |
-| [07 - Spark RDD](./07_spark_rdd.ipynb) | [PDF](./reference_materials/07_spark_rdd.pdf) | [PDF](./cheat_sheets/cheat_sheet_spark_rdd.pdf) |
-| [08 - DataFrames e Esquemas Explícitos](./08_dataframes_esquemas.ipynb) | [PDF](./reference_materials/08_dataframes_esquemas.pdf) | [PDF](./cheat_sheets/cheat_sheet_dataframes_esquemas.pdf) |
-| [09 - Spark SQL e Joins](./09_spark_sql_joins.ipynb) | [PDF](./reference_materials/09_spark_sql_joins.pdf) | [PDF](./cheat_sheets/cheat_sheet_spark_sql_joins.pdf) |
-| [10 - Particionamento, Shuffle e Assimetria de Carga](./10_particionamento_shuffle.ipynb) | [PDF](./reference_materials/10_particionamento_shuffle.pdf) | [PDF](./cheat_sheets/cheat_sheet_particionamento_shuffle.pdf) |
-| [11 - ETL e Qualidade dos Dados](./11_etl_qualidade.ipynb) | [PDF](./reference_materials/11_etl_qualidade.pdf) | [PDF](./cheat_sheets/cheat_sheet_etl_qualidade.pdf) |
-| [12 - Features e Pipelines de Aprendizado de Máquina](./12_ml_features_pipelines.ipynb) | [PDF](./reference_materials/12_ml_features_pipelines.pdf) | [PDF](./cheat_sheets/cheat_sheet_ml_features_pipelines.pdf) |
-| [13 - Classificação e Avaliação](./13_ml_classificacao.ipynb) | [PDF](./reference_materials/13_ml_classificacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_ml_classificacao.pdf) |
-| [14 - Dados de Crédito e Governança](./14_dados_credito_governanca.ipynb) | [PDF](./reference_materials/14_dados_credito_governanca.pdf) | [PDF](./cheat_sheets/cheat_sheet_dados_credito_governanca.pdf) |
-| [15 - Conceitos de Structured Streaming](./15_spark_streaming_conceitos.ipynb) | [PDF](./reference_materials/15_spark_streaming_conceitos.pdf) | [PDF](./cheat_sheets/cheat_sheet_spark_streaming_conceitos.pdf) |
-| [16 - Estudo Integrador](./16_estudo_integrador.ipynb) | [PDF](./reference_materials/16_estudo_integrador.pdf) | [PDF](./cheat_sheets/cheat_sheet_estudo_integrador.pdf) |
+| Notebook | Guia Técnico |
+| --- | :---: |
+| [01 - Fundamentos de Big Data e Arquiteturas](./01_fundamentos_big_data.ipynb) | [PDF](./reference_materials/01_fundamentos_big_data.pdf) |
+| [02 - Hadoop, HDFS e Localidade](./02_hdfs_hadoop.ipynb) | [PDF](./reference_materials/02_hdfs_hadoop.pdf) |
+| [03 - MapReduce: Map, Shuffle e Reduce](./03_mapreduce_fundamentos.ipynb) | [PDF](./reference_materials/03_mapreduce_fundamentos.pdf) |
+| [04 - MapReduce Aplicado a Voos](./04_mapreduce_voos.ipynb) | [PDF](./reference_materials/04_mapreduce_voos.pdf) |
+| [05 - TF-IDF e MapReduce](./05_tfidf_mapreduce.ipynb) | [PDF](./reference_materials/05_tfidf_mapreduce.pdf) |
+| [06 - Arquitetura Apache Spark](./06_spark_arquitetura.ipynb) | [PDF](./reference_materials/06_spark_arquitetura.pdf) |
+| [07 - Spark RDD](./07_spark_rdd.ipynb) | [PDF](./reference_materials/07_spark_rdd.pdf) |
+| [08 - DataFrames e Esquemas Explícitos](./08_dataframes_esquemas.ipynb) | [PDF](./reference_materials/08_dataframes_esquemas.pdf) |
+| [09 - Spark SQL e Joins](./09_spark_sql_joins.ipynb) | [PDF](./reference_materials/09_spark_sql_joins.pdf) |
+| [10 - Particionamento, Shuffle e Assimetria de Carga](./10_particionamento_shuffle.ipynb) | [PDF](./reference_materials/10_particionamento_shuffle.pdf) |
+| [11 - ETL e Qualidade dos Dados](./11_etl_qualidade.ipynb) | [PDF](./reference_materials/11_etl_qualidade.pdf) |
+| [12 - Features e Pipelines de Aprendizado de Máquina](./12_ml_features_pipelines.ipynb) | [PDF](./reference_materials/12_ml_features_pipelines.pdf) |
+| [13 - Classificação e Avaliação](./13_ml_classificacao.ipynb) | [PDF](./reference_materials/13_ml_classificacao.pdf) |
+| [14 - Dados de Crédito e Governança](./14_dados_credito_governanca.ipynb) | [PDF](./reference_materials/14_dados_credito_governanca.pdf) |
+| [15 - Conceitos de Structured Streaming](./15_spark_streaming_conceitos.ipynb) | [PDF](./reference_materials/15_spark_streaming_conceitos.pdf) |
+| [16 - Estudo Integrador](./16_estudo_integrador.ipynb) | [PDF](./reference_materials/16_estudo_integrador.pdf) |
 
 > [!TIP]
 > **Percurso de Aprendizagem Recomendado**
 >
-> 1. Confira os três arquivos de entrada e seus hashes; configure o ambiente principal e consulte os guias e Cheat Sheets.
+> 1. Confira os três arquivos de entrada e seus hashes; configure o ambiente principal e consulte os guias.
 > 2. Compare simulações locais de MapReduce, RDDs e DataFrames; explique particionamento, shuffle e skew.
 > 3. Reproduza ETL e joins com esquemas explícitos e compare invariantes de Spark e pandas.
 > 4. Preserve a separação temporal de treino e teste nos experimentos de voos; interprete o baseline fraco e os limites de governança de crédito.
@@ -141,23 +141,6 @@ As métricas comuns dos notebooks 12 e 13 coincidem; as contagens e distâncias 
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_dados_credito_governanca.pdf
-│   ├── cheat_sheet_dataframes_esquemas.pdf
-│   ├── cheat_sheet_estudo_integrador.pdf
-│   ├── cheat_sheet_etl_qualidade.pdf
-│   ├── cheat_sheet_fundamentos_big_data.pdf
-│   ├── cheat_sheet_hdfs_hadoop.pdf
-│   ├── cheat_sheet_mapreduce_fundamentos.pdf
-│   ├── cheat_sheet_mapreduce_voos.pdf
-│   ├── cheat_sheet_ml_classificacao.pdf
-│   ├── cheat_sheet_ml_features_pipelines.pdf
-│   ├── cheat_sheet_particionamento_shuffle.pdf
-│   ├── cheat_sheet_spark_arquitetura.pdf
-│   ├── cheat_sheet_spark_rdd.pdf
-│   ├── cheat_sheet_spark_sql_joins.pdf
-│   ├── cheat_sheet_spark_streaming_conceitos.pdf
-│   └── cheat_sheet_tfidf_mapreduce.pdf
 ├── datasets/
 │   ├── airports.csv
 │   ├── crx_data.data
@@ -370,7 +353,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs, guias e Cheat Sheets.</td>
+<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Termos de terceiros</td>

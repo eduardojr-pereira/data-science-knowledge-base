@@ -33,15 +33,15 @@ Esta área aborda o fluxo analítico, da análise exploratória e ETL até agrup
 
 ### Notebooks e Materiais de Estudo
 
-| Notebook | Guia Técnico | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - Análise Exploratória de Dados](./01_analise_exploratoria_de_dados.ipynb) | [PDF](./reference_materials/01_analise_exploratoria_de_dados.pdf) | [PDF](./cheat_sheets/cheat_sheet_eda.pdf) |
-| [02 - ETL e Preparação de Dados](./02_etl_e_preparacao_de_dados.ipynb) | [PDF](./reference_materials/02_etl_e_preparacao_de_dados.pdf) | [PDF](./cheat_sheets/cheat_sheet_etl.pdf) |
-| [03 - Agrupamentos e Análise Comparativa](./03_agrupamentos_e_analise_comparativa.ipynb) | [PDF](./reference_materials/03_agrupamentos_e_analise_comparativa.pdf) | [PDF](./cheat_sheets/cheat_sheet_agrupamentos.pdf) |
-| [04 - Análise de Séries Temporais](./04_analise_de_series_temporais.ipynb) | [PDF](./reference_materials/04_analise_de_series_temporais.pdf) | [PDF](./cheat_sheets/cheat_sheet_series_temporais.pdf) |
-| [05 - Visualização com Matplotlib e Seaborn](./05_visualizacao_com_matplotlib_e_seaborn.ipynb) | [PDF](./reference_materials/05_visualizacao_com_matplotlib_e_seaborn.pdf) | [Matplotlib](./cheat_sheets/cheat_sheet_matplotlib.pdf) · [Seaborn](./cheat_sheets/cheat_sheet_seaborn.pdf) |
-| [06 - Análises Práticas e Interpretação](./06_analises_praticas_e_interpretacao.ipynb) | [PDF](./reference_materials/06_analises_praticas_e_interpretacao.pdf) | [EDA](./cheat_sheets/cheat_sheet_eda.pdf) · [Agrupamentos](./cheat_sheets/cheat_sheet_agrupamentos.pdf) |
-| [07 - Visualização Interativa com Plotly e Bokeh](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [PDF](./reference_materials/07_visualizacao_interativa_com_plotly_e_bokeh.pdf) | [PDF](./cheat_sheets/cheat_sheet_interatividade.pdf) |
+| Notebook | Guia Técnico |
+| --- | :---: |
+| [01 - Análise Exploratória de Dados](./01_analise_exploratoria_de_dados.ipynb) | [PDF](./reference_materials/01_analise_exploratoria_de_dados.pdf) |
+| [02 - ETL e Preparação de Dados](./02_etl_e_preparacao_de_dados.ipynb) | [PDF](./reference_materials/02_etl_e_preparacao_de_dados.pdf) |
+| [03 - Agrupamentos e Análise Comparativa](./03_agrupamentos_e_analise_comparativa.ipynb) | [PDF](./reference_materials/03_agrupamentos_e_analise_comparativa.pdf) |
+| [04 - Análise de Séries Temporais](./04_analise_de_series_temporais.ipynb) | [PDF](./reference_materials/04_analise_de_series_temporais.pdf) |
+| [05 - Visualização com Matplotlib e Seaborn](./05_visualizacao_com_matplotlib_e_seaborn.ipynb) | [PDF](./reference_materials/05_visualizacao_com_matplotlib_e_seaborn.pdf) |
+| [06 - Análises Práticas e Interpretação](./06_analises_praticas_e_interpretacao.ipynb) | [PDF](./reference_materials/06_analises_praticas_e_interpretacao.pdf) |
+| [07 - Visualização Interativa com Plotly e Bokeh](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [PDF](./reference_materials/07_visualizacao_interativa_com_plotly_e_bokeh.pdf) |
 
 > [!TIP]
 > **Percurso de Aprendizagem Recomendado**
@@ -50,7 +50,7 @@ Esta área aborda o fluxo analítico, da análise exploratória e ETL até agrup
 > 2. Inspecione os dados, as duplicatas e os valores ausentes antes de aplicar ETL.
 > 3. Varie os níveis de agrupamento e os filtros; confira os denominadores das comparações.
 > 4. Explore padrões temporais e compare as formas de representação visual estática.
-> 5. Interprete as análises práticas e compare os gráficos interativos; consulte os guias e as Cheat Sheets a cada etapa.
+> 5. Interprete as análises práticas e compare os gráficos interativos; consulte os guias a cada etapa.
 
 ### Conjuntos de Dados
 
@@ -100,14 +100,6 @@ Os dois gráficos independentes do Plotly e as duas exportações Bokeh incorpor
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_agrupamentos.pdf
-│   ├── cheat_sheet_eda.pdf
-│   ├── cheat_sheet_etl.pdf
-│   ├── cheat_sheet_interatividade.pdf
-│   ├── cheat_sheet_matplotlib.pdf
-│   ├── cheat_sheet_seaborn.pdf
-│   └── cheat_sheet_series_temporais.pdf
 ├── datasets/
 │   ├── clima_sintetico.csv
 │   ├── reclamacoes_sinteticas.csv
@@ -301,7 +293,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs, guias e Cheat Sheets.</td>
+<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Termos de terceiros</td>

@@ -36,29 +36,29 @@ Develop recommender systems from interaction data, popularity and content baseli
 
 ### Notebooks and Learning Materials
 
-| Notebook | Technical Guide | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - Introduction and Recommender-System Taxonomy](./01_introducao_taxonomia.ipynb) | [PDF](./reference_materials/01_introducao_taxonomia.pdf) | [PDF](./cheat_sheets/cheat_sheet_01_introducao_taxonomia.pdf) |
-| [02 - Interaction Data, Feedback and Exploration](./02_dados_interacoes.ipynb) | [PDF](./reference_materials/02_dados_interacoes.pdf) | [PDF](./cheat_sheets/cheat_sheet_02_dados_interacoes.pdf) |
-| [03 - Popularity Models and Baselines](./03_popularidade_baselines.ipynb) | [PDF](./reference_materials/03_popularidade_baselines.pdf) | [PDF](./cheat_sheets/cheat_sheet_03_popularidade_baselines.pdf) |
-| [04 - Content-Based Filtering](./04_filtragem_conteudo.ipynb) | [PDF](./reference_materials/04_filtragem_conteudo.pdf) | [PDF](./cheat_sheets/cheat_sheet_04_filtragem_conteudo.pdf) |
-| [05 - User-Based Collaborative Filtering](./05_similaridade_usuarios.ipynb) | [PDF](./reference_materials/05_similaridade_usuarios.pdf) | [PDF](./cheat_sheets/cheat_sheet_05_similaridade_usuarios.pdf) |
-| [06 - Item-Based Collaborative Filtering](./06_similaridade_itens.ipynb) | [PDF](./reference_materials/06_similaridade_itens.pdf) | [PDF](./cheat_sheets/cheat_sheet_06_similaridade_itens.pdf) |
-| [07 - KNN and Sparse Matrices](./07_knn_matrizes_esparsas.ipynb) | [PDF](./reference_materials/07_knn_matrizes_esparsas.pdf) | [PDF](./cheat_sheets/cheat_sheet_07_knn_matrizes_esparsas.pdf) |
-| [08 - Sparsity, Bias and Similarity Shrinkage](./08_esparsidade_regularizacao.ipynb) | [PDF](./reference_materials/08_esparsidade_regularizacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_08_esparsidade_regularizacao.pdf) |
-| [09 - Matrix Factorization and SVD](./09_svd_fatoracao.ipynb) | [PDF](./reference_materials/09_svd_fatoracao.pdf) | [PDF](./cheat_sheets/cheat_sheet_09_svd_fatoracao.pdf) |
-| [10 - Explicit-Feedback Rating Prediction](./10_feedback_explicito_modelo.ipynb) | [PDF](./reference_materials/10_feedback_explicito_modelo.pdf) | [PDF](./cheat_sheets/cheat_sheet_10_feedback_explicito_modelo.pdf) |
-| [11 - Rating Evaluation: MAE, RMSE and Experimental Design](./11_avaliacao_mae_rmse.ipynb) | [PDF](./reference_materials/11_avaliacao_mae_rmse.pdf) | [PDF](./cheat_sheets/cheat_sheet_11_avaliacao_mae_rmse.pdf) |
-| [12 - Top-K Ranking and Offline Metrics](./12_metricas_ranking.ipynb) | [PDF](./reference_materials/12_metricas_ranking.pdf) | [PDF](./cheat_sheets/cheat_sheet_12_metricas_ranking.pdf) |
-| [13 - Cold Start, Diversity and Coverage](./13_cold_start_diversidade.ipynb) | [PDF](./reference_materials/13_cold_start_diversidade.pdf) | [PDF](./cheat_sheets/cheat_sheet_13_cold_start_diversidade.pdf) |
-| [14 - Hybrid Recommender Systems and Re-ranking](./14_sistemas_hibridos.ipynb) | [PDF](./reference_materials/14_sistemas_hibridos.pdf) | [PDF](./cheat_sheets/cheat_sheet_14_sistemas_hibridos.pdf) |
-| [15 - Reproducible Pipelines and Persistence](./15_pipeline_reproduzivel.ipynb) | [PDF](./reference_materials/15_pipeline_reproduzivel.pdf) | [PDF](./cheat_sheets/cheat_sheet_15_pipeline_reproduzivel.pdf) |
-| [16 - Integrated Study: MovieLens and Synthetic Book Feedback](./16_estudo_integrador_movielens_livros.ipynb) | [PDF](./reference_materials/16_estudo_integrador_movielens_livros.pdf) | [PDF](./cheat_sheets/cheat_sheet_16_estudo_integrador_movielens_livros.pdf) |
+| Notebook | Technical Guide |
+| --- | :---: |
+| [01 - Introduction and Recommender-System Taxonomy](./01_introducao_taxonomia.ipynb) | [PDF](./reference_materials/01_introducao_taxonomia.pdf) |
+| [02 - Interaction Data, Feedback and Exploration](./02_dados_interacoes.ipynb) | [PDF](./reference_materials/02_dados_interacoes.pdf) |
+| [03 - Popularity Models and Baselines](./03_popularidade_baselines.ipynb) | [PDF](./reference_materials/03_popularidade_baselines.pdf) |
+| [04 - Content-Based Filtering](./04_filtragem_conteudo.ipynb) | [PDF](./reference_materials/04_filtragem_conteudo.pdf) |
+| [05 - User-Based Collaborative Filtering](./05_similaridade_usuarios.ipynb) | [PDF](./reference_materials/05_similaridade_usuarios.pdf) |
+| [06 - Item-Based Collaborative Filtering](./06_similaridade_itens.ipynb) | [PDF](./reference_materials/06_similaridade_itens.pdf) |
+| [07 - KNN and Sparse Matrices](./07_knn_matrizes_esparsas.ipynb) | [PDF](./reference_materials/07_knn_matrizes_esparsas.pdf) |
+| [08 - Sparsity, Bias and Similarity Shrinkage](./08_esparsidade_regularizacao.ipynb) | [PDF](./reference_materials/08_esparsidade_regularizacao.pdf) |
+| [09 - Matrix Factorization and SVD](./09_svd_fatoracao.ipynb) | [PDF](./reference_materials/09_svd_fatoracao.pdf) |
+| [10 - Explicit-Feedback Rating Prediction](./10_feedback_explicito_modelo.ipynb) | [PDF](./reference_materials/10_feedback_explicito_modelo.pdf) |
+| [11 - Rating Evaluation: MAE, RMSE and Experimental Design](./11_avaliacao_mae_rmse.ipynb) | [PDF](./reference_materials/11_avaliacao_mae_rmse.pdf) |
+| [12 - Top-K Ranking and Offline Metrics](./12_metricas_ranking.ipynb) | [PDF](./reference_materials/12_metricas_ranking.pdf) |
+| [13 - Cold Start, Diversity and Coverage](./13_cold_start_diversidade.ipynb) | [PDF](./reference_materials/13_cold_start_diversidade.pdf) |
+| [14 - Hybrid Recommender Systems and Re-ranking](./14_sistemas_hibridos.ipynb) | [PDF](./reference_materials/14_sistemas_hibridos.pdf) |
+| [15 - Reproducible Pipelines and Persistence](./15_pipeline_reproduzivel.ipynb) | [PDF](./reference_materials/15_pipeline_reproduzivel.pdf) |
+| [16 - Integrated Study: MovieLens and Synthetic Book Feedback](./16_estudo_integrador_movielens_livros.ipynb) | [PDF](./reference_materials/16_estudo_integrador_movielens_livros.pdf) |
 
 > [!TIP]
 > **Recommended Learning Path**
 >
-> 1. Verify the local MovieLens files and their usage conditions; follow notebooks 01–16 using the guides and Cheat Sheets.
+> 1. Verify the local MovieLens files and their usage conditions; follow notebooks 01–16 using the guides.
 > 2. Inspect interaction sparsity and popularity; distinguish unobserved ratings from observed values.
 > 3. Compare content, neighborhood and latent-factor methods; check overlap and regularization assumptions.
 > 4. Define train, validation and test splits before comparing rating prediction and Top-K metrics with a fixed candidate protocol.
@@ -170,23 +170,6 @@ These files are produced from in-notebook fictional book records, **not** from M
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_01_introducao_taxonomia.pdf
-│   ├── cheat_sheet_02_dados_interacoes.pdf
-│   ├── cheat_sheet_03_popularidade_baselines.pdf
-│   ├── cheat_sheet_04_filtragem_conteudo.pdf
-│   ├── cheat_sheet_05_similaridade_usuarios.pdf
-│   ├── cheat_sheet_06_similaridade_itens.pdf
-│   ├── cheat_sheet_07_knn_matrizes_esparsas.pdf
-│   ├── cheat_sheet_08_esparsidade_regularizacao.pdf
-│   ├── cheat_sheet_09_svd_fatoracao.pdf
-│   ├── cheat_sheet_10_feedback_explicito_modelo.pdf
-│   ├── cheat_sheet_11_avaliacao_mae_rmse.pdf
-│   ├── cheat_sheet_12_metricas_ranking.pdf
-│   ├── cheat_sheet_13_cold_start_diversidade.pdf
-│   ├── cheat_sheet_14_sistemas_hibridos.pdf
-│   ├── cheat_sheet_15_pipeline_reproduzivel.pdf
-│   └── cheat_sheet_16_estudo_integrador_movielens_livros.pdf
 ├── datasets/
 │   ├── movies.csv
 │   └── ratings.csv
@@ -353,7 +336,7 @@ Select this kernel in each notebook. Start JupyterLab in the area directory to k
 | --- | :---: | --- |
 | Automated notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 16/16 · V4 test environment with data copies |
 | Author local validation | ![Pending](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/pending_en.svg) | Full published-version JupyterLab run not established |
-| Scientific review | ![Partial](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/partial_en.svg) | Guides approved with depth reservations; Cheat Sheet alignment pending |
+| Scientific review | ![Partial](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/partial_en.svg) | Guides approved with depth reservations |
 
 *Recorded validation: V4 review; date not established here. Historical evidence, not a new execution audit.*
 
@@ -403,7 +386,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs, guides and Cheat Sheets.</td>
+<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Third-party terms</td>

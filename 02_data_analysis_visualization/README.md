@@ -36,15 +36,15 @@ This study area covers the analytical workflow from exploratory data analysis an
 
 ### Notebooks and Learning Materials
 
-| Notebook | Technical Guide | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - Exploratory Data Analysis](./01_analise_exploratoria_de_dados.ipynb) | [PDF](./reference_materials/01_analise_exploratoria_de_dados.pdf) | [PDF](./cheat_sheets/cheat_sheet_eda.pdf) |
-| [02 - ETL and Data Preparation](./02_etl_e_preparacao_de_dados.ipynb) | [PDF](./reference_materials/02_etl_e_preparacao_de_dados.pdf) | [PDF](./cheat_sheets/cheat_sheet_etl.pdf) |
-| [03 - Grouping and Comparative Analysis](./03_agrupamentos_e_analise_comparativa.ipynb) | [PDF](./reference_materials/03_agrupamentos_e_analise_comparativa.pdf) | [PDF](./cheat_sheets/cheat_sheet_agrupamentos.pdf) |
-| [04 - Time Series Analysis](./04_analise_de_series_temporais.ipynb) | [PDF](./reference_materials/04_analise_de_series_temporais.pdf) | [PDF](./cheat_sheets/cheat_sheet_series_temporais.pdf) |
-| [05 - Matplotlib and Seaborn Visualization](./05_visualizacao_com_matplotlib_e_seaborn.ipynb) | [PDF](./reference_materials/05_visualizacao_com_matplotlib_e_seaborn.pdf) | [Matplotlib](./cheat_sheets/cheat_sheet_matplotlib.pdf) · [Seaborn](./cheat_sheets/cheat_sheet_seaborn.pdf) |
-| [06 - Practical Analysis and Interpretation](./06_analises_praticas_e_interpretacao.ipynb) | [PDF](./reference_materials/06_analises_praticas_e_interpretacao.pdf) | [EDA](./cheat_sheets/cheat_sheet_eda.pdf) · [Grouping](./cheat_sheets/cheat_sheet_agrupamentos.pdf) |
-| [07 - Interactive Visualization with Plotly and Bokeh](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [PDF](./reference_materials/07_visualizacao_interativa_com_plotly_e_bokeh.pdf) | [PDF](./cheat_sheets/cheat_sheet_interatividade.pdf) |
+| Notebook | Technical Guide |
+| --- | :---: |
+| [01 - Exploratory Data Analysis](./01_analise_exploratoria_de_dados.ipynb) | [PDF](./reference_materials/01_analise_exploratoria_de_dados.pdf) |
+| [02 - ETL and Data Preparation](./02_etl_e_preparacao_de_dados.ipynb) | [PDF](./reference_materials/02_etl_e_preparacao_de_dados.pdf) |
+| [03 - Grouping and Comparative Analysis](./03_agrupamentos_e_analise_comparativa.ipynb) | [PDF](./reference_materials/03_agrupamentos_e_analise_comparativa.pdf) |
+| [04 - Time Series Analysis](./04_analise_de_series_temporais.ipynb) | [PDF](./reference_materials/04_analise_de_series_temporais.pdf) |
+| [05 - Matplotlib and Seaborn Visualization](./05_visualizacao_com_matplotlib_e_seaborn.ipynb) | [PDF](./reference_materials/05_visualizacao_com_matplotlib_e_seaborn.pdf) |
+| [06 - Practical Analysis and Interpretation](./06_analises_praticas_e_interpretacao.ipynb) | [PDF](./reference_materials/06_analises_praticas_e_interpretacao.pdf) |
+| [07 - Interactive Visualization with Plotly and Bokeh](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [PDF](./reference_materials/07_visualizacao_interativa_com_plotly_e_bokeh.pdf) |
 
 > [!TIP]
 > **Recommended Learning Path**
@@ -53,7 +53,7 @@ This study area covers the analytical workflow from exploratory data analysis an
 > 2. Inspect the datasets, duplicates and missing values before applying ETL.
 > 3. Vary grouping levels and filters; check the denominators used in comparisons.
 > 4. Explore temporal patterns and compare static visual encodings.
-> 5. Interpret the practical analyses and compare interactive charts; consult the guides and Cheat Sheets at each stage.
+> 5. Interpret the practical analyses and compare interactive charts; consult the guides at each stage.
 
 ### Datasets
 
@@ -103,14 +103,6 @@ The two standalone Plotly charts and two Bokeh exports embed their JavaScript re
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_agrupamentos.pdf
-│   ├── cheat_sheet_eda.pdf
-│   ├── cheat_sheet_etl.pdf
-│   ├── cheat_sheet_interatividade.pdf
-│   ├── cheat_sheet_matplotlib.pdf
-│   ├── cheat_sheet_seaborn.pdf
-│   └── cheat_sheet_series_temporais.pdf
 ├── datasets/
 │   ├── clima_sintetico.csv
 │   ├── reclamacoes_sinteticas.csv
@@ -304,7 +296,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs, guides and Cheat Sheets.</td>
+<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Third-party terms</td>

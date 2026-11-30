@@ -36,18 +36,18 @@ This study area establishes the foundations for reproducible data science workfl
 
 ### Notebooks and Learning Materials
 
-| Notebook | Technical Guide | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - Python Environment and JupyterLab](./01_ambiente_python_e_jupyterlab.ipynb) | [PDF](./reference_materials/ambientes_python_e_jupyterlab.pdf) | [JupyterLab](./cheat_sheets/cheat_sheet_jupyterlab.pdf) · [pip](./cheat_sheets/cheat_sheet_pip_ambientes_python.pdf) |
-| [02 - Markdown and Scientific Documentation](./02_markdown_e_documentacao_cientifica.ipynb) | [PDF](./reference_materials/markdown_e_documentacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_markdown.pdf) |
-| [03 - Widgets and Interactivity](./03_widgets_e_interatividade.ipynb) | [PDF](./reference_materials/widgets_e_interatividade.pdf) | — |
-| [04 - Polars and Data Analysis](./04_polars_e_analise_de_dados.ipynb) | [PDF](./reference_materials/polars_e_analise_de_dados.pdf) | — |
+| Notebook | Technical Guide |
+| --- | :---: |
+| [01 - Python Environment and JupyterLab](./01_ambiente_python_e_jupyterlab.ipynb) | [PDF](./reference_materials/ambientes_python_e_jupyterlab.pdf) |
+| [02 - Markdown and Scientific Documentation](./02_markdown_e_documentacao_cientifica.ipynb) | [PDF](./reference_materials/markdown_e_documentacao.pdf) |
+| [03 - Widgets and Interactivity](./03_widgets_e_interatividade.ipynb) | [PDF](./reference_materials/widgets_e_interatividade.pdf) |
+| [04 - Polars and Data Analysis](./04_polars_e_analise_de_dados.ipynb) | [PDF](./reference_materials/polars_e_analise_de_dados.pdf) |
 
 > [!TIP]
 > **Recommended Learning Path**
 >
 > 1. Configure the Python environment and verify the active interpreter and kernel.
-> 2. Study the notebooks in sequence, consulting the Technical Guides and Cheat Sheets alongside the examples.
+> 2. Study the notebooks in sequence, consulting the Technical Guides alongside the examples.
 > 3. Document a notebook using Markdown.
 > 4. Connect an ipywidgets control to a data analysis.
 > 5. Compare data transformations using Polars and pandas.
@@ -84,10 +84,6 @@ Notebook 04 uses temporary CSV/Parquet files for intermediate demonstrations and
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_jupyterlab.pdf
-│   ├── cheat_sheet_markdown.pdf
-│   └── cheat_sheet_pip_ambientes_python.pdf
 ├── outputs/
 │   ├── polars_receita_categoria_mes.csv
 │   ├── polars_receita_mensal.csv
@@ -263,7 +259,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs, guides and Cheat Sheets.</td>
+<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Third-party terms</td>

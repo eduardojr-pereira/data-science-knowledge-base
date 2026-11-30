@@ -33,24 +33,24 @@ Explore representação de imagens, amostragem, filtragem, segmentação e extra
 
 ### Notebooks e Materiais de Estudo
 
-| Notebook | Guia Técnico | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - Fundamentos de visão computacional](./01_fundamentos_visao_computacional.ipynb) | [PDF](./reference_materials/01_fundamentos_visao_computacional.pdf) | [PDF](./cheat_sheets/cheat_sheet_fundamentos_visao_computacional.pdf) |
-| [02 - Pixels, amostragem e quantização](./02_pixels_amostragem_quantizacao.ipynb) | [PDF](./reference_materials/02_pixels_amostragem_quantizacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_pixels_amostragem_quantizacao.pdf) |
-| [03 - Espaços de cores, histogramas e contraste](./03_cores_histogramas_realce.ipynb) | [PDF](./reference_materials/03_cores_histogramas_realce.pdf) | [PDF](./cheat_sheets/cheat_sheet_cores_histogramas_realce.pdf) |
-| [04 - Filtragem, suavização e ruído](./04_filtragem_ruido.ipynb) | [PDF](./reference_materials/04_filtragem_ruido.pdf) | [PDF](./cheat_sheets/cheat_sheet_filtragem_ruido.pdf) |
-| [05 - Bordas, gradientes e morfologia matemática](./05_bordas_gradientes_morfologia.ipynb) | [PDF](./reference_materials/05_bordas_gradientes_morfologia.pdf) | [PDF](./cheat_sheets/cheat_sheet_bordas_gradientes_morfologia.pdf) |
-| [06 - Limiarização, segmentação e componentes conectados](./06_limiarizacao_segmentacao_contornos.ipynb) | [PDF](./reference_materials/06_limiarizacao_segmentacao_contornos.pdf) | [PDF](./cheat_sheets/cheat_sheet_limiarizacao_segmentacao_contornos.pdf) |
-| [07 - Transformações geométricas e interpolação](./07_geometria_interpolacao.ipynb) | [PDF](./reference_materials/07_geometria_interpolacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_geometria_interpolacao.pdf) |
-| [08 - Histograma de gradientes orientados — HOG](./08_descritores_hog.ipynb) | [PDF](./reference_materials/08_descritores_hog.pdf) | [PDF](./cheat_sheets/cheat_sheet_descritores_hog.pdf) |
-| [09 - SVM, reconhecimento de caracteres e classificação visual](./09_svm_ocr_classificacao.ipynb) | [PDF](./reference_materials/09_svm_ocr_classificacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_svm_ocr_classificacao.pdf) |
-| [10 - Detecção de objetos com Haar Cascade](./10_detector_haar_cascade.ipynb) | [PDF](./reference_materials/10_detector_haar_cascade.pdf) | [PDF](./cheat_sheets/cheat_sheet_detector_haar_cascade.pdf) |
-| [11 - Detecção facial: fluxos e qualidade da detecção](./11_deteccao_facial_pipeline.ipynb) | [PDF](./reference_materials/11_deteccao_facial_pipeline.pdf) | [PDF](./cheat_sheets/cheat_sheet_deteccao_facial_pipeline.pdf) |
-| [12 - Eigenfaces, Fisherfaces e LBPH](./12_eigenfaces_fisherfaces_lbph.ipynb) | [PDF](./reference_materials/12_eigenfaces_fisherfaces_lbph.pdf) | [PDF](./cheat_sheets/cheat_sheet_eigenfaces_fisherfaces_lbph.pdf) |
-| [13 - HOG, dlib e detectores treináveis](./13_hog_dlib_detectores.ipynb) | [PDF](./reference_materials/13_hog_dlib_detectores.pdf) | [PDF](./cheat_sheets/cheat_sheet_hog_dlib_detectores.pdf) |
-| [14 - CNNs e transferência de aprendizado em classificação visual](./14_cnn_transfer_learning_visual.ipynb) | [PDF](./reference_materials/14_cnn_transfer_learning_visual.pdf) | [PDF](./cheat_sheets/cheat_sheet_cnn_transfer_learning_visual.pdf) |
-| [15 - ONNX, inferência visual e modelos modernos](./15_onnx_inferencia_moderna.ipynb) | [PDF](./reference_materials/15_onnx_inferencia_moderna.pdf) | [PDF](./cheat_sheets/cheat_sheet_onnx_inferencia_moderna.pdf) |
-| [16 - Avaliação, robustez, privacidade e reprodutibilidade](./16_avaliacao_etica_reproducibilidade.ipynb) | [PDF](./reference_materials/16_avaliacao_etica_reproducibilidade.pdf) | [PDF](./cheat_sheets/cheat_sheet_avaliacao_etica_reproducibilidade.pdf) |
+| Notebook | Guia Técnico |
+| --- | :---: |
+| [01 - Fundamentos de visão computacional](./01_fundamentos_visao_computacional.ipynb) | [PDF](./reference_materials/01_fundamentos_visao_computacional.pdf) |
+| [02 - Pixels, amostragem e quantização](./02_pixels_amostragem_quantizacao.ipynb) | [PDF](./reference_materials/02_pixels_amostragem_quantizacao.pdf) |
+| [03 - Espaços de cores, histogramas e contraste](./03_cores_histogramas_realce.ipynb) | [PDF](./reference_materials/03_cores_histogramas_realce.pdf) |
+| [04 - Filtragem, suavização e ruído](./04_filtragem_ruido.ipynb) | [PDF](./reference_materials/04_filtragem_ruido.pdf) |
+| [05 - Bordas, gradientes e morfologia matemática](./05_bordas_gradientes_morfologia.ipynb) | [PDF](./reference_materials/05_bordas_gradientes_morfologia.pdf) |
+| [06 - Limiarização, segmentação e componentes conectados](./06_limiarizacao_segmentacao_contornos.ipynb) | [PDF](./reference_materials/06_limiarizacao_segmentacao_contornos.pdf) |
+| [07 - Transformações geométricas e interpolação](./07_geometria_interpolacao.ipynb) | [PDF](./reference_materials/07_geometria_interpolacao.pdf) |
+| [08 - Histograma de gradientes orientados — HOG](./08_descritores_hog.ipynb) | [PDF](./reference_materials/08_descritores_hog.pdf) |
+| [09 - SVM, reconhecimento de caracteres e classificação visual](./09_svm_ocr_classificacao.ipynb) | [PDF](./reference_materials/09_svm_ocr_classificacao.pdf) |
+| [10 - Detecção de objetos com Haar Cascade](./10_detector_haar_cascade.ipynb) | [PDF](./reference_materials/10_detector_haar_cascade.pdf) |
+| [11 - Detecção facial: fluxos e qualidade da detecção](./11_deteccao_facial_pipeline.ipynb) | [PDF](./reference_materials/11_deteccao_facial_pipeline.pdf) |
+| [12 - Eigenfaces, Fisherfaces e LBPH](./12_eigenfaces_fisherfaces_lbph.ipynb) | [PDF](./reference_materials/12_eigenfaces_fisherfaces_lbph.pdf) |
+| [13 - HOG, dlib e detectores treináveis](./13_hog_dlib_detectores.ipynb) | [PDF](./reference_materials/13_hog_dlib_detectores.pdf) |
+| [14 - CNNs e transferência de aprendizado em classificação visual](./14_cnn_transfer_learning_visual.ipynb) | [PDF](./reference_materials/14_cnn_transfer_learning_visual.pdf) |
+| [15 - ONNX, inferência visual e modelos modernos](./15_onnx_inferencia_moderna.ipynb) | [PDF](./reference_materials/15_onnx_inferencia_moderna.pdf) |
+| [16 - Avaliação, robustez, privacidade e reprodutibilidade](./16_avaliacao_etica_reproducibilidade.ipynb) | [PDF](./reference_materials/16_avaliacao_etica_reproducibilidade.pdf) |
 
 > [!TIP]
 > **Percurso de Aprendizagem Recomendado**
@@ -58,7 +58,7 @@ Explore representação de imagens, amostragem, filtragem, segmentação e extra
 > 1. Configure o ambiente principal; revise a representação de pixels e compare reamostragem espacial com quantização de intensidades.
 > 2. Experimente filtros, limiares, morfologia, interpolação e HOG; examine o efeito nos atributos das imagens.
 > 3. Compare classificadores e detectores sob o mesmo protocolo; confira IoU e caixas inválidas.
-> 4. Use guias e Cheat Sheets para revisar pressupostos e execute laboratórios opcionais apenas nos ambientes isolados indicados.
+> 4. Use guias para revisar pressupostos e execute laboratórios opcionais apenas nos ambientes isolados indicados.
 > 5. Documente a diferença entre experimentos sintéticos e avaliação com imagens reais, incluindo limites de equidade e privacidade.
 
 ### Conjuntos de Dados
@@ -96,23 +96,6 @@ Não há outputs obrigatórios publicados. Os resultados são exibidos nas célu
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_avaliacao_etica_reproducibilidade.pdf
-│   ├── cheat_sheet_bordas_gradientes_morfologia.pdf
-│   ├── cheat_sheet_cnn_transfer_learning_visual.pdf
-│   ├── cheat_sheet_cores_histogramas_realce.pdf
-│   ├── cheat_sheet_descritores_hog.pdf
-│   ├── cheat_sheet_deteccao_facial_pipeline.pdf
-│   ├── cheat_sheet_detector_haar_cascade.pdf
-│   ├── cheat_sheet_eigenfaces_fisherfaces_lbph.pdf
-│   ├── cheat_sheet_filtragem_ruido.pdf
-│   ├── cheat_sheet_fundamentos_visao_computacional.pdf
-│   ├── cheat_sheet_geometria_interpolacao.pdf
-│   ├── cheat_sheet_hog_dlib_detectores.pdf
-│   ├── cheat_sheet_limiarizacao_segmentacao_contornos.pdf
-│   ├── cheat_sheet_onnx_inferencia_moderna.pdf
-│   ├── cheat_sheet_pixels_amostragem_quantizacao.pdf
-│   └── cheat_sheet_svm_ocr_classificacao.pdf
 └── reference_materials/
     ├── 01_fundamentos_visao_computacional.pdf
     ├── 02_pixels_amostragem_quantizacao.pdf
@@ -396,7 +379,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs, guias e Cheat Sheets.</td>
+<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Termos de terceiros</td>

@@ -25,9 +25,9 @@
 
 This repository brings together structured study materials for developing practical and analytical skills in data science, from Python programming, data preparation and statistical reasoning to databases, machine learning and specialized applications. Each study area combines Jupyter notebooks with complementary technical references, supporting independent learning, reproducible analysis and portfolio development.
 
-| Study Areas | Notebooks | Technical Guides | Cheat Sheets |
-| :---: | :---: | :---: | :---: |
-| 11 | 139 | 140 | 138 |
+| Study Areas | Notebooks | Technical Guides |
+| :---: | :---: | :---: |
+| 11 | 139 | 140 |
 
 The reference collection also includes a Student’s t table. All 11 areas have bilingual READMEs.
 
@@ -44,12 +44,12 @@ The reference collection also includes a Student’s t table. All 11 areas have 
 
 ## Study Areas
 
-The collection is organized into 11 study areas, each with a dedicated bilingual README that introduces its topics and provides access to notebooks, technical guides, Cheat Sheets and supporting resources.
+The collection is organized into 11 study areas, each with a dedicated bilingual README that introduces its topics and provides access to notebooks, technical guides and supporting resources.
 
 > [!TIP]
 > **Recommended Learning Path**
 >
-> Start with supplementary resources and Python foundations, then explore data analysis, statistics and databases before progressing to machine learning and specialized areas. Open each area's README and follow its notebook sequence, technical guides and Cheat Sheets. Consult the area-specific dependencies, installation instructions, exercises and validation notes.
+> Start with supplementary resources and Python foundations, then explore data analysis, statistics and databases before progressing to machine learning and specialized areas. Open each area's README and follow its notebook sequence and technical guides. Consult the area-specific dependencies, installation instructions, exercises and validation notes.
 
 | # | Area | Focus | Notebooks |
 |:---:|---|---|:---: |
@@ -143,7 +143,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs, guides and Cheat Sheets.</td>
+<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Third-party terms</td>

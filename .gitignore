@@ -40,6 +40,8 @@ secrets.json
 /08_image_analysis_classification/**/*.onnx
 
 # Auxiliary renderer files and outputs with unresolved reuse rights: keep locally
+# Preserve the seven tracked Plotly iframe files referenced by saved notebook outputs.
+# Ignore additional generated renderer files; do not remove the tracked historical set.
 /02_data_analysis_visualization/outputs/iframe_figures/figure_*.html
 /09_recommender_systems/outputs/16_ranking_livros_amostra.csv
 /09_recommender_systems/outputs/16_resumo_feedback_livros.csv

@@ -25,9 +25,9 @@
 
 Este repositório reúne materiais de estudo estruturados para desenvolver competências práticas e analíticas em ciência de dados, desde programação em Python, preparação de dados e raciocínio estatístico até bancos de dados, aprendizado de máquina e aplicações especializadas. Cada área de estudo combina notebooks Jupyter com referências técnicas complementares, favorecendo o aprendizado autônomo, a análise reproduzível e o desenvolvimento de portfólio.
 
-| Áreas de Estudo | Notebooks | Guias Técnicos | Cheat Sheets |
-| :---: | :---: | :---: | :---: |
-| 11 | 139 | 140 | 138 |
+| Áreas de Estudo | Notebooks | Guias Técnicos |
+| :---: | :---: | :---: |
+| 11 | 139 | 140 |
 
 O acervo de referências também inclui uma tabela t de Student. Todas as 11 áreas possuem READMEs bilíngues.
 
@@ -41,12 +41,12 @@ O acervo de referências também inclui uma tabela t de Student. Todas as 11 ár
 
 ## Áreas de Estudo
 
-O acervo está organizado em 11 áreas de estudo, cada uma com um README bilíngue que apresenta seus tópicos e oferece acesso a notebooks, Guias Técnicos, Cheat Sheets e recursos complementares.
+O acervo está organizado em 11 áreas de estudo, cada uma com um README bilíngue que apresenta seus tópicos e oferece acesso a notebooks, Guias Técnicos e recursos complementares.
 
 > [!TIP]
 > **Percurso de Aprendizagem Recomendado**
 >
-> Comece pelos recursos complementares e fundamentos de Python, depois explore análise de dados, estatística e bancos de dados antes de avançar para aprendizado de máquina e áreas especializadas. Abra o README de cada área e siga a sequência de notebooks, Guias Técnicos e Cheat Sheets. Consulte as dependências, instruções de instalação, exercícios e notas de validação de cada área.
+> Comece pelos recursos complementares e fundamentos de Python, depois explore análise de dados, estatística e bancos de dados antes de avançar para aprendizado de máquina e áreas especializadas. Abra o README de cada área e siga a sequência de notebooks e Guias Técnicos. Consulte as dependências, instruções de instalação, exercícios e notas de validação de cada área.
 
 | # | Área | Foco | Notebooks |
 |:---:|---|---|:---: |
@@ -140,7 +140,7 @@ Estas licenças aplicam-se apenas aos materiais sobre os quais o autor possui os
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Conteúdo educacional</strong> | Explicações, READMEs, guias e Cheat Sheets originais.</td>
+<td valign="middle"><strong>Conteúdo educacional</strong> | Explicações, READMEs e guias originais.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Termos de terceiros</td>

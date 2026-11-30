@@ -33,25 +33,25 @@ Desenvolva um fluxo disciplinado de aprendizado de máquina, do desenho experime
 
 ### Notebooks e Materiais de Estudo
 
-| Notebook | Guia Técnico | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - Fundamentos Ml](./01_fundamentos_ml.ipynb) | [PDF](./reference_materials/01_fundamentos_ml.pdf) | [PDF](./cheat_sheets/cheat_sheet_fundamentos_ml.pdf) |
-| [02 - Matematica Aplicada](./02_matematica_aplicada.ipynb) | [PDF](./reference_materials/02_matematica_aplicada.pdf) | [PDF](./cheat_sheets/cheat_sheet_matematica_aplicada.pdf) |
-| [03 - Metodologia Experimentos](./03_metodologia_experimentos.ipynb) | [PDF](./reference_materials/03_metodologia_experimentos.pdf) | [PDF](./cheat_sheets/cheat_sheet_metodologia_experimentos.pdf) |
-| [04 - Preparacao Pipelines](./04_preparacao_pipelines.ipynb) | [PDF](./reference_materials/04_preparacao_pipelines.pdf) | [PDF](./cheat_sheets/cheat_sheet_preparacao_pipelines.pdf) |
-| [05 - KNN](./05_knn.ipynb) | [PDF](./reference_materials/05_knn.pdf) | [PDF](./cheat_sheets/cheat_sheet_knn.pdf) |
-| [06 - Naive Bayes](./06_naive_bayes.ipynb) | [PDF](./reference_materials/06_naive_bayes.pdf) | [PDF](./cheat_sheets/cheat_sheet_naive_bayes.pdf) |
-| [07 - Regressao Logistica](./07_regressao_logistica.ipynb) | [PDF](./reference_materials/07_regressao_logistica.pdf) | [PDF](./cheat_sheets/cheat_sheet_regressao_logistica.pdf) |
-| [08 - SVM](./08_svm.ipynb) | [PDF](./reference_materials/08_svm.pdf) | [PDF](./cheat_sheets/cheat_sheet_svm.pdf) |
-| [09 - Arvores Ensembles](./09_arvores_ensembles.ipynb) | [PDF](./reference_materials/09_arvores_ensembles.pdf) | [PDF](./cheat_sheets/cheat_sheet_arvores_ensembles.pdf) |
-| [10 - Avaliacao Classificadores](./10_avaliacao_classificadores.ipynb) | [PDF](./reference_materials/10_avaliacao_classificadores.pdf) | [PDF](./cheat_sheets/cheat_sheet_avaliacao_classificadores.pdf) |
-| [11 - Validacao Otimizacao](./11_validacao_otimizacao.ipynb) | [PDF](./reference_materials/11_validacao_otimizacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_validacao_otimizacao.pdf) |
-| [12 - Regressao Linear](./12_regressao_linear.ipynb) | [PDF](./reference_materials/12_regressao_linear.pdf) | [PDF](./cheat_sheets/cheat_sheet_regressao_linear.pdf) |
-| [13 - Regressao Nao Linear](./13_regressao_nao_linear.ipynb) | [PDF](./reference_materials/13_regressao_nao_linear.pdf) | [PDF](./cheat_sheets/cheat_sheet_regressao_nao_linear.pdf) |
-| [14 - PCA Reducao](./14_pca_reducao.ipynb) | [PDF](./reference_materials/14_pca_reducao.pdf) | [PDF](./cheat_sheets/cheat_sheet_pca_reducao.pdf) |
-| [15 - Kmeans Hierarquico](./15_kmeans_hierarquico.ipynb) | [PDF](./reference_materials/15_kmeans_hierarquico.pdf) | [PDF](./cheat_sheets/cheat_sheet_kmeans_hierarquico.pdf) |
-| [16 - DBSCAN Avaliacao](./16_dbscan_avaliacao.ipynb) | [PDF](./reference_materials/16_dbscan_avaliacao.pdf) | [PDF](./cheat_sheets/cheat_sheet_dbscan_avaliacao.pdf) |
-| [17 - Interpretabilidade Reprodutibilidade](./17_interpretabilidade_reprodutibilidade.ipynb) | [PDF](./reference_materials/17_interpretabilidade_reprodutibilidade.pdf) | [PDF](./cheat_sheets/cheat_sheet_interpretabilidade_reprodutibilidade.pdf) |
+| Notebook | Guia Técnico |
+| --- | :---: |
+| [01 - Fundamentos Ml](./01_fundamentos_ml.ipynb) | [PDF](./reference_materials/01_fundamentos_ml.pdf) |
+| [02 - Matematica Aplicada](./02_matematica_aplicada.ipynb) | [PDF](./reference_materials/02_matematica_aplicada.pdf) |
+| [03 - Metodologia Experimentos](./03_metodologia_experimentos.ipynb) | [PDF](./reference_materials/03_metodologia_experimentos.pdf) |
+| [04 - Preparacao Pipelines](./04_preparacao_pipelines.ipynb) | [PDF](./reference_materials/04_preparacao_pipelines.pdf) |
+| [05 - KNN](./05_knn.ipynb) | [PDF](./reference_materials/05_knn.pdf) |
+| [06 - Naive Bayes](./06_naive_bayes.ipynb) | [PDF](./reference_materials/06_naive_bayes.pdf) |
+| [07 - Regressao Logistica](./07_regressao_logistica.ipynb) | [PDF](./reference_materials/07_regressao_logistica.pdf) |
+| [08 - SVM](./08_svm.ipynb) | [PDF](./reference_materials/08_svm.pdf) |
+| [09 - Arvores Ensembles](./09_arvores_ensembles.ipynb) | [PDF](./reference_materials/09_arvores_ensembles.pdf) |
+| [10 - Avaliacao Classificadores](./10_avaliacao_classificadores.ipynb) | [PDF](./reference_materials/10_avaliacao_classificadores.pdf) |
+| [11 - Validacao Otimizacao](./11_validacao_otimizacao.ipynb) | [PDF](./reference_materials/11_validacao_otimizacao.pdf) |
+| [12 - Regressao Linear](./12_regressao_linear.ipynb) | [PDF](./reference_materials/12_regressao_linear.pdf) |
+| [13 - Regressao Nao Linear](./13_regressao_nao_linear.ipynb) | [PDF](./reference_materials/13_regressao_nao_linear.pdf) |
+| [14 - PCA Reducao](./14_pca_reducao.ipynb) | [PDF](./reference_materials/14_pca_reducao.pdf) |
+| [15 - Kmeans Hierarquico](./15_kmeans_hierarquico.ipynb) | [PDF](./reference_materials/15_kmeans_hierarquico.pdf) |
+| [16 - DBSCAN Avaliacao](./16_dbscan_avaliacao.ipynb) | [PDF](./reference_materials/16_dbscan_avaliacao.pdf) |
+| [17 - Interpretabilidade Reprodutibilidade](./17_interpretabilidade_reprodutibilidade.ipynb) | [PDF](./reference_materials/17_interpretabilidade_reprodutibilidade.pdf) |
 
 > [!TIP]
 > **Percurso de Aprendizagem Recomendado**
@@ -60,7 +60,7 @@ Desenvolva um fluxo disciplinado de aprendizado de máquina, do desenho experime
 > 2. Recrie divisões de treino e teste e use pipelines para evitar vazamento na preparação e na validação cruzada.
 > 3. Compare classificadores e regressores com referências de desempenho; escolha métricas e ajuste hiperparâmetros apenas com dados de treino.
 > 4. Explore PCA, K-means, agrupamento hierárquico e DBSCAN; examine a escala e os pressupostos dos agrupamentos.
-> 5. Avalie o modelo final nos dados reservados, documente sementes e limitações e use guias e Cheat Sheets para revisar os métodos.
+> 5. Avalie o modelo final nos dados reservados, documente sementes e limitações e use guias para revisar os métodos.
 
 ### Conjuntos de Dados
 
@@ -104,24 +104,6 @@ Os três resultados finais foram regenerados e conferidos na execução isolada 
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_arvores_ensembles.pdf
-│   ├── cheat_sheet_avaliacao_classificadores.pdf
-│   ├── cheat_sheet_dbscan_avaliacao.pdf
-│   ├── cheat_sheet_fundamentos_ml.pdf
-│   ├── cheat_sheet_interpretabilidade_reprodutibilidade.pdf
-│   ├── cheat_sheet_kmeans_hierarquico.pdf
-│   ├── cheat_sheet_knn.pdf
-│   ├── cheat_sheet_matematica_aplicada.pdf
-│   ├── cheat_sheet_metodologia_experimentos.pdf
-│   ├── cheat_sheet_naive_bayes.pdf
-│   ├── cheat_sheet_pca_reducao.pdf
-│   ├── cheat_sheet_preparacao_pipelines.pdf
-│   ├── cheat_sheet_regressao_linear.pdf
-│   ├── cheat_sheet_regressao_logistica.pdf
-│   ├── cheat_sheet_regressao_nao_linear.pdf
-│   ├── cheat_sheet_svm.pdf
-│   └── cheat_sheet_validacao_otimizacao.pdf
 ├── datasets/
 │   └── .gitkeep
 ├── outputs/
@@ -299,7 +281,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs, guias e Cheat Sheets.</td>
+<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Termos de terceiros</td>

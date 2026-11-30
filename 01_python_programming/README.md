@@ -36,14 +36,14 @@ This study area develops Python programming skills for data science, progressing
 
 ### Notebooks and Learning Materials
 
-| Notebook | Technical Guide | Cheat Sheet |
-| --- | :---: | :---: |
-| [01 - Python Fundamentals](./01_fundamentos_python.ipynb) | [PDF](./reference_materials/01_fundamentos_python.pdf) | [PDF](./cheat_sheets/cheat_sheet_fundamentos_python.pdf) |
-| [02 - Lists, Tuples and Loops](./02_listas_tuplas_e_lacos.ipynb) | [PDF](./reference_materials/02_colecoes_e_lacos.pdf) | [PDF](./cheat_sheets/cheat_sheet_colecoes_e_lacos.pdf) |
-| [03 - Dictionaries and Functions](./03_dicionarios_e_funcoes.ipynb) | [PDF](./reference_materials/03_dicionarios_e_funcoes.pdf) | [PDF](./cheat_sheets/cheat_sheet_funcoes_python.pdf) |
-| [04 - NumPy and Matplotlib](./04_numpy_e_matplotlib.ipynb) | [NumPy](./reference_materials/04_numpy.pdf) · [Matplotlib](./reference_materials/05_matplotlib.pdf) | [PDF](./cheat_sheets/cheat_sheet_numpy.pdf) |
-| [05 - pandas](./05_pandas.ipynb) | [PDF](./reference_materials/06_pandas.pdf) | [PDF](./cheat_sheets/cheat_sheet_pandas.pdf) |
-| [06 - Classes and Objects](./06_classes_e_objetos.ipynb) | [PDF](./reference_materials/07_orientacao_a_objetos.pdf) | [PDF](./cheat_sheets/cheat_sheet_orientacao_a_objetos.pdf) |
+| Notebook | Technical Guide |
+| --- | :---: |
+| [01 - Python Fundamentals](./01_fundamentos_python.ipynb) | [PDF](./reference_materials/01_fundamentos_python.pdf) |
+| [02 - Lists, Tuples and Loops](./02_listas_tuplas_e_lacos.ipynb) | [PDF](./reference_materials/02_colecoes_e_lacos.pdf) |
+| [03 - Dictionaries and Functions](./03_dicionarios_e_funcoes.ipynb) | [PDF](./reference_materials/03_dicionarios_e_funcoes.pdf) |
+| [04 - NumPy and Matplotlib](./04_numpy_e_matplotlib.ipynb) | [NumPy](./reference_materials/04_numpy.pdf) · [Matplotlib](./reference_materials/05_matplotlib.pdf) |
+| [05 - pandas](./05_pandas.ipynb) | [PDF](./reference_materials/06_pandas.pdf) |
+| [06 - Classes and Objects](./06_classes_e_objetos.ipynb) | [PDF](./reference_materials/07_orientacao_a_objetos.pdf) |
 
 > [!TIP]
 > **Recommended Learning Path**
@@ -52,7 +52,7 @@ This study area develops Python programming skills for data science, progressing
 > 2. Study the fundamentals, collections and functions; test functions with boundary cases.
 > 3. Explore NumPy axes and vectorization, and compare the resulting Matplotlib plots.
 > 4. Practice pandas merges and CSV/Excel processing, checking the generated outputs.
-> 5. Implement classes and test their invariants; use the Technical Guides and Cheat Sheets to review each topic.
+> 5. Implement classes and test their invariants; use the Technical Guides to review each topic.
 
 ### Datasets
 
@@ -94,13 +94,6 @@ The simulated sales CSV intentionally uses Windows-1252 (`cp1252`) encoding. Rea
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── cheat_sheets/
-│   ├── cheat_sheet_colecoes_e_lacos.pdf
-│   ├── cheat_sheet_funcoes_python.pdf
-│   ├── cheat_sheet_fundamentos_python.pdf
-│   ├── cheat_sheet_numpy.pdf
-│   ├── cheat_sheet_orientacao_a_objetos.pdf
-│   └── cheat_sheet_pandas.pdf
 ├── outputs/
 │   ├── cidades_ponto_virgula.csv
 │   ├── matriz_numerica.csv
@@ -280,7 +273,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs, guides and Cheat Sheets.</td>
+<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Third-party terms</td>
