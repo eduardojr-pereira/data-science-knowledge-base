@@ -194,14 +194,27 @@ Optional drivers are listed in `requirements-laboratorios.txt`: psycopg, PyMongo
 
 ## Setup and Installation
 
-**Copyable commands:** run the steps in order. If an environment such as `jupyter-env` already works for you, activate it and skip creating `.venv`. If the repository is already cloned, go straight to the area directory.
+**Copyable commands:** run the steps in order. If an environment such as `jupyter-env` already works for you, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
-**1. Clone the repository and open this area**
+**1. Download only this area (Git 2.25 or later)**
+
+On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and recent Git history:
 
 ```bash
-git clone https://github.com/eduardojr-pereira/data-science-knowledge-base.git
-cd data-science-knowledge-base/04_relational_nosql_databases
+git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
+cd data-science-knowledge-base
+git sparse-checkout set 04_relational_nosql_databases
+cd 04_relational_nosql_databases
 ```
+
+If you already use Sparse Checkout, run the following from the repository root to add this area without removing previous ones:
+
+```bash
+git sparse-checkout add 04_relational_nosql_databases
+cd 04_relational_nosql_databases
+```
+
+If you already cloned the full repository, simply open `04_relational_nosql_databases`. Other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
 
 **2. Create and activate a virtual environment — Linux/macOS**
 

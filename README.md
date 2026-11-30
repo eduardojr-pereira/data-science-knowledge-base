@@ -78,6 +78,15 @@ The collection is organized into 11 study areas, each with a dedicated bilingual
 
 Each area contains its own bilingual documentation, notebooks and complementary PDF resources, with datasets, outputs and dependencies where applicable.
 
+To download all 11 areas, clone the full repository:
+
+```bash
+git clone https://github.com/eduardojr-pereira/data-science-knowledge-base.git
+cd data-science-knowledge-base
+```
+
+For progressive downloads, follow the Sparse Checkout instructions in the [README of your chosen area](#study-areas) instead. If you already use Sparse Checkout and want all areas, run `git sparse-checkout disable` from the repository root; there is no need to clone again.
+
 <details>
 <summary><strong>Repository tree</strong></summary>
 

@@ -160,14 +160,27 @@ O CSV de vendas simuladas utiliza intencionalmente a codificação Windows-1252 
 
 ## Instalação e Configuração
 
-Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Se o repositório já estiver clonado, acesse diretamente a pasta da área.
+Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Clone o repositório e acesse a área**
+**1. Baixe somente esta área (Git 2.25 ou posterior)**
+
+No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
 
 ```bash
-git clone https://github.com/eduardojr-pereira/data-science-knowledge-base.git
-cd data-science-knowledge-base/01_python_programming
+git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
+cd data-science-knowledge-base
+git sparse-checkout set 01_python_programming
+cd 01_python_programming
 ```
+
+Se já utiliza Sparse Checkout, execute a partir da raiz do repositório para adicionar esta área sem remover as anteriores:
+
+```bash
+git sparse-checkout add 01_python_programming
+cd 01_python_programming
+```
+
+Se já clonou o repositório integralmente, basta acessar `01_python_programming`. Os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 

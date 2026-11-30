@@ -224,14 +224,27 @@ PySpark 4.1.4 e Java 17 foram utilizados em laboratórios Spark locais opcionais
 
 ## Instalação e Configuração
 
-**Comandos copiáveis:** execute as etapas na ordem. Se já utiliza um ambiente funcional como `jupyter-env`, ative-o e pule a criação de `.venv`. Ao usar um clone existente, entre diretamente na pasta da área.
+**Comandos copiáveis:** execute as etapas na ordem. Se já utiliza um ambiente funcional como `jupyter-env`, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Clone o repositório e acesse a área**
+**1. Baixe somente esta área (Git 2.25 ou posterior)**
+
+No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
 
 ```bash
-git clone https://github.com/eduardojr-pereira/data-science-knowledge-base.git
-cd data-science-knowledge-base/10_big_data_distributed_processing
+git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
+cd data-science-knowledge-base
+git sparse-checkout set 10_big_data_distributed_processing
+cd 10_big_data_distributed_processing
 ```
+
+Se já utiliza Sparse Checkout, execute a partir da raiz do repositório para adicionar esta área sem remover as anteriores:
+
+```bash
+git sparse-checkout add 10_big_data_distributed_processing
+cd 10_big_data_distributed_processing
+```
+
+Se já clonou o repositório integralmente, basta acessar `10_big_data_distributed_processing`. Os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 

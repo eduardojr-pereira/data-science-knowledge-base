@@ -163,14 +163,27 @@ The simulated sales CSV intentionally uses Windows-1252 (`cp1252`) encoding. Rea
 
 ## Setup and Installation
 
-Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. If the repository is already cloned, open the area directory directly.
+Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
-**1. Clone the repository and open this area**
+**1. Download only this area (Git 2.25 or later)**
+
+On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and recent Git history:
 
 ```bash
-git clone https://github.com/eduardojr-pereira/data-science-knowledge-base.git
-cd data-science-knowledge-base/01_python_programming
+git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
+cd data-science-knowledge-base
+git sparse-checkout set 01_python_programming
+cd 01_python_programming
 ```
+
+If you already use Sparse Checkout, run the following from the repository root to add this area without removing previous ones:
+
+```bash
+git sparse-checkout add 01_python_programming
+cd 01_python_programming
+```
+
+If you already cloned the full repository, simply open `01_python_programming`. Other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
 
 **2. Create and activate a virtual environment — Linux/macOS**
 

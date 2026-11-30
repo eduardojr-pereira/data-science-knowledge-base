@@ -75,6 +75,15 @@ O acervo está organizado em 11 áreas de estudo, cada uma com um README bilíng
 
 Cada área possui documentação bilíngue, notebooks e recursos complementares em PDF, além de datasets, outputs e dependências quando aplicável.
 
+Para baixar todas as 11 áreas, clone o repositório integralmente:
+
+```bash
+git clone https://github.com/eduardojr-pereira/data-science-knowledge-base.git
+cd data-science-knowledge-base
+```
+
+Para baixar as disciplinas progressivamente, siga as instruções de Sparse Checkout no [README da área desejada](#study-areas). Se já utiliza Sparse Checkout e deseja todas as áreas, execute `git sparse-checkout disable` a partir da raiz do repositório; não é necessário clonar novamente.
+
 <details>
 <summary><strong>Árvore do repositório</strong></summary>
 
