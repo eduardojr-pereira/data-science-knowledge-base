@@ -322,6 +322,8 @@ Check the active environment with `python -m pip check`. Select the appropriate 
 > [!CAUTION]
 > These results demonstrate educational experiments, not real-world predictive performance. The CNN history requires actual training; never deserialize untrusted `.joblib` files.
 
+**Serialization traceability (notebook 12):** the historical export-cell output records Python 3.14.4, scikit-learn 1.9.1 and NumPy 2.5.4. The Joblib version is not established. The [published artifact](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/3f902438354cd571712bb69d91ce527e496ff5e6/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib) is 1,409 bytes, Git blob `a554cb241754c2e11eccfe1fa913cf3a7b277b6a`. The scikit-learn version is also present in the binary bytes. This is a historical record, not a reproduced environment or dependency lock; it does not establish binary identity with a new execution. The historical model was not deserialized in this review.
+
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
