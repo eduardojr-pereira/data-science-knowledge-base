@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.pt-BR.md">Ler em português</a></p>
+<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Overview
+### Overview
 
 Study distributed-data concepts, Hadoop/HDFS and MapReduce simulations, then work with Spark architecture, RDDs, DataFrames, SQL, partitioning, ETL, machine-learning pipelines and streaming concepts. The core notebooks run locally; optional Spark laboratories execute actual APIs on a single machine. Flight and credit examples emphasize data quality, temporal evaluation and governance rather than production-scale performance.
 
@@ -32,9 +32,9 @@ Study distributed-data concepts, Hadoop/HDFS and MapReduce simulations, then wor
 
 <a id="contents"></a>
 
-## Contents
+### Contents
 
-### Notebooks and Learning Materials
+#### Notebooks and Learning Materials
 
 | Notebook | Technical Guide |
 | --- | :---: |
@@ -66,7 +66,7 @@ Study distributed-data concepts, Hadoop/HDFS and MapReduce simulations, then wor
 
 <a id="dataset-provenance"></a>
 
-### Datasets
+#### Datasets
 
 The three audited input files below are included in the reviewed repository snapshot. Their source-specific licenses and provenance remain applicable.
 
@@ -179,7 +179,7 @@ The two classification summaries agree on shared metrics; carrier distances and 
 
 <a id="technologies"></a>
 
-## Technologies
+### Technologies
 
 > Programming and notebook development
 
@@ -208,7 +208,7 @@ PySpark 4.1.4 and Java 17 were used for optional local Spark laboratories; Hadoo
 
 <a id="installation"></a>
 
-## Setup and Installation
+### Setup and Installation
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
@@ -297,9 +297,9 @@ This example assumes compatible versions and a working Java installation; verify
 
 <a id="validation"></a>
 
-## Testing and Validation
+### Testing and Validation
 
-### Validation results
+#### Validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -316,7 +316,7 @@ These results are based on the user's **November 17, 2026** validation output an
 
 When using a fresh environment, choose the correct kernel and run **Restart Kernel → Run All Cells**. The optional Spark labs produce an explicit `SPARK_LAB_OK_NN` marker only after the real subprocess succeeds.
 
-### Data Integrity and Git Protection
+#### Data Integrity and Git Protection
 
 The root [`.gitignore`](../.gitignore) retains exclusions for unused historical files. The three required inputs are included in the reviewed repository snapshot. From the area directory, verify their hashes:
 
@@ -327,7 +327,7 @@ sha256sum datasets/flights.csv datasets/airports.csv datasets/crx_data.data
 As a cross-platform alternative, run the following in the active Python environment:
 
 ```bash
-python -c "import hashlib, sys; from pathlib import Path; [(print(hashlib.sha256(Path(p).read_bytes()).hexdigest(), p)) for p in sys.argv[1:]]" datasets/flights.csv datasets/airports.csv datasets/crx_data.data
+python -c "import hashlib, sys; from pathlib import Path; print('\n'.join(f'{hashlib.sha256(Path(path).read_bytes()).hexdigest()} {path}' for path in sys.argv[1:]))" datasets/flights.csv datasets/airports.csv datasets/crx_data.data
 ```
 
 Compare with the provenance table; do not use `git add -f` to bypass other exclusions.
@@ -350,7 +350,7 @@ Check the active environment with `python -m pip check`. Select the appropriate 
 
 <a id="license"></a>
 
-## License
+### License
 
 These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
 
@@ -396,7 +396,7 @@ Before any local dataset or derivative is approved for a public commit, document
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

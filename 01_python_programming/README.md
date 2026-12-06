@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.pt-BR.md">Ler em português</a></p>
+<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Overview
+### Overview
 
 This study area develops Python programming skills for data science, progressing from basic syntax, collections and control flow to reusable functions, vectorized NumPy operations, Matplotlib charts, pandas data preparation and object-oriented design. The examples connect programming concepts to practical tasks such as reading CSV and Excel files, transforming tables and handling missing values.
 
@@ -32,9 +32,9 @@ This study area develops Python programming skills for data science, progressing
 
 <a id="contents"></a>
 
-## Contents
+### Contents
 
-### Notebooks and Learning Materials
+#### Notebooks and Learning Materials
 
 | Notebook | Technical Guide |
 | --- | :---: |
@@ -54,7 +54,7 @@ This study area develops Python programming skills for data science, progressing
 > 4. Practice pandas merges and CSV/Excel processing, checking the generated outputs.
 > 5. Implement classes and test their invariants; use the Technical Guides to review each topic.
 
-### Datasets
+#### Datasets
 
 No external input dataset is required. Notebook 05 creates its own demonstration data for file-reading and transformation exercises.
 
@@ -123,7 +123,7 @@ The simulated sales CSV intentionally uses Windows-1252 (`cp1252`) encoding. Rea
 
 <a id="technologies"></a>
 
-## Technologies
+### Technologies
 
 > Programming and automation
 
@@ -154,7 +154,7 @@ The simulated sales CSV intentionally uses Windows-1252 (`cp1252`) encoding. Rea
 
 <a id="installation"></a>
 
-## Setup and Installation
+### Setup and Installation
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
@@ -219,9 +219,9 @@ The basic environment does not require OpenCV, TensorFlow or scikit-surprise. Ke
 
 <a id="validation"></a>
 
-## Testing and Validation
+### Testing and Validation
 
-### Validation results
+#### Validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -261,7 +261,7 @@ In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All
 
 <a id="license"></a>
 
-## License
+### License
 
 These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
 
@@ -287,7 +287,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

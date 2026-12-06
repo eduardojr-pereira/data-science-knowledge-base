@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.md">Read in English</a></p>
+<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Visão Geral
+### Visão Geral
 
 Esta área desenvolve habilidades de programação Python para ciência de dados, partindo da sintaxe básica, coleções e controle de fluxo até funções reutilizáveis, operações vetorizadas com NumPy, gráficos com Matplotlib, preparação de dados com pandas e orientação a objetos. Os exemplos conectam esses conceitos a tarefas práticas, como leitura de CSV e Excel, transformação de tabelas e tratamento de valores ausentes.
 
@@ -29,9 +29,9 @@ Esta área desenvolve habilidades de programação Python para ciência de dados
 
 <a id="contents"></a>
 
-## Conteúdo
+### Conteúdo
 
-### Notebooks e Materiais de Estudo
+#### Notebooks e Materiais de Estudo
 
 | Notebook | Guia Técnico |
 | --- | :---: |
@@ -51,7 +51,7 @@ Esta área desenvolve habilidades de programação Python para ciência de dados
 > 4. Pratique junções com pandas e processamento de CSV/Excel, conferindo os resultados gerados.
 > 5. Implemente classes e teste suas invariantes; consulte os Guias Técnicos para revisar cada tópico.
 
-### Conjuntos de Dados
+#### Conjuntos de Dados
 
 Nenhum conjunto de dados externo é necessário. O notebook 05 cria os dados de demonstração para os exercícios de leitura de arquivos e transformação.
 
@@ -120,7 +120,7 @@ O CSV de vendas simuladas utiliza intencionalmente a codificação Windows-1252 
 
 <a id="technologies"></a>
 
-## Tecnologias Utilizadas
+### Tecnologias Utilizadas
 
 > Programação e automação
 
@@ -151,7 +151,7 @@ O CSV de vendas simuladas utiliza intencionalmente a codificação Windows-1252 
 
 <a id="installation"></a>
 
-## Instalação e Configuração
+### Instalação e Configuração
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
@@ -216,9 +216,9 @@ O ambiente básico não exige OpenCV, TensorFlow ou scikit-surprise. Mantenha as
 
 <a id="validation"></a>
 
-## Testes e Validação
+### Testes e Validação
 
-### Resultados da validação
+#### Resultados da validação
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -258,7 +258,7 @@ No JupyterLab, selecione o kernel correto e escolha **Restart Kernel → Run All
 
 <a id="license"></a>
 
-## Licença
+### Licença
 
 Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
 
@@ -284,7 +284,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

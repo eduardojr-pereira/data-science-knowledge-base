@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.pt-BR.md">Ler em português</a></p>
+<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Overview
+### Overview
 
 This study area covers the analytical workflow from exploratory data analysis and ETL to comparative aggregation, time series, visual interpretation and interactive charts. Using synthetic sales, complaints and weather data, the notebooks demonstrate data preparation, defensible comparisons and the communication of findings through static and interactive visualizations.
 
@@ -32,9 +32,9 @@ This study area covers the analytical workflow from exploratory data analysis an
 
 <a id="contents"></a>
 
-## Contents
+### Contents
 
-### Notebooks and Learning Materials
+#### Notebooks and Learning Materials
 
 | Notebook | Technical Guide |
 | --- | :---: |
@@ -55,7 +55,7 @@ This study area covers the analytical workflow from exploratory data analysis an
 > 4. Explore temporal patterns and compare static visual encodings.
 > 5. Interpret the practical analyses and compare interactive charts; consult the guides at each stage.
 
-### Datasets
+#### Datasets
 
 The four CSV inputs are provided in `datasets/`. They are illustrative, not empirical observations; the counts below refer to rows in the raw files, before cleaning. Notebook execution preserves these inputs.
 
@@ -145,7 +145,7 @@ The two standalone Plotly charts and two Bokeh exports embed their JavaScript re
 
 <a id="technologies"></a>
 
-## Technologies
+### Technologies
 
 > Programming and notebook development
 
@@ -176,7 +176,7 @@ The two standalone Plotly charts and two Bokeh exports embed their JavaScript re
 
 <a id="installation"></a>
 
-## Setup and Installation
+### Setup and Installation
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
@@ -241,9 +241,9 @@ The requirements specify minimum versions (and an Altair upper bound), not a loc
 
 <a id="validation"></a>
 
-## Testing and Validation
+### Testing and Validation
 
-### Validation results
+#### Validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -284,7 +284,7 @@ In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All
 
 <a id="license"></a>
 
-## License
+### License
 
 These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
 
@@ -310,7 +310,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

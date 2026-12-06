@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.pt-BR.md">Ler em português</a></p>
+<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Overview
+### Overview
 
 This study area establishes the foundations for reproducible data science workflows, covering Python environment management, scientific documentation with Markdown, interactive notebook development with JupyterLab and ipywidgets, and efficient data analysis with Polars.
 
@@ -32,9 +32,9 @@ This study area establishes the foundations for reproducible data science workfl
 
 <a id="contents"></a>
 
-## Contents
+### Contents
 
-### Notebooks and Learning Materials
+#### Notebooks and Learning Materials
 
 | Notebook | Technical Guide |
 | --- | :---: |
@@ -52,7 +52,7 @@ This study area establishes the foundations for reproducible data science workfl
 > 4. Connect an ipywidgets control to a data analysis.
 > 5. Compare data transformations using Polars and pandas.
 
-### Datasets
+#### Datasets
 
 No external input dataset is required. The notebooks generate their own examples.
 
@@ -106,7 +106,7 @@ Notebook 04 uses temporary CSV/Parquet files for intermediate demonstrations and
 
 <a id="technologies"></a>
 
-## Technologies
+### Technologies
 
 > Programming and automation
 
@@ -140,7 +140,7 @@ Notebook 04 uses temporary CSV/Parquet files for intermediate demonstrations and
 
 <a id="installation"></a>
 
-## Setup and Installation
+### Setup and Installation
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
@@ -205,9 +205,9 @@ Select this kernel in each notebook. Start JupyterLab in the area directory to k
 
 <a id="validation"></a>
 
-## Testing and Validation
+### Testing and Validation
 
-### Validation results
+#### Validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -247,7 +247,7 @@ In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All
 
 <a id="license"></a>
 
-## License
+### License
 
 These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
 
@@ -273,7 +273,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

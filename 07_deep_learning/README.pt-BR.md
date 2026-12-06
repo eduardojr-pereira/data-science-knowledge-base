@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.md">Read in English</a></p>
+<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Visão Geral
+### Visão Geral
 
 Estude redes neurais desde operações com tensores, otimização e retropropagação até arquiteturas multicamadas, convolucionais, recorrentes e baseadas em atenção. Compare baselines, regularização, persistência e avaliação temporal; os exercícios principais e laboratórios opcionais TensorFlow/Keras distinguem demonstrações matemáticas de treinamento real e de inferência com modelos pré-treinados.
 
@@ -29,9 +29,9 @@ Estude redes neurais desde operações com tensores, otimização e retropropaga
 
 <a id="contents"></a>
 
-## Conteúdo
+### Conteúdo
 
-### Notebooks e Materiais de Estudo
+#### Notebooks e Materiais de Estudo
 
 | Notebook | Guia Técnico |
 | --- | :---: |
@@ -65,7 +65,7 @@ Estude redes neurais desde operações com tensores, otimização e retropropaga
 > 4. Estude convolução, aumento de dados, redes recorrentes e atenção; preserve a ordem temporal nas previsões.
 > 5. Ative o ambiente TensorFlow separado para treinamento real opcional e diferencie modelos treinados de demonstrações com pesos aleatórios.
 
-### Conjuntos de Dados
+#### Conjuntos de Dados
 
 Não há dataset externo obrigatório. Os notebooks utilizam exemplos sintéticos ou conjuntos de dados fornecidos pelo scikit-learn; os laboratórios neurais opcionais não devem baixar pesos externos sem configuração explícita.
 
@@ -157,7 +157,7 @@ Nove artefatos versionados: oito artefatos principais e o histórico de treiname
 
 <a id="technologies"></a>
 
-## Tecnologias
+### Tecnologias
 
 > Programação e desenvolvimento de notebooks
 
@@ -192,7 +192,7 @@ Nove artefatos versionados: oito artefatos principais e o histórico de treiname
 
 <a id="installation"></a>
 
-## Instalação e Configuração
+### Instalação e Configuração
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
@@ -274,7 +274,7 @@ OMP_NUM_THREADS=2 TF_NUM_INTEROP_THREADS=1 TF_NUM_INTRAOP_THREADS=2 \
 TF_CPP_MIN_LOG_LEVEL=2 python -c "import tensorflow as tf; print(tf.__version__); print(tf.config.list_physical_devices('CPU')); print(tf.reduce_sum(tf.constant([1., 2., 3.])).numpy())"
 ```
 
-No teste local, o resultado foi TensorFlow `2.22.0-rc0`, CPU detectada e soma `6.0`. Inicie o **servidor JupyterLab pelo ambiente principal configurado acima**, abra o notebook desejado e selecione o kernel **Python 3.14 — Deep Learning** na interface. Reinicie o kernel e execute todas as células. Em computadores com pouca RAM, feche kernels não utilizados e prefira treinamentos leves. O laboratório TensorFlow do Notebook 14 precisa realmente treinar o modelo para gerar `outputs/14_historico_treinamento_cnn.csv`; pular a parte opcional não equivale a validar o treinamento.
+No teste local, o resultado foi TensorFlow `2.22.0-rc0`, CPU detectada e soma `6.0`. Após a verificação, desative o ambiente TensorFlow com `deactivate` e reative o ambiente principal configurado nas etapas anteriores. Inicie o **servidor JupyterLab nesse ambiente**, abra o notebook desejado e selecione o kernel **Python 3.14 — Deep Learning** na interface. Reinicie o kernel e execute todas as células. Em computadores com pouca RAM, feche kernels não utilizados e prefira treinamentos leves. O laboratório TensorFlow do Notebook 14 precisa realmente treinar o modelo para gerar `outputs/14_historico_treinamento_cnn.csv`; pular a parte opcional não equivale a validar o treinamento.
 
 Em Windows e macOS, escolha uma combinação de TensorFlow/Python oficialmente compatível com a plataforma, em vez de reutilizar literalmente o pacote específico para Linux.
 
@@ -286,9 +286,9 @@ Em Windows e macOS, escolha uma combinação de TensorFlow/Python oficialmente c
 
 <a id="validation"></a>
 
-## Testes e Validação
+### Testes e Validação
 
-### Resultados da validação
+#### Resultados da validação
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -324,7 +324,7 @@ Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriad
 
 <a id="license"></a>
 
-## Licença
+### Licença
 
 Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
 
@@ -350,7 +350,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

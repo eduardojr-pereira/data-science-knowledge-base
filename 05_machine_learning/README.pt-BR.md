@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.md">Read in English</a></p>
+<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Visão Geral
+### Visão Geral
 
 Desenvolva um fluxo disciplinado de aprendizado de máquina, do desenho experimental e dos pipelines de preparação à classificação supervisionada, regressão, redução de dimensionalidade e agrupamento. Compare modelos de referência, escolha métricas adequadas à tarefa, ajuste modelos com os dados de treino e examine interpretabilidade e reprodutibilidade sem vazar informações do conjunto de teste reservado.
 
@@ -29,9 +29,9 @@ Desenvolva um fluxo disciplinado de aprendizado de máquina, do desenho experime
 
 <a id="contents"></a>
 
-## Conteúdo
+### Conteúdo
 
-### Notebooks e Materiais de Estudo
+#### Notebooks e Materiais de Estudo
 
 | Notebook | Guia Técnico |
 | --- | :---: |
@@ -62,7 +62,7 @@ Desenvolva um fluxo disciplinado de aprendizado de máquina, do desenho experime
 > 4. Explore PCA, K-means, agrupamento hierárquico e DBSCAN; examine a escala e os pressupostos dos agrupamentos.
 > 5. Avalie o modelo final nos dados reservados, documente sementes e limitações e use guias para revisar os métodos.
 
-### Conjuntos de Dados
+#### Conjuntos de Dados
 
 Não há conjunto de dados de entrada obrigatório distribuído nesta área. Os notebooks geram ou carregam exemplos didáticos das bibliotecas instaladas; a execução isolada registrada não exigiu novos downloads de dados.
 
@@ -138,7 +138,7 @@ Os três resultados finais foram regenerados e conferidos na execução isolada 
 
 <a id="technologies"></a>
 
-## Tecnologias
+### Tecnologias
 
 > Programação e desenvolvimento de notebooks
 
@@ -165,7 +165,7 @@ Os três resultados finais foram regenerados e conferidos na execução isolada 
 
 <a id="installation"></a>
 
-## Instalação e Configuração
+### Instalação e Configuração
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
@@ -228,9 +228,9 @@ Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área pa
 
 <a id="validation"></a>
 
-## Testes e Validação
+### Testes e Validação
 
-### Resultados da validação
+#### Resultados da validação
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -269,7 +269,7 @@ No JupyterLab, selecione o kernel correto e utilize **Restart Kernel → Run All
 
 <a id="license"></a>
 
-## Licença
+### Licença
 
 Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
 
@@ -295,7 +295,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

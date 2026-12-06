@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.md">Read in English</a></p>
+<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Visão Geral
+### Visão Geral
 
 Explore representação de imagens, amostragem, filtragem, segmentação e extração de atributos antes de estudar classificação visual, detecção, análise facial e inferência neural. Os notebooks combinam imagens sintéticas e imagens das bibliotecas com experimentos locais reproduzíveis; laboratórios isolados opcionais de dlib, TensorFlow e ONNX demonstram capacidades específicas sem comprovar acurácia biométrica ou robustez em dados reais.
 
@@ -29,9 +29,9 @@ Explore representação de imagens, amostragem, filtragem, segmentação e extra
 
 <a id="contents"></a>
 
-## Conteúdo
+### Conteúdo
 
-### Notebooks e Materiais de Estudo
+#### Notebooks e Materiais de Estudo
 
 | Notebook | Guia Técnico |
 | --- | :---: |
@@ -61,7 +61,7 @@ Explore representação de imagens, amostragem, filtragem, segmentação e extra
 > 4. Use guias para revisar pressupostos e execute laboratórios opcionais apenas nos ambientes isolados indicados.
 > 5. Documente a diferença entre experimentos sintéticos e avaliação com imagens reais, incluindo limites de equidade e privacidade.
 
-### Conjuntos de Dados
+#### Conjuntos de Dados
 
 **Não há dataset externo obrigatório e não há arquivos próprios a disponibilizar em `datasets/`.** Os notebooks 01, 08, 09 e 12 utilizam `load_digits()` do scikit-learn; os notebooks 02–07, 10, 13 e 14 utilizam imagens de demonstração do `scikit-image` (por exemplo, `camera()`, `astronaut()` e `coins()`); os demais utilizam arrays sintéticos ou exemplos NumPy. Os dados de exemplo são carregados pelas bibliotecas instaladas e não devem ser confundidos com uma base para validar modelos em ambientes reais.
 
@@ -123,7 +123,7 @@ Não há outputs obrigatórios publicados. Os resultados são exibidos nas célu
 
 <a id="technologies"></a>
 
-## Tecnologias
+### Tecnologias
 
 > Programação e desenvolvimento de notebooks
 
@@ -152,7 +152,7 @@ Os laboratórios opcionais estão integrados aos notebooks 13–15 e usam ambien
 
 <a id="installation"></a>
 
-## Instalação e Configuração
+### Instalação e Configuração
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
@@ -217,9 +217,9 @@ No notebook 10, o arquivo `haarcascade_frontalface_default.xml` é obtido via `c
 
 <a id="validation"></a>
 
-## Testes e Validação
+### Testes e Validação
 
-### Resultados da validação
+#### Resultados da validação
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -233,7 +233,7 @@ No notebook 10, o arquivo `haarcascade_frontalface_default.xml` é obtido via `c
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-### Finalização científica — novembro de 2026
+#### Finalização científica — novembro de 2026
 
 Após a revisão original de 14/11 documentada abaixo, o núcleo completo foi reexecutado em cópias isoladas (**16/16 aprovados**). As correções científicas dos notebooks [02](./02_pixels_amostragem_quantizacao.ipynb) e [11](./11_deteccao_facial_pipeline.ipynb) também foram executadas localmente sem erros, conforme confirmação do autor. O notebook 02 agora distingue reamostragem espacial de **quantização de intensidades em 2 e 4 bits**, com comparações de reconstrução. O notebook 11 trata com segurança caixas XYXY inválidas ou sem área no cálculo de **interseção sobre união (IoU)**.
 
@@ -256,7 +256,7 @@ As novas células de laboratório são opcionais e dependem dos ambientes locais
 <details>
 <summary><strong>Reproduzir a verificação dos laboratórios opcionais</strong></summary>
 
-### Procedimentos reproduzíveis dos laboratórios opcionais — 14 de novembro de 2026
+#### Procedimentos reproduzíveis dos laboratórios opcionais — 14 de novembro de 2026
 
 Os **três testes complementares abaixo foram executados pelo autor**, separadamente, após a revisão dos notebooks principais. Eles comprovam instalação funcional e inferência básica em ambientes Python isolados; **não** comprovam treinamento, acurácia preditiva nem desempenho em imagens reais. Os testes foram feitos fora dos notebooks, sem modificar suas células executáveis.
 
@@ -354,7 +354,7 @@ print("dlib:", dlib.__version__, "Detector:", type(detector).__name__, "Faces:",
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriado no JupyterLab e reinicie-o antes de executar todas as células. Siga as instruções de instalação dos laboratórios opcionais; examine os resultados reais e documente diferenças.
+Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriado no JupyterLab e reinicie-o antes de executar todas as células. Para os laboratórios opcionais, consulte os [procedimentos registrados](#optional-validation). Prepare ambientes isolados compatíveis antes de executar as verificações. Examine os resultados reais e documente diferenças.
 
 </details>
 
@@ -367,7 +367,7 @@ Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriad
 
 <a id="license"></a>
 
-## Licença
+### Licença
 
 Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
 
@@ -393,7 +393,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

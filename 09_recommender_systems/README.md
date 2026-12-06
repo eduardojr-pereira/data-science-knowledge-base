@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.pt-BR.md">Ler em português</a></p>
+<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Overview
+### Overview
 
 Develop recommender systems from interaction data, popularity and content baselines to collaborative filtering, sparse matrices, latent factors and hybrid ranking. Use MovieLens to examine rating prediction and Top-K evaluation under explicit data splits, and analyze cold start, diversity, reproducibility and exposure bias. The final notebook also uses a separate fictional book-feedback example.
 
@@ -32,9 +32,9 @@ Develop recommender systems from interaction data, popularity and content baseli
 
 <a id="contents"></a>
 
-## Contents
+### Contents
 
-### Notebooks and Learning Materials
+#### Notebooks and Learning Materials
 
 | Notebook | Technical Guide |
 | --- | :---: |
@@ -66,7 +66,7 @@ Develop recommender systems from interaction data, popularity and content baseli
 
 <a id="dataset-provenance"></a>
 
-### Datasets
+#### Datasets
 
 This repository tracks **two** MovieLens Latest Small CSV files from **GroupLens Research, University of Minnesota**. The [official dataset README](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html) describes a dataset generated on **September 26, 2018**, containing 100,836 ratings across 9,742 movies. The published subset below contains only `movies.csv` and `ratings.csv`; the official archive also includes `links.csv` and `tags.csv`, which are **not included here**.
 
@@ -233,7 +233,7 @@ These files are produced from in-notebook fictional book records, **not** from M
 
 <a id="technologies"></a>
 
-## Technologies
+### Technologies
 
 > Programming and notebook development
 
@@ -262,7 +262,7 @@ Surprise is optional; the core notebooks do not require it. The zero-filled `Tru
 
 <a id="installation"></a>
 
-## Setup and Installation
+### Setup and Installation
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
@@ -327,9 +327,9 @@ Select this kernel in each notebook. Start JupyterLab in the area directory to k
 
 <a id="validation"></a>
 
-## Testing and Validation
+### Testing and Validation
 
-### Validation results
+#### Validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -346,7 +346,7 @@ Successful execution shows that cells completed in the tested environment; it **
 
 In particular, imputed zeros are not observed ratings (05–09); `TruncatedSVD` is not a substitute for factorization trained on observed interactions (09); MAE/RMSE are not substitutes for Top-K metrics (11–12); and full-dataset signals must not be reused as training information in held-out evaluation (14).
 
-### Dataset Reproducibility and Integrity
+#### Dataset Reproducibility and Integrity
 
 Run the notebooks from `09_recommender_systems/`, retaining the filenames and CSV schemas above. To check the checked-in data without changing any file:
 
@@ -357,7 +357,7 @@ sha256sum datasets/movies.csv datasets/ratings.csv
 As a cross-platform alternative, run the following in the active Python environment:
 
 ```bash
-python -c "import hashlib, sys; from pathlib import Path; [(print(hashlib.sha256(Path(p).read_bytes()).hexdigest(), p)) for p in sys.argv[1:]]" datasets/movies.csv datasets/ratings.csv
+python -c "import hashlib, sys; from pathlib import Path; print('\n'.join(f'{hashlib.sha256(Path(path).read_bytes()).hexdigest()} {path}' for path in sys.argv[1:]))" datasets/movies.csv datasets/ratings.csv
 ```
 
 Compare these values with the table. A matching SHA-256 validates your copy against the **repository snapshot**, not against an independently obtained GroupLens archive. Use explicit train/validation/test separation when interpreting recommendation metrics, and consult the [installation](#installation) and validation sections on this page.
@@ -380,7 +380,7 @@ Check the active environment with `python -m pip check`. Select the appropriate 
 
 <a id="license"></a>
 
-## License
+### License
 
 These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
 
@@ -426,7 +426,7 @@ Treat published derived rankings, predictions and summaries in `outputs/` as pot
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

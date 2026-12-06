@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.md">Read in English</a></p>
+<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Visão Geral
+### Visão Geral
 
 Esta área estabelece os fundamentos de fluxos de trabalho reprodutíveis em ciência de dados: gerenciamento de ambientes Python, documentação científica com Markdown, desenvolvimento de notebooks interativos com JupyterLab e ipywidgets e análise eficiente de dados com Polars.
 
@@ -29,9 +29,9 @@ Esta área estabelece os fundamentos de fluxos de trabalho reprodutíveis em ci�
 
 <a id="contents"></a>
 
-## Conteúdo
+### Conteúdo
 
-### Notebooks e Materiais de Estudo
+#### Notebooks e Materiais de Estudo
 
 | Notebook | Guia Técnico |
 | --- | :---: |
@@ -49,7 +49,7 @@ Esta área estabelece os fundamentos de fluxos de trabalho reprodutíveis em ci�
 > 4. Conecte um controle ipywidgets a uma análise de dados.
 > 5. Compare transformações de dados com Polars e pandas.
 
-### Conjuntos de Dados
+#### Conjuntos de Dados
 
 Nenhum conjunto de dados externo é necessário. Os notebooks geram seus próprios exemplos.
 
@@ -103,7 +103,7 @@ O notebook 04 utiliza arquivos CSV/Parquet temporários nas demonstrações inte
 
 <a id="technologies"></a>
 
-## Tecnologias Utilizadas
+### Tecnologias Utilizadas
 
 > Programação e automação
 
@@ -137,7 +137,7 @@ O notebook 04 utiliza arquivos CSV/Parquet temporários nas demonstrações inte
 
 <a id="installation"></a>
 
-## Instalação e Configuração
+### Instalação e Configuração
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
@@ -202,9 +202,9 @@ O `pyarrow` é opcional para conversões de Polars para pandas; instale-o no amb
 
 <a id="validation"></a>
 
-## Testes e Validação
+### Testes e Validação
 
-### Resultados da validação
+#### Resultados da validação
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -244,7 +244,7 @@ No JupyterLab, selecione o kernel correto e escolha **Restart Kernel → Run All
 
 <a id="license"></a>
 
-## Licença
+### Licença
 
 Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
 
@@ -270,7 +270,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

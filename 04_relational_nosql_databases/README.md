@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.pt-BR.md">Ler em português</a></p>
+<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Overview
+### Overview
 
 Study relational modeling, normalization, SQL queries and transactions before comparing NoSQL models, MongoDB document operations, replication and sharding concepts, and Cassandra data modeling with CQL. The core exercises run locally; separate optional laboratories connect to isolated database services to demonstrate selected operations, not production-scale distributed behavior.
 
@@ -32,9 +32,9 @@ Study relational modeling, normalization, SQL queries and transactions before co
 
 <a id="contents"></a>
 
-## Contents
+### Contents
 
-### Notebooks and Learning Materials
+#### Notebooks and Learning Materials
 
 | Notebook | Technical Guide |
 | --- | :---: |
@@ -58,7 +58,7 @@ Study relational modeling, normalization, SQL queries and transactions before co
 > 4. Compare document queries, aggregation, indexing, partition keys and CQL using the provided examples.
 > 5. Consult guides; run optional labs only on verified isolated services, following the installation instructions.
 
-### Datasets
+#### Datasets
 
 The local exercises use two illustrative input files.
 
@@ -149,7 +149,7 @@ The ten CSVs are local core results; they are not evidence of the external-servi
 
 <a id="technologies"></a>
 
-## Technologies
+### Technologies
 
 > Programming and notebook development
 
@@ -181,7 +181,7 @@ Optional drivers are listed in `requirements-laboratorios.txt`: psycopg, PyMongo
 
 <a id="installation"></a>
 
-## Setup and Installation
+### Setup and Installation
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
@@ -271,9 +271,9 @@ A MongoDB `ping` proves neither replica-set election nor sharding; PostgreSQL is
 
 <a id="validation"></a>
 
-## Testing and Validation
+### Testing and Validation
 
-### Validation results
+#### Validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -317,7 +317,7 @@ In JupyterLab, choose the appropriate kernel and **Restart Kernel → Run All Ce
 
 <a id="license"></a>
 
-## License
+### License
 
 These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
 
@@ -343,7 +343,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.md">Read in English</a></p>
+<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Visão Geral
+### Visão Geral
 
 Esta área aborda o fluxo analítico, da análise exploratória e ETL até agrupamentos comparativos, séries temporais, interpretação visual e gráficos interativos. Com dados sintéticos de vendas, reclamações e clima, os notebooks demonstram preparação de dados, comparações criteriosas e comunicação de resultados por meio de visualizações estáticas e interativas.
 
@@ -29,9 +29,9 @@ Esta área aborda o fluxo analítico, da análise exploratória e ETL até agrup
 
 <a id="contents"></a>
 
-## Conteúdo
+### Conteúdo
 
-### Notebooks e Materiais de Estudo
+#### Notebooks e Materiais de Estudo
 
 | Notebook | Guia Técnico |
 | --- | :---: |
@@ -52,7 +52,7 @@ Esta área aborda o fluxo analítico, da análise exploratória e ETL até agrup
 > 4. Explore padrões temporais e compare as formas de representação visual estática.
 > 5. Interprete as análises práticas e compare os gráficos interativos; consulte os guias a cada etapa.
 
-### Conjuntos de Dados
+#### Conjuntos de Dados
 
 Os quatro CSVs de entrada estão em `datasets/`. São ilustrativos, não observações empíricas; as contagens abaixo correspondem às linhas dos arquivos brutos, antes da limpeza. A execução dos notebooks preserva essas entradas.
 
@@ -142,7 +142,7 @@ Os dois gráficos independentes do Plotly e as duas exportações Bokeh incorpor
 
 <a id="technologies"></a>
 
-## Tecnologias Utilizadas
+### Tecnologias Utilizadas
 
 > Programação e desenvolvimento em notebooks
 
@@ -173,7 +173,7 @@ Os dois gráficos independentes do Plotly e as duas exportações Bokeh incorpor
 
 <a id="installation"></a>
 
-## Instalação e Configuração
+### Instalação e Configuração
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
@@ -238,9 +238,9 @@ Os requisitos especificam versões mínimas (e um limite superior para Altair), 
 
 <a id="validation"></a>
 
-## Testes e Validação
+### Testes e Validação
 
-### Resultados da validação
+#### Resultados da validação
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -281,7 +281,7 @@ No JupyterLab, selecione o kernel correto e escolha **Restart Kernel → Run All
 
 <a id="license"></a>
 
-## Licença
+### Licença
 
 Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
 
@@ -307,7 +307,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

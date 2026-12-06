@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.md">Read in English</a></p>
+<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Visão Geral
+### Visão Geral
 
 Desenvolva sistemas de recomendação desde dados de interação, baselines de popularidade e conteúdo até filtragem colaborativa, matrizes esparsas, fatores latentes e ranking híbrido. Use MovieLens para examinar previsão de notas e avaliação Top-K com partições explícitas, e analise cold start, diversidade, reprodutibilidade e viés de exposição. O notebook final também utiliza um exemplo separado de feedback fictício de livros.
 
@@ -29,9 +29,9 @@ Desenvolva sistemas de recomendação desde dados de interação, baselines de p
 
 <a id="contents"></a>
 
-## Conteúdo
+### Conteúdo
 
-### Notebooks e Materiais de Estudo
+#### Notebooks e Materiais de Estudo
 
 | Notebook | Guia Técnico |
 | --- | :---: |
@@ -63,7 +63,7 @@ Desenvolva sistemas de recomendação desde dados de interação, baselines de p
 
 <a id="dataset-provenance"></a>
 
-### Conjuntos de Dados
+#### Conjuntos de Dados
 
 O repositório contém **dois** CSVs do **MovieLens Latest Small**, desenvolvido pelo **GroupLens Research, Universidade de Minnesota**. O [README oficial](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html) descreve uma versão gerada em **26 de setembro de 2018**, com 100.836 avaliações de 9.742 filmes. O subconjunto publicado aqui contém apenas `movies.csv` e `ratings.csv`; o pacote oficial também inclui `links.csv` e `tags.csv`, que **não estão incluídos neste repositório**.
 
@@ -230,7 +230,7 @@ Esses arquivos derivam de livros e interações fictícios criados no próprio n
 
 <a id="technologies"></a>
 
-## Tecnologias
+### Tecnologias
 
 > Programação e desenvolvimento de notebooks
 
@@ -259,7 +259,7 @@ Surprise é opcional; os notebooks principais não dependem dele. A demonstraç�
 
 <a id="installation"></a>
 
-## Instalação e Configuração
+### Instalação e Configuração
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
@@ -324,9 +324,9 @@ Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área pa
 
 <a id="validation"></a>
 
-## Testes e Validação
+### Testes e Validação
 
-### Resultados da validação
+#### Resultados da validação
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -343,7 +343,7 @@ A verificação de execução confirma que as células concluíram sem erro no a
 
 Em particular: zeros imputados não são notas observadas (05–09); `TruncatedSVD` não substitui um modelo de fatoração treinado sobre interações observadas (09); MAE/RMSE não substituem métricas Top-K (11–12); e os dados completos usados em demonstrações não devem ser reaproveitados como informação de treino numa avaliação fora da amostra (14).
 
-### Reprodutibilidade e Integridade dos Dados
+#### Reprodutibilidade e Integridade dos Dados
 
 Execute os notebooks a partir de `09_recommender_systems/`, preservando os nomes e esquemas dos CSVs. Confira os arquivos publicados sem modificá-los:
 
@@ -354,7 +354,7 @@ sha256sum datasets/movies.csv datasets/ratings.csv
 Como alternativa multiplataforma, execute no ambiente Python ativo:
 
 ```bash
-python -c "import hashlib, sys; from pathlib import Path; [(print(hashlib.sha256(Path(p).read_bytes()).hexdigest(), p)) for p in sys.argv[1:]]" datasets/movies.csv datasets/ratings.csv
+python -c "import hashlib, sys; from pathlib import Path; print('\n'.join(f'{hashlib.sha256(Path(path).read_bytes()).hexdigest()} {path}' for path in sys.argv[1:]))" datasets/movies.csv datasets/ratings.csv
 ```
 
 Compare os valores com a tabela. Um SHA-256 igual comprova integridade em relação à **cópia publicada no repositório**, não ao download original da GroupLens. Para interpretar métricas de recomendação, mantenha separação explícita entre treino, validação e teste e consulte as seções de [instalação](#installation) e validação desta página.
@@ -377,7 +377,7 @@ Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriad
 
 <a id="license"></a>
 
-## Licença
+### Licença
 
 Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
 
@@ -423,7 +423,7 @@ Rankings, predições e resumos derivados publicados em `outputs/` também podem
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

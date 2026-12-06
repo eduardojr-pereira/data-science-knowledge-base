@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.pt-BR.md">Ler em português</a></p>
+<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Overview
+### Overview
 
 Explore image representation, sampling, filtering, segmentation and feature extraction before studying visual classification, detection, face analysis and neural-network inference. The notebooks combine synthetic and built-in images with reproducible local experiments; optional isolated dlib, TensorFlow and ONNX laboratories demonstrate specific capabilities without establishing biometric accuracy or real-world robustness.
 
@@ -32,9 +32,9 @@ Explore image representation, sampling, filtering, segmentation and feature extr
 
 <a id="contents"></a>
 
-## Contents
+### Contents
 
-### Notebooks and Learning Materials
+#### Notebooks and Learning Materials
 
 | Notebook | Technical Guide |
 | --- | :---: |
@@ -64,7 +64,7 @@ Explore image representation, sampling, filtering, segmentation and feature extr
 > 4. Use the guides to review assumptions, and run optional laboratories only in the specified isolated environments.
 > 5. Document the distinction between synthetic experiments and real-image evaluation, including fairness and privacy limits.
 
-### Datasets
+#### Datasets
 
 **No external dataset is mandatory, and no local `datasets/` files need to be distributed.** Notebooks 01, 08, 09 and 12 use scikit-learn `load_digits()`; notebooks 02–07, 10, 13 and 14 use scikit-image demonstration images (`camera()`, `astronaut()`, `coins()`, etc.); the remaining notebooks use synthetic arrays or NumPy examples. These built-in teaching examples must not be presented as real-world model-validation datasets.
 
@@ -126,7 +126,7 @@ No mandatory outputs are published. Results are displayed in notebook cells; no 
 
 <a id="technologies"></a>
 
-## Technologies
+### Technologies
 
 > Programming and notebook development
 
@@ -155,7 +155,7 @@ The optional laboratories are integrated into notebooks 13–15 and use separate
 
 <a id="installation"></a>
 
-## Setup and Installation
+### Setup and Installation
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
@@ -220,9 +220,9 @@ Notebook 10 reads `haarcascade_frontalface_default.xml` from the installed OpenC
 
 <a id="validation"></a>
 
-## Testing and Validation
+### Testing and Validation
 
-### Validation results
+#### Validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -236,7 +236,7 @@ Notebook 10 reads `haarcascade_frontalface_default.xml` from the installed OpenC
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-### Scientific finalization — November 2026
+#### Scientific finalization — November 2026
 
 Following the original November 14 review recorded below, the complete core was executed again in isolated notebook copies (**16/16 passed**). The scientific corrections to notebooks [02](./02_pixels_amostragem_quantizacao.ipynb) and [11](./11_deteccao_facial_pipeline.ipynb) were also executed locally without errors, as confirmed by the author. Notebook 02 now distinguishes spatial resampling from **2-bit and 4-bit intensity quantization**, with reconstruction comparisons. Notebook 11 handles invalid or zero-area XYXY boxes safely in the **intersection over union (IoU)** calculation.
 
@@ -259,7 +259,7 @@ The new laboratory cells are optional and depend on the local environments liste
 <details>
 <summary><strong>Reproduce the optional laboratory checks</strong></summary>
 
-### Reproducible verification of optional laboratories — November 14, 2026
+#### Reproducible verification of optional laboratories — November 14, 2026
 
 The following **three separate smoke tests were executed by the author** after the core notebook review. They verify basic installation and inference in isolated Python environments; they **do not** demonstrate model training, prediction accuracy, or performance on real-world images. These checks were run outside the notebooks and did not modify their executable cells.
 
@@ -357,7 +357,7 @@ print("dlib:", dlib.__version__, "Detector:", type(detector).__name__, "Faces:",
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the active environment with `python -m pip check`. Select the appropriate kernel in JupyterLab and restart it before running all cells. Follow the installation instructions for optional labs; inspect actual outputs and document differences.
+Check the active environment with `python -m pip check`. Select the appropriate kernel in JupyterLab and restart it before running all cells. For optional labs, consult the [recorded procedures](#optional-validation). Prepare compatible isolated environments before running the checks. Inspect actual outputs and document differences.
 
 </details>
 
@@ -370,7 +370,7 @@ Check the active environment with `python -m pip check`. Select the appropriate 
 
 <a id="license"></a>
 
-## License
+### License
 
 These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
 
@@ -396,7 +396,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

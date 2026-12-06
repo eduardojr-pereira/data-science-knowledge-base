@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.md">Read in English</a></p>
+<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Visão Geral
+### Visão Geral
 
 Explore o processamento de linguagem natural desde a limpeza, tokenização e análise linguística de textos até representações vetoriais, recuperação, sumarização e classificação de sentimentos. Os notebooks finais introduzem embeddings, atenção, geração de linguagem, RAG e memória conversacional por demonstrações didáticas locais; avalie pressupostos, métricas de ranking, privacidade e limites de segurança antes de extrapolar para aplicações reais.
 
@@ -29,9 +29,9 @@ Explore o processamento de linguagem natural desde a limpeza, tokenização e an
 
 <a id="contents"></a>
 
-## Conteúdo
+### Conteúdo
 
-### Notebooks e Materiais de Estudo
+#### Notebooks e Materiais de Estudo
 
 | Notebook | Guia Técnico |
 | --- | :---: |
@@ -62,7 +62,7 @@ Explore o processamento de linguagem natural desde a limpeza, tokenização e an
 > 4. Avalie referências de classificação de sentimentos e explore embeddings, atenção, geração e exemplos com recuperação sem exigir modelos neurais externos.
 > 5. Teste ranking, abstenção e limites de memória; documente privacidade, segurança e limitações dos pequenos corpora.
 
-### Conjuntos de Dados
+#### Conjuntos de Dados
 
 O [corpus demonstrativo](./datasets/corpus_demo.txt) é um pequeno arquivo de texto local para exemplos didáticos de PLN. Outros exemplos utilizam pequenos corpora nos próprios notebooks; não são conjuntos de avaliação representativos.
 
@@ -138,7 +138,7 @@ Estes três CSVs são exportados pelos notebooks de representação textual, rec
 
 <a id="technologies"></a>
 
-## Tecnologias
+### Tecnologias
 
 > Programação e desenvolvimento de notebooks
 
@@ -165,7 +165,7 @@ Estes três CSVs são exportados pelos notebooks de representação textual, rec
 
 <a id="installation"></a>
 
-## Instalação e Configuração
+### Instalação e Configuração
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
@@ -232,9 +232,9 @@ Os requisitos principais não incluem torch, transformers ou sentence-transforme
 
 <a id="validation"></a>
 
-## Testes e Validação
+### Testes e Validação
 
-### Resultados da validação
+#### Resultados da validação
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -272,7 +272,7 @@ No JupyterLab, selecione o kernel correto e utilize **Restart Kernel → Run All
 
 <a id="license"></a>
 
-## Licença
+### Licença
 
 Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
 
@@ -298,7 +298,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 
