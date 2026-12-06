@@ -25,7 +25,7 @@
 
 Explore natural language processing from text cleaning, tokenization and linguistic analysis to vector representations, retrieval, summarization and sentiment classification. The later notebooks introduce embeddings, attention, language generation, RAG and conversational memory through local educational demonstrations; evaluate their assumptions, ranking metrics, privacy and safety limits before extrapolating to real applications.
 
-> [!WARNING]
+> [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
 ---
@@ -159,8 +159,8 @@ These three CSVs are exported by the notebooks on text representation, retrieval
 
 [![spaCy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/spacy.svg)](https://spacy.io/usage)
 
-> [!WARNING]
-> Python dependencies are listed in `requirements.txt`. Additional tools and installation requirements are described in Setup and Installation.
+> [!NOTE]
+> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -170,7 +170,7 @@ These three CSVs are exported by the notebooks on text representation, retrieval
 
 ## Setup and Installation
 
-**Copyable commands:** run the steps in order. If an environment such as `jupyter-env` already works for you, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
+Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
 **1. Download only this area (Git 2.25 or later)**
 
@@ -212,8 +212,7 @@ py -m venv .venv
 **3. Install dependencies and verify the environment**
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install jupyterlab ipykernel
+python -m pip install -r requirements.txt jupyterlab ipykernel
 python -m pip check
 ```
 
@@ -245,7 +244,7 @@ The core requirements do not include torch, transformers or sentence-transformer
 | Notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 17/17 re-executed in an isolated local environment |
 | CSV output audit | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 3/3 matched the previous baseline |
 
-*Last recorded notebook validation: November 16, 2026. These are historical results, not a new execution audit.*
+*Recorded validation: November 16, 2026. Historical evidence, not a new execution audit.*
 
 <details>
 <summary><strong>Technical validation details</strong></summary>

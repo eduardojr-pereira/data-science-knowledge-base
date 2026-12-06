@@ -31,7 +31,7 @@ This repository brings together structured study materials for developing practi
 
 The reference collection also includes a Student’s t table. All 11 areas have bilingual READMEs.
 
-> [!WARNING]
+> [!NOTE]
 > Notebooks and most study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
 ---
@@ -54,7 +54,7 @@ The collection is organized into 11 study areas, each with a dedicated bilingual
 | # | Area | Focus | Notebooks |
 |:---:|---|---|:---: |
 | 00 | [Supplementary Resources](./00_supplementary_resources/README.md) | Development environments, documentation, widgets and Polars. | 4 |
-| 01 | [Python Programming](./01_python_programming/README.md) | Python foundations, collections, NumPy, Pandas and OOP. | 6 |
+| 01 | [Python Programming](./01_python_programming/README.md) | Python foundations, collections, NumPy, pandas and OOP. | 6 |
 | 02 | [Data Analysis & Visualization](./02_data_analysis_visualization/README.md) | Exploratory analysis, ETL, time series and visualization. | 7 |
 | 03 | [Statistics](./03_statistics/README.md) | Probability, inference, hypothesis testing and statistical models. | 10 |
 | 04 | [Relational & NoSQL Databases](./04_relational_nosql_databases/README.md) | SQL, data modeling and optional database laboratories. | 10 |

@@ -156,8 +156,8 @@ Os três resultados finais foram regenerados e conferidos na execução isolada 
 
 [![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
 
-> [!WARNING]
-> As dependências Python estão listadas em `requirements.txt`. Ferramentas adicionais e requisitos de instalação são descritos em Instalação e Configuração.
+> [!NOTE]
+> As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -167,7 +167,7 @@ Os três resultados finais foram regenerados e conferidos na execução isolada 
 
 ## Instalação e Configuração
 
-**Comandos copiáveis:** execute as etapas na ordem. Se já utiliza um ambiente funcional como `jupyter-env`, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
+Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
 **1. Baixe somente esta área (Git 2.25 ou posterior)**
 
@@ -209,8 +209,7 @@ py -m venv .venv
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install jupyterlab ipykernel
+python -m pip install -r requirements.txt jupyterlab ipykernel
 python -m pip check
 ```
 
@@ -239,7 +238,7 @@ Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área pa
 | CSV de comparação KNN | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_pt_br.svg) | Numericamente equivalente à referência |
 | Figuras de agrupamento | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_pt_br.svg) | 2/2 PNGs idênticos byte a byte à referência |
 
-*Última validação registrada dos notebooks: 16/11/2026. São resultados históricos, não uma nova auditoria de execução.*
+*Validação registrada: 16/11/2026. Evidência histórica, não uma nova auditoria de execução.*
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
@@ -300,11 +299,11 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
 
 Vamos nos conectar e trocar ideias e oportunidades.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
 <a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
 <a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
 <a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>

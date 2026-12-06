@@ -25,7 +25,7 @@
 
 Study relational modeling, normalization, SQL queries and transactions before comparing NoSQL models, MongoDB document operations, replication and sharding concepts, and Cassandra data modeling with CQL. The core exercises run locally; separate optional laboratories connect to isolated database services to demonstrate selected operations, not production-scale distributed behavior.
 
-> [!WARNING]
+> [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
 ---
@@ -165,8 +165,8 @@ The ten CSVs are local core results; they are not evidence of the external-servi
 
 Optional drivers are listed in `requirements-laboratorios.txt`: psycopg, PyMongo and cassandra-driver. The local core does not require external database services.
 
-> [!WARNING]
-> Python dependencies are listed in `requirements.txt`. Additional tools and installation requirements are described in Setup and Installation.
+> [!NOTE]
+> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
 
 <details>
 <summary><strong>Additional References</strong></summary>
@@ -183,7 +183,7 @@ Optional drivers are listed in `requirements-laboratorios.txt`: psycopg, PyMongo
 
 ## Setup and Installation
 
-**Copyable commands:** run the steps in order. If an environment such as `jupyter-env` already works for you, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
+Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
 **1. Download only this area (Git 2.25 or later)**
 
@@ -226,7 +226,6 @@ py -m venv .venv
 
 ```bash
 python -m pip install -r requirements.txt
-python -m pip install jupyterlab ipykernel
 python -m pip check
 ```
 
@@ -285,7 +284,7 @@ A MongoDB `ping` proves neither replica-set election nor sharding; PostgreSQL is
 | MongoDB topology (09) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | Inspection only; standalone server |
 | Cassandra (10) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | Single-node lab: dedicated keyspace, two tables, inserts and CQL queries |
 
-*Last recorded notebook validation: November 17, 2026. These are historical results, not a new execution audit.*
+*Recorded validation: November 17, 2026. Historical evidence, not a new execution audit.*
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
