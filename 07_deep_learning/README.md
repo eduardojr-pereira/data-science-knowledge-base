@@ -25,7 +25,7 @@
 
 Study neural networks from tensor operations, optimization and backpropagation to multilayer, convolutional, recurrent and attention-based architectures. Compare baselines, regularization, model persistence and temporal evaluation; the core exercises and optional TensorFlow/Keras laboratories distinguish mathematical demonstrations from actual training and from pretrained-model inference.
 
-> [!WARNING]
+> [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
 ---
@@ -178,8 +178,8 @@ Nine versioned artifacts: eight core artifacts and the optional CNN training his
 
 [![TensorFlow](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/tensorflow.svg)](https://www.tensorflow.org/guide) &nbsp;&nbsp; [![Keras](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/keras.svg)](https://keras.io/guides/)
 
-> [!WARNING]
-> Python dependencies are listed in `requirements.txt`. Additional tools and installation requirements are described in Setup and Installation.
+> [!NOTE]
+> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
 
 <details>
 <summary><strong>Additional References</strong></summary>
@@ -197,7 +197,7 @@ Nine versioned artifacts: eight core artifacts and the optional CNN training his
 
 ## Setup and Installation
 
-**Copyable commands:** run the steps in order. If an environment such as `jupyter-env` already works for you, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
+Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
 **1. Download only this area (Git 2.25 or later)**
 
@@ -239,8 +239,7 @@ py -m venv .venv
 **3. Install dependencies and verify the environment**
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install jupyterlab ipykernel
+python -m pip install -r requirements.txt jupyterlab
 python -m pip check
 ```
 
@@ -258,7 +257,7 @@ Select this kernel in each notebook. Start JupyterLab in the area directory to k
 
 **TensorFlow/Keras CPU environment (validated locally on Ubuntu 26.04.1, Python 3.14.4)**
 
-The core `jupyter-env` is preserved for the other areas. TensorFlow laboratories use a **separate virtual environment and Jupyter kernel**. The local configuration tested on 2026-11-13 uses **TensorFlow CPU 2.22.0-rc0** (a release candidate) and **Python 3.14.4** on Linux x86_64. This is a record of a tested setup, **not** a claim of stable release support across all operating systems. Check current TensorFlow compatibility before reusing the commands.
+In the recorded validation, the core environment used was `jupyter-env`. TensorFlow laboratories use a **separate virtual environment and Jupyter kernel**. The local configuration tested on 2026-11-13 uses **TensorFlow CPU 2.22.0-rc0** (a release candidate) and **Python 3.14.4** on Linux x86_64. This is a record of a tested setup, **not** a claim of stable release support across all operating systems. Check current TensorFlow compatibility before reusing the commands.
 
 For the documented Linux setup, create an isolated environment with an existing Python 3.14 interpreter (adjust the path to your own interpreter):
 
@@ -278,7 +277,7 @@ OMP_NUM_THREADS=2 TF_NUM_INTEROP_THREADS=1 TF_NUM_INTRAOP_THREADS=2 \
 TF_CPP_MIN_LOG_LEVEL=2 python -c "import tensorflow as tf; print(tf.__version__); print(tf.config.list_physical_devices('CPU')); print(tf.reduce_sum(tf.constant([1., 2., 3.])).numpy())"
 ```
 
-The locally observed test returned TensorFlow `2.22.0-rc0`, a CPU device and `6.0`. Launch the **JupyterLab server with the original `jupyter-env`**, open the relevant notebook and select the **Python 3.14 — Deep Learning** kernel in the notebook interface. Restart the kernel and run all cells. On machines with limited RAM, close unused notebook kernels and keep training workloads small. The TensorFlow lab in Notebook 14 must really run before `outputs/14_historico_treinamento_cnn.csv` can be generated; an optional skipped lab is not a completed training run.
+The locally observed test returned TensorFlow `2.22.0-rc0`, a CPU device and `6.0`. Launch the **JupyterLab server from the core environment configured above**, open the relevant notebook and select the **Python 3.14 — Deep Learning** kernel in the notebook interface. Restart the kernel and run all cells. On machines with limited RAM, close unused notebook kernels and keep training workloads small. The TensorFlow lab in Notebook 14 must really run before `outputs/14_historico_treinamento_cnn.csv` can be generated; an optional skipped lab is not a completed training run.
 
 Windows and macOS users should select a TensorFlow/Python combination supported on their platforms rather than copying the Linux-specific CPU wheel version verbatim.
 
@@ -308,14 +307,12 @@ Windows and macOS users should select a TensorFlow/Python combination supported 
 
 All 20 notebooks were executed in an isolated local Python environment. Eight core artifacts were regenerated and verified against the baseline, with the serialized model checked through the locally generated file rather than loading the historical binary. The TensorFlow notebooks were also executed in the dedicated neural kernel, including actual CNN training; its CSV history was validated for schema and finite metrics, not numerical equality across nondeterministic runs. Scientific corrections address integer layer dimensions, baseline comparison, persistence environment reporting, cross-correlation terminology, CNN training provenance, degenerate bounding boxes, and one-step temporal forecasting. No pretrained weights were downloaded, and these demonstrations do not establish real-world predictive performance.
 
-To check your environment, run `python -m pip check` and then **Restart Kernel → Run All Cells** in JupyterLab, inspecting tables, plots and generated files.
-
 </details>
 
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the active environment with `python -m pip check`. Select the appropriate kernel in JupyterLab and restart it before running all cells. Follow the installation instructions for optional labs; inspect actual outputs and document differences.
+Check the active environment with `python -m pip check`. Select the appropriate kernel in JupyterLab and restart it before running all cells. Follow the [optional laboratory instructions](#installation); inspect tables, plots, generated files and actual outputs. Document differences.
 
 </details>
 

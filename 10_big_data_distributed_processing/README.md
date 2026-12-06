@@ -25,7 +25,7 @@
 
 Study distributed-data concepts, Hadoop/HDFS and MapReduce simulations, then work with Spark architecture, RDDs, DataFrames, SQL, partitioning, ETL, machine-learning pipelines and streaming concepts. The core notebooks run locally; optional Spark laboratories execute actual APIs on a single machine. Flight and credit examples emphasize data quality, temporal evaluation and governance rather than production-scale performance.
 
-> [!WARNING]
+> [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
 ---
@@ -197,8 +197,8 @@ The two classification summaries agree on shared metrics; carrier distances and 
 
 [![Apache Spark](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/apache_spark.svg)](https://spark.apache.org/docs/latest/) &nbsp;&nbsp; [![PySpark](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pyspark.svg)](https://spark.apache.org/docs/latest/api/python/)
 
-> [!WARNING]
-> Python dependencies are listed in `requirements.txt`. Additional tools and installation requirements are described in Setup and Installation.
+> [!NOTE]
+> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
 
 PySpark 4.1.4 and Java 17 were used for optional local Spark laboratories; Hadoop/HDFS examples are conceptual rather than a real cluster deployment.
 
@@ -210,7 +210,7 @@ PySpark 4.1.4 and Java 17 were used for optional local Spark laboratories; Hadoo
 
 ## Setup and Installation
 
-**Copyable commands:** run the steps in order. If an environment such as `jupyter-env` already works for you, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
+Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
 **1. Download only this area (Git 2.25 or later)**
 
@@ -252,8 +252,7 @@ py -m venv .venv
 **3. Install dependencies and verify the environment**
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install jupyterlab ipykernel
+python -m pip install -r requirements.txt jupyterlab ipykernel
 python -m pip check
 ```
 
@@ -323,6 +322,12 @@ The root [`.gitignore`](../.gitignore) retains exclusions for unused historical 
 
 ```bash
 sha256sum datasets/flights.csv datasets/airports.csv datasets/crx_data.data
+```
+
+As a cross-platform alternative, run the following in the active Python environment:
+
+```bash
+python -c "import hashlib, sys; from pathlib import Path; [(print(hashlib.sha256(Path(p).read_bytes()).hexdigest(), p)) for p in sys.argv[1:]]" datasets/flights.csv datasets/airports.csv datasets/crx_data.data
 ```
 
 Compare with the provenance table; do not use `git add -f` to bypass other exclusions.

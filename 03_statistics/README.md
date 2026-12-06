@@ -25,7 +25,7 @@
 
 Develop statistical reasoning from data organization and descriptive measures to probability, sampling, confidence intervals, hypothesis tests and Bayesian inference. The notebooks connect simulations and analytical methods to model assumptions, uncertainty and interpretation, including correlation and regression, Poisson and logistic models.
 
-> [!WARNING]
+> [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
 ---
@@ -221,8 +221,8 @@ The final export sections write 24 CSV tables and 15 PNG figures. The only inten
 
 [![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
 
-> [!WARNING]
-> Python dependencies are listed in `requirements.txt`. Additional tools and installation requirements are described in Setup and Installation.
+> [!NOTE]
+> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -232,7 +232,7 @@ The final export sections write 24 CSV tables and 15 PNG figures. The only inten
 
 ## Setup and Installation
 
-**Copyable commands:** run the steps in order. If an environment such as `jupyter-env` already works for you, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
+Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
 **1. Download only this area (Git 2.25 or later)**
 
@@ -275,7 +275,6 @@ py -m venv .venv
 
 ```bash
 python -m pip install -r requirements.txt
-python -m pip install jupyterlab ipykernel
 python -m pip check
 ```
 
@@ -305,7 +304,7 @@ Select this kernel in each notebook. Start JupyterLab in the area directory to k
 | PNG figures | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 15/15 passed file checks |
 | Repository checks | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | `git diff --check`; no personal paths found in sanitization |
 
-*Last recorded notebook validation: November 16, 2026. These are historical results, not a new execution audit.*
+*Recorded validation: November 16, 2026. Historical evidence, not a new execution audit.*
 
 <details>
 <summary><strong>Technical validation details</strong></summary>

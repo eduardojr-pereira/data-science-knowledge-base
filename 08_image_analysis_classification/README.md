@@ -25,7 +25,7 @@
 
 Explore image representation, sampling, filtering, segmentation and feature extraction before studying visual classification, detection, face analysis and neural-network inference. The notebooks combine synthetic and built-in images with reproducible local experiments; optional isolated dlib, TensorFlow and ONNX laboratories demonstrate specific capabilities without establishing biometric accuracy or real-world robustness.
 
-> [!WARNING]
+> [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
 ---
@@ -144,8 +144,8 @@ No mandatory outputs are published. Results are displayed in notebook cells; no 
 
 [![dlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/dlib.svg)](https://dlib.net/) &nbsp;&nbsp; [![TensorFlow](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/tensorflow.svg)](https://www.tensorflow.org/guide) &nbsp;&nbsp; [![Keras](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/keras.svg)](https://keras.io/guides/) &nbsp;&nbsp; [![ONNX Runtime](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/onnx_runtime.svg)](https://onnxruntime.ai/docs/)
 
-> [!WARNING]
-> Python dependencies are listed in `requirements.txt`. Additional tools and installation requirements are described in Setup and Installation.
+> [!NOTE]
+> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
 
 The optional laboratories are integrated into notebooks 13–15 and use separate environments; they are not requirements of the core. See the [recorded laboratory procedures](#optional-validation).
 
@@ -157,7 +157,7 @@ The optional laboratories are integrated into notebooks 13–15 and use separate
 
 ## Setup and Installation
 
-**Copyable commands:** run the steps in order. If an environment such as `jupyter-env` already works for you, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
+Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
 **1. Download only this area (Git 2.25 or later)**
 
@@ -199,8 +199,7 @@ py -m venv .venv
 **3. Install dependencies and verify the environment**
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install jupyterlab ipykernel
+python -m pip install -r requirements.txt jupyterlab ipykernel
 python -m pip check
 ```
 

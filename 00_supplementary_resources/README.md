@@ -25,7 +25,7 @@
 
 This study area establishes the foundations for reproducible data science workflows, covering Python environment management, scientific documentation with Markdown, interactive notebook development with JupyterLab and ipywidgets, and efficient data analysis with Polars.
 
-> [!WARNING]
+> [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
 ---
@@ -124,8 +124,8 @@ Notebook 04 uses temporary CSV/Parquet files for intermediate demonstrations and
 
 [![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
 
-> [!WARNING]
-> Python dependencies are listed in `requirements.txt`. Additional tools and installation requirements are described in Setup and Installation.
+> [!NOTE]
+> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
 
 <details>
 <summary><strong>Additional References</strong></summary>
@@ -185,7 +185,6 @@ py -m venv .venv
 
 ```bash
 python -m pip install -r requirements.txt
-python -m pip install jupyterlab ipykernel
 python -m pip check
 ```
 
@@ -217,7 +216,7 @@ Select this kernel in each notebook. Start JupyterLab in the area directory to k
 | Generated outputs | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 6/6 files (5 CSV, 1 Parquet) |
 | Data integrity and consistency | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | Dimensions, schemas, CSV/Parquet equivalence and sales aggregation checks |
 
-*Last recorded notebook validation: November 16, 2026. Results are historical, not a new execution audit.*
+*Recorded validation: November 16, 2026. Historical evidence, not a new execution audit.*
 
 <details>
 <summary><strong>Technical validation details</strong></summary>

@@ -175,8 +175,8 @@ Nove artefatos versionados: oito artefatos principais e o histórico de treiname
 
 [![TensorFlow](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/tensorflow.svg)](https://www.tensorflow.org/guide) &nbsp;&nbsp; [![Keras](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/keras.svg)](https://keras.io/guides/)
 
-> [!WARNING]
-> As dependências Python estão listadas em `requirements.txt`. Ferramentas adicionais e requisitos de instalação são descritos em Instalação e Configuração.
+> [!NOTE]
+> As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
 
 <details>
 <summary><strong>Referências Complementares</strong></summary>
@@ -194,7 +194,7 @@ Nove artefatos versionados: oito artefatos principais e o histórico de treiname
 
 ## Instalação e Configuração
 
-**Comandos copiáveis:** execute as etapas na ordem. Se já utiliza um ambiente funcional como `jupyter-env`, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
+Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
 **1. Baixe somente esta área (Git 2.25 ou posterior)**
 
@@ -236,8 +236,7 @@ py -m venv .venv
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install jupyterlab ipykernel
+python -m pip install -r requirements.txt jupyterlab
 python -m pip check
 ```
 
@@ -255,7 +254,7 @@ Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área pa
 
 **Ambiente TensorFlow/Keras para CPU (validado localmente no Ubuntu 26.04.1, Python 3.14.4)**
 
-O `jupyter-env` principal permanece preservado para as demais áreas. Os laboratórios TensorFlow utilizam **outro ambiente virtual e outro kernel Jupyter**. A configuração testada em 13/11/2026 usa **TensorFlow CPU 2.22.0-rc0** (versão candidata) e **Python 3.14.4** no Linux x86_64. Este registro documenta um ambiente testado, **não** uma garantia de suporte estável em todos os sistemas. Confira a compatibilidade atual antes de reutilizar os comandos.
+Na validação registrada, o ambiente principal utilizado foi `jupyter-env`. Os laboratórios TensorFlow utilizam **outro ambiente virtual e outro kernel Jupyter**. A configuração testada em 13/11/2026 usa **TensorFlow CPU 2.22.0-rc0** (versão candidata) e **Python 3.14.4** no Linux x86_64. Este registro documenta um ambiente testado, **não** uma garantia de suporte estável em todos os sistemas. Confira a compatibilidade atual antes de reutilizar os comandos.
 
 Para reproduzir a configuração Linux documentada, crie um ambiente isolado utilizando um interpretador Python 3.14 existente (ajuste o caminho para sua instalação):
 
@@ -275,7 +274,7 @@ OMP_NUM_THREADS=2 TF_NUM_INTEROP_THREADS=1 TF_NUM_INTRAOP_THREADS=2 \
 TF_CPP_MIN_LOG_LEVEL=2 python -c "import tensorflow as tf; print(tf.__version__); print(tf.config.list_physical_devices('CPU')); print(tf.reduce_sum(tf.constant([1., 2., 3.])).numpy())"
 ```
 
-No teste local, o resultado foi TensorFlow `2.22.0-rc0`, CPU detectada e soma `6.0`. Inicie o **servidor JupyterLab pelo `jupyter-env` original**, abra o notebook desejado e selecione o kernel **Python 3.14 — Deep Learning** na interface. Reinicie o kernel e execute todas as células. Em computadores com pouca RAM, feche kernels não utilizados e prefira treinamentos leves. O laboratório TensorFlow do Notebook 14 precisa realmente treinar o modelo para gerar `outputs/14_historico_treinamento_cnn.csv`; pular a parte opcional não equivale a validar o treinamento.
+No teste local, o resultado foi TensorFlow `2.22.0-rc0`, CPU detectada e soma `6.0`. Inicie o **servidor JupyterLab pelo ambiente principal configurado acima**, abra o notebook desejado e selecione o kernel **Python 3.14 — Deep Learning** na interface. Reinicie o kernel e execute todas as células. Em computadores com pouca RAM, feche kernels não utilizados e prefira treinamentos leves. O laboratório TensorFlow do Notebook 14 precisa realmente treinar o modelo para gerar `outputs/14_historico_treinamento_cnn.csv`; pular a parte opcional não equivale a validar o treinamento.
 
 Em Windows e macOS, escolha uma combinação de TensorFlow/Python oficialmente compatível com a plataforma, em vez de reutilizar literalmente o pacote específico para Linux.
 
@@ -305,14 +304,12 @@ Em Windows e macOS, escolha uma combinação de TensorFlow/Python oficialmente c
 
 Os 20 notebooks foram executados em ambiente Python local isolado. Oito artefatos foram regenerados e comparados à referência, com o arquivo de modelo recém-gerado verificado sem desserializar o binário histórico. Os notebooks com TensorFlow opcional também foram executados em kernel neural separado, inclusive com treinamento real da CNN. Seu histórico foi validado quanto à estrutura e finitude das métricas, sem exigir igualdade numérica entre treinamentos potencialmente não determinísticos. A revisão científica trata de dimensões inteiras, comparação com baseline, registro do ambiente de serialização, correlação cruzada, proveniência do treino da CNN, caixas degeneradas e previsão temporal de um passo. Não houve download de pesos pré-treinados. São demonstrações didáticas, não evidências de desempenho em produção.
 
-Para conferir seu ambiente, execute `python -m pip check` e depois **Reiniciar Kernel → Executar Todas as Células** no JupyterLab, verificando tabelas, gráficos e arquivos gerados.
-
 </details>
 
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriado no JupyterLab e reinicie-o antes de executar todas as células. Siga as instruções de instalação dos laboratórios opcionais; examine os resultados reais e documente diferenças.
+Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriado no JupyterLab e reinicie-o antes de executar todas as células. Siga as [instruções dos laboratórios opcionais](#installation); examine tabelas, gráficos, arquivos gerados e resultados reais. Documente diferenças.
 
 </details>
 
@@ -357,11 +354,11 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
 
 Vamos nos conectar e trocar ideias e oportunidades.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
 <a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
 <a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
 <a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>

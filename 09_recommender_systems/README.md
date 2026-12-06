@@ -25,7 +25,7 @@
 
 Develop recommender systems from interaction data, popularity and content baselines to collaborative filtering, sparse matrices, latent factors and hybrid ranking. Use MovieLens to examine rating prediction and Top-K evaluation under explicit data splits, and analyze cold start, diversity, reproducibility and exposure bias. The final notebook also uses a separate fictional book-feedback example.
 
-> [!WARNING]
+> [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
 ---
@@ -251,8 +251,8 @@ These files are produced from in-notebook fictional book records, **not** from M
 
 [![Surprise](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/surprise.svg)](https://surprise.readthedocs.io/)
 
-> [!WARNING]
-> Python dependencies are listed in `requirements.txt`. Additional tools and installation requirements are described in Setup and Installation.
+> [!NOTE]
+> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
 
 Surprise is optional; the core notebooks do not require it. The zero-filled `TruncatedSVD` demonstration is not factorization optimized on observed ratings.
 
@@ -264,7 +264,7 @@ Surprise is optional; the core notebooks do not require it. The zero-filled `Tru
 
 ## Setup and Installation
 
-**Copyable commands:** run the steps in order. If an environment such as `jupyter-env` already works for you, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
+Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
 **1. Download only this area (Git 2.25 or later)**
 
@@ -306,8 +306,7 @@ py -m venv .venv
 **3. Install dependencies and verify the environment**
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install jupyterlab ipykernel
+python -m pip install -r requirements.txt jupyterlab ipykernel
 python -m pip check
 ```
 
@@ -343,7 +342,7 @@ Select this kernel in each notebook. Start JupyterLab in the area directory to k
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-Successful execution shows that cells completed in the tested environment; it **does not** establish scientific validity, leakage freedom, or production predictive performance. For local checks, select the appropriate kernel, run **Restart Kernel → Run All Cells**, and inspect results, warnings and exported files.
+Successful execution shows that cells completed in the tested environment; it **does not** establish scientific validity, leakage freedom, or production predictive performance.
 
 In particular, imputed zeros are not observed ratings (05–09); `TruncatedSVD` is not a substitute for factorization trained on observed interactions (09); MAE/RMSE are not substitutes for Top-K metrics (11–12); and full-dataset signals must not be reused as training information in held-out evaluation (14).
 
@@ -355,6 +354,12 @@ Run the notebooks from `09_recommender_systems/`, retaining the filenames and CS
 sha256sum datasets/movies.csv datasets/ratings.csv
 ```
 
+As a cross-platform alternative, run the following in the active Python environment:
+
+```bash
+python -c "import hashlib, sys; from pathlib import Path; [(print(hashlib.sha256(Path(p).read_bytes()).hexdigest(), p)) for p in sys.argv[1:]]" datasets/movies.csv datasets/ratings.csv
+```
+
 Compare these values with the table. A matching SHA-256 validates your copy against the **repository snapshot**, not against an independently obtained GroupLens archive. Use explicit train/validation/test separation when interpreting recommendation metrics, and consult the [installation](#installation) and validation sections on this page.
 
 </details>
@@ -362,7 +367,7 @@ Compare these values with the table. A matching SHA-256 validates your copy agai
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the active environment with `python -m pip check`. Select the appropriate kernel in JupyterLab and restart it before running all cells. Follow the installation instructions for optional labs; inspect actual outputs and document differences.
+Check the active environment with `python -m pip check`. Select the appropriate kernel in JupyterLab and restart it before running all cells. Follow the [installation instructions](#installation); inspect results, warnings and exported files. Document differences.
 
 </details>
 
