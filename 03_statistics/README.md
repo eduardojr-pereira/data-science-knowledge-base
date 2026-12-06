@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.pt-BR.md">Ler em português</a></p>
+<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Overview
+### Overview
 
 Develop statistical reasoning from data organization and descriptive measures to probability, sampling, confidence intervals, hypothesis tests and Bayesian inference. The notebooks connect simulations and analytical methods to model assumptions, uncertainty and interpretation, including correlation and regression, Poisson and logistic models.
 
@@ -32,9 +32,9 @@ Develop statistical reasoning from data organization and descriptive measures to
 
 <a id="contents"></a>
 
-## Contents
+### Contents
 
-### Notebooks and Learning Materials
+#### Notebooks and Learning Materials
 
 | Notebook | Technical Guide |
 | --- | :---: |
@@ -60,7 +60,7 @@ Develop statistical reasoning from data organization and descriptive measures to
 
 <a id="dataset-provenance"></a>
 
-### Datasets
+#### Datasets
 
 The `datasets/` directory contains three CSV input files used by the Statistics notebooks. Dataset documentation **does not establish ownership, source integrity, or redistribution permission** where evidence is missing.
 
@@ -203,7 +203,7 @@ The final export sections write 24 CSV tables and 15 PNG figures. The only inten
 
 <a id="technologies"></a>
 
-## Technologies
+### Technologies
 
 > Programming and notebook development
 
@@ -230,7 +230,7 @@ The final export sections write 24 CSV tables and 15 PNG figures. The only inten
 
 <a id="installation"></a>
 
-## Setup and Installation
+### Setup and Installation
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
@@ -293,9 +293,9 @@ Select this kernel in each notebook. Start JupyterLab in the area directory to k
 
 <a id="validation"></a>
 
-## Testing and Validation
+### Testing and Validation
 
-### Validation results
+#### Validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -345,7 +345,7 @@ In JupyterLab, choose the appropriate kernel and **Restart Kernel → Run All Ce
 
 <a id="license"></a>
 
-## License
+### License
 
 These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
 
@@ -381,7 +381,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

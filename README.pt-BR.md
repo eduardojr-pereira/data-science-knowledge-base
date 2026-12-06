@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.md">Read in English</a></p>
+<p align="center"><a href="./README.md">Read in English</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Visão Geral
+### Visão Geral
 
 Este repositório reúne materiais de estudo estruturados para desenvolver competências práticas e analíticas em ciência de dados, desde programação em Python, preparação de dados e raciocínio estatístico até bancos de dados, aprendizado de máquina e aplicações especializadas. Cada área de estudo combina notebooks Jupyter com referências técnicas complementares, favorecendo o aprendizado autônomo, a análise reproduzível e o desenvolvimento de portfólio.
 
@@ -39,7 +39,7 @@ O acervo de referências também inclui uma tabela t de Student. Todas as 11 ár
 <a id="usage"></a>
 <a id="study-areas"></a>
 
-## Áreas de Estudo
+### Áreas de Estudo
 
 O acervo está organizado em 11 áreas de estudo, cada uma com um README bilíngue que apresenta seus tópicos e oferece acesso a notebooks, Guias Técnicos e recursos complementares.
 
@@ -71,7 +71,7 @@ O acervo está organizado em 11 áreas de estudo, cada uma com um README bilíng
 
 <a id="directory-structure"></a>
 
-## Estrutura de Diretórios
+### Estrutura de Diretórios
 
 Cada área possui documentação bilíngue, notebooks e recursos complementares em PDF, além de datasets, outputs e dependências quando aplicável.
 
@@ -116,7 +116,7 @@ data-science-knowledge-base/
 <a id="references"></a>
 <a id="related-repositories"></a>
 
-## Repositórios Relacionados
+### Repositórios Relacionados
 
 | Repositório | Finalidade |
 |---|---|
@@ -129,7 +129,7 @@ data-science-knowledge-base/
 
 <a id="license"></a>
 
-## Licença
+### Licença
 
 Estas licenças aplicam-se apenas aos materiais sobre os quais o autor possui os direitos necessários; o código dos notebooks e o texto educacional podem ter licenças diferentes.
 
@@ -162,7 +162,7 @@ Antes de versionar qualquer novo dataset ou output gerado, verifique sua fonte e
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

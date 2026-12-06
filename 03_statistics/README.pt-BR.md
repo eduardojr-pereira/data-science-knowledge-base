@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.md">Read in English</a></p>
+<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Visão Geral
+### Visão Geral
 
 Desenvolva o raciocínio estatístico desde a organização de dados e as medidas descritivas até probabilidade, amostragem, intervalos de confiança, testes de hipóteses e inferência bayesiana. Os notebooks relacionam simulações e métodos analíticos a pressupostos, incerteza e interpretação, incluindo correlação, regressão e modelos de Poisson e logísticos.
 
@@ -29,9 +29,9 @@ Desenvolva o raciocínio estatístico desde a organização de dados e as medida
 
 <a id="contents"></a>
 
-## Conteúdo
+### Conteúdo
 
-### Notebooks e Materiais de Estudo
+#### Notebooks e Materiais de Estudo
 
 | Notebook | Guia Técnico |
 | --- | :---: |
@@ -57,7 +57,7 @@ Desenvolva o raciocínio estatístico desde a organização de dados e as medida
 
 <a id="dataset-provenance"></a>
 
-### Conjuntos de Dados
+#### Conjuntos de Dados
 
 A pasta `datasets/` contém três arquivos CSV de entrada utilizados nos notebooks de Estatística. A documentação dos datasets **não comprova autoria, integridade em relação à fonte ou autorização para redistribuição** quando faltam evidências.
 
@@ -200,7 +200,7 @@ As seções finais de exportação gravam 24 tabelas CSV e 15 figuras PNG. A ún
 
 <a id="technologies"></a>
 
-## Tecnologias
+### Tecnologias
 
 > Programação e desenvolvimento de notebooks
 
@@ -227,7 +227,7 @@ As seções finais de exportação gravam 24 tabelas CSV e 15 figuras PNG. A ún
 
 <a id="installation"></a>
 
-## Instalação e Configuração
+### Instalação e Configuração
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
@@ -290,9 +290,9 @@ Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área pa
 
 <a id="validation"></a>
 
-## Testes e Validação
+### Testes e Validação
 
-### Resultados da validação
+#### Resultados da validação
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -342,7 +342,7 @@ No JupyterLab, selecione o kernel correto e utilize **Restart Kernel → Run All
 
 <a id="license"></a>
 
-## Licença
+### Licença
 
 Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
 
@@ -378,7 +378,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

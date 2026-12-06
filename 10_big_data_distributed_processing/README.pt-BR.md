@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.md">Read in English</a></p>
+<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Visão Geral
+### Visão Geral
 
 Estude conceitos de dados distribuídos, Hadoop/HDFS e simulações de MapReduce e avance para arquitetura Spark, RDDs, DataFrames, SQL, particionamento, ETL, pipelines de aprendizado de máquina e conceitos de streaming. Os notebooks principais executam localmente; laboratórios Spark opcionais utilizam APIs reais em uma única máquina. Os exemplos de voos e crédito enfatizam qualidade de dados, avaliação temporal e governança, não desempenho em escala de produção.
 
@@ -29,9 +29,9 @@ Estude conceitos de dados distribuídos, Hadoop/HDFS e simulações de MapReduce
 
 <a id="contents"></a>
 
-## Conteúdo
+### Conteúdo
 
-### Notebooks e Materiais de Estudo
+#### Notebooks e Materiais de Estudo
 
 | Notebook | Guia Técnico |
 | --- | :---: |
@@ -63,7 +63,7 @@ Estude conceitos de dados distribuídos, Hadoop/HDFS e simulações de MapReduce
 
 <a id="dataset-provenance"></a>
 
-### Conjuntos de Dados
+#### Conjuntos de Dados
 
 Os três arquivos de entrada auditados abaixo estão incluídos no snapshot revisado do repositório. As licenças específicas das fontes e a proveniência permanecem aplicáveis.
 
@@ -176,7 +176,7 @@ As métricas comuns dos notebooks 12 e 13 coincidem; as contagens e distâncias 
 
 <a id="technologies"></a>
 
-## Tecnologias
+### Tecnologias
 
 > Programação e desenvolvimento de notebooks
 
@@ -205,7 +205,7 @@ PySpark 4.1.4 e Java 17 foram utilizados em laboratórios Spark locais opcionais
 
 <a id="installation"></a>
 
-## Instalação e Configuração
+### Instalação e Configuração
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
@@ -294,9 +294,9 @@ O exemplo pressupõe versões compatíveis e uma instalação Java funcional; ve
 
 <a id="validation"></a>
 
-## Testes e Validação
+### Testes e Validação
 
-### Resultados da validação
+#### Resultados da validação
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -313,7 +313,7 @@ Os resultados foram informados na validação local de **17 de novembro de 2026*
 
 Em ambiente novo, selecione o kernel correto e execute **Restart Kernel → Run All Cells**. Os laboratórios Spark opcionais só apresentam o marcador `SPARK_LAB_OK_NN` após sucesso efetivo do subprocesso.
 
-### Integridade dos Dados e Proteção no Git
+#### Integridade dos Dados e Proteção no Git
 
 O [`.gitignore` da raiz](../.gitignore) mantém os bloqueios dos arquivos históricos não utilizados. Os três datasets necessários constam do snapshot revisado. Confira os hashes na raiz da área:
 
@@ -324,7 +324,7 @@ sha256sum datasets/flights.csv datasets/airports.csv datasets/crx_data.data
 Como alternativa multiplataforma, execute no ambiente Python ativo:
 
 ```bash
-python -c "import hashlib, sys; from pathlib import Path; [(print(hashlib.sha256(Path(p).read_bytes()).hexdigest(), p)) for p in sys.argv[1:]]" datasets/flights.csv datasets/airports.csv datasets/crx_data.data
+python -c "import hashlib, sys; from pathlib import Path; print('\n'.join(f'{hashlib.sha256(Path(path).read_bytes()).hexdigest()} {path}' for path in sys.argv[1:]))" datasets/flights.csv datasets/airports.csv datasets/crx_data.data
 ```
 
 Compare com a tabela de proveniência; não use `git add -f` para contornar outras proteções.
@@ -347,7 +347,7 @@ Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriad
 
 <a id="license"></a>
 
-## Licença
+### Licença
 
 Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
 
@@ -393,7 +393,7 @@ Antes de aprovar o commit público de qualquer dataset local ou derivado, docume
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

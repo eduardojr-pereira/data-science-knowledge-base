@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.pt-BR.md">Ler em português</a></p>
+<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Overview
+### Overview
 
 Explore natural language processing from text cleaning, tokenization and linguistic analysis to vector representations, retrieval, summarization and sentiment classification. The later notebooks introduce embeddings, attention, language generation, RAG and conversational memory through local educational demonstrations; evaluate their assumptions, ranking metrics, privacy and safety limits before extrapolating to real applications.
 
@@ -32,9 +32,9 @@ Explore natural language processing from text cleaning, tokenization and linguis
 
 <a id="contents"></a>
 
-## Contents
+### Contents
 
-### Notebooks and Learning Materials
+#### Notebooks and Learning Materials
 
 | Notebook | Technical Guide |
 | --- | :---: |
@@ -65,7 +65,7 @@ Explore natural language processing from text cleaning, tokenization and linguis
 > 4. Evaluate sentiment baselines and explore embeddings, attention, generation and retrieval-augmented examples without requiring external neural models.
 > 5. Test ranking, abstention and memory boundaries; document privacy, safety and small-corpus limitations.
 
-### Datasets
+#### Datasets
 
 The [demonstration corpus](./datasets/corpus_demo.txt) is a small local text file for educational NLP examples. Other examples use small in-notebook corpora; they are not representative evaluation datasets.
 
@@ -141,7 +141,7 @@ These three CSVs are exported by the notebooks on text representation, retrieval
 
 <a id="technologies"></a>
 
-## Technologies
+### Technologies
 
 > Programming and notebook development
 
@@ -168,7 +168,7 @@ These three CSVs are exported by the notebooks on text representation, retrieval
 
 <a id="installation"></a>
 
-## Setup and Installation
+### Setup and Installation
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
@@ -235,9 +235,9 @@ The core requirements do not include torch, transformers or sentence-transformer
 
 <a id="validation"></a>
 
-## Testing and Validation
+### Testing and Validation
 
-### Validation results
+#### Validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -275,7 +275,7 @@ In JupyterLab, choose the appropriate kernel and **Restart Kernel → Run All Ce
 
 <a id="license"></a>
 
-## License
+### License
 
 These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
 
@@ -301,7 +301,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.pt-BR.md">Ler em português</a></p>
+<p align="center"><a href="./README.pt-BR.md">Ler em português</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Overview
+### Overview
 
 This repository brings together structured study materials for developing practical and analytical skills in data science, from Python programming, data preparation and statistical reasoning to databases, machine learning and specialized applications. Each study area combines Jupyter notebooks with complementary technical references, supporting independent learning, reproducible analysis and portfolio development.
 
@@ -42,7 +42,7 @@ The reference collection also includes a Student’s t table. All 11 areas have 
 <a id="usage"></a>
 <a id="study-areas"></a>
 
-## Study Areas
+### Study Areas
 
 The collection is organized into 11 study areas, each with a dedicated bilingual README that introduces its topics and provides access to notebooks, technical guides and supporting resources.
 
@@ -74,7 +74,7 @@ The collection is organized into 11 study areas, each with a dedicated bilingual
 
 <a id="directory-structure"></a>
 
-## Directory Structure
+### Directory Structure
 
 Each area contains its own bilingual documentation, notebooks and complementary PDF resources, with datasets, outputs and dependencies where applicable.
 
@@ -119,7 +119,7 @@ data-science-knowledge-base/
 <a id="references"></a>
 <a id="related-repositories"></a>
 
-## Related Repositories
+### Related Repositories
 
 | Repository | Purpose |
 |---|---|
@@ -132,7 +132,7 @@ data-science-knowledge-base/
 
 <a id="license"></a>
 
-## License
+### License
 
 These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
 
@@ -165,7 +165,7 @@ Before committing any new dataset or generated output, review its source and usa
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

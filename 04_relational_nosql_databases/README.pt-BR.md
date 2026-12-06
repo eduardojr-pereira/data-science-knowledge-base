@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.md">Read in English</a></p>
+<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
 <div align="center">
 
@@ -21,7 +21,7 @@
 
 <a id="overview"></a>
 
-## Visão Geral
+### Visão Geral
 
 Estude modelagem relacional, normalização, consultas SQL e transações antes de comparar modelos NoSQL, operações documentais no MongoDB, conceitos de replicação e sharding e modelagem Cassandra com CQL. Os exercícios principais executam localmente; laboratórios opcionais separados conectam-se a serviços isolados para demonstrar operações específicas, não comportamento distribuído em escala de produção.
 
@@ -29,9 +29,9 @@ Estude modelagem relacional, normalização, consultas SQL e transações antes 
 
 <a id="contents"></a>
 
-## Conteúdo
+### Conteúdo
 
-### Notebooks e Materiais de Estudo
+#### Notebooks e Materiais de Estudo
 
 | Notebook | Guia Técnico |
 | --- | :---: |
@@ -55,7 +55,7 @@ Estude modelagem relacional, normalização, consultas SQL e transações antes 
 > 4. Compare consultas documentais, agregação, índices, chaves de partição e CQL nos exemplos fornecidos.
 > 5. Consulte guias; execute laboratórios opcionais apenas em serviços isolados e verificados, conforme as instruções de instalação.
 
-### Conjuntos de Dados
+#### Conjuntos de Dados
 
 Os exercícios locais utilizam dois arquivos de entrada ilustrativos.
 
@@ -146,7 +146,7 @@ Os dez CSVs são resultados locais do núcleo; não são evidências dos laborat
 
 <a id="technologies"></a>
 
-## Tecnologias
+### Tecnologias
 
 > Programação e desenvolvimento de notebooks
 
@@ -178,7 +178,7 @@ Os drivers opcionais constam em `requirements-laboratorios.txt`: psycopg, PyMong
 
 <a id="installation"></a>
 
-## Instalação e Configuração
+### Instalação e Configuração
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
@@ -268,9 +268,9 @@ O `ping` do MongoDB não comprova eleição de replica set nem sharding; testar 
 
 <a id="validation"></a>
 
-## Testes e Validação
+### Testes e Validação
 
-### Resultados da validação
+#### Resultados da validação
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -314,7 +314,7 @@ No JupyterLab, selecione o kernel correto e utilize **Restart Kernel → Run All
 
 <a id="license"></a>
 
-## Licença
+### Licença
 
 Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
 
@@ -340,7 +340,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 
