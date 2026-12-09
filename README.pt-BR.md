@@ -12,8 +12,8 @@
 
 <div align="center">
 
-[Visão Geral](#overview) · [Áreas de Estudo](#study-areas) · [Biblioteca Aberta](#open-library)<br>
-[Estrutura de Diretórios](#directory-structure) · [Licença](#license) · [Contato](#contact)
+[Visão Geral](#overview) · [Áreas de Estudo](#study-areas) · [Estrutura de Diretórios](#directory-structure)<br>
+[Licença](#license) · [Contato](#contact)
 
 </div>
 
@@ -48,48 +48,28 @@ O acervo está organizado em 11 áreas de estudo, cada uma com um README bilíng
 >
 > Comece pelos recursos complementares e fundamentos de Python, depois explore análise de dados, estatística e bancos de dados antes de avançar para aprendizado de máquina e áreas especializadas. Abra o README de cada área e siga a sequência de notebooks e Guias Técnicos. Consulte as dependências, instruções de instalação, exercícios e notas de validação de cada área.
 
-| # | Área | Foco | Notebooks |
-|:---:|---|---|:---: |
-| 00 | [Recursos Complementares](./00_supplementary_resources/README.pt-BR.md) | Ambientes de desenvolvimento, documentação, widgets e Polars. | 4 |
-| 01 | [Programação Python](./01_python_programming/README.pt-BR.md) | Fundamentos de Python, coleções, NumPy, pandas e orientação a objetos. | 6 |
-| 02 | [Análise e Visualização de Dados](./02_data_analysis_visualization/README.pt-BR.md) | Análise exploratória, ETL, séries temporais e visualização. | 7 |
-| 03 | [Estatística](./03_statistics/README.pt-BR.md) | Probabilidade, inferência, testes de hipóteses e modelos estatísticos. | 10 |
-| 04 | [Bancos de Dados Relacionais e NoSQL](./04_relational_nosql_databases/README.pt-BR.md) | SQL, modelagem de dados e laboratórios opcionais de bancos de dados. | 10 |
-| 05 | [Aprendizado de Máquina](./05_machine_learning/README.pt-BR.md) | Aprendizado de máquina clássico, avaliação e interpretabilidade. | 17 |
-| 06 | [Processamento de Linguagem Natural](./06_natural_language_processing/README.pt-BR.md) | Processamento de textos, classificação, recuperação de informação e conceitos de PLN. | 17 |
-| 07 | [Aprendizado Profundo](./07_deep_learning/README.pt-BR.md) | Redes neurais, treinamento, regularização e arquiteturas de atenção. | 20 |
-| 08 | [Análise e Classificação de Imagens](./08_image_analysis_classification/README.pt-BR.md) | Processamento de imagens, extração de características, detecção e classificação. | 16 |
-| 09 | [Sistemas de Recomendação](./09_recommender_systems/README.pt-BR.md) | Filtragem colaborativa, ranqueamento de recomendações e avaliação. | 16 |
-| 10 | [Big Data e Processamento Distribuído](./10_big_data_distributed_processing/README.pt-BR.md) | MapReduce, Hadoop, Spark e fluxos de engenharia de dados. | 16 |
-
-> [!CAUTION]
-> Os registros de execução e a disponibilidade de dados variam por área. A publicação não garante que todos os notebooks possam ser reexecutados a partir de um clone público. Os materiais apoiam o aprendizado e a demonstração de portfólio; o uso em produção exige validação independente.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
 <a id="references"></a>
 <a id="related-repositories"></a>
 <a id="open-library"></a>
 
-### Biblioteca Aberta
-
 Seleção de leituras fundamentais e complementares para aprofundar os materiais de estudo. Consulte as referências por disciplina. Os links externos apontam para as fontes oficiais; os PDFs hospedados, quando disponíveis, seguem suas respectivas licenças de terceiros.
 
-| # | Área de Estudo |
-|:---:|---|
-| 00 | [Recursos Complementares](./00_supplementary_resources/README.pt-BR.md#open-library) |
-| 01 | [Programação Python](./01_python_programming/README.pt-BR.md#open-library) |
-| 02 | [Análise e Visualização de Dados](./02_data_analysis_visualization/README.pt-BR.md#open-library) |
-| 03 | [Estatística](./03_statistics/README.pt-BR.md#open-library) |
-| 04 | [Bancos de Dados Relacionais e NoSQL](./04_relational_nosql_databases/README.pt-BR.md#open-library) |
-| 05 | [Aprendizado de Máquina](./05_machine_learning/README.pt-BR.md#open-library) |
-| 06 | [Processamento de Linguagem Natural](./06_natural_language_processing/README.pt-BR.md#open-library) |
-| 07 | [Aprendizado Profundo](./07_deep_learning/README.pt-BR.md#open-library) |
-| 08 | [Análise e Classificação de Imagens](./08_image_analysis_classification/README.pt-BR.md#open-library) |
-| 09 | [Sistemas de Recomendação](./09_recommender_systems/README.pt-BR.md#open-library) |
-| 10 | [Big Data e Processamento Distribuído](./10_big_data_distributed_processing/README.pt-BR.md#open-library) |
+| # | Área | Foco | Notebooks | Biblioteca Aberta |
+|:---:|---|---|:---:|:---:|
+| 00 | [Recursos Complementares](./00_supplementary_resources/README.pt-BR.md) | Ambientes de desenvolvimento, documentação, widgets e Polars. | 4 | [Leituras](./00_supplementary_resources/README.pt-BR.md#open-library) |
+| 01 | [Programação Python](./01_python_programming/README.pt-BR.md) | Fundamentos de Python, coleções, NumPy, pandas e orientação a objetos. | 6 | [Leituras](./01_python_programming/README.pt-BR.md#open-library) |
+| 02 | [Análise e Visualização de Dados](./02_data_analysis_visualization/README.pt-BR.md) | Análise exploratória, ETL, séries temporais e visualização. | 7 | [Leituras](./02_data_analysis_visualization/README.pt-BR.md#open-library) |
+| 03 | [Estatística](./03_statistics/README.pt-BR.md) | Probabilidade, inferência, testes de hipóteses e modelos estatísticos. | 10 | [Leituras](./03_statistics/README.pt-BR.md#open-library) |
+| 04 | [Bancos de Dados Relacionais e NoSQL](./04_relational_nosql_databases/README.pt-BR.md) | SQL, modelagem de dados e laboratórios opcionais de bancos de dados. | 10 | [Leituras](./04_relational_nosql_databases/README.pt-BR.md#open-library) |
+| 05 | [Aprendizado de Máquina](./05_machine_learning/README.pt-BR.md) | Aprendizado de máquina clássico, avaliação e interpretabilidade. | 17 | [Leituras](./05_machine_learning/README.pt-BR.md#open-library) |
+| 06 | [Processamento de Linguagem Natural](./06_natural_language_processing/README.pt-BR.md) | Processamento de textos, classificação, recuperação de informação e conceitos de PLN. | 17 | [Leituras](./06_natural_language_processing/README.pt-BR.md#open-library) |
+| 07 | [Aprendizado Profundo](./07_deep_learning/README.pt-BR.md) | Redes neurais, treinamento, regularização e arquiteturas de atenção. | 20 | [Leituras](./07_deep_learning/README.pt-BR.md#open-library) |
+| 08 | [Análise e Classificação de Imagens](./08_image_analysis_classification/README.pt-BR.md) | Processamento de imagens, extração de características, detecção e classificação. | 16 | [Leituras](./08_image_analysis_classification/README.pt-BR.md#open-library) |
+| 09 | [Sistemas de Recomendação](./09_recommender_systems/README.pt-BR.md) | Filtragem colaborativa, ranqueamento de recomendações e avaliação. | 16 | [Leituras](./09_recommender_systems/README.pt-BR.md#open-library) |
+| 10 | [Big Data e Processamento Distribuído](./10_big_data_distributed_processing/README.pt-BR.md) | MapReduce, Hadoop, Spark e fluxos de engenharia de dados. | 16 | [Leituras](./10_big_data_distributed_processing/README.pt-BR.md#open-library) |
+
+> [!CAUTION]
+> Os registros de execução e a disponibilidade de dados variam por área. A publicação não garante que todos os notebooks possam ser reexecutados a partir de um clone público. Os materiais apoiam o aprendizado e a demonstração de portfólio; o uso em produção exige validação independente.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -121,16 +101,47 @@ data-science-knowledge-base/
 ├── README.pt-BR.md
 ├── LICENSE-CODE.txt
 ├── 00_supplementary_resources/
+│   ├── open_library/
+│   ├── outputs/
+│   └── reference_materials/
 ├── 01_python_programming/
+│   ├── outputs/
+│   └── reference_materials/
 ├── 02_data_analysis_visualization/
+│   ├── datasets/
+│   ├── outputs/
+│   └── reference_materials/
 ├── 03_statistics/
+│   ├── datasets/
+│   ├── outputs/
+│   └── reference_materials/
 ├── 04_relational_nosql_databases/
+│   ├── datasets/
+│   ├── infra/
+│   ├── outputs/
+│   ├── reference_materials/
+│   └── sql/
 ├── 05_machine_learning/
+│   ├── datasets/
+│   ├── outputs/
+│   └── reference_materials/
 ├── 06_natural_language_processing/
+│   ├── datasets/
+│   ├── outputs/
+│   └── reference_materials/
 ├── 07_deep_learning/
+│   ├── outputs/
+│   └── reference_materials/
 ├── 08_image_analysis_classification/
+│   └── reference_materials/
 ├── 09_recommender_systems/
+│   ├── datasets/
+│   ├── outputs/
+│   └── reference_materials/
 └── 10_big_data_distributed_processing/
+    ├── datasets/
+    ├── outputs/
+    └── reference_materials/
 ```
 
 </details>
