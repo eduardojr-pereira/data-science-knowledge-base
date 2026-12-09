@@ -12,8 +12,8 @@
 
 <div align="center">
 
-[Overview](#overview) · [Contents](#contents) · [Technologies](#technologies) · [Installation](#installation)  
-[Validation](#validation) · [License](#license) · [Contact](#contact)
+[Overview](#overview) · [Contents](#contents) · [Open Library](#open-library) · [Technologies](#technologies)  
+[Installation](#installation) · [Validation](#validation) · [License](#license) · [Contact](#contact)
 
 </div>
 
@@ -172,6 +172,26 @@ The two classification summaries agree on shared metrics; carrier distances and 
 ```
 
 </details>
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="open-library"></a>
+
+### Open Library
+
+#### Core Reading
+
+| Work | Author(s) | Year | Access |
+|---|---|:---:|---|
+| Mining of Massive Datasets (3rd ed.) | Leskovec, Rajaraman & Ullman | 2020 | [Resources](https://ai.stanford.edu/~jure/teaching.html) |
+
+#### Further Reading
+
+| Work | Author(s) | Year | Access |
+|---|---|:---:|---|
+| CS246: Mining Massive Data Sets | Stanford University | — | [Course](https://web.stanford.edu/class/cs246/) |
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

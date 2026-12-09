@@ -12,8 +12,8 @@
 
 <div align="center">
 
-[Visão Geral](#overview) · [Conteúdo](#contents) · [Tecnologias](#technologies) · [Instalação](#installation)  
-[Validação](#validation) · [Licença](#license) · [Contato](#contact)
+[Visão Geral](#overview) · [Conteúdo](#contents) · [Biblioteca Aberta](#open-library) · [Tecnologias](#technologies)  
+[Instalação](#installation) · [Validação](#validation) · [Licença](#license) · [Contato](#contact)
 
 </div>
 
@@ -116,6 +116,26 @@ Não há outputs obrigatórios publicados. Os resultados são exibidos nas célu
 ```
 
 </details>
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="open-library"></a>
+
+### Biblioteca Aberta
+
+#### Leituras Fundamentais
+
+| Obra | Autor(es) | Ano | Acesso |
+|---|---|:---:|---|
+| Computer Vision: Algorithms and Applications (2ª ed.) | Richard Szeliski | 2022 | [Online](https://szeliski.org/Book/) |
+
+#### Leituras Complementares
+
+| Obra | Autor(es) | Ano | Acesso |
+|---|---|:---:|---|
+| Programming Computer Vision with Python | Jan Erik Solem | 2012 | [Referência](https://www.oreilly.com/library/view/programming-computer-vision/9781449341916/) |
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

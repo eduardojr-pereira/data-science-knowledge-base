@@ -12,8 +12,8 @@
 
 <div align="center">
 
-[Visão Geral](#overview) · [Conteúdo](#contents) · [Tecnologias](#technologies) · [Instalação](#installation)  
-[Validação](#validation) · [Licença](#license) · [Contato](#contact)
+[Visão Geral](#overview) · [Conteúdo](#contents) · [Biblioteca Aberta](#open-library) · [Tecnologias](#technologies)  
+[Instalação](#installation) · [Validação](#validation) · [Licença](#license) · [Contato](#contact)
 
 </div>
 
@@ -139,6 +139,26 @@ Os dez CSVs são resultados locais do núcleo; não são evidências dos laborat
 ```
 
 </details>
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="open-library"></a>
+
+### Biblioteca Aberta
+
+#### Leituras Fundamentais
+
+| Obra | Autor(es) | Ano | Acesso |
+|---|---|:---:|---|
+| Database Design (2ª ed.) | Adrienne Watt & Nelson Eng | 2014 | [Online](https://opentextbc.ca/dbdesign01/) |
+
+#### Leituras Complementares
+
+| Obra | Autor(es) | Ano | Acesso |
+|---|---|:---:|---|
+| PostgreSQL for Beginners | Luzanov, Rogov & Levshin | 2018 | [Online](https://postgrespro.com/media/2018/02/26/introbook_en_v4.pdf) |
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

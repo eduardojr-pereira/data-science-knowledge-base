@@ -12,8 +12,8 @@
 
 <div align="center">
 
-[Visão Geral](#overview) · [Conteúdo](#contents) · [Tecnologias](#technologies) · [Instalação](#installation)  
-[Validação](#validation) · [Licença](#license) · [Contato](#contact)
+[Visão Geral](#overview) · [Conteúdo](#contents) · [Biblioteca Aberta](#open-library) · [Tecnologias](#technologies)  
+[Instalação](#installation) · [Validação](#validation) · [Licença](#license) · [Contato](#contact)
 
 </div>
 
@@ -135,6 +135,21 @@ Os dois gráficos independentes do Plotly e as duas exportações Bokeh incorpor
 ```
 
 </details>
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="open-library"></a>
+
+### Biblioteca Aberta
+
+#### Leituras Fundamentais
+
+| Obra | Autor(es) | Ano | Acesso |
+|---|---|:---:|---|
+| Python for Data Analysis (3ª ed.) | Wes McKinney | 2022 | [Online](https://wesmckinney.com/book/) |
+| Fundamentals of Data Visualization | Claus O. Wilke | 2019 | [Online](https://clauswilke.com/dataviz/) |
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

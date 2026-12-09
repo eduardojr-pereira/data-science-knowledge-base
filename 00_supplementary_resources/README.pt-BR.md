@@ -12,8 +12,8 @@
 
 <div align="center">
 
-[Visão Geral](#overview) · [Conteúdo](#contents) · [Tecnologias](#technologies) · [Instalação](#installation)  
-[Validação](#validation) · [Licença](#license) · [Contato](#contact)
+[Visão Geral](#overview) · [Conteúdo](#contents) · [Biblioteca Aberta](#open-library) · [Tecnologias](#technologies)  
+[Instalação](#installation) · [Validação](#validation) · [Licença](#license) · [Contato](#contact)
 
 </div>
 
@@ -81,6 +81,8 @@ O notebook 04 utiliza arquivos CSV/Parquet temporários nas demonstrações inte
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
+├── open_library/
+│   └── sundnes_2020_introduction_to_scientific_programming_with_python.pdf
 ├── outputs/
 │   ├── polars_receita_categoria_mes.csv
 │   ├── polars_receita_mensal.csv
@@ -96,6 +98,29 @@ O notebook 04 utiliza arquivos CSV/Parquet temporários nas demonstrações inte
 ```
 
 </details>
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="open-library"></a>
+
+### Biblioteca Aberta
+
+#### Leituras Fundamentais
+
+| Obra | Autor(es) | Ano | Acesso |
+|---|---|:---:|---|
+| Pro Git (2ª ed.) | Scott Chacon & Ben Straub | 2014 | [Online](https://git-scm.com/book/en/v2.html) |
+| The Turing Way: A Handbook for Reproducible, Ethical and Collaborative Research | The Turing Way Community | — | [Online](https://book.the-turing-way.org/) |
+
+#### Leituras Complementares
+
+| Obra | Autor(es) | Ano | Acesso |
+|---|---|:---:|---|
+| Introduction to Scientific Programming with Python | Joakim Sundnes | 2020 | [PDF](./open_library/sundnes_2020_introduction_to_scientific_programming_with_python.pdf) · [Fonte](https://link.springer.com/book/10.1007/978-3-030-50356-7) |
+
+O PDF de Sundnes está hospedado nesta área sob CC BY 4.0; consulte a seção [Licença](#license).
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -262,6 +287,8 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 <td valign="middle"><strong>Conteúdo externo</strong> | Conjuntos de dados, imagens, marcas e outros recursos; aplicam-se os respectivos termos.</td>
 </tr>
 </table>
+
+**Biblioteca Aberta — material de terceiros.** Joakim Sundnes, *Introduction to Scientific Programming with Python* (Springer, 2020), [DOI](https://doi.org/10.1007/978-3-030-50356-7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). PDF oficial redistribuído sem modificações; os avisos originais foram preservados. A licença geral do repositório não substitui a licença da obra.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

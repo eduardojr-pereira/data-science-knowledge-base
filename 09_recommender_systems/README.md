@@ -12,8 +12,8 @@
 
 <div align="center">
 
-[Overview](#overview) · [Contents](#contents) · [Technologies](#technologies) · [Installation](#installation)  
-[Validation](#validation) · [License](#license) · [Contact](#contact)
+[Overview](#overview) · [Contents](#contents) · [Open Library](#open-library) · [Technologies](#technologies)  
+[Installation](#installation) · [Validation](#validation) · [License](#license) · [Contact](#contact)
 
 </div>
 
@@ -226,6 +226,27 @@ These files are produced from in-notebook fictional book records, **not** from M
 ```
 
 </details>
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="open-library"></a>
+
+### Open Library
+
+#### Core Reading
+
+| Work | Author(s) | Year | Access |
+|---|---|:---:|---|
+| Recommendation Systems | Google for Developers | — | [Course](https://developers.google.com/machine-learning/recommendation) |
+| Dive into Deep Learning — recommender systems chapters (1st ed.) | Zhang et al. | 2023 | [Online](https://en-v2.d2l.ai/chapter_recommender-systems/index.html) |
+
+#### Further Reading
+
+| Work | Author(s) | Year | Access |
+|---|---|:---:|---|
+| Recommenders — examples and best practices | Recommenders contributors | — | [Resources](https://recommenders-team.github.io/recommenders/intro.html) |
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

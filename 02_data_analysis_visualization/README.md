@@ -12,8 +12,8 @@
 
 <div align="center">
 
-[Overview](#overview) · [Contents](#contents) · [Technologies](#technologies) · [Installation](#installation)  
-[Validation](#validation) · [License](#license) · [Contact](#contact)
+[Overview](#overview) · [Contents](#contents) · [Open Library](#open-library) · [Technologies](#technologies)  
+[Installation](#installation) · [Validation](#validation) · [License](#license) · [Contact](#contact)
 
 </div>
 
@@ -138,6 +138,21 @@ The two standalone Plotly charts and two Bokeh exports embed their JavaScript re
 ```
 
 </details>
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="open-library"></a>
+
+### Open Library
+
+#### Core Reading
+
+| Work | Author(s) | Year | Access |
+|---|---|:---:|---|
+| Python for Data Analysis (3rd ed.) | Wes McKinney | 2022 | [Online](https://wesmckinney.com/book/) |
+| Fundamentals of Data Visualization | Claus O. Wilke | 2019 | [Online](https://clauswilke.com/dataviz/) |
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

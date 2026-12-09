@@ -12,8 +12,8 @@
 
 <div align="center">
 
-[Overview](#overview) · [Study Areas](#study-areas) · [Directory Structure](#directory-structure)<br>
-[License](#license) · [Contact](#contact)
+[Overview](#overview) · [Study Areas](#study-areas) · [Open Library](#open-library)<br>
+[Directory Structure](#directory-structure) · [License](#license) · [Contact](#contact)
 
 </div>
 
@@ -67,6 +67,32 @@ The collection is organized into 11 study areas, each with a dedicated bilingual
 
 > [!CAUTION]
 > Recorded execution histories and data availability vary by area. Publication does not guarantee that every notebook can be rerun from a public clone. The materials support learning and portfolio demonstration; production use requires independent validation.
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="references"></a>
+<a id="related-repositories"></a>
+<a id="open-library"></a>
+
+### Open Library
+
+A curated selection of core and further reading to deepen the study materials. Explore the references by study area. External links point to official sources; hosted PDFs, when available, retain their respective third-party licenses.
+
+| # | Study Area |
+|:---:|---|
+| 00 | [Supplementary Resources](./00_supplementary_resources/README.md#open-library) |
+| 01 | [Python Programming](./01_python_programming/README.md#open-library) |
+| 02 | [Data Analysis & Visualization](./02_data_analysis_visualization/README.md#open-library) |
+| 03 | [Statistics](./03_statistics/README.md#open-library) |
+| 04 | [Relational & NoSQL Databases](./04_relational_nosql_databases/README.md#open-library) |
+| 05 | [Machine Learning](./05_machine_learning/README.md#open-library) |
+| 06 | [Natural Language Processing](./06_natural_language_processing/README.md#open-library) |
+| 07 | [Deep Learning](./07_deep_learning/README.md#open-library) |
+| 08 | [Image Analysis & Classification](./08_image_analysis_classification/README.md#open-library) |
+| 09 | [Recommender Systems](./09_recommender_systems/README.md#open-library) |
+| 10 | [Big Data & Distributed Processing](./10_big_data_distributed_processing/README.md#open-library) |
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -148,8 +174,6 @@ Before committing any new dataset or generated output, review its source and usa
 
 ---
 
-<a id="references"></a>
-<a id="related-repositories"></a>
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
