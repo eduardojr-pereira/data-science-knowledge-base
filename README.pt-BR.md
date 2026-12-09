@@ -12,8 +12,8 @@
 
 <div align="center">
 
-[Visão Geral](#overview) · [Áreas de Estudo](#study-areas) · [Estrutura de Diretórios](#directory-structure)<br>
-[Licença](#license) · [Contato](#contact)
+[Visão Geral](#overview) · [Áreas de Estudo](#study-areas) · [Biblioteca Aberta](#open-library)<br>
+[Estrutura de Diretórios](#directory-structure) · [Licença](#license) · [Contato](#contact)
 
 </div>
 
@@ -64,6 +64,32 @@ O acervo está organizado em 11 áreas de estudo, cada uma com um README bilíng
 
 > [!CAUTION]
 > Os registros de execução e a disponibilidade de dados variam por área. A publicação não garante que todos os notebooks possam ser reexecutados a partir de um clone público. Os materiais apoiam o aprendizado e a demonstração de portfólio; o uso em produção exige validação independente.
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="references"></a>
+<a id="related-repositories"></a>
+<a id="open-library"></a>
+
+### Biblioteca Aberta
+
+Seleção de leituras fundamentais e complementares para aprofundar os materiais de estudo. Consulte as referências por disciplina. Os links externos apontam para as fontes oficiais; os PDFs hospedados, quando disponíveis, seguem suas respectivas licenças de terceiros.
+
+| # | Área de Estudo |
+|:---:|---|
+| 00 | [Recursos Complementares](./00_supplementary_resources/README.pt-BR.md#open-library) |
+| 01 | [Programação Python](./01_python_programming/README.pt-BR.md#open-library) |
+| 02 | [Análise e Visualização de Dados](./02_data_analysis_visualization/README.pt-BR.md#open-library) |
+| 03 | [Estatística](./03_statistics/README.pt-BR.md#open-library) |
+| 04 | [Bancos de Dados Relacionais e NoSQL](./04_relational_nosql_databases/README.pt-BR.md#open-library) |
+| 05 | [Aprendizado de Máquina](./05_machine_learning/README.pt-BR.md#open-library) |
+| 06 | [Processamento de Linguagem Natural](./06_natural_language_processing/README.pt-BR.md#open-library) |
+| 07 | [Aprendizado Profundo](./07_deep_learning/README.pt-BR.md#open-library) |
+| 08 | [Análise e Classificação de Imagens](./08_image_analysis_classification/README.pt-BR.md#open-library) |
+| 09 | [Sistemas de Recomendação](./09_recommender_systems/README.pt-BR.md#open-library) |
+| 10 | [Big Data e Processamento Distribuído](./10_big_data_distributed_processing/README.pt-BR.md#open-library) |
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -145,8 +171,6 @@ Antes de versionar qualquer novo dataset ou output gerado, verifique sua fonte e
 
 ---
 
-<a id="references"></a>
-<a id="related-repositories"></a>
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->

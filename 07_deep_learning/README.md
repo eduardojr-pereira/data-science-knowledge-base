@@ -12,8 +12,8 @@
 
 <div align="center">
 
-[Overview](#overview) · [Contents](#contents) · [Technologies](#technologies) · [Installation](#installation)  
-[Validation](#validation) · [License](#license) · [Contact](#contact)
+[Overview](#overview) · [Contents](#contents) · [Open Library](#open-library) · [Technologies](#technologies)  
+[Installation](#installation) · [Validation](#validation) · [License](#license) · [Contact](#contact)
 
 </div>
 
@@ -153,6 +153,27 @@ Nine versioned artifacts: eight core artifacts and the optional CNN training his
 ```
 
 </details>
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="open-library"></a>
+
+### Open Library
+
+#### Core Reading
+
+| Work | Author(s) | Year | Access |
+|---|---|:---:|---|
+| Understanding Deep Learning | Simon J. D. Prince | 2023 | [Online](https://udlbook.github.io/udlbook/) |
+| Dive into Deep Learning (2nd ed., online) | Alexander J. Smola | 2026 | [Online](https://d2l.ai/) |
+
+#### Further Reading
+
+| Work | Author(s) | Year | Access |
+|---|---|:---:|---|
+| Deep Learning | Goodfellow, Bengio & Courville | 2016 | [Online](https://www.deeplearningbook.org/) |
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
