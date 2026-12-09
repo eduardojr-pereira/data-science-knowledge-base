@@ -13,7 +13,7 @@
 <div align="center">
 
 [Visão Geral](#overview) · [Áreas de Estudo](#study-areas) · [Estrutura de Diretórios](#directory-structure)<br>
-[Repositórios Relacionados](#related-repositories) · [Licença](#license) · [Contato](#contact)
+[Licença](#license) · [Contato](#contact)
 
 </div>
 
@@ -113,20 +113,6 @@ data-science-knowledge-base/
 
 ---
 
-<a id="references"></a>
-<a id="related-repositories"></a>
-
-### Repositórios Relacionados
-
-| Repositório | Finalidade |
-|---|---|
-| [Data Science Portfolio](https://github.com/eduardojr-pereira/data-science-portfolio) | Projetos aplicados e estudos de caso |
-| [EP Brand Assets](https://github.com/eduardojr-pereira/ep-brand-assets) | Identidade visual e infraestrutura compartilhada |
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
 <a id="license"></a>
 
 ### Licença
@@ -159,6 +145,8 @@ Antes de versionar qualquer novo dataset ou output gerado, verifique sua fonte e
 
 ---
 
+<a id="references"></a>
+<a id="related-repositories"></a>
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
