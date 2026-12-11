@@ -135,19 +135,19 @@ The Sundnes PDF is hosted in this area under CC BY 4.0; see the [License](#licen
 
 > Programming and automation
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/)
+[![Python](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/)
 
 > Interactive notebooks and documentation
 
-[![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![Markdown](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/markdown.svg)](https://github.github.com/gfm/) &nbsp;&nbsp; [![ipywidgets](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/ipywidgets.svg)](https://ipywidgets.readthedocs.io/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/) &nbsp;&nbsp; [![IPython](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/ipython.svg)](https://ipython.readthedocs.io/)
+[![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![Markdown](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/markdown.svg)](https://github.github.com/gfm/) &nbsp;&nbsp; [![ipywidgets](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/ipywidgets.svg)](https://ipywidgets.readthedocs.io/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/) &nbsp;&nbsp; [![IPython](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/ipython.svg)](https://ipython.readthedocs.io/)
 
 > Data analysis and numerical computing
 
-[![Polars](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/polars.svg)](https://docs.pola.rs/) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/) &nbsp;&nbsp; [![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/)
+[![Polars](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/polars.svg)](https://docs.pola.rs/) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/) &nbsp;&nbsp; [![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/)
 
 > Data visualization
 
-[![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
+[![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
 
 > [!NOTE]
 > Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
@@ -236,10 +236,10 @@ Select this kernel in each notebook. Start JupyterLab in the area directory to k
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 4/4 re-executed and approved in local JupyterLab |
-| Interactive widgets | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | Notebook 03 tested in local JupyterLab |
-| Generated outputs | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 6/6 files (5 CSV, 1 Parquet) |
-| Data integrity and consistency | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | Dimensions, schemas, CSV/Parquet equivalence and sales aggregation checks |
+| Notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | 4/4 re-executed and approved in local JupyterLab |
+| Interactive widgets | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | Notebook 03 tested in local JupyterLab |
+| Generated outputs | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | 6/6 files (5 CSV, 1 Parquet) |
+| Data integrity and consistency | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | Dimensions, schemas, CSV/Parquet equivalence and sales aggregation checks |
 
 *Recorded validation: November 16, 2026. Historical evidence, not a new execution audit.*
 
@@ -278,11 +278,11 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
@@ -304,14 +304,14 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Let's connect and exchange ideas and opportunities.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

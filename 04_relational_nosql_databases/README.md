@@ -173,15 +173,15 @@ The ten CSVs are local core results; they are not evidence of the external-servi
 
 > Programming and notebook development
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
+[![Python](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
 
 > Local databases and data analysis
 
-[![SQLite](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/sqlite.svg)](https://www.sqlite.org/docs.html) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/) &nbsp;&nbsp; [![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
+[![SQLite](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/sqlite.svg)](https://www.sqlite.org/docs.html) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/) &nbsp;&nbsp; [![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
 
 > Optional external database laboratories
 
-[![PostgreSQL](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/postgresql.svg)](https://www.postgresql.org/docs/) &nbsp;&nbsp; [![MongoDB](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/mongodb.svg)](https://www.mongodb.com/docs/) &nbsp;&nbsp; [![Apache Cassandra](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/apache_cassandra.svg)](https://cassandra.apache.org/doc/latest/) &nbsp;&nbsp; [![Docker Compose](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/docker_compose.svg)](https://docs.docker.com/compose/)
+[![PostgreSQL](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/postgresql.svg)](https://www.postgresql.org/docs/) &nbsp;&nbsp; [![MongoDB](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/mongodb.svg)](https://www.mongodb.com/docs/) &nbsp;&nbsp; [![Apache Cassandra](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/apache_cassandra.svg)](https://cassandra.apache.org/doc/latest/) &nbsp;&nbsp; [![Docker Compose](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/docker_compose.svg)](https://docs.docker.com/compose/)
 
 Optional drivers are listed in `requirements-laboratorios.txt`: psycopg, PyMongo and cassandra-driver. The local core does not require external database services.
 
@@ -297,12 +297,12 @@ A MongoDB `ping` proves neither replica-set election nor sharding; PostgreSQL is
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Core notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 10/10 locally re-executed |
-| Core CSV exports | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 10/10 equivalent in structure and content to published references |
-| PostgreSQL (05) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | Connection, CHECK, SAVEPOINT, transfer and rollback; temporary table, no COMMIT |
-| MongoDB (07–08) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | CRUD, aggregation, compound index and query-plan inspection |
-| MongoDB topology (09) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | Inspection only; standalone server |
-| Cassandra (10) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | Single-node lab: dedicated keyspace, two tables, inserts and CQL queries |
+| Core notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | 10/10 locally re-executed |
+| Core CSV exports | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | 10/10 equivalent in structure and content to published references |
+| PostgreSQL (05) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | Connection, CHECK, SAVEPOINT, transfer and rollback; temporary table, no COMMIT |
+| MongoDB (07–08) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | CRUD, aggregation, compound index and query-plan inspection |
+| MongoDB topology (09) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | Inspection only; standalone server |
+| Cassandra (10) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | Single-node lab: dedicated keyspace, two tables, inserts and CQL queries |
 
 *Recorded validation: November 17, 2026. Historical evidence, not a new execution audit.*
 
@@ -343,11 +343,11 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
@@ -367,14 +367,14 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Let's connect and exchange ideas and opportunities.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 
