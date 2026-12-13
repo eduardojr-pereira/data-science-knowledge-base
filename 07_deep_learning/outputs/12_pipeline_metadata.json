@@ -2,5 +2,36 @@
   "capitulo": 12,
   "tipo": "sklearn_pipeline",
   "formato": "joblib",
-  "aviso": "Arquivos joblib não confiáveis podem executar código ao carregar."
+  "proveniencia": "Modelo treinado localmente na seção 9 nesta sessão; nunca carregar terceiros.",
+  "versoes": {
+    "python": "3.14.4",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "schema": {
+    "n_features": 2,
+    "dtype": "float64",
+    "classes": [
+      0,
+      1
+    ]
+  },
+  "hiperparametros": {
+    "C": "deprecated",
+    "alpha": 1.0,
+    "class_weight": null,
+    "dual": "deprecated",
+    "fit_intercept": true,
+    "intercept_scaling": "deprecated",
+    "l1_ratio": 0.0,
+    "max_iter": 100,
+    "random_state": null,
+    "solver": "auto",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "dados_sha256": "701c649009663c4bd97abc4add10c43d7d48e4051e86b7822690e3095457832e",
+  "modelo_sha256": "2a17e3bdddf825a54edb936a4604b0625ba9ed01dc936d35321de444cca024fe"
 }

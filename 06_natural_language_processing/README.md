@@ -163,21 +163,21 @@ These three CSVs are exported by the notebooks on text representation, retrieval
 
 ### Technologies
 
+[`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+
 > Programming and notebook development
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
+[`NumPy`](https://numpy.org/doc/stable/) · [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`pandas`](https://pandas.pydata.org/docs/)
 
 > Numerical computing and data analysis
 
-[![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/) &nbsp;&nbsp; [![SciPy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/scipy.svg)](https://docs.scipy.org/doc/scipy/) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/)
+[`NLTK`](https://www.nltk.org/) · [`scikit-learn`](https://scikit-learn.org/stable/)
 
 > Text processing and machine learning
 
-[![NLTK](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/nltk.svg)](https://www.nltk.org/) &nbsp;&nbsp; [![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/scikit_learn.svg)](https://scikit-learn.org/stable/)
+[`spaCy`](https://spacy.io/usage)
 
 > Optional linguistic tools
-
-[![spaCy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/spacy.svg)](https://spacy.io/usage)
 
 > [!NOTE]
 > Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
@@ -232,7 +232,7 @@ py -m venv .venv
 **3. Install dependencies and verify the environment**
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab ipykernel
+python -m pip install -r requirements.txt jupyterlab==4.6.7 ipykernel==7.4.0
 python -m pip check
 ```
 
@@ -261,10 +261,23 @@ The core requirements do not include torch, transformers or sentence-transformer
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | 17/17 re-executed in an isolated local environment |
-| CSV output audit | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | 3/3 matched the previous baseline |
+| Notebook execution | **Passed** | 17/17 re-executed in an isolated local environment |
+| CSV output audit | **Passed** | 3/3 matched the previous baseline |
 
 *Recorded validation: November 16, 2026. Historical evidence, not a new execution audit.*
+
+**Preflight on December 12, 2026:** Python 3.14.4, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, NLTK 3.10.4, pandas 3.1.2, JupyterLab 4.6.7 and ipykernel 7.4.0; required imports, Snowball Stemmer and `pip check` passed. Optional spaCy/model and neural encoder were not provisioned.
+
+**Candidate validation on December 12, 2026 (R1/R2):**
+
+| Verification | Status | Result |
+| --- | :---: | --- |
+| Saved notebook code cells | **Passed** | 17 notebooks, 43 code cells with sequential counters, nonempty outputs and no error outputs |
+| Targeted functional tests | **Passed** | 18/18 groups in the local environment |
+| Independent stdout replay | **Passed** | 18/18 cells in six affected notebooks; saved stdout matched |
+| CSV round-trip and regression | **Passed** | 3/3 files byte-identical to historical baseline and both local reproductions |
+
+Saved outputs and counters are evidence, not independent proof of manual kernel invocation. Eleven notebooks were preserved byte-for-byte from R1 during R2. The R2 targeted tests and replay emitted no stderr. The three CSVs have an authenticated collection baseline, not a pre-collection hash. Optional models, real-world generalization and clean-environment installation were not validated.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>

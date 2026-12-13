@@ -160,21 +160,21 @@ Os três resultados finais foram regenerados e conferidos na execução isolada 
 
 ### Tecnologias
 
+> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+>
 > Programação e desenvolvimento de notebooks
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
-
+> [`NumPy`](https://numpy.org/doc/stable/) · [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`pandas`](https://pandas.pydata.org/docs/)
+>
 > Computação numérica e preparação de dados
 
-[![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/) &nbsp;&nbsp; [![SciPy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/scipy.svg)](https://docs.scipy.org/doc/scipy/) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/)
-
+> [`scikit-learn`](https://scikit-learn.org/stable/)
+>
 > Aprendizado de máquina e avaliação
 
-[![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/scikit_learn.svg)](https://scikit-learn.org/stable/)
-
-> Visualização de dados
-
-[![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
+> [`Matplotlib`](https://matplotlib.org/stable/) · [`Pillow`](https://pillow.readthedocs.io/en/stable/)
+>
+> Visualização de dados e validação de PNG
 
 > [!NOTE]
 > As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
@@ -229,7 +229,7 @@ py -m venv .venv
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab ipykernel
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
@@ -250,20 +250,30 @@ Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área pa
 
 ### Testes e Validação
 
-#### Resultados da validação
+#### Evidências da revisão atual (R2)
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
-| Execução dos notebooks | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_pt_br.svg) | 17/17 executados por kernel Jupyter isolado |
-| CSV de comparação KNN | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_pt_br.svg) | Numericamente equivalente à referência |
-| Figuras de agrupamento | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_pt_br.svg) | 2/2 PNGs idênticos byte a byte à referência |
+| Execução dos notebooks | **Aprovado** | 17/17 notebooks, 60 células de código; nenhum erro registrado (scikit-learn 1.10.0) |
+| CSV KNN e PNG K-Means | **Aprovado** | Idênticos byte a byte aos artefatos históricos |
+| PNG DBSCAN | **Aprovado** | Regenerado; ruído identificado por marcador e legenda |
 
-*Validação registrada: 16/11/2026. Evidência histórica, não uma nova auditoria de execução.*
+A R2 atualiza o solver/API de regularização da logística, explicita denominadores do ARI e complementa soluções dos exercícios. Os três notebooks afetados (03, 07 e 16) foram reexecutados no mesmo ambiente sem erros ou avisos registrados; os outros quatorze preservam a evidência de execução R1. Os dez grupos de testes complementares passaram; o PNG DBSCAN regenerado é idêntico em pixels ao R1. Esses resultados de execução e testes direcionados não comprovam generalização externa.
+
+#### Resultados históricos da validação
+
+| Verificação | Status | Resultado |
+| --- | :---: | --- |
+| Execução dos notebooks | **Aprovado** | 17/17 executados por kernel Jupyter isolado |
+| CSV de comparação KNN | **Aprovado** | Numericamente equivalente à referência |
+| Figuras de agrupamento | **Aprovado** | 2/2 PNGs idênticos byte a byte à referência |
+
+*Validação registrada: 16/11/2026. Evidência histórica. A validação atual R2 está documentada acima; a figura DBSCAN regenerada difere do artefato histórico.*
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-As correções científicas documentadas usam validação cruzada nos dados de treino para selecionar modelos e hiperparâmetros. O conjunto de teste reservado é usado apenas após a seleção. O CSV KNN foi numericamente equivalente e os dois PNGs foram idênticos byte a byte na execução isolada.
+O fluxo revisado seleciona limiares da logística na validação e compara buscas de hiperparâmetros nos folds de treino antes de consultar o teste reservado. A comparação histórica dos artefatos acima refere-se exclusivamente à versão anterior.
 
 </details>
 

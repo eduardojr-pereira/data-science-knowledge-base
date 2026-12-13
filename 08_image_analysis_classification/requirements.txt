@@ -7,3 +7,11 @@ scikit-image
 scikit-learn
 matplotlib
 opencv-contrib-python
+
+# Optional labs 13–15: dlib; tensorflow (CPU)/Keras; onnx + onnxruntime.
+# Use your own compatible isolated virtual environment and explicit opt-in; not installed by this file.
+# Core OpenCV and scikit-image are required where imported.
+# max_size/min_size compatibility in notebook 06 is verified at runtime.
+# Validated optional neural runtime (Linux x86_64, Python 3.14.4):
+# tensorflow-cpu==2.22.0; keras==3.16.0; protobuf==7.37.0; wrapt==2.5.2
+# These are reference versions, not automatic requirements or a portability guarantee.

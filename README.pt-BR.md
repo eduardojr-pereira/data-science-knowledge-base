@@ -90,6 +90,8 @@ cd data-science-knowledge-base
 
 Para baixar as disciplinas progressivamente, siga as instruções de Sparse Checkout no [README da área desejada](#study-areas). Se já utiliza Sparse Checkout e deseja todas as áreas, execute `git sparse-checkout disable` a partir da raiz do repositório; não é necessário clonar novamente.
 
+**Execução local:** siga o README da disciplina escolhida, crie um ambiente virtual isolado, instale as dependências declaradas e selecione no JupyterLab o kernel desse ambiente. O nome `python3` nos notebooks é genérico; confira `sys.executable` se houver dúvida. Execute a partir da pasta da disciplina e mantenha os laboratórios opcionais desativados na primeira execução. As versões registradas nas validações não constituem garantia de instalação em outros sistemas.
+
 <details>
 <summary><strong>Árvore do repositório</strong></summary>
 

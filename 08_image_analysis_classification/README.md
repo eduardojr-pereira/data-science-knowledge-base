@@ -23,7 +23,7 @@
 
 ### Overview
 
-Explore image representation, sampling, filtering, segmentation and feature extraction before studying visual classification, detection, face analysis and neural-network inference. The notebooks combine synthetic and built-in images with reproducible local experiments; optional isolated dlib, TensorFlow and ONNX laboratories demonstrate specific capabilities without establishing biometric accuracy or real-world robustness.
+Explore image representation, sampling, filtering, segmentation and feature extraction before studying visual classification, detection, face analysis and neural-network inference. The notebooks combine synthetic and built-in images with reproducible local experiments; opt-in dlib, TensorFlow and ONNX laboratories demonstrate specific capabilities without establishing biometric accuracy or real-world robustness.
 
 > [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
@@ -33,6 +33,9 @@ Explore image representation, sampling, filtering, segmentation and feature extr
 <a id="contents"></a>
 
 ### Contents
+
+
+**Environment and execution:** select the kernel of your own isolated virtual environment (for example, `.venv`). OpenCV and scikit-image are required in chapters that import them. dlib, TensorFlow and ONNX are optional and disabled by default in notebooks 13–15; set `EXECUTAR_DLIB`, `EXECUTAR_CNN` or `EXECUTAR_ONNX` only for deliberate manual execution, restoring `False` before saving. No automatic installation. Historical environments and validation results below are not installation requirements.
 
 #### Notebooks and Learning Materials
 
@@ -61,7 +64,7 @@ Explore image representation, sampling, filtering, segmentation and feature extr
 > 1. Configure the core environment; review pixel representation and compare spatial resampling with intensity quantization.
 > 2. Experiment with filters, thresholds, morphology, interpolation and HOG; inspect the effect on image features.
 > 3. Compare classifiers and detectors on the same data protocol; check IoU and invalid boxes.
-> 4. Use the guides to review assumptions, and run optional laboratories only in the specified isolated environments.
+> 4. Use the guides to review assumptions, and run optional laboratories only with explicit opt-in in a compatible isolated virtual environment.
 > 5. Document the distinction between synthetic experiments and real-image evaluation, including fairness and privacy limits.
 
 #### Datasets
@@ -148,26 +151,26 @@ No mandatory outputs are published. Results are displayed in notebook cells; no 
 
 ### Technologies
 
+> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+>
 > Programming and notebook development
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
-
+> [`NumPy`](https://numpy.org/doc/stable/) · [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`Matplotlib`](https://matplotlib.org/stable/)
+>
 > Scientific computing and visualization
 
-[![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/) &nbsp;&nbsp; [![SciPy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/scipy.svg)](https://docs.scipy.org/doc/scipy/) &nbsp;&nbsp; [![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
-
+> [`scikit-image`](https://scikit-image.org/docs/stable/) · [`scikit-learn`](https://scikit-learn.org/stable/) · [`OpenCV`](https://docs.opencv.org/4.x/)
+>
 > Image processing and classification
 
-[![scikit-image](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/scikit_image.svg)](https://scikit-image.org/docs/stable/) &nbsp;&nbsp; [![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/scikit_learn.svg)](https://scikit-learn.org/stable/) &nbsp;&nbsp; [![OpenCV](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/opencv.svg)](https://docs.opencv.org/4.x/)
-
+> [`dlib`](https://dlib.net/) · [`TensorFlow`](https://www.tensorflow.org/guide) · [`Keras`](https://keras.io/guides/) · [`ONNX Runtime`](https://onnxruntime.ai/docs/)
+>
 > Optional isolated laboratories
-
-[![dlib](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/dlib.svg)](https://dlib.net/) &nbsp;&nbsp; [![TensorFlow](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/tensorflow.svg)](https://www.tensorflow.org/guide) &nbsp;&nbsp; [![Keras](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/keras.svg)](https://keras.io/guides/) &nbsp;&nbsp; [![ONNX Runtime](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/onnx_runtime.svg)](https://onnxruntime.ai/docs/)
 
 > [!NOTE]
 > Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
 
-The optional laboratories are integrated into notebooks 13–15 and use separate environments; they are not requirements of the core. See the [recorded laboratory procedures](#optional-validation).
+The optional laboratories are integrated into notebooks 13–15 and disabled by default. In the same virtual environment as the kernel, deliberately install only the optional dependencies needed: dlib, TensorFlow/Keras or ONNX/ONNX Runtime. Check compatibility with your Python and platform; historical test versions are references, not installation guarantees. See the [recorded laboratory procedures](#optional-validation).
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -177,7 +180,7 @@ The optional laboratories are integrated into notebooks 13–15 and use separate
 
 ### Setup and Installation
 
-Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
+For a fresh installation, create your own virtual environment as described below. If you already have a compatible isolated Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
 **1. Download only this area (Git 2.25 or later)**
 
@@ -242,14 +245,25 @@ Notebook 10 reads `haarcascade_frontalface_default.xml` from the installed OpenC
 
 ### Testing and Validation
 
-#### Validation results
+#### Current P36 focused validation — December 12, 2026
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Main notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | 16/16 · author local run, 14 Nov |
-| Core revalidation | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | 16/16 · isolated copies; 02 and 11 rerun locally |
-| Separate optional smoke tests | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | 3/3 · dlib, TensorFlow, ONNX |
-| Integrated optional laboratories | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | 13, 14, 15 · saved local results |
+| Focused functional and application controls | Passed | 20/20; seven diagnostic figures reviewed |
+| CNN optional laboratory | Passed | CPU, 3,826 parameters, two epochs, 60/20 synthetic split; test accuracy 1.0 vs majority baseline 0.5 |
+| ONNX optional laboratory | Passed | ONNX 1.23.2 / Runtime 1.32.0; CPU; maximum absolute error vs NumPy 0.0 |
+| dlib optional laboratory | Passed | dlib 20.0.1, locally built from official source for Python 3.14.4 (CPU); one candidate on the sample image, zero on the blank control; no ground truth; opt-in remains disabled |
+
+These are bounded results from the earlier execution in `~/kb-env` (Python 3.14.4, scikit-image 0.26.0, OpenCV 5.1.0, TensorFlow CPU 2.22.0-rc0 and Keras nightly). On December 13, 2026, all 16 notebooks (41 code cells) ran in separate local kernels without execution errors; the three optional laboratories also passed in separate opt-in copies. Saved outputs correspond to the default runs, with opt-in disabled; the optional results are reported above. The November results below remain historical. This is not a real-image classification or biometric benchmark, a pretrained-model validation, a clean or cross-platform installation test, or a PDF review. The dlib 20.0.1 wheel locally built from official source (CPU, no GUI) was hash-verified; availability on other platforms is not established. Core notebooks do not require this build and no automatic installation is performed. The earlier full execution used prerelease versions. On December 13, 2026, the official `~/kb-env` adopted TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Targeted CNN and ONNX runtime tests passed on the updated environment (synthetic accuracy 1.0 and arithmetic error 0.0); 159 other distribution versions were preserved and `pip check` passed. The 16-notebook full run and dlib opt-in evidence predate this update; saved outputs were retained, not represented as a new full run.
+
+#### Historical validation results — November 2026
+
+| Verification | Status | Result |
+| --- | :---: | --- |
+| Main notebook execution | **Passed** | 16/16 · author local run, 14 Nov |
+| Core revalidation | **Passed** | 16/16 · isolated copies; 02 and 11 rerun locally |
+| Separate optional smoke tests | **Passed** | 3/3 · dlib, TensorFlow, ONNX |
+| Integrated optional laboratories | **Passed** | 13, 14, 15 · saved local results |
 
 *Recorded validation: November 2026 (initial review November 14). Historical evidence, not a new execution audit.*
 
@@ -260,7 +274,7 @@ Notebook 10 reads `haarcascade_frontalface_default.xml` from the installed OpenC
 
 Following the original November 14 review recorded below, the complete core was executed again in isolated notebook copies (**16/16 passed**). The scientific corrections to notebooks [02](./02_pixels_amostragem_quantizacao.ipynb) and [11](./11_deteccao_facial_pipeline.ipynb) were also executed locally without errors, as confirmed by the author. Notebook 02 now distinguishes spatial resampling from **2-bit and 4-bit intensity quantization**, with reconstruction comparisons. Notebook 11 handles invalid or zero-area XYXY boxes safely in the **intersection over union (IoU)** calculation.
 
-Executable, optional laboratories were added directly to notebooks 13–15. They run from the main Python kernel by invoking their respective isolated environments; their results were executed and saved locally:
+Executable, optional laboratories were added directly to notebooks 13–15. Historically they ran from the main Python kernel by invoking their respective isolated environments; these are the saved historical results:
 
 | Notebook | New integrated experiment | Observed result and scientific scope |
 |---|---|---|
@@ -268,7 +282,7 @@ Executable, optional laboratories were added directly to notebooks 13–15. They
 | [14 — CNN](./14_cnn_transfer_learning_visual.ipynb) | Small CNN trained from scratch in `~/deep-learning-env` | TensorFlow **2.22.0-rc0**; **2 epochs**, 60 training and 20 test synthetic samples; 1.0 synthetic test accuracy. **No pretrained weights, real-image benchmark, or validated transfer learning**. |
 | [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | ONNX arithmetic image-tensor graph evaluated in `~/onnx-env` | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; maximum numerical difference from NumPy **0.0**. **Not an image-classification model**. |
 
-The new laboratory cells are optional and depend on the local environments listed above; failure to locate an optional environment is **not** proof of a successful laboratory run. The notebooks contain saved outputs from successful local execution. No external datasets, mandatory exported artifacts, model-weight downloads, or new `outputs/` files are required. All results are educational demonstrations, not evidence of production-level accuracy, robustness, fairness, or biometric identification.
+The laboratory cells are optional; the environments listed above describe the historical runs; failure to locate an optional environment is **not** proof of a successful laboratory run. The notebooks contain saved outputs from the default runs; optional laboratory results are documented separately. No external datasets, mandatory exported artifacts, model-weight downloads, or new `outputs/` files are required. All results are educational demonstrations, not evidence of production-level accuracy, robustness, fairness, or biometric identification.
 
 **Historical note:** the separate smoke tests below describe the earlier November 14 validation, before these three laboratories were integrated into the notebooks. Those earlier tests remain documented for reproducibility.
 
@@ -277,7 +291,7 @@ The new laboratory cells are optional and depend on the local environments liste
 <a id="optional-validation"></a>
 
 <details>
-<summary><strong>Reproduce the optional laboratory checks</strong></summary>
+<summary><strong>Historical optional laboratory checks (archival procedures)</strong></summary>
 
 #### Reproducible verification of optional laboratories — November 14, 2026
 
@@ -377,12 +391,12 @@ print("dlib:", dlib.__version__, "Detector:", type(detector).__name__, "Faces:",
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the active environment with `python -m pip check`. Select the appropriate kernel in JupyterLab and restart it before running all cells. For optional labs, consult the [recorded procedures](#optional-validation). Prepare compatible isolated environments before running the checks. Inspect actual outputs and document differences.
+Check the active environment with `python -m pip check`. Select the kernel of your own virtual environment in JupyterLab and restart it before running all cells. For optional labs, follow current setup instructions and consult the [recorded validation](#optional-validation); do not run historical commands. Inspect actual outputs and document differences.
 
 </details>
 
 > [!CAUTION]
-> No laboratory establishes biometric identification accuracy, fairness or robustness on real-world images. Keep optional environments separate and distinguish a skipped lab from successful execution.
+> No laboratory establishes biometric identification accuracy, fairness or robustness on real-world images. Keep optional labs disabled by default and distinguish a skipped lab from successful execution.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

@@ -144,25 +144,25 @@ O CSV de vendas simuladas utiliza intencionalmente a codificação Windows-1252 
 
 ### Tecnologias Utilizadas
 
+> [`Python`](https://docs.python.org/3/)
+>
 > Programação e automação
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/)
-
+> [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+>
 > Desenvolvimento em notebooks
 
-[![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
-
+> [`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/)
+>
 > Análise de dados e computação numérica
 
-[![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/)
-
+> [`Matplotlib`](https://matplotlib.org/stable/)
+>
 > Visualização de dados
 
-[![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
-
+> [`openpyxl`](https://openpyxl.readthedocs.io/)
+>
 > Leitura e gravação de planilhas
-
-[![openpyxl](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/openpyxl.svg)](https://openpyxl.readthedocs.io/)
 
 > [!NOTE]
 > As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
@@ -244,17 +244,17 @@ O ambiente básico não exige OpenCV, TensorFlow ou scikit-surprise. Mantenha as
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
-| Execução dos notebooks | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_pt_br.svg) | 6/6 reexecutados no JupyterLab local |
-| Resultados gerados | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_pt_br.svg) | 10/10 auditados (5 CSV, 5 Excel) |
-| Comparação histórica | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_pt_br.svg) | 9 arquivos analiticamente equivalentes; 1 mudança intencional em `resultado.xlsx` |
-| Inspeção das saídas armazenadas | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_pt_br.svg) | Nenhum caminho local sensível identificado na inspeção registrada |
+| Execução dos notebooks | **Aprovado** | 6/6 reexecutados no JupyterLab local |
+| Resultados gerados | **Aprovado** | 10/10 auditados (5 CSV, 5 Excel) |
+| Comparação histórica | **Aprovado** | 9 arquivos analiticamente equivalentes; 1 mudança intencional em `resultado.xlsx` |
+| Inspeção das saídas armazenadas | **Aprovado** | Nenhum caminho local sensível identificado na inspeção registrada |
 
-*Validação registrada: 16/11/2026. Evidência histórica, não uma nova auditoria de execução.*
+*Validação registrada: 16/11/2026. Evidência histórica da versão anterior, não validação dos notebooks revisados. A versão revisada exige nova execução local antes da publicação.*
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A auditoria anterior verificou a estrutura dos arquivos, os cálculos e a consistência com os resultados anteriormente versionados. Em `resultado.xlsx`, as quantidades de produtos imputadas são inteiras e um indicador booleano distingue os valores imputados das observações. O notebook 05 também verifica dimensões e transformações de matrizes, cálculos de receita de vendas, nomes das abas do Excel, saldo ilustrativo de movimentações (2.340) e as duas quantidades imputadas.
+A auditoria anterior verificou a estrutura dos arquivos, os cálculos e a consistência com os resultados anteriormente versionados. Em `resultado.xlsx`, as quantidades de produtos imputadas são inteiras e um indicador booleano distingue os valores imputados das observações. O exercício de imputação usa uma tabela fictícia de oito linhas independente do CSV de 40 linhas. A exportação valida o lote candidato antes de substituir os arquivos anteriores. O notebook 05 também verifica dimensões e transformações de matrizes, cálculos de receita de vendas, nomes das abas do Excel, saldo ilustrativo de movimentações (2.340) e as duas quantidades imputadas.
 
 </details>
 

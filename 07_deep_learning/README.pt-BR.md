@@ -63,7 +63,7 @@ Estude redes neurais desde operações com tensores, otimização e retropropaga
 > 2. Compare um baseline simples com arquiteturas neurais; controle preparação, partições e sementes aleatórias.
 > 3. Varie inicialização, regularização e callbacks; examine curvas de validação antes de interpretar o teste.
 > 4. Estude convolução, aumento de dados, redes recorrentes e atenção; preserve a ordem temporal nas previsões.
-> 5. Ative o ambiente TensorFlow separado para treinamento real opcional e diferencie modelos treinados de demonstrações com pesos aleatórios.
+> 5. Use o mesmo ambiente Python e autorize explicitamente os laboratórios TensorFlow/Keras; diferencie treinamento de demonstrações com pesos aleatórios.
 
 #### Conjuntos de Dados
 
@@ -180,21 +180,21 @@ Nove artefatos versionados: oito artefatos principais e o histórico de treiname
 
 ### Tecnologias
 
+[`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+
 > Programação e desenvolvimento de notebooks
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
+[`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/) · [`Matplotlib`](https://matplotlib.org/stable/)
 
 > Computação numérica e visualização
 
-[![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/) &nbsp;&nbsp; [![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
+[`scikit-learn`](https://scikit-learn.org/stable/) · [`joblib`](https://joblib.readthedocs.io/)
 
 > Aprendizado de máquina e persistência
 
-[![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/scikit_learn.svg)](https://scikit-learn.org/stable/) &nbsp;&nbsp; [![joblib](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/joblib.svg)](https://joblib.readthedocs.io/)
+[`TensorFlow`](https://www.tensorflow.org/guide) · [`Keras`](https://keras.io/guides/)
 
 > Laboratórios neurais opcionais
-
-[![TensorFlow](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/tensorflow.svg)](https://www.tensorflow.org/guide) &nbsp;&nbsp; [![Keras](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/keras.svg)](https://keras.io/guides/)
 
 > [!NOTE]
 > As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
@@ -257,7 +257,7 @@ py -m venv .venv
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab
+python -m pip install --only-binary=:all: -r requirements.txt "jupyterlab==4.6.7"
 python -m pip check
 ```
 
@@ -270,34 +270,37 @@ jupyter lab
 
 Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
-<details>
-<summary><strong>Ambiente TensorFlow/Keras CPU opcional</strong></summary>
-
-**Ambiente TensorFlow/Keras para CPU (validado localmente no Ubuntu 26.04.1, Python 3.14.4)**
-
-Na validação registrada, o ambiente principal utilizado foi `jupyter-env`. Os laboratórios TensorFlow utilizam **outro ambiente virtual e outro kernel Jupyter**. A configuração testada em 13/11/2026 usa **TensorFlow CPU 2.22.0-rc0** (versão candidata) e **Python 3.14.4** no Linux x86_64. Este registro documenta um ambiente testado, **não** uma garantia de suporte estável em todos os sistemas. Confira a compatibilidade atual antes de reutilizar os comandos.
-
-Para reproduzir a configuração Linux documentada, crie um ambiente isolado utilizando um interpretador Python 3.14 existente (ajuste o caminho para sua instalação):
+Instalação adicional opcional (somente para os laboratórios correspondentes; verifique a compatibilidade da plataforma):
 
 ```bash
-/path/to/python3.14 -m venv "$HOME/deep-learning-env"
-source "$HOME/deep-learning-env/bin/activate"
-python -m pip install --pre "tensorflow-cpu==2.22.0rc0"
-python -m pip install ipykernel pandas matplotlib scikit-learn
+python -m pip install "tensorflow-cpu==2.22.0" "keras==3.16.0"
 python -m pip check
-python -m ipykernel install --user --name deep-learning-env --display-name "Python 3.14 — Deep Learning"
 ```
 
-Verifique a execução na CPU antes de abrir o notebook:
+<details>
+<summary><strong>Ambiente unificado e laboratórios neurais opcionais</strong></summary>
+
+**Ambiente validado:** `kb-env`, Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 e wrapt 2.5.2. Os laboratórios e o núcleo usam o mesmo kernel. Os outputs históricos foram produzidos com dependências pré-estáveis. Em 13 de dezembro de 2026, a regressão direcionada de 20 células em 17 notebooks passou em ambiente isolado com as versões estáveis; a atualização oficial posterior passou nos controles de dependências e testes direcionados de runtime compartilhado. Não se afirma nova execução integral da A07, instalação limpa ou validação em outras plataformas. `requirements.txt` fixa dependências diretas; não é um lock integral das transitivas. Em ambiente existente, verifique conflitos antes de instalar; não atualize ou rebaixe pacotes indiscriminadamente.
+
+O núcleo funciona com a autorização neural e de exportação desativadas por padrão. Para executar os laboratórios em CPU, encerre o servidor anterior e inicie o JupyterLab da pasta da disciplina:
 
 ```bash
-OMP_NUM_THREADS=2 TF_NUM_INTEROP_THREADS=1 TF_NUM_INTRAOP_THREADS=2 \
-TF_CPP_MIN_LOG_LEVEL=2 python -c "import tensorflow as tf; print(tf.__version__); print(tf.config.list_physical_devices('CPU')); print(tf.reduce_sum(tf.constant([1., 2., 3.])).numpy())"
+export KBA_A07_NEURAL=1
+export KERAS_BACKEND=tensorflow CUDA_VISIBLE_DEVICES=-1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1
+python -m jupyterlab
 ```
 
-No teste local, o resultado foi TensorFlow `2.22.0-rc0`, CPU detectada e soma `6.0`. Após a verificação, desative o ambiente TensorFlow com `deactivate` e reative o ambiente principal configurado nas etapas anteriores. Inicie o **servidor JupyterLab nesse ambiente**, abra o notebook desejado e selecione o kernel **Python 3.14 — Deep Learning** na interface. Reinicie o kernel e execute todas as células. Em computadores com pouca RAM, feche kernels não utilizados e prefira treinamentos leves. O laboratório TensorFlow do Notebook 14 precisa realmente treinar o modelo para gerar `outputs/14_historico_treinamento_cnn.csv`; pular a parte opcional não equivale a validar o treinamento.
+Para autorizar também a geração de novos artefatos, antes de iniciar o servidor, defina:
 
-Em Windows e macOS, escolha uma combinação de TensorFlow/Python oficialmente compatível com a plataforma, em vez de reutilizar literalmente o pacote específico para Linux.
+```bash
+export KBA_A07_NOTEBOOK_ROOT="$(pwd -P)"
+export KBA_A07_EXPORT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/kba-a07-exports.XXXXXX")"
+export KBA_A07_EXPORT=1
+```
+
+O destino deve ser externo à árvore do notebook e a qualquer repositório Git. Cada exportação cria um diretório novo, sem sobrescrever os outputs versionados. Execute os notebooks individualmente, reinicie o kernel antes de executar todas as células e encerre-o ao terminar. Não carregue modelos Joblib de origem não confiável. A transferência real com MobileNetV2 não foi executada; nenhum peso externo foi baixado. Os comandos de autorização acima foram definidos para Linux; adapte a configuração do ambiente em outros sistemas compatíveis.
 
 </details>
 
@@ -313,31 +316,31 @@ Em Windows e macOS, escolha uma combinação de TensorFlow/Python oficialmente c
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
-| Execução dos notebooks principais | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_pt_br.svg) | 20/20 · kernel Python isolado |
-| Laboratórios neurais opcionais | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_pt_br.svg) | 17/17 · kernel TensorFlow separado |
-| Artefatos principais | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_pt_br.svg) | 8 regenerados e conferidos |
-| Histórico de treinamento CNN | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_pt_br.svg) | Esquema e métricas finitas conferidos após treino real |
+| Notebooks e células de código | **Aprovado** | 20/20 · 74/74 · kernel `kb-env` |
+| Laboratórios neurais | **Aprovado** | 17 notebooks com execução neural em CPU |
+| Artefatos | **Aprovado no escopo** | 9 hashes registrados; 8 arquivos verificados centralmente; Joblib apenas por hash local |
+| Histórico CNN | **Aprovado** | 12 épocas finitas após treino real; 100% no teste sintético delimitado |
 
-*Validação registrada: 16/11/2026. Evidência histórica, não uma nova auditoria de execução.*
+*Validação registrada: 12/12/2026. Contadores e outputs salvos reconciliados com as fontes e com replay local; não constituem prova independente da invocação manual do kernel.*
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-Os 20 notebooks foram executados em ambiente Python local isolado. Oito artefatos foram regenerados e comparados à referência, com o arquivo de modelo recém-gerado verificado sem desserializar o binário histórico. Os notebooks com TensorFlow opcional também foram executados em kernel neural separado, inclusive com treinamento real da CNN. Seu histórico foi validado quanto à estrutura e finitude das métricas, sem exigir igualdade numérica entre treinamentos potencialmente não determinísticos. A revisão científica trata de dimensões inteiras, comparação com baseline, registro do ambiente de serialização, correlação cruzada, proveniência do treino da CNN, caixas degeneradas e previsão temporal de um passo. Não houve download de pesos pré-treinados. São demonstrações didáticas, não evidências de desempenho em produção.
+Foram preservadas as fontes e os IDs das 74 células na etapa manual. Os três problemas de convergência das MLPs foram resolvidos; os limites e iterações efetivas foram 1.500/179, 1.600/1.299 e 800/421. O modelo de regressão padroniza o alvo somente no treino; os três experimentos desativam o early stopping interno e preservam o teste externo. A CNN usa treino/validação/teste de 96/24/40 imagens sintéticas; o baseline linear pertence a experimento distinto. Persistência Keras e Joblib foi demonstrada apenas com modelos criados na sessão; nenhum binário histórico foi desserializado. A saída CNN contém cinco avisos de alocação de memória, sem erro de execução. Avisos internos de depreciação Keras/NumPy observados em replay anterior permanecem como ressalva da combinação de versões. Localizações de páginas históricas dos capítulos 06–20 não foram confirmadas. A instalação limpa, a generalização externa e a transferência real com pesos pré-treinados não foram avaliadas. Os PDFs não foram remediados nesta etapa.
 
 </details>
 
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriado no JupyterLab e reinicie-o antes de executar todas as células. Siga as [instruções dos laboratórios opcionais](#installation); examine tabelas, gráficos, arquivos gerados e resultados reais. Documente diferenças.
+Confira o ambiente com `python -m pip check`. Use o kernel do ambiente ativo, autorize os laboratórios e a exportação isolada conforme a [instalação](#installation); reinicie e execute cada notebook, examine métricas, warnings, tabelas, gráficos e hashes. Não exija identidade binária de modelos ou históricos de treino potencialmente não determinísticos.
 
 </details>
 
 > [!CAUTION]
-> Os resultados demonstram experimentos didáticos, não desempenho preditivo em dados reais. O histórico CNN exige treinamento real; nunca desserialize arquivos `.joblib` de origem não confiável.
+> Os resultados são didáticos; não constituem validação de desempenho em produção. Nunca desserialize arquivos `.joblib` de origem não confiável.
 
-**Rastreabilidade da serialização (notebook 12):** a saída histórica da célula de exportação registra Python 3.14.4, scikit-learn 1.9.1 e NumPy 2.5.4. A versão do Joblib não está estabelecida. O [artefato publicado](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/3f902438354cd571712bb69d91ce527e496ff5e6/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib) tem 1.409 bytes e blob Git `a554cb241754c2e11eccfe1fa913cf3a7b277b6a`. A versão do scikit-learn também consta nos bytes do binário. Trata-se de registro histórico, não de ambiente reproduzido ou lock de dependências; não comprova identidade binária com uma nova execução. Nenhuma desserialização do modelo histórico foi realizada nesta revisão.
+**Rastreabilidade histórica da serialização (notebook 12):** a saída histórica da célula de exportação registra Python 3.14.4, scikit-learn 1.9.1 e NumPy 2.5.4. A versão do Joblib não está estabelecida. O [artefato publicado](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/3f902438354cd571712bb69d91ce527e496ff5e6/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib) tem 1.409 bytes e blob Git `a554cb241754c2e11eccfe1fa913cf3a7b277b6a`. A versão do scikit-learn também consta nos bytes do binário. Trata-se de registro histórico, não de ambiente reproduzido ou lock de dependências; não comprova identidade binária com uma nova execução. Nenhuma desserialização do modelo histórico foi realizada nesta revisão.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

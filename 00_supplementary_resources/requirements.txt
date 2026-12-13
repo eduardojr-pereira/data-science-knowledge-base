@@ -1,12 +1,14 @@
 # Requisitos diretos — 00 Recursos Complementares
-# Execute instalações somente se faltarem bibliotecas no kernel correto.
-# Compatibilidade precisa ser validada no ambiente de destino.
-ipywidgets
-polars
-pandas
-numpy
-matplotlib
+# Instale somente no ambiente destinado à Knowledge Base.
+# JupyterLab: piso de segurança registrado na P35; validar a versão efetiva.
+jupyterlab>=4.6.7
 ipykernel
 ipython
-jupyterlab
-# pyarrow é opcional para conversões de Polars para Pandas.
+ipywidgets
+numpy
+matplotlib
+polars
+pandas
+# Base anterior registrada: Polars 2.1.0 e pandas 3.1.1.
+# Compatibilidade e versões efetivas: validar na execução local.
+# PyArrow não é necessário para os exemplos atuais.

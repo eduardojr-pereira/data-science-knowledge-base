@@ -61,7 +61,7 @@ No external input dataset is required. Notebook 05 creates its own demonstration
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
-Notebook 05 creates intermediate CSV/Excel files in a temporary directory, validates them and exports the ten final demonstration files in **Exportação de resultados**. Re-running the export replaces these files. Notebook 04 displays its Matplotlib figures inline rather than exporting separate images.
+Notebook 05 creates intermediate CSV/Excel files in a temporary directory, validates them and exports the ten final demonstration files in **Exportação de resultados**. Re-running the export validates a staged batch before replacing these files; use an isolated working copy. The eight-row imputation exercise is independent of the 40-row simulated sales CSV. Notebook 04 displays its Matplotlib figures inline rather than exporting separate images.
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
@@ -147,25 +147,25 @@ The simulated sales CSV intentionally uses Windows-1252 (`cp1252`) encoding. Rea
 
 ### Technologies
 
+> [`Python`](https://docs.python.org/3/)
+>
 > Programming and automation
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/)
-
+> [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+>
 > Notebook development
 
-[![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
-
+> [`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/)
+>
 > Data analysis and numerical computing
 
-[![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/)
-
+> [`Matplotlib`](https://matplotlib.org/stable/)
+>
 > Data visualization
 
-[![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
-
+> [`openpyxl`](https://openpyxl.readthedocs.io/)
+>
 > Spreadsheet input and output
-
-[![openpyxl](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/openpyxl.svg)](https://openpyxl.readthedocs.io/)
 
 > [!NOTE]
 > Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
@@ -247,17 +247,17 @@ The basic environment does not require OpenCV, TensorFlow or scikit-surprise. Ke
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | 6/6 re-executed in local JupyterLab |
-| Generated outputs | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | 10/10 audited (5 CSV, 5 Excel) |
-| Historical comparison | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | 9 analytically equivalent files; 1 intentional change in `resultado.xlsx` |
-| Saved output scan | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/status/passed_en.svg) | No sensitive local paths identified in the recorded scan |
+| Notebook execution | **Passed** | 6/6 re-executed in local JupyterLab |
+| Generated outputs | **Passed** | 10/10 audited (5 CSV, 5 Excel) |
+| Historical comparison | **Passed** | 9 analytically equivalent files; 1 intentional change in `resultado.xlsx` |
+| Saved output scan | **Passed** | No sensitive local paths identified in the recorded scan |
 
-*Recorded validation: November 16, 2026. Historical evidence, not a new execution audit.*
+*Recorded validation: November 16, 2026. Historical evidence for the earlier version, not validation of the revised notebooks. The revised notebooks require a fresh local execution before release.*
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The prior audit checked file structure, calculations and consistency against the previously versioned results. In `resultado.xlsx`, imputed product quantities are integers and a Boolean indicator distinguishes imputed values from observations. Notebook 05 also asserts matrix dimensions and transformations, sales revenue arithmetic, Excel sheet names, the illustrative transaction balance (2,340) and the two imputed quantities.
+The prior audit checked file structure, calculations and consistency against the previously versioned results. In `resultado.xlsx`, imputed product quantities are integers and a Boolean indicator distinguishes imputed values from observations. Notebook 05 also checks matrix dimensions and transformations, sales revenue arithmetic, Excel sheet names, the illustrative transaction balance (2,340) and the two imputed quantities.
 
 </details>
 
