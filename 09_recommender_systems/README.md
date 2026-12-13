@@ -256,21 +256,21 @@ These files are produced from in-notebook fictional book records, **not** from M
 
 ### Technologies
 
+> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+>
 > Programming and notebook development
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
-
+> [`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/) · [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`Matplotlib`](https://matplotlib.org/stable/)
+>
 > Data analysis and sparse matrices
 
-[![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/) &nbsp;&nbsp; [![SciPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scipy.svg)](https://docs.scipy.org/doc/scipy/) &nbsp;&nbsp; [![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
-
+> [`scikit-learn`](https://scikit-learn.org/stable/)
+>
 > Recommender modeling and evaluation
 
-[![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg)](https://scikit-learn.org/stable/)
-
+> [`Surprise`](https://surprise.readthedocs.io/)
+>
 > Optional recommendation library
-
-[![Surprise](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/surprise.svg)](https://surprise.readthedocs.io/)
 
 > [!NOTE]
 > Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
@@ -327,7 +327,7 @@ py -m venv .venv
 **3. Install dependencies and verify the environment**
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab ipykernel
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
@@ -354,11 +354,12 @@ Select this kernel in each notebook. Start JupyterLab in the area directory to k
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Automated notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 16/16 · V4 test environment with data copies |
-| Author local validation | ![Pending](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/pending_en.svg) | Full published-version JupyterLab run not established |
-| Scientific review | ![Partial](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/partial_en.svg) | Guides approved with depth reservations |
+| Independent Jupyter kernel execution | **Passed** | 16/16 notebooks · 103 code cells · 0 errors and 0 recorded stderr streams |
+| Regenerated files | **Passed** | 32/32; 17 identical to historical files, 15 differences reconciled within remediation scope |
+| Manual JupyterLab UI execution | **Not verified** | Local programmatic execution; not equivalent to manual execution or a clean installation |
+| Scientific review | **Partial** | Targeted tests and local reproduction; full PDF review deferred |
 
-*Recorded validation: V4 review; date not established here. Historical evidence, not a new execution audit.*
+*Local validation on December 12, 2026 (Brazil time), Python 3.14.4, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, JupyterLab 4.6.7 and ipykernel 7.4.0. This validation applies to the candidate revision, not the previously published version. Historical V4 records remain separately preserved.*
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
@@ -369,7 +370,7 @@ In particular, imputed zeros are not observed ratings (05–09); `TruncatedSVD` 
 
 #### Dataset Reproducibility and Integrity
 
-Run the notebooks from `09_recommender_systems/`, retaining the filenames and CSV schemas above. To check the checked-in data without changing any file:
+Run the notebooks from `09_recommender_systems/`, retaining the filenames and the current CSV schemas (some evaluation artifacts have additional or clarified fields). To check the checked-in data without changing any file:
 
 ```bash
 sha256sum datasets/movies.csv datasets/ratings.csv
@@ -407,11 +408,11 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
@@ -451,14 +452,14 @@ Treat published derived rankings, predictions and summaries in `outputs/` as pot
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Let's connect and exchange ideas and opportunities.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

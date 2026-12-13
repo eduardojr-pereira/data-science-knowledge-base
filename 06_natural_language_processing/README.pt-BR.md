@@ -160,21 +160,21 @@ Estes três CSVs são exportados pelos notebooks de representação textual, rec
 
 ### Tecnologias
 
+[`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+
 > Programação e desenvolvimento de notebooks
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
+[`NumPy`](https://numpy.org/doc/stable/) · [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`pandas`](https://pandas.pydata.org/docs/)
 
 > Computação numérica e análise de dados
 
-[![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/) &nbsp;&nbsp; [![SciPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scipy.svg)](https://docs.scipy.org/doc/scipy/) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/)
+[`NLTK`](https://www.nltk.org/) · [`scikit-learn`](https://scikit-learn.org/stable/)
 
 > Processamento de textos e aprendizado de máquina
 
-[![NLTK](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/nltk.svg)](https://www.nltk.org/) &nbsp;&nbsp; [![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg)](https://scikit-learn.org/stable/)
+[`spaCy`](https://spacy.io/usage)
 
 > Ferramentas linguísticas opcionais
-
-[![spaCy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/spacy.svg)](https://spacy.io/usage)
 
 > [!NOTE]
 > As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
@@ -229,7 +229,7 @@ py -m venv .venv
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab ipykernel
+python -m pip install -r requirements.txt jupyterlab==4.6.7 ipykernel==7.4.0
 python -m pip check
 ```
 
@@ -258,10 +258,23 @@ Os requisitos principais não incluem torch, transformers ou sentence-transforme
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
-| Execução dos notebooks | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_pt_br.svg) | 17/17 reexecutados em ambiente local isolado |
-| Auditoria dos resultados CSV | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_pt_br.svg) | 3/3 equivalentes à referência anterior |
+| Execução dos notebooks | **Aprovado** | 17/17 reexecutados em ambiente local isolado |
+| Auditoria dos resultados CSV | **Aprovado** | 3/3 equivalentes à referência anterior |
 
 *Validação registrada: 16/11/2026. Evidência histórica, não uma nova auditoria de execução.*
+
+**Preflight de 12/12/2026:** Python 3.14.4, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, NLTK 3.10.4, pandas 3.1.2, JupyterLab 4.6.7 e ipykernel 7.4.0; imports obrigatórios, Snowball Stemmer e `pip check` aprovados. spaCy/modelo e encoder neural não foram provisionados.
+
+**Validação do candidato em 12/12/2026 (R1/R2):**
+
+| Verificação | Status | Resultado |
+| --- | :---: | --- |
+| Células de código salvas | **Aprovado** | 17 notebooks, 43 células de código com contadores sequenciais, saídas não vazias e sem outputs de erro |
+| Testes funcionais direcionados | **Aprovado** | 18/18 grupos no ambiente local |
+| Reprodução independente de stdout | **Aprovado** | 18/18 células em seis notebooks afetados; stdout salvo coincidente |
+| Releitura e regressão CSV | **Aprovado** | 3/3 arquivos idênticos byte a byte à referência histórica e às duas reproduções locais |
+
+Saídas salvas e contadores são evidências, não prova independente da invocação manual do kernel. Onze notebooks foram preservados byte a byte da R1 durante a R2. Os testes direcionados e a reprodução R2 não emitiram stderr. Os três CSVs têm referência autenticada da coleta, não hash anterior à coleta. Modelos opcionais, generalização em dados reais e instalação em ambiente limpo não foram validados.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
@@ -298,11 +311,11 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
@@ -322,14 +335,14 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
 
 Vamos nos conectar e trocar ideias e oportunidades.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

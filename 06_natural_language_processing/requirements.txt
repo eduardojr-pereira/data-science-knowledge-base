@@ -1,10 +1,8 @@
-# Núcleo dos 17 notebooks (sem downloads automáticos de modelos)
-numpy
-scipy
-scikit-learn
-nltk
-pandas
-# spaCy e pt_core_news_sm: opcionais para exercícios específicos
-# spacy
-# Exemplos de Transformers e RAG são demonstrações locais
-# torch, transformers e sentence-transformers não são exigidos
+# Core A06, validated imports in Python 3.14.4 / kb-env on 2026-12-12.
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+nltk==3.10.4
+pandas==3.1.2
+# Optional spaCy and pt_core_news_sm: obtain compatible authorized artifacts separately.
+# No neural models or automatic corpus downloads required.

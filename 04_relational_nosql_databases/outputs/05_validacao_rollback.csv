@@ -1,2 +1,5 @@
 metrica,valor
+registros_antes,72
 registros_apos_rollback,72
+estado_integral_igual,1
+check_rejeitou_transferencia,1

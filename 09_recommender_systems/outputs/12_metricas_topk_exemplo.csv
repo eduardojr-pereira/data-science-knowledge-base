@@ -1,2 +1,2 @@
-userId,k,n_relevantes_observados,P@K,R@K,NDCG@K
-414,10,259,0.9,0.03474903474903475,0.9363792118010483
+userId,k,n_relevantes_observados,n_relevantes_elegiveis,n_candidatos,n_acertos,cobertura_relevantes_elegiveis,P@K,R@K,NDCG@K,R@K_condicional,NDCG@K_condicional,escopo
+414,10,259,244,6861,9,0.9420849420849421,0.9,0.03474903474903475,0.9363792118010483,0.036885245901639344,0.9363792118010483,usuario_selecionado_por_positivos_no_teste_ilustracao

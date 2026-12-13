@@ -66,7 +66,7 @@ Study neural networks from tensor operations, optimization and backpropagation t
 > 2. Compare a simple baseline with neural architectures; control preprocessing, data splits and random seeds.
 > 3. Vary initialization, regularization and callbacks; inspect validation curves before interpreting the test set.
 > 4. Study convolution, augmentation, recurrent networks and attention; preserve temporal ordering in forecasting.
-> 5. Activate the separate TensorFlow environment for optional real training and distinguish trained models from demonstrations with random weights.
+> 5. Use the same Python environment and explicitly authorize optional TensorFlow/Keras laboratories; distinguish trained models from demonstrations with random weights.
 
 #### Datasets
 
@@ -183,21 +183,21 @@ Nine versioned artifacts: eight core artifacts and the optional CNN training his
 
 ### Technologies
 
+[`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+
 > Programming and notebook development
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
+[`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/) · [`Matplotlib`](https://matplotlib.org/stable/)
 
 > Numerical computing and visualization
 
-[![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/) &nbsp;&nbsp; [![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
+[`scikit-learn`](https://scikit-learn.org/stable/) · [`joblib`](https://joblib.readthedocs.io/)
 
 > Machine learning and persistence
 
-[![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg)](https://scikit-learn.org/stable/) &nbsp;&nbsp; [![joblib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/joblib.svg)](https://joblib.readthedocs.io/)
+[`TensorFlow`](https://www.tensorflow.org/guide) · [`Keras`](https://keras.io/guides/)
 
 > Optional neural laboratories
-
-[![TensorFlow](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/tensorflow.svg)](https://www.tensorflow.org/guide) &nbsp;&nbsp; [![Keras](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/keras.svg)](https://keras.io/guides/)
 
 > [!NOTE]
 > Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
@@ -260,7 +260,7 @@ py -m venv .venv
 **3. Install dependencies and verify the environment**
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab
+python -m pip install --only-binary=:all: -r requirements.txt "jupyterlab==4.6.7"
 python -m pip check
 ```
 
@@ -274,33 +274,29 @@ jupyter lab
 Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
 
 <details>
-<summary><strong>Optional TensorFlow/Keras CPU environment</strong></summary>
+<summary><strong>Unified environment and optional neural laboratories</strong></summary>
 
-**TensorFlow/Keras CPU environment (validated locally on Ubuntu 26.04.1, Python 3.14.4)**
+**Validated environment:** `kb-env`, Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Core exercises and neural laboratories use the same kernel. Earlier saved outputs were produced with prerelease dependencies. On December 13, 2026, targeted regression of 20 cells in 17 notebooks passed in an isolated environment with the stable versions; the subsequent official update passed dependency checks and targeted shared-runtime tests. No new full A07 execution, clean installation or other-platform validation is claimed. `requirements.txt` pins direct dependencies, not a full transitive lock. Check conflicts before installing into an existing environment; do not indiscriminately upgrade or downgrade packages.
 
-In the recorded validation, the core environment used was `jupyter-env`. TensorFlow laboratories use a **separate virtual environment and Jupyter kernel**. The local configuration tested on 2026-11-13 uses **TensorFlow CPU 2.22.0-rc0** (a release candidate) and **Python 3.14.4** on Linux x86_64. This is a record of a tested setup, **not** a claim of stable release support across all operating systems. Check current TensorFlow compatibility before reusing the commands.
-
-For the documented Linux setup, create an isolated environment with an existing Python 3.14 interpreter (adjust the path to your own interpreter):
+Neural and export authorization are disabled by default. For CPU laboratories, close the previous server and start JupyterLab from the discipline directory:
 
 ```bash
-/path/to/python3.14 -m venv "$HOME/deep-learning-env"
-source "$HOME/deep-learning-env/bin/activate"
-python -m pip install --pre "tensorflow-cpu==2.22.0rc0"
-python -m pip install ipykernel pandas matplotlib scikit-learn
-python -m pip check
-python -m ipykernel install --user --name deep-learning-env --display-name "Python 3.14 — Deep Learning"
+export KBA_A07_NEURAL=1
+export KERAS_BACKEND=tensorflow CUDA_VISIBLE_DEVICES=-1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1
+python -m jupyterlab
 ```
 
-Verify the CPU backend before running the notebook:
+To authorize generation of new artifacts as well, set the following before launching the server:
 
 ```bash
-OMP_NUM_THREADS=2 TF_NUM_INTEROP_THREADS=1 TF_NUM_INTRAOP_THREADS=2 \
-TF_CPP_MIN_LOG_LEVEL=2 python -c "import tensorflow as tf; print(tf.__version__); print(tf.config.list_physical_devices('CPU')); print(tf.reduce_sum(tf.constant([1., 2., 3.])).numpy())"
+export KBA_A07_NOTEBOOK_ROOT="$(pwd -P)"
+export KBA_A07_EXPORT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/kba-a07-exports.XXXXXX")"
+export KBA_A07_EXPORT=1
 ```
 
-The locally observed test returned TensorFlow `2.22.0-rc0`, a CPU device and `6.0`. After verification, deactivate the TensorFlow environment with `deactivate` and reactivate the core environment configured in the preceding steps. Launch the **JupyterLab server from that environment**, open the relevant notebook and select the **Python 3.14 — Deep Learning** kernel in the notebook interface. Restart the kernel and run all cells. On machines with limited RAM, close unused notebook kernels and keep training workloads small. The TensorFlow lab in Notebook 14 must really run before `outputs/14_historico_treinamento_cnn.csv` can be generated; an optional skipped lab is not a completed training run.
-
-Windows and macOS users should select a TensorFlow/Python combination supported on their platforms rather than copying the Linux-specific CPU wheel version verbatim.
+The destination must be outside the notebook tree and any Git repository. Each export creates a new directory without overwriting versioned outputs. Run notebooks individually, restart the kernel before running all cells, and shut it down afterwards. Never load untrusted Joblib models. Actual MobileNetV2 transfer learning was not executed; no external weights were downloaded. These authorization commands are for Linux; adapt environment configuration on other compatible platforms.
 
 </details>
 
@@ -316,31 +312,31 @@ Windows and macOS users should select a TensorFlow/Python combination supported 
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Core notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 20/20 · isolated Python kernel |
-| Optional neural laboratories | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 17/17 · separate TensorFlow kernel |
-| Core artifacts | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 8 regenerated and checked |
-| CNN training history | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | Schema and finite metrics checked after real training |
+| Notebooks and code cells | **Passed** | 20/20 · 74/74 · `kb-env` kernel |
+| Neural laboratories | **Passed** | 17 notebooks with actual CPU neural execution |
+| Artifacts | **Passed within scope** | 9 hashes recorded; 8 files centrally verified; Joblib local hash only |
+| CNN training history | **Passed** | 12 finite epochs after actual training; 100% on the bounded synthetic test |
 
-*Recorded validation: November 16, 2026. Historical evidence, not a new execution audit.*
+*Recorded validation: December 12, 2026. Saved counters and outputs reconciled with sources and local replay; not independent proof of manual kernel invocation.*
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-All 20 notebooks were executed in an isolated local Python environment. Eight core artifacts were regenerated and verified against the baseline, with the serialized model checked through the locally generated file rather than loading the historical binary. The TensorFlow notebooks were also executed in the dedicated neural kernel, including actual CNN training; its CSV history was validated for schema and finite metrics, not numerical equality across nondeterministic runs. Scientific corrections address integer layer dimensions, baseline comparison, persistence environment reporting, cross-correlation terminology, CNN training provenance, degenerate bounding boxes, and one-step temporal forecasting. No pretrained weights were downloaded, and these demonstrations do not establish real-world predictive performance.
+All 74 code sources and cell IDs were preserved in the manual stage. Three MLP convergence problems were resolved; iteration limits/actual counts were 1,500/179, 1,600/1,299 and 800/421. The regressor scales its target using training data only; all three experiments disable internal early stopping and preserve the external test set. The CNN uses 96/24/40 synthetic training/validation/test images; the linear baseline is a different experiment. Keras and Joblib persistence were demonstrated only with models created in the session; no historical binary was deserialized. CNN output contains five memory-allocation warnings, without execution errors. Internal Keras/NumPy deprecation warnings from earlier replay remain a version-combination limitation. Historical page locations for chapters 06–20 were not confirmed. Clean installation, external generalization and actual pretrained transfer learning were not evaluated. PDFs were not remediated in this stage.
 
 </details>
 
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the active environment with `python -m pip check`. Select the appropriate kernel in JupyterLab and restart it before running all cells. Follow the [optional laboratory instructions](#installation); inspect tables, plots, generated files and actual outputs. Document differences.
+Check the environment with `python -m pip check`. Use its kernel, authorize laboratories and isolated exports as described in [installation](#installation); restart and run each notebook, inspect metrics, warnings, tables, plots and hashes. Do not require binary equality of potentially nondeterministic models or training histories.
 
 </details>
 
 > [!CAUTION]
-> These results demonstrate educational experiments, not real-world predictive performance. The CNN history requires actual training; never deserialize untrusted `.joblib` files.
+> Results are educational; they are not production-performance validation. Never deserialize untrusted `.joblib` files.
 
-**Serialization traceability (notebook 12):** the historical export-cell output records Python 3.14.4, scikit-learn 1.9.1 and NumPy 2.5.4. The Joblib version is not established. The [published artifact](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/3f902438354cd571712bb69d91ce527e496ff5e6/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib) is 1,409 bytes, Git blob `a554cb241754c2e11eccfe1fa913cf3a7b277b6a`. The scikit-learn version is also present in the binary bytes. This is a historical record, not a reproduced environment or dependency lock; it does not establish binary identity with a new execution. The historical model was not deserialized in this review.
+**Historical serialization traceability (notebook 12):** the historical export-cell output records Python 3.14.4, scikit-learn 1.9.1 and NumPy 2.5.4. The Joblib version is not established. The [published artifact](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/3f902438354cd571712bb69d91ce527e496ff5e6/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib) is 1,409 bytes, Git blob `a554cb241754c2e11eccfe1fa913cf3a7b277b6a`. The scikit-learn version is also present in the binary bytes. This is a historical record, not a reproduced environment or dependency lock; it does not establish binary identity with a new execution. The historical model was not deserialized in this review.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -354,11 +350,11 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
@@ -378,14 +374,14 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Let's connect and exchange ideas and opportunities.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

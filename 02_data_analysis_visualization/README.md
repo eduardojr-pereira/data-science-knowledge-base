@@ -84,7 +84,7 @@ The ten final outputs are exported in the corresponding notebooks. The Plotly `i
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Altair product chart](./outputs/altair_produtos.html) | HTML |
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Plotly chart (CDN)](./outputs/grafico_v2_cdn.html) | HTML |
 
-The two standalone Plotly charts and two Bokeh exports embed their JavaScript resources. `grafico_v2_cdn.html` requires internet access; the Altair export uses the default HTML save method, so verify its external resources before offline use. Open the downloaded HTML files in a browser rather than relying on GitHub preview.
+The two standalone Plotly charts and two Bokeh exports embed their JavaScript resources. `grafico_v2_cdn.html` requires internet access; the Altair export requires internet access for Vega, Vega-Lite and Vega-Embed. The geographic iframe examples also require remote TopoJSON geometry. Open the downloaded HTML files in a browser rather than relying on GitHub preview.
 
 </details>
 
@@ -120,6 +120,7 @@ The two standalone Plotly charts and two Bokeh exports embed their JavaScript re
 │   ├── resumo_por_regiao.csv
 │   ├── temperatura_diaria.png
 │   └── iframe_figures/
+│       ├── figure_13.html
 │       ├── figure_17.html
 │       ├── figure_2.html
 │       ├── figure_3.html
@@ -162,25 +163,25 @@ The two standalone Plotly charts and two Bokeh exports embed their JavaScript re
 
 ### Technologies
 
+> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/)
+>
 > Programming and notebook development
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/)
-
+> [`pandas`](https://pandas.pydata.org/docs/) · [`NumPy`](https://numpy.org/doc/stable/)
+>
 > Data preparation and numerical computing
 
-[![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/) &nbsp;&nbsp; [![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/)
-
+> [`Matplotlib`](https://matplotlib.org/stable/) · [`Seaborn`](https://seaborn.pydata.org/)
+>
 > Static and statistical visualization
 
-[![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/) &nbsp;&nbsp; [![Seaborn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/seaborn.svg)](https://seaborn.pydata.org/)
-
+> [`Plotly`](https://plotly.com/python/) · [`Bokeh`](https://docs.bokeh.org/) · [`Altair`](https://altair-viz.github.io/)
+>
 > Interactive and declarative visualization
 
-[![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg)](https://plotly.com/python/) &nbsp;&nbsp; [![Bokeh](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/bokeh.svg)](https://docs.bokeh.org/) &nbsp;&nbsp; [![Altair](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/altair.svg)](https://altair-viz.github.io/)
-
+> [`scikit-learn`](https://scikit-learn.org/stable/) · [`nbformat`](https://nbformat.readthedocs.io/)
+>
 > Additional environment dependencies
-
-[![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg)](https://scikit-learn.org/stable/) &nbsp;&nbsp; [![nbformat](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/nbformat.svg)](https://nbformat.readthedocs.io/)
 
 > [!NOTE]
 > Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
@@ -258,22 +259,22 @@ The requirements specify minimum versions (and an Altair upper bound), not a loc
 
 ### Testing and Validation
 
-#### Validation results
+#### Historical validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 7/7 re-executed in JupyterLab (author-confirmed) |
-| CSV audit | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 3/3 equivalent to the prior Git revision |
-| Image and HTML file checks | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | PNG signature and 6 nonempty final HTML files checked |
-| Saved output scan | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | No sensitive saved output detected in the recorded audit |
-| Browser interactivity | ![Pending](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/pending_en.svg) | File validation does not establish visual or interactive behavior in a new environment |
+| Notebook execution | **Passed** | 7/7 re-executed in JupyterLab (author-confirmed) |
+| CSV audit | **Passed** | 3/3 equivalent to the prior Git revision |
+| Image and HTML file checks | **Passed** | PNG signature and 6 nonempty final HTML files checked |
+| Saved output scan | **Passed** | No sensitive saved output detected in the recorded audit |
+| Browser interactivity | **Pending** | File validation does not establish visual or interactive behavior in a new environment |
 
-*Recorded validation: November 16, 2026. Historical evidence, not a new execution audit.*
+*Recorded validation: November 16, 2026. Historical evidence for the previous revision; the revised notebooks must be re-executed before these results can be attributed to them.*
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The recorded output audit checked CSV equivalence, the PNG file signature and the existence and nonempty content of the six final HTML exports. Notebook 07 also checks that each final HTML exists and exceeds 1,000 bytes. These checks do not verify browser rendering or the behavior of interactive controls.
+The recorded output audit checked CSV equivalence, the PNG file signature and the existence and nonempty content of the six final HTML exports. The revised notebooks validate candidate CSV content, decode the PNG and inspect the structure and external script references of the six HTML candidates before publishing. Browser rendering and security still require separate verification. These checks do not verify browser rendering or the behavior of interactive controls.
 
 </details>
 
@@ -291,7 +292,7 @@ In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All
 </details>
 
 > [!CAUTION]
-> The datasets are synthetic. In the tested environment Plotly uses the `iframe` renderer because `plotly_mimetype` previously hid charts. Keep the tested renderer when reproducing the notebooks, and verify visual and interactive behavior separately when changing environments.
+> The datasets are synthetic. Plotly displays explicit HTML iframes with fixed filenames under `outputs/iframe_figures/`; two plots in the same cell no longer share a file. This does not change the global renderer. Verify visual and interactive behavior when changing environments.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -305,11 +306,11 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
@@ -329,14 +330,14 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Let's connect and exchange ideas and opportunities.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

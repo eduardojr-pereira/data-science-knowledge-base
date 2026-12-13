@@ -68,7 +68,7 @@ Study distributed-data concepts, Hadoop/HDFS and MapReduce simulations, then wor
 
 #### Datasets
 
-The three audited input files below are included in the reviewed repository snapshot. Their source-specific licenses and provenance remain applicable.
+The three input files below were preserved in the audited local candidate. Their source-specific licenses and provenance remain applicable.
 
 | Dataset | Notebooks | Rows × columns | Source and license |
 |---|---|---|---|
@@ -81,22 +81,22 @@ The three audited input files below are included in the reviewed repository snap
 
 - **Flights:** the November 19, 2026 audit matched all 10,000 records, including duplicate multiplicities, against the 162,049 records in the fixed upstream source. The [`DESCRIPTION` at that commit](https://github.com/ismayc/pnwflights14/blob/0a122d90c17075aad22ecedfade7d581310e0fcc/DESCRIPTION) declares CC0 according to the audit record; the original sampling method is unknown. The November 24 copy matches the audited hash.
 - **Airports:** the historical package published July 22, 2014 declares CC0 and identifies [OpenFlights](https://openflights.org/data.php) as the source downloaded June 27, 2014. Full comparison of `airports.rda` with the CSV on November 24, 2026: 1,397 rows, seven columns, 9,779 values, four decimal-rounding differences below 1e-10 and no substantive differences. The CSV represents the historical database; to preserve upstream terms, redistribution adopts ODbL/DbCL (currently declared by OpenFlights). The complete intermediate chain of custody is unknown. Historical data, not a current airport directory.
-- **Credit:** local `crx_data.data` is byte-for-byte identical to official [`crx.data`](https://archive.ics.uci.edu/ml/machine-learning-databases/credit-screening/crx.data) downloaded on November 24, 2026; only the filename differs. The [UCI page](https://archive.ics.uci.edu/dataset/27/credit+approval) declares CC BY 4.0. Attributes were anonymized at source; intended for teaching, not real credit decisions.
+- **Credit:** J. R. Quinlan, [Credit Approval, UCI](https://doi.org/10.24432/C5FS30), CC BY 4.0. The renamed local file was validated for schema, 690 records and 16 fields; full upstream byte identity was not demonstrated in this remediation. Educational use only; this is not redistribution approval or authorization for real credit decisions.
 
-| File | SHA-256 of approved copy |
+| File | SHA-256 of local copy |
 |---|---|
 | `flights.csv` | `1c627a069e38eff38094abd6a5251820e37af77396048531f1664f5112b53f38` |
 | `airports.csv` | `5eaf5da8a3a8417a0c8261599ea05813c28eb72976accfa23eec4fc4f192fe8c` |
 | `crx_data.data` | `fff49bc186cbddb3ace7371d40d9fbbb3af4f126019c13ff3f562249b1454f4d` |
 
-**Do not infer a license from a matching filename, schema, row count, or possible upstream project.** The repository's [MIT code license](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit) and [CC BY-NC 4.0 content license](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0) do not automatically apply to third-party datasets.
+**Do not infer a license from a matching filename, schema, row count, or possible upstream project.** The repository's [MIT code license](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit) and [CC BY-NC 4.0 content license](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0) do not automatically apply to third-party datasets.
 
 </details>
 
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
-Three published CSV summaries use source records matched to the CC0-licensed `pnwflights14` dataset.
+Three candidate CSV summaries use source records matched to the CC0-licensed `pnwflights14` dataset.
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
@@ -104,16 +104,16 @@ Three published CSV summaries use source records matched to the CC0-licensed `pn
 | [13](./13_ml_classificacao.ipynb) | [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | CSV |
 | [16](./16_estudo_integrador.ipynb) | [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | CSV |
 
-The logistic-regression baseline has **balanced accuracy 0.500**, **ROC AUC approximately 0.553**, and **average precision approximately 0.175** (test prevalence approximately 0.159). These weak predictive results are retained as a transparent teaching example, **not** a production-ready classifier. The carrier summary accounts for all 10,000 local flight records. See [data provenance](#dataset-provenance) for the fixed upstream commit.
+The logistic-regression model has **balanced accuracy 0.500**, **ROC AUC approximately 0.552**, and **average precision approximately 0.174** (test prevalence approximately 0.159). These weak predictive results are retained as a transparent teaching example, **not** a production-ready classifier. The carrier summary accounts for all 10,000 local flight records. See [data provenance](#dataset-provenance) for the fixed upstream commit.
 
 **Reviewed Output Integrity**
 
-**Three derived CSV outputs have been approved** after source-row matching and independent consistency tests. They are not input datasets and are no longer blocked in root `.gitignore`:
+The three CSVs were reproduced locally and reconciled. They are not inputs; Git tracking and ignore rules must be checked before release:
 
-| Published derived output | Records | SHA-256 |
+| Candidate derived output | Records | SHA-256 |
 |---|---:|---|
-| [`12_avaliacao_temporal.csv`](./outputs/12_avaliacao_temporal.csv) | 1 | `b63a8af849a67020e5d53eb14c9abbbe74f1b64bed0d4010784dc4e539681212` |
-| [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | 1 | `0bf8b3002efbb0dc3c74e8a68fcb224fae3fd6f7c093d19bdbf89882b85022cf` |
+| [`12_avaliacao_temporal.csv`](./outputs/12_avaliacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
+| [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
 | [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | 11 carriers; 10,000 flights | `df5250feb324f5330970808c00cf44db579787349f91f062debbdd66884e632b` |
 
 The two classification summaries agree on shared metrics; carrier distances and counts match the local `flights.csv` when independently grouped.
@@ -201,21 +201,21 @@ The two classification summaries agree on shared metrics; carrier distances and 
 
 ### Technologies
 
+> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+>
 > Programming and notebook development
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
-
+> [`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/) · [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`scikit-learn`](https://scikit-learn.org/stable/) · [`SQLite`](https://www.sqlite.org/docs.html)
+>
 > Data processing and modeling
 
-[![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/) &nbsp;&nbsp; [![SciPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scipy.svg)](https://docs.scipy.org/doc/scipy/) &nbsp;&nbsp; [![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg)](https://scikit-learn.org/stable/) &nbsp;&nbsp; [![SQLite](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/sqlite.svg)](https://www.sqlite.org/docs.html)
-
+> [`Apache Hadoop`](https://hadoop.apache.org/docs/)
+>
 > Distributed computing concepts
 
-[![Apache Hadoop](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/apache_hadoop.svg)](https://hadoop.apache.org/docs/)
-
+> [`Apache Spark`](https://spark.apache.org/docs/latest/) · [`PySpark`](https://spark.apache.org/docs/latest/api/python/)
+>
 > Optional local Spark laboratories
-
-[![Apache Spark](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/apache_spark.svg)](https://spark.apache.org/docs/latest/) &nbsp;&nbsp; [![PySpark](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pyspark.svg)](https://spark.apache.org/docs/latest/api/python/)
 
 > [!NOTE]
 > Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
@@ -285,29 +285,25 @@ jupyter lab
 
 Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
 
-The commands above do not install Spark into the core Python environment.
+The single requirements.txt includes core and Spark laboratory dependencies; running the Spark labs remains optional.
 
-**Before running the notebooks**, check the three files in `datasets/` and their hashes in [Provenance](#dataset-provenance). The reviewed repository snapshot includes the audited copies; no replacement data are needed.
+**Before running the notebooks**, check the three files in `datasets/` and their hashes in [Provenance](#dataset-provenance). The local candidate includes the audited copies; public availability requires release review.
 
 <details>
 <summary><strong>Optional real Spark laboratories</strong></summary>
 
-**Optional real Spark labs (Linux example):** install Java 17 and use a separate environment:
+**Optional real Spark labs (Linux):** use the same trusted environment selected in the kernel (Python 3.14.4, Java 17, PySpark 4.1.4 and Py4J 0.10.9.9 in the recorded run).
 
 ```bash
-# Use a dedicated Python environment; Java 17 must already be installed.
-python -m venv "$HOME/area10-spark-env"
-"$HOME/area10-spark-env/bin/python" -m pip install 'pyspark==4.1.4' 'pandas>=2.2,<3'
-
-# Export in the terminal that launches JupyterLab:
+java -version
+python -m pip check
 export RUN_SPARK_LABS=1
-export SPARK_LAB_PYTHON="$HOME/area10-spark-env/bin/python"
+export SPARK_LAB_PYTHON="$(python -c 'import sys; print(sys.executable)')"
 export SPARK_LOCAL_IP=127.0.0.1
-export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"
 jupyter lab
 ```
 
-This example assumes compatible versions and a working Java installation; verify both before activating the labs. `RUN_SPARK_LABS=1` alone does not prove successful Spark execution; inspect the notebook's real output and `SPARK_LAB_OK_NN` marker. The Spark labs run locally, not on a distributed cluster. Disable by unsetting `RUN_SPARK_LABS` and `SPARK_LAB_PYTHON`.
+Select the kernel from that same environment. Run trusted notebooks only. Check the `SPARK_LAB_OK_NN` output marker; opt-in alone does not establish success. Disable with `unset RUN_SPARK_LABS SPARK_LAB_PYTHON`. Labs run locally (`local[2]`).
 
 </details>
 
@@ -323,22 +319,22 @@ This example assumes compatible versions and a working Java installation; verify
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Local notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 16/16 · no pending code cells or recorded errors |
-| Real local Spark laboratories | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 9/9 · 06–10, 12, 13, 15–16 |
-| CSV export checks | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 3/3 · 12, 13, 16 |
+| Local notebook execution | **Passed** | 16/16 · no pending code cells or recorded errors |
+| Real local Spark laboratories | **Passed** | 9/9 · 06–10, 12, 13, 15–16 |
+| CSV export checks | **Passed** | 3/3 · 12, 13, 16 |
 
-*Recorded validation: November 17, 2026. Historical evidence, not a new execution audit.*
+*Recorded local validation: December 13, 2026. 16 independent programmatic kernels, 63 code cells, 87 saved outputs, nine Spark labs and three reconciled CSVs; zero saved errors. Subsequent focal formatting preserves AST and outputs.*
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-These results are based on the user's **November 17, 2026** validation output and refer to the reviewed notebook copies. Successful local runs do **not** certify multi-node Hadoop/Spark deployment, cluster reliability, generalization of predictive models, production streaming/watermark behavior, or full reproducibility in a new, untested environment.
+Recorded environment: Python 3.14.4, JupyterLab 4.6.7, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 and Py4J 0.10.9.9. No clean installation or manual kernel invocation was demonstrated. Historical JVM/Hadoop/BLAS and unencrypted kernel TCP transport warnings were retained. A subsequent targeted compatibility check replaced the deprecated liblinear solver with lbfgs, keeping the temporal split and features unchanged. All 2,387 test classifications were unchanged; probabilities and ranking metrics differed slightly. The two classification CSVs and notebook previews were updated from the targeted computation; export cells and the full notebooks were not rerun. No cluster scalability, multi-node failure tolerance, persistent streaming recovery or predictive generalization is inferred. Exercises and extensions were reviewed editorially, not each run independently.
 
 When using a fresh environment, choose the correct kernel and run **Restart Kernel → Run All Cells**. The optional Spark labs produce an explicit `SPARK_LAB_OK_NN` marker only after the real subprocess succeeds.
 
 #### Data Integrity and Git Protection
 
-The root [`.gitignore`](../.gitignore) retains exclusions for unused historical files. The three required inputs are included in the reviewed repository snapshot. From the area directory, verify their hashes:
+The root [`.gitignore`](../.gitignore) and Git tracking state must be checked before release. The three required inputs are included in the local candidate. From the area directory, verify their hashes:
 
 ```bash
 sha256sum datasets/flights.csv datasets/airports.csv datasets/crx_data.data
@@ -376,11 +372,11 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
@@ -389,7 +385,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 </tr>
 </table>
 
-**Data licenses:** `flights.csv`: CC0 1.0, source Chester Ismay; `crx_data.data`: Credit Approval by J. R. Quinlan (1987), UCI, CC BY 4.0, renamed without content changes; `airports.csv`: data © OpenFlights, via Hadley Wickham’s nycflights13 0.1, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) for the database and [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/) for contents. Retain attribution and applicable share-alike terms for derivative databases; produced works must carry required attribution. See the sources and full license texts linked in [Provenance](#dataset-provenance). The repository’s author-owned licenses do not replace these terms.
+**Data licenses:** `flights.csv`: CC0 1.0, source Chester Ismay; `crx_data.data`: Credit Approval by J. R. Quinlan (1987), UCI, CC BY 4.0, renamed local file; upstream byte identity not demonstrated; `airports.csv`: data © OpenFlights, via Hadley Wickham’s nycflights13 0.1, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) for the database and [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/) for contents. Retain attribution and applicable share-alike terms for derivative databases; produced works must carry required attribution. See the sources and full license texts linked in [Provenance](#dataset-provenance). The repository’s author-owned licenses do not replace these terms.
 
 
 
@@ -405,7 +401,7 @@ Before any local dataset or derivative is approved for a public commit, document
 - **Reproducibility:** exact filenames, expected columns, preprocessing steps, environment, and a test with the intended public inputs.
 - **Approval:** an explicit publication decision and corresponding updates to this register and `.gitignore` (if publication is authorized).
 
-**Decision of November 24, 2026:** the three audited inputs and three previously approved outputs are authorized for publication; present in the reviewed snapshot. Removed historical files remain protected by `.gitignore`; no notebook was rerun in this documentation review.
+**Historical record of November 24, 2026:** prior publication decision retained as history. The December 13 remediation does not authorize a new commit or redistribution; rights and Git status require release review.
 
 </details>
 
@@ -420,14 +416,14 @@ Before any local dataset or derivative is approved for a public commit, document
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Let's connect and exchange ideas and opportunities.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

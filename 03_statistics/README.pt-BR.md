@@ -63,14 +63,14 @@ A pasta `datasets/` contém três arquivos CSV de entrada utilizados nos noteboo
 
 | Arquivo versionado | Registros | Notebooks | Evidências de origem e limitações |
 |---|---:|---|---|
-| [`candidatos_reconstruidos.csv`](./datasets/candidatos_reconstruidos.csv) | 20 candidatos | 01 e 02 | **Reconstruído para ensino**, mas a fonte original, as etapas exatas de reconstrução e os direitos de redistribuição **não foram verificados**. Não classificar o arquivo como inteiramente sintético, amostra representativa ou registro atual de candidatos reais. |
+| [`candidatos_sinteticos.csv`](./datasets/candidatos_sinteticos.csv) | 24 registros fictícios | 01 e 02 | Base sintética independente, construída por regras aritméticas determinísticas, sem dados históricos. Não representa pessoas ou populações reais. |
 | [`tx_desocupacao_estados_br_original.csv`](./datasets/tx_desocupacao_estados_br_original.csv) | 27 unidades da Federação | Entrada histórica do notebook 02 | As taxas coincidem com os valores estaduais do **2º trimestre de 2020**, mencionados pela [PNAD Contínua do IBGE](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28700-desemprego-avanca-em-11-estados-no-2-trimestre-amapa-e-para-tem-queda). A cadeia completa de custódia do CSV histórico não está comprovada. |
 | [`tx_desocupacao_estados_br.csv`](./datasets/tx_desocupacao_estados_br.csv) | 27 unidades da Federação | 02 | Cópia normalizada do arquivo anterior: removidos BOM UTF-8 e espaços excedentes, separador alterado de ponto e vírgula para vírgula; taxas históricas preservadas. |
 
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
 
-As seções finais de exportação gravam 24 tabelas CSV e 15 figuras PNG. A única mudança intencional na comparação registrada é `10_comparacao_modelos.csv`, que identifica os tipos de resposta para interpretação válida do AIC. Consulte a [pasta de resultados](./outputs/).
+As seções finais de exportação gravam 24 tabelas CSV e 15 figuras PNG. Na comparação histórica, `10_comparacao_modelos.csv` recebeu uma correção científica. Nesta revisão, sete outputs dos notebooks 01–02 foram regenerados com a base sintética independente; o resultado de desocupação e os demais arquivos foram preservados. Consulte a [pasta de resultados](./outputs/).
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
@@ -135,7 +135,7 @@ As seções finais de exportação gravam 24 tabelas CSV e 15 figuras PNG. A ún
 ├── README.pt-BR.md
 ├── requirements.txt
 ├── datasets/
-│   ├── candidatos_reconstruidos.csv
+│   ├── candidatos_sinteticos.csv
 │   ├── tx_desocupacao_estados_br.csv
 │   └── tx_desocupacao_estados_br_original.csv
 ├── outputs/
@@ -223,21 +223,21 @@ As seções finais de exportação gravam 24 tabelas CSV e 15 figuras PNG. A ún
 
 ### Tecnologias
 
+> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+>
 > Programação e desenvolvimento de notebooks
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
-
+> [`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/)
+>
 > Computação numérica e análise de dados
 
-[![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/)
-
+> [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`Statsmodels`](https://www.statsmodels.org/stable/)
+>
 > Inferência e modelagem estatística
 
-[![SciPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scipy.svg)](https://docs.scipy.org/doc/scipy/) &nbsp;&nbsp; [![Statsmodels](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/statsmodels.svg)](https://www.statsmodels.org/stable/)
-
+> [`Matplotlib`](https://matplotlib.org/stable/) · [`Pillow`](https://pillow.readthedocs.io/)
+>
 > Visualização de dados
-
-[![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
 
 > [!NOTE]
 > As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
@@ -315,14 +315,18 @@ Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área pa
 
 #### Resultados da validação
 
+Os resultados históricos abaixo antecedem as revisões atuais. Reexecute os dez notebooks para regenerar os outputs; a execução e os controles científicos atuais devem ser confirmados separadamente. A exportação valida nomes, estrutura CSV e integridade PNG antes da promoção; a restauração cobre falhas ordinárias de substituição, não atomicidade do lote ou interrupção abrupta. A amostragem mantém a reposição constante; alguns CSVs explicitam eventos, contrastes, parâmetros de simulação e grupos de modelos comparáveis.
+
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
-| Execução dos notebooks | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_pt_br.svg) | 10/10 reexecutados localmente no JupyterLab |
-| Resultados CSV | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_pt_br.svg) | 23 equivalentes à referência; 1 correção científica intencional |
-| Figuras PNG | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_pt_br.svg) | 15/15 aprovadas na conferência de arquivos |
-| Verificações do repositório | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_pt_br.svg) | `git diff --check`; nenhum caminho pessoal encontrado na sanitização |
+| Execução dos notebooks | **Aprovado** | 10/10 reexecutados localmente no JupyterLab |
+| Resultados CSV | **Aprovado** | 23 equivalentes à referência; 1 correção científica intencional |
+| Figuras PNG | **Aprovado** | 15/15 aprovadas na conferência de arquivos |
+| Verificações do repositório | **Aprovado** | `git diff --check`; nenhum caminho pessoal encontrado na sanitização |
 
 *Validação registrada: 16/11/2026. Evidência histórica, não uma nova auditoria de execução.*
+
+**Revisão complementar de 13/12/2026:** 19 células selecionadas de 01–02 e duas células auxiliares executadas sem stderr ou erros; sete arquivos regenerados. Os outputs independentes, incluindo PNAD, foram preservados. As células finais de exportação não foram reexecutadas e não houve nova execução integral dos notebooks.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
@@ -333,11 +337,11 @@ Execute os notebooks 01 e 02 a partir de `03_statistics/` e preserve os CSVs em 
 
 | Arquivo de entrada local | SHA-256 dos bytes arquivados |
 |---|---|
-| `candidatos_reconstruidos.csv` | `a40b2a0ca7ceebc9024b1f369851502e5d17c94d9bb3635055012a6305850ff6` |
+| `candidatos_sinteticos.csv` | `c6e249a3d335de0cd93e4721d1b96c689dc390917491432e1b4d28c266ae3c61` |
 | `tx_desocupacao_estados_br_original.csv` | `1bbbec63b2b759efa1ce770dfafe4bdb672df71becbbba95027f77d72c665d59` |
 | `tx_desocupacao_estados_br.csv` | `420d3f7f077f74dab0470fdc6f9d2b4d67f1e0152bb018781bab9d6c6eb692d0` |
 
-Os direitos de origem e as limitações metodológicas prevalecem sobre a facilidade de acesso. Consulte o [escopo da licença de conteúdo](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0).
+Os direitos de origem e as limitações metodológicas prevalecem sobre a facilidade de acesso. Consulte o [escopo da licença de conteúdo](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0).
 
 </details>
 
@@ -355,7 +359,7 @@ No JupyterLab, selecione o kernel correto e utilize **Restart Kernel → Run All
 </details>
 
 > [!CAUTION]
-> A proveniência e os direitos de redistribuição dos dados de candidatos permanecem indefinidos. Não interprete esses registros como representativos nem as taxas do IBGE do 2º trimestre de 2020 como atuais. Compare modelos apenas com respostas e verossimilhanças compatíveis. Consulte as condições de uso em Licença.
+> Os candidatos atuais são inteiramente fictícios; a proveniência e os direitos da base histórica permanecem indefinidos. Não interprete as taxas do IBGE do 2º trimestre de 2020 como atuais. Compare modelos apenas com respostas e verossimilhanças compatíveis. Consulte as condições de uso em Licença.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -369,11 +373,11 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
@@ -385,8 +389,8 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 <details>
 <summary><strong>Direitos de Uso dos Datasets</strong></summary>
 
-- Os três CSVs **já estavam publicados** no repositório antes desta revisão. Este documento **não autoriza de forma independente a redistribuição** de conteúdos de terceiros nem aplica a licença MIT ou CC BY-NC do repositório a dados externos.
-- **Registros de candidatos: proveniência pendente.** O arquivo atual é preservado para não modificar silenciosamente notebooks e outputs já revisados. Sua manutenção é uma **limitação provisória documentada, não uma autorização de direitos**. Antes de apresentá-lo como dado aberto, reutilizá-lo em outra publicação ou tratá-lo como criação autoral independente, é necessário comprovar a origem, o processo de reconstrução e os direitos de reutilização; se isso não for possível, deverá ser avaliada separadamente uma substituição ou retirada, considerando o impacto nos notebooks 01–02 e respectivos outputs.
+- Os CSVs históricos **já estavam publicados** antes desta revisão. Este documento **não autoriza de forma independente a redistribuição** de conteúdos de terceiros nem aplica MIT ou CC BY-NC do repositório a dados externos.
+- **Registros de candidatos:** a base sintética independente substitui a dependência histórica na versão corrente proposta. A origem e os direitos da base anterior continuam sem comprovação; sua preservação privada e a eventual presença no histórico Git não equivalem a autorização de redistribuição.
 - Sexo, idade, escolaridade e histórico de empregos são usados apenas como **variáveis ilustrativas**, sem inferência sobre populações reais. Os dados não sustentam afirmações sobre indivíduos identificáveis.
 - As taxas do IBGE correspondem ao **2º trimestre de 2020**, não ao desemprego atual. A referência sustenta comparabilidade numérica histórica, mas não uma cadeia de proveniência ininterrupta nem a licença de qualquer arquivo derivado.
 
@@ -403,14 +407,14 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
 
 Vamos nos conectar e trocar ideias e oportunidades.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

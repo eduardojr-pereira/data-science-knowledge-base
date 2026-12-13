@@ -1,2 +1,2 @@
-k,candidatos_no_pool,lambda_mmr,diversidade_jaccard_top_original,diversidade_jaccard_top_mmr,metrica,escopo
-10,100,0.8,0.7679365079365079,0.7824867724867723,media_distancias_jaccard_de_generos,comparacao_descritiva_sem_avaliacao_offline
+k,candidatos_no_pool,lambda_mmr,diversidade_jaccard_top_original,diversidade_jaccard_top_mmr,known_items_original,items_original,known_pairs_original,pairs_original,known_items_mmr,items_mmr,known_pairs_mmr,pairs_mmr,metrica,penalidade_mmr_desconhecida,escopo
+10,100,0.8,0.7679365079365079,0.7824867724867723,10,10,45,45,10,10,45,45,media_distancias_jaccard_pares_com_metadados,1.0,comparacao_descritiva_sem_avaliacao_offline

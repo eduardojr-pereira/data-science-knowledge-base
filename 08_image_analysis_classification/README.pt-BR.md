@@ -23,13 +23,16 @@
 
 ### Visão Geral
 
-Explore representação de imagens, amostragem, filtragem, segmentação e extração de atributos antes de estudar classificação visual, detecção, análise facial e inferência neural. Os notebooks combinam imagens sintéticas e imagens das bibliotecas com experimentos locais reproduzíveis; laboratórios isolados opcionais de dlib, TensorFlow e ONNX demonstram capacidades específicas sem comprovar acurácia biométrica ou robustez em dados reais.
+Explore representação de imagens, amostragem, filtragem, segmentação e extração de atributos antes de estudar classificação visual, detecção, análise facial e inferência neural. Os notebooks combinam imagens sintéticas e imagens das bibliotecas com experimentos locais reproduzíveis; laboratórios opcionais com opt-in de dlib, TensorFlow e ONNX demonstram capacidades específicas sem comprovar acurácia biométrica ou robustez em dados reais.
 
 ---
 
 <a id="contents"></a>
 
 ### Conteúdo
+
+
+**Ambiente oficial e execução atual (P36):** use o kernel de `~/kb-env`. OpenCV e scikit-image são obrigatórios nos capítulos que os importam. dlib, TensorFlow e ONNX são opcionais, desativados por padrão nos notebooks 13–15; altere a flag `EXECUTAR_DLIB`, `EXECUTAR_CNN` ou `EXECUTAR_ONNX` somente para execução manual autorizada e restaure `False` antes de salvar. Não instalar automaticamente. Os procedimentos e resultados dos ambientes separados abaixo são históricos, não instruções atuais ou prova de execução do candidato revisado. Os resultados focados atuais e as limitações remanescentes estão registrados na seção de validação abaixo. Não execute comandos históricos.
 
 #### Notebooks e Materiais de Estudo
 
@@ -58,7 +61,7 @@ Explore representação de imagens, amostragem, filtragem, segmentação e extra
 > 1. Configure o ambiente principal; revise a representação de pixels e compare reamostragem espacial com quantização de intensidades.
 > 2. Experimente filtros, limiares, morfologia, interpolação e HOG; examine o efeito nos atributos das imagens.
 > 3. Compare classificadores e detectores sob o mesmo protocolo; confira IoU e caixas inválidas.
-> 4. Use guias para revisar pressupostos e execute laboratórios opcionais apenas nos ambientes isolados indicados.
+> 4. Use guias para revisar pressupostos e execute laboratórios opcionais apenas com opt-in explícito no ambiente oficial verificado.
 > 5. Documente a diferença entre experimentos sintéticos e avaliação com imagens reais, incluindo limites de equidade e privacidade.
 
 #### Conjuntos de Dados
@@ -145,26 +148,26 @@ Não há outputs obrigatórios publicados. Os resultados são exibidos nas célu
 
 ### Tecnologias
 
+> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+>
 > Programação e desenvolvimento de notebooks
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
-
+> [`NumPy`](https://numpy.org/doc/stable/) · [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`Matplotlib`](https://matplotlib.org/stable/)
+>
 > Computação científica e visualização
 
-[![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg)](https://numpy.org/doc/stable/) &nbsp;&nbsp; [![SciPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scipy.svg)](https://docs.scipy.org/doc/scipy/) &nbsp;&nbsp; [![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
-
+> [`scikit-image`](https://scikit-image.org/docs/stable/) · [`scikit-learn`](https://scikit-learn.org/stable/) · [`OpenCV`](https://docs.opencv.org/4.x/)
+>
 > Processamento e classificação de imagens
 
-[![scikit-image](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_image.svg)](https://scikit-image.org/docs/stable/) &nbsp;&nbsp; [![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg)](https://scikit-learn.org/stable/) &nbsp;&nbsp; [![OpenCV](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/opencv.svg)](https://docs.opencv.org/4.x/)
-
+> [`dlib`](https://dlib.net/) · [`TensorFlow`](https://www.tensorflow.org/guide) · [`Keras`](https://keras.io/guides/) · [`ONNX Runtime`](https://onnxruntime.ai/docs/)
+>
 > Laboratórios isolados opcionais
-
-[![dlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/dlib.svg)](https://dlib.net/) &nbsp;&nbsp; [![TensorFlow](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/tensorflow.svg)](https://www.tensorflow.org/guide) &nbsp;&nbsp; [![Keras](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/keras.svg)](https://keras.io/guides/) &nbsp;&nbsp; [![ONNX Runtime](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/onnx_runtime.svg)](https://onnxruntime.ai/docs/)
 
 > [!NOTE]
 > As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
 
-Os laboratórios opcionais estão integrados aos notebooks 13–15 e usam ambientes separados; não são requisitos do núcleo. Consulte os [procedimentos registrados](#optional-validation).
+Os laboratórios opcionais estão integrados aos notebooks 13–15, desativados por padrão; usam o ambiente oficial verificado somente após opt-in. Suas dependências não são requisitos do núcleo. Consulte os [procedimentos registrados](#optional-validation).
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -174,7 +177,7 @@ Os laboratórios opcionais estão integrados aos notebooks 13–15 e usam ambien
 
 ### Instalação e Configuração
 
-Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
+A instalação genérica abaixo destina-se a uma instalação nova, separadamente autorizada; na revisão P36, ative o kb-env existente, sem instalar ou criar outro ambiente. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
 **1. Baixe somente esta área (Git 2.25 ou posterior)**
 
@@ -239,14 +242,25 @@ No notebook 10, o arquivo `haarcascade_frontalface_default.xml` é obtido via `c
 
 ### Testes e Validação
 
-#### Resultados da validação
+#### Validação focal atual P36 — 12 de dezembro de 2026
+
+| Verificação | Estado | Resultado |
+| --- | :---: | --- |
+| Controles funcionais e de aplicação focados | Aprovado | 20/20; sete figuras diagnósticas revisadas |
+| Laboratório opcional CNN | Aprovado | CPU, 3.826 parâmetros, duas épocas, divisão sintética 60/20; acurácia 1,0 vs baseline majoritário 0,5 |
+| Laboratório opcional ONNX | Aprovado | ONNX 1.23.2 / Runtime 1.32.0; CPU; erro absoluto máximo vs NumPy 0,0 |
+| Laboratório opcional dlib | Aprovado | dlib 20.0.1, compilado localmente a partir do código-fonte oficial para Python 3.14.4 (CPU); uma face candidata na imagem demonstrativa, zero no controle vazio; sem ground truth; opt-in permanece desativado |
+
+São resultados delimitados da execução anterior em `~/kb-env` (Python 3.14.4, scikit-image 0.26.0, OpenCV 5.1.0, TensorFlow CPU 2.22.0-rc0 e Keras nightly). Em 13 de dezembro de 2026, os 16 notebooks (41 células de código) foram executados em kernels locais separados, sem erros de execução; os três laboratórios opcionais também passaram em cópias separadas com opt-in. Os outputs salvos correspondem às execuções padrão, com opt-in desativado; os resultados opcionais são registrados acima. Os resultados de novembro abaixo permanecem históricos. Isso não equivale a benchmark de classificação de imagens reais ou biometria, validação de modelos pré-treinados, teste de instalação limpa ou multiplataforma, nem revisão de PDFs. O wheel dlib 20.0.1 compilado localmente a partir do código-fonte oficial (CPU, sem GUI) foi verificado por hash; a disponibilidade em outras plataformas não foi demonstrada. Os notebooks básicos não exigem essa compilação e não há instalação automática. A execução integral anterior utilizou versões pré-estáveis. Em 13 de dezembro de 2026, o `~/kb-env` oficial adotou TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 e wrapt 2.5.2. Os testes direcionados de runtime CNN e ONNX passaram no ambiente atualizado (acurácia sintética 1,0 e erro aritmético 0,0); as versões das outras 159 distribuições foram preservadas e o `pip check` passou. A execução integral dos 16 notebooks e a evidência opt-in dlib precedem essa atualização; os outputs salvos foram preservados, sem alegar nova execução integral.
+
+#### Resultados históricos da validação — novembro de 2026
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
-| Execução dos notebooks principais | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_pt_br.svg) | 16/16 · execução local do autor, 14/11 |
-| Revalidação do núcleo | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_pt_br.svg) | 16/16 · cópias isoladas; 02 e 11 reexecutados localmente |
-| Testes isolados opcionais | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_pt_br.svg) | 3/3 · dlib, TensorFlow, ONNX |
-| Laboratórios opcionais integrados | ![Aprovado](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_pt_br.svg) | 13, 14, 15 · resultados locais salvos |
+| Execução dos notebooks principais | **Aprovado** | 16/16 · execução local do autor, 14/11 |
+| Revalidação do núcleo | **Aprovado** | 16/16 · cópias isoladas; 02 e 11 reexecutados localmente |
+| Testes isolados opcionais | **Aprovado** | 3/3 · dlib, TensorFlow, ONNX |
+| Laboratórios opcionais integrados | **Aprovado** | 13, 14, 15 · resultados locais salvos |
 
 *Validação registrada: novembro de 2026 (revisão inicial em 14/11). Evidência histórica, não uma nova auditoria de execução.*
 
@@ -257,7 +271,7 @@ No notebook 10, o arquivo `haarcascade_frontalface_default.xml` é obtido via `c
 
 Após a revisão original de 14/11 documentada abaixo, o núcleo completo foi reexecutado em cópias isoladas (**16/16 aprovados**). As correções científicas dos notebooks [02](./02_pixels_amostragem_quantizacao.ipynb) e [11](./11_deteccao_facial_pipeline.ipynb) também foram executadas localmente sem erros, conforme confirmação do autor. O notebook 02 agora distingue reamostragem espacial de **quantização de intensidades em 2 e 4 bits**, com comparações de reconstrução. O notebook 11 trata com segurança caixas XYXY inválidas ou sem área no cálculo de **interseção sobre união (IoU)**.
 
-Os laboratórios opcionais passaram a integrar diretamente os notebooks 13–15, com células executáveis que chamam seus ambientes isolados a partir do kernel Python principal. Seus resultados foram executados e salvos localmente:
+Historicamente, os laboratórios integrados aos notebooks 13–15 chamavam ambientes separados a partir do kernel principal. Estes são os resultados históricos salvos:
 
 | Notebook | Novo experimento integrado | Resultado observado e alcance científico |
 |---|---|---|
@@ -265,7 +279,7 @@ Os laboratórios opcionais passaram a integrar diretamente os notebooks 13–15,
 | [14 — CNN](./14_cnn_transfer_learning_visual.ipynb) | CNN pequena treinada do zero em `~/deep-learning-env` | TensorFlow **2.22.0-rc0**; **2 épocas**, 60 amostras sintéticas de treino e 20 de teste; acurácia 1,0 no teste sintético. **Sem pesos pré-treinados, avaliação em imagens reais ou transfer learning validado**. |
 | [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | Grafo aritmético ONNX com tensor de imagem em `~/onnx-env` | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; diferença numérica máxima em relação ao NumPy **0,0**. **Não é um classificador de imagens**. |
 
-As novas células de laboratório são opcionais e dependem dos ambientes locais indicados; ausência de ambiente opcional **não** equivale à execução aprovada do laboratório. Os notebooks contêm outputs salvos de execuções locais bem-sucedidas. Não são necessários datasets externos, artefatos exportados obrigatórios, downloads de pesos ou novos arquivos em `outputs/`. Os resultados são demonstrações didáticas, não comprovação de acurácia, robustez, justiça de modelo em produção ou identificação biométrica.
+As células são opcionais; os ambientes indicados acima descrevem as execuções históricas; ausência de ambiente opcional **não** equivale à execução aprovada do laboratório. Os notebooks contêm outputs salvos das execuções padrão; os resultados dos laboratórios opcionais são documentados separadamente. Não são necessários datasets externos, artefatos exportados obrigatórios, downloads de pesos ou novos arquivos em `outputs/`. Os resultados são demonstrações didáticas, não comprovação de acurácia, robustez, justiça de modelo em produção ou identificação biométrica.
 
 **Nota histórica:** os testes isolados descritos abaixo documentam a validação anterior, em 14/11, antes da integração dos três laboratórios aos notebooks. Permanecem registrados para reprodutibilidade.
 
@@ -274,7 +288,7 @@ As novas células de laboratório são opcionais e dependem dos ambientes locais
 <a id="optional-validation"></a>
 
 <details>
-<summary><strong>Reproduzir a verificação dos laboratórios opcionais</strong></summary>
+<summary><strong>Verificações históricas dos laboratórios opcionais (procedimentos de arquivo)</strong></summary>
 
 #### Procedimentos reproduzíveis dos laboratórios opcionais — 14 de novembro de 2026
 
@@ -374,12 +388,12 @@ print("dlib:", dlib.__version__, "Detector:", type(detector).__name__, "Faces:",
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriado no JupyterLab e reinicie-o antes de executar todas as células. Para os laboratórios opcionais, consulte os [procedimentos registrados](#optional-validation). Prepare ambientes isolados compatíveis antes de executar as verificações. Examine os resultados reais e documente diferenças.
+Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriado no JupyterLab e reinicie-o antes de executar todas as células. Para os laboratórios opcionais, consulte os [procedimentos registrados](#optional-validation). Use o ambiente oficial para os laboratórios revisados; não execute comandos históricos. Examine os resultados reais e documente diferenças.
 
 </details>
 
 > [!CAUTION]
-> Nenhum laboratório comprova acurácia de identificação biométrica, equidade ou robustez em imagens reais. Mantenha os ambientes opcionais separados e diferencie laboratório ignorado de execução bem-sucedida.
+> Nenhum laboratório comprova acurácia de identificação biométrica, equidade ou robustez em imagens reais. Mantenha os laboratórios opcionais desativados por padrão e diferencie laboratório ignorado de execução bem-sucedida.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -393,11 +407,11 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
@@ -417,14 +431,14 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
 
 Vamos nos conectar e trocar ideias e oportunidades.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

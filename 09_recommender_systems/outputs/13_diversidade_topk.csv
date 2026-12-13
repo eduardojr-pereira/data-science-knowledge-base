@@ -1,2 +1,2 @@
-k,n_generos_distintos,distancia_jaccard_media,nota
-10,10,0.7679365079365079,Exemplo didatico; nao e avaliacao de qualidade fora da amostra
+k,n_generos_distintos,distancia_jaccard_media,itens_com_genero,pares_com_genero,pares_totais,nota
+10,10,0.7679365079365079,10,45,45,Exemplo didatico; nao e avaliacao de qualidade fora da amostra

@@ -17,9 +17,9 @@ services:
     image: mongo:7.0
     profiles: [mongo]
     ports: ["127.0.0.1:27017:27017"]
-    volumes: [mongodata:/data/db]
+    volumes: [mongodata:/data/db, mongoconfig:/data/configdb]
     healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { quit(db.runCommand({ping:1}).ok === 1 ? 0 : 1) } catch (e) { quit(1) }"]
       interval: 10s
       retries: 10
   cassandra:
@@ -38,4 +38,5 @@ services:
 volumes:
   pgdata:
   mongodata:
+  mongoconfig:
   cassandradata:

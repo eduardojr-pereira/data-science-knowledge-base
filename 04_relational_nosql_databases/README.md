@@ -104,14 +104,14 @@ The ten CSVs are local core results; they are not evidence of the external-servi
 ├── 10_cassandra_modelagem_cql.ipynb
 ├── README.md
 ├── README.pt-BR.md
-├── requirements-laboratorios.txt
 ├── requirements.txt
 ├── datasets/
 │   ├── leituras_sensores.csv
 │   └── usuarios_sinteticos.json
 ├── infra/
 │   ├── .env.example
-│   └── compose.yaml
+│   ├── compose.yaml
+│   └── lab_guard.py
 ├── outputs/
 │   ├── 01_comparacao_modelos.csv
 │   ├── 02_sensores_comodos.csv
@@ -171,22 +171,20 @@ The ten CSVs are local core results; they are not evidence of the external-servi
 
 ### Technologies
 
+> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+>
 > Programming and notebook development
 
-[![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg)](https://docs.python.org/3/) &nbsp;&nbsp; [![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg)](https://jupyterlab.readthedocs.io/en/stable/) &nbsp;&nbsp; [![ipykernel](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/ipykernel.svg)](https://ipykernel.readthedocs.io/)
-
+> [`SQLite`](https://www.sqlite.org/docs.html) · [`pandas`](https://pandas.pydata.org/docs/) · [`Matplotlib`](https://matplotlib.org/stable/)
+>
 > Local databases and data analysis
 
-[![SQLite](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/sqlite.svg)](https://www.sqlite.org/docs.html) &nbsp;&nbsp; [![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg)](https://pandas.pydata.org/docs/) &nbsp;&nbsp; [![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg)](https://matplotlib.org/stable/)
-
+> [`PostgreSQL`](https://www.postgresql.org/docs/) · [`MongoDB`](https://www.mongodb.com/docs/) · [`Apache Cassandra`](https://cassandra.apache.org/doc/latest/) · [`Docker Compose`](https://docs.docker.com/compose/)
+>
 > Optional external database laboratories
 
-[![PostgreSQL](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/postgresql.svg)](https://www.postgresql.org/docs/) &nbsp;&nbsp; [![MongoDB](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/mongodb.svg)](https://www.mongodb.com/docs/) &nbsp;&nbsp; [![Apache Cassandra](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/apache_cassandra.svg)](https://cassandra.apache.org/doc/latest/) &nbsp;&nbsp; [![Docker Compose](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/docker_compose.svg)](https://docs.docker.com/compose/)
-
-Optional drivers are listed in `requirements-laboratorios.txt`: psycopg, PyMongo and cassandra-driver. The local core does not require external database services.
-
 > [!NOTE]
-> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
+> All Python dependencies, including psycopg, PyMongo and cassandra-driver, are listed in [`requirements.txt`](./requirements.txt). External database services remain optional. See [Setup and Installation](#installation).
 
 <details>
 <summary><strong>Additional References</strong></summary>
@@ -202,6 +200,8 @@ Optional drivers are listed in `requirements-laboratorios.txt`: psycopg, PyMongo
 <a id="installation"></a>
 
 ### Setup and Installation
+
+> Optional live labs are disabled by default; use a dedicated disposable project only.
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
@@ -259,25 +259,26 @@ jupyter lab
 Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
 
 > [!CAUTION]
-> Keep live laboratories disabled by default. Never connect to shared or production databases. The following laboratories require isolated services and explicit confirmation.
+> Never connect to shared or production databases. The following laboratories require verified isolation and explicit confirmation.
 
 <details>
 <summary><strong>Optional live-database labs</strong></summary>
 
-Notebooks run local examples without external services by default. Only for a **verified, isolated study environment** (never a shared or production database), install optional drivers and start **one service at a time** from the `04_relational_nosql_databases/` directory:
+Notebooks run local examples without external services by default. Only for a **verified, isolated study environment** (never a shared or production database), use the already installed drivers and start **one service at a time** from the `04_relational_nosql_databases/` directory:
 
 ```bash
-python -m pip install -r requirements-laboratorios.txt
-docker compose -f infra/compose.yaml --profile postgres up -d
+# PostgreSQL: configure POSTGRES_USER, POSTGRES_DB and POSTGRES_PASSWORD before up.
+export EP04_LAB_PROJECT="ep04-lab-$(python -c 'import secrets; print(secrets.token_hex(4))')"
+docker --host unix:///var/run/docker.sock compose -p "$EP04_LAB_PROJECT" -f infra/compose.yaml --profile postgres up -d
 # Replace postgres with mongo or cassandra to run the corresponding lab.
 ```
 
-Configure database credentials through environment variables or an untracked `infra/.env` file; use `infra/.env.example` only as a template. **Never commit actual credentials.** Before starting the Jupyter server, set `RUN_LIVE_DB=1` and `EP04_LAB_CONFIRM=SIM` in its environment, then execute *only* the appropriate notebook. Do not activate all laboratories indiscriminately.
+Configure credentials via environment variables, never in Git. Use a fresh unique hexadecimal project suffix for each disposable lab; do not reuse existing volumes. After verifying isolation and starting only the intended service, launch JupyterLab with `RUN_LIVE_DB=1 EP04_LAB_CONFIRM=SIM` and exported `EP04_LAB_PROJECT`. The guard checks local Docker metadata, image, health, network, port and volumes; it does not establish every stored row’s provenance. On failure, do not connect. Never run `sql/03_postgres.sql` against a shared database.
 
 To shut down the selected service without deleting its data volume, run:
 
 ```bash
-docker compose -f infra/compose.yaml --profile postgres down
+docker --host unix:///var/run/docker.sock compose -p "$EP04_LAB_PROJECT" -f infra/compose.yaml --profile postgres down
 # Change the profile to mongo or cassandra as appropriate; do not add -v.
 ```
 
@@ -293,30 +294,37 @@ A MongoDB `ping` proves neither replica-set election nor sharding; PostgreSQL is
 
 ### Testing and Validation
 
-#### Validation results
+#### Validation
+
+Current local revision: 10 notebooks and 75 code cells executed in the `kb-env` kernel, with no recorded errors. Of the 10 CSV exports, eight were preserved and two changed as intended (rollback and sharding). The local run kept live services disabled. A subsequent incremental run verified the changed safeguards and recovery paths on isolated real PostgreSQL, MongoDB and Cassandra services. Historical results are distinguished below.
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Core notebook execution | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 10/10 locally re-executed |
-| Core CSV exports | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | 10/10 equivalent in structure and content to published references |
-| PostgreSQL (05) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | Connection, CHECK, SAVEPOINT, transfer and rollback; temporary table, no COMMIT |
-| MongoDB (07–08) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | CRUD, aggregation, compound index and query-plan inspection |
-| MongoDB topology (09) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | Inspection only; standalone server |
-| Cassandra (10) | ![Passed](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/status/passed_en.svg) | Single-node lab: dedicated keyspace, two tables, inserts and CQL queries |
+| Core notebook execution (current revision) | **Passed** | 10/10 notebooks; 75 code cells; no errors |
+| Core CSV exports (current revision) | **Passed** | 8 preserved; 2 expected changes (rollback and sharding) |
+| PostgreSQL (05) (historical) | **Passed** | Connection, CHECK, SAVEPOINT, transfer and rollback; temporary table, no COMMIT |
+| MongoDB (07–08) (historical) | **Passed** | CRUD, aggregation, compound index and query-plan inspection |
+| MongoDB topology (09) (historical) | **Passed** | Inspection only; standalone server |
+| Cassandra (10) (historical) | **Passed** | Single-node lab: dedicated keyspace, two tables, inserts and CQL queries |
 
-*Recorded validation: November 17, 2026. Historical evidence, not a new execution audit.*
+| PostgreSQL (incremental) | **Passed** | Verified isolated target, temporary table, rollback and two SQL executions; total balance conserved |
+| MongoDB (incremental) | **Passed** | Positive/negative healthcheck, compensation after real writes, aggregation and index creation; no performance claim |
+| Cassandra (incremental) | **Passed** | Single-node consistency ONE, C1/C2 content and order, compensation after real write |
+| Disposable environments (incremental) | **Passed** | Three isolated projects cleaned up; historical container IDs and states preserved |
+
+*Historical validation: November 17, 2026. Incremental validation: Python 3.14.4, Psycopg 3.3.10, PyMongo 4.20.3 and Cassandra Driver 3.30.1. Client-injected failures after real writes do not demonstrate physical network failures.*
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The earlier editorial review corrected and validated ten Technical Guides. PostgreSQL uses a temporary table and rolls back changes. MongoDB notebooks 07–08 create uniquely named persistent lab collections; notebook 09 only inspects the server. Cassandra creates a dedicated persistent keyspace. Inspect and clean up manually only after verifying object names and ownership.
+The earlier editorial review corrected and validated ten Technical Guides. PostgreSQL uses a temporary table and rolls back changes. MongoDB notebooks 07–08 create uniquely named persistent lab collections; notebook 09 only inspects the server. Cassandra creates a dedicated persistent keyspace. On acknowledged creation followed by failure, the code attempts cleanup only of that object. Inspect ambiguous creation or failed cleanup manually; successful objects remain for inspection.
 
 </details>
 
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-For a core rerun, leave `RUN_LIVE_DB` and `EP04_LAB_CONFIRM` unset. Live labs require `RUN_LIVE_DB=1` and `EP04_LAB_CONFIRM=SIM` in the Jupyter server environment, plus a verified isolated service. Follow the [optional lab instructions](#installation).
+For a core rerun, leave `RUN_LIVE_DB` and `EP04_LAB_CONFIRM` unset. Optional live practice requires the isolation checks described above.
 
 Check the active Python environment:
 
@@ -343,11 +351,11 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
@@ -367,15 +375,16 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Let's connect and exchange ideas and opportunities.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 
 <!-- EP-FOOTER:END -->
+
