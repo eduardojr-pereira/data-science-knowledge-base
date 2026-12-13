@@ -273,6 +273,13 @@ jupyter lab
 
 Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
 
+Optional additional installation (only for the corresponding labs; check platform compatibility):
+
+```bash
+python -m pip install "tensorflow-cpu==2.22.0" "keras==3.16.0"
+python -m pip check
+```
+
 <details>
 <summary><strong>Unified environment and optional neural laboratories</strong></summary>
 

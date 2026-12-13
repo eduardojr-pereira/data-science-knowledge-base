@@ -253,6 +253,13 @@ jupyter lab
 
 Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
+Instalação adicional opcional (somente para os laboratórios correspondentes; verifique a compatibilidade da plataforma):
+
+```bash
+python -m pip install "psycopg[binary]>=3.2,<4" "pymongo>=4.6,<5" "cassandra-driver>=3.29,<4"
+python -m pip check
+```
+
 > [!CAUTION]
 > Laboratórios reais opcionais: desativados por padrão; use exclusivamente projeto descartável dedicado.
 

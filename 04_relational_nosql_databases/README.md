@@ -258,6 +258,13 @@ jupyter lab
 
 Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
 
+Optional additional installation (only for the corresponding labs; check platform compatibility):
+
+```bash
+python -m pip install "psycopg[binary]>=3.2,<4" "pymongo>=4.6,<5" "cassandra-driver>=3.29,<4"
+python -m pip check
+```
+
 > [!CAUTION]
 > Never connect to shared or production databases. The following laboratories require verified isolation and explicit confirmation.
 

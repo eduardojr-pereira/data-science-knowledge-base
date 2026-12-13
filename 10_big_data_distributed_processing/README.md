@@ -285,7 +285,14 @@ jupyter lab
 
 Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
 
-The single requirements.txt includes core and Spark laboratory dependencies; running the Spark labs remains optional.
+Optional additional installation (only for the corresponding labs; check platform compatibility):
+
+```bash
+python -m pip install "pyspark==4.1.4" "py4j==0.10.9.9"
+python -m pip check
+```
+
+The single requirements.txt installs the core; optional Spark versions are recorded in comments and in the command above. Spark execution requires compatible Java.
 
 **Before running the notebooks**, check the three files in `datasets/` and their hashes in [Provenance](#dataset-provenance). The local candidate includes the audited copies; public availability requires release review.
 

@@ -8,8 +8,8 @@ ipykernel==7.4.0
 pillow==13.0.0
 # Laboratórios opcionais; versões estáveis verificadas em CPU no kb-env.
 # Não instalar automaticamente; consultar o plano de instalação autenticado.
-tensorflow-cpu==2.22.0
-keras==3.16.0
+# Optional: tensorflow-cpu==2.22.0
+# Optional: keras==3.16.0
 
 # Tested shared runtime (Linux x86_64 / Python 3.14.4; not a transitive lock):
 # protobuf==7.37.0; wrapt==2.5.2

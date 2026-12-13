@@ -1,8 +1,8 @@
-# Dependências Python da Área 04 (incluindo drivers dos laboratórios opcionais)
+# Dependências Python do núcleo da Área 04; drivers opcionais documentados abaixo
 pandas>=2,<4
 jupyterlab>=4,<5
 ipykernel>=6,<8
 matplotlib>=3.8,<4
-psycopg[binary]>=3.2,<4
-pymongo>=4.6,<5
-cassandra-driver>=3.29,<4
+# Optional: psycopg[binary]>=3.2,<4
+# Optional: pymongo>=4.6,<5
+# Optional: cassandra-driver>=3.29,<4

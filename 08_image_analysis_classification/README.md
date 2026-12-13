@@ -35,7 +35,7 @@ Explore image representation, sampling, filtering, segmentation and feature extr
 ### Contents
 
 
-**Current environment and execution (P36):** use the `~/kb-env` kernel. OpenCV and scikit-image are required in chapters that import them. dlib, TensorFlow and ONNX are optional and disabled by default in notebooks 13–15; set `EXECUTAR_DLIB`, `EXECUTAR_CNN` or `EXECUTAR_ONNX` only for authorized manual execution, restoring `False` before saving. No automatic installation. The separate-environment procedures and results below are historical, not current instructions or evidence of execution of the revised candidate. Current focused results and remaining limitations are recorded in the validation section below. Do not run historical commands.
+**Environment and execution:** select the kernel of your own isolated virtual environment (for example, `.venv`). OpenCV and scikit-image are required in chapters that import them. dlib, TensorFlow and ONNX are optional and disabled by default in notebooks 13–15; set `EXECUTAR_DLIB`, `EXECUTAR_CNN` or `EXECUTAR_ONNX` only for deliberate manual execution, restoring `False` before saving. No automatic installation. Historical environments and validation results below are not installation requirements.
 
 #### Notebooks and Learning Materials
 
@@ -64,7 +64,7 @@ Explore image representation, sampling, filtering, segmentation and feature extr
 > 1. Configure the core environment; review pixel representation and compare spatial resampling with intensity quantization.
 > 2. Experiment with filters, thresholds, morphology, interpolation and HOG; inspect the effect on image features.
 > 3. Compare classifiers and detectors on the same data protocol; check IoU and invalid boxes.
-> 4. Use the guides to review assumptions, and run optional laboratories only with explicit opt-in in the verified official environment.
+> 4. Use the guides to review assumptions, and run optional laboratories only with explicit opt-in in a compatible isolated virtual environment.
 > 5. Document the distinction between synthetic experiments and real-image evaluation, including fairness and privacy limits.
 
 #### Datasets
@@ -170,7 +170,7 @@ No mandatory outputs are published. Results are displayed in notebook cells; no 
 > [!NOTE]
 > Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
 
-The optional laboratories are integrated into notebooks 13–15 and are disabled by default. They use the verified official environment only after opt-in; their dependencies are not core requirements. See the [recorded laboratory procedures](#optional-validation).
+The optional laboratories are integrated into notebooks 13–15 and disabled by default. In the same virtual environment as the kernel, deliberately install only the optional dependencies needed: dlib, TensorFlow/Keras or ONNX/ONNX Runtime. Check compatibility with your Python and platform; historical test versions are references, not installation guarantees. See the [recorded laboratory procedures](#optional-validation).
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -180,7 +180,7 @@ The optional laboratories are integrated into notebooks 13–15 and are disabled
 
 ### Setup and Installation
 
-The generic setup below is for a fresh, separately authorized installation; for the current P36 review, activate the existing kb-env and do not install or create another environment. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
+For a fresh installation, create your own virtual environment as described below. If you already have a compatible isolated Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
 **1. Download only this area (Git 2.25 or later)**
 
@@ -391,7 +391,7 @@ print("dlib:", dlib.__version__, "Detector:", type(detector).__name__, "Faces:",
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the active environment with `python -m pip check`. Select the appropriate kernel in JupyterLab and restart it before running all cells. For optional labs, consult the [recorded procedures](#optional-validation). Use the official environment for the revised laboratories; do not run the historical commands. Inspect actual outputs and document differences.
+Check the active environment with `python -m pip check`. Select the kernel of your own virtual environment in JupyterLab and restart it before running all cells. For optional labs, follow current setup instructions and consult the [recorded validation](#optional-validation); do not run historical commands. Inspect actual outputs and document differences.
 
 </details>
 

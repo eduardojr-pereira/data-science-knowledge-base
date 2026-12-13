@@ -282,7 +282,14 @@ jupyter lab
 
 Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
-O requirements.txt único inclui as dependências do núcleo e dos laboratórios Spark; a execução Spark permanece opcional.
+Instalação adicional opcional (somente para os laboratórios correspondentes; verifique a compatibilidade da plataforma):
+
+```bash
+python -m pip install "pyspark==4.1.4" "py4j==0.10.9.9"
+python -m pip check
+```
+
+O requirements.txt único instala o núcleo; as versões Spark opcionais estão registradas como comentários e no comando acima. A execução Spark exige Java compatível.
 
 **Antes de executar os notebooks**, confira os três arquivos em `datasets/` e os hashes da seção [Proveniência](#dataset-provenance). As cópias auditadas estão presentes no candidato local; sua disponibilidade pública requer revisão de release.
 

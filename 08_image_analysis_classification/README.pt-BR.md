@@ -32,7 +32,7 @@ Explore representação de imagens, amostragem, filtragem, segmentação e extra
 ### Conteúdo
 
 
-**Ambiente oficial e execução atual (P36):** use o kernel de `~/kb-env`. OpenCV e scikit-image são obrigatórios nos capítulos que os importam. dlib, TensorFlow e ONNX são opcionais, desativados por padrão nos notebooks 13–15; altere a flag `EXECUTAR_DLIB`, `EXECUTAR_CNN` ou `EXECUTAR_ONNX` somente para execução manual autorizada e restaure `False` antes de salvar. Não instalar automaticamente. Os procedimentos e resultados dos ambientes separados abaixo são históricos, não instruções atuais ou prova de execução do candidato revisado. Os resultados focados atuais e as limitações remanescentes estão registrados na seção de validação abaixo. Não execute comandos históricos.
+**Ambiente e execução:** selecione o kernel do seu ambiente virtual isolado (`.venv`, por exemplo). OpenCV e scikit-image são obrigatórios nos capítulos que os importam. dlib, TensorFlow e ONNX são opcionais e desativados por padrão nos notebooks 13–15; altere a flag `EXECUTAR_DLIB`, `EXECUTAR_CNN` ou `EXECUTAR_ONNX` somente para execução manual deliberada e restaure `False` antes de salvar. Não há instalação automática. As validações e os ambientes históricos registrados abaixo não são requisitos de instalação.
 
 #### Notebooks e Materiais de Estudo
 
@@ -61,7 +61,7 @@ Explore representação de imagens, amostragem, filtragem, segmentação e extra
 > 1. Configure o ambiente principal; revise a representação de pixels e compare reamostragem espacial com quantização de intensidades.
 > 2. Experimente filtros, limiares, morfologia, interpolação e HOG; examine o efeito nos atributos das imagens.
 > 3. Compare classificadores e detectores sob o mesmo protocolo; confira IoU e caixas inválidas.
-> 4. Use guias para revisar pressupostos e execute laboratórios opcionais apenas com opt-in explícito no ambiente oficial verificado.
+> 4. Use guias para revisar pressupostos e execute laboratórios opcionais apenas com opt-in explícito em ambiente virtual isolado e compatível.
 > 5. Documente a diferença entre experimentos sintéticos e avaliação com imagens reais, incluindo limites de equidade e privacidade.
 
 #### Conjuntos de Dados
@@ -167,7 +167,7 @@ Não há outputs obrigatórios publicados. Os resultados são exibidos nas célu
 > [!NOTE]
 > As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
 
-Os laboratórios opcionais estão integrados aos notebooks 13–15, desativados por padrão; usam o ambiente oficial verificado somente após opt-in. Suas dependências não são requisitos do núcleo. Consulte os [procedimentos registrados](#optional-validation).
+Os laboratórios opcionais estão integrados aos notebooks 13–15 e desativados por padrão. No mesmo ambiente virtual do kernel, instale deliberadamente apenas as dependências opcionais necessárias: dlib, TensorFlow/Keras ou ONNX/ONNX Runtime. Confira a compatibilidade com seu Python e sistema; as versões dos testes históricos são referências, não garantia de instalação. Consulte os [procedimentos registrados](#optional-validation).
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -177,7 +177,7 @@ Os laboratórios opcionais estão integrados aos notebooks 13–15, desativados 
 
 ### Instalação e Configuração
 
-A instalação genérica abaixo destina-se a uma instalação nova, separadamente autorizada; na revisão P36, ative o kb-env existente, sem instalar ou criar outro ambiente. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
+Para uma instalação nova, crie um ambiente virtual próprio conforme as instruções abaixo. Se já possui um ambiente Python compatível e isolado, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
 **1. Baixe somente esta área (Git 2.25 ou posterior)**
 
@@ -388,7 +388,7 @@ print("dlib:", dlib.__version__, "Detector:", type(detector).__name__, "Faces:",
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriado no JupyterLab e reinicie-o antes de executar todas as células. Para os laboratórios opcionais, consulte os [procedimentos registrados](#optional-validation). Use o ambiente oficial para os laboratórios revisados; não execute comandos históricos. Examine os resultados reais e documente diferenças.
+Confira o ambiente ativo com `python -m pip check`. Selecione o kernel do seu ambiente virtual no JupyterLab e reinicie-o antes de executar todas as células. Para os laboratórios opcionais, consulte as instruções atuais de instalação e as [validações registradas](#optional-validation); não execute comandos históricos. Examine os resultados reais e documente diferenças.
 
 </details>
 
