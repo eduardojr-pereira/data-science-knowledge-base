@@ -70,6 +70,8 @@ Develop recommender systems from interaction data, popularity and content baseli
 
 This repository tracks **two** MovieLens Latest Small CSV files from **GroupLens Research, University of Minnesota**. The [official dataset README](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html) describes a dataset generated on **September 26, 2018**, containing 100,836 ratings across 9,742 movies. The published subset below contains only `movies.csv` and `ratings.csv`; the official archive also includes `links.csv` and `tags.csv`, which are **not included here**.
 
+GroupLens describes Latest Small as a development dataset that may change; do not present it as a fixed shared research benchmark.
+
 | Dataset | Rows | Purpose |
 | --- | ---: | --- |
 | [`movies.csv`](./datasets/movies.csv) | 9,742 | Titles and genres |
@@ -136,6 +138,8 @@ The 32 versioned outputs below include descriptive summaries, evaluation artifac
 Notebook [`16_estudo_integrador_movielens_livros.ipynb`](./16_estudo_integrador_movielens_livros.ipynb) creates a small fictional book catalog and interactions in Python. It does **not** use or publish a third-party book dataset. In this **example only**, `0` means an interaction without an explicit rating; scores 1–10 are explicitly defined ratings. These records are not evidence about real readers.
 
 Two synthetic CSVs produced by notebook 16 have passed individual content and provenance review and are included in the repository; the root `.gitignore` continues to block the two historical Book-Crossing-derived files (`16_ranking_livros_amostra.csv` and `16_resumo_feedback_livros.csv`) pending reuse-rights clearance. All other new outputs likewise require review before staging.
+
+The two fictional-book exports are independent teaching data: 12 interactions, nine explicit ratings and three interactions without ratings. Their published hashes identify these files only; they confer no rights over historical third-party data.
 
 **Reviewed synthetic outputs (SHA-256 of the publication candidates):**
 
@@ -425,15 +429,15 @@ Check the active environment with `python -m pip check`. Follow the [installatio
 
 ### License
 
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
+These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
@@ -454,7 +458,7 @@ The dataset is **not** covered by this repository's MIT code license or CC BY-NC
 - Acknowledge the dataset in resulting publications (citation below).
 - Do not state or imply endorsement by GroupLens or the University of Minnesota.
 - Redistribution, including transformed files, is permitted only under the same dataset usage conditions.
-- Obtain prior GroupLens permission for commercial or revenue-bearing uses.
+- Obtain prior permission from a GroupLens faculty member for commercial or revenue-bearing uses.
 
 Treat published derived rankings, predictions and summaries in `outputs/` as potentially subject to these upstream terms; the mere presence of files in Git does not create new rights.
 

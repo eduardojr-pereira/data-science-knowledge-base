@@ -41,7 +41,7 @@ Desenvolva o raciocínio estatístico desde a organização de dados e as medida
 | [04 - Amostragem e Experimentos](./04_amostragem_e_experimentos.ipynb) | [PDF](./reference_materials/04_amostragem_e_experimentos.pdf) |
 | [05 - Fundamentos de Probabilidade](./05_fundamentos_de_probabilidade.ipynb) | [PDF](./reference_materials/05_fundamentos_de_probabilidade.pdf) |
 | [06 - Distribuições de Probabilidade](./06_distribuicoes_de_probabilidade.ipynb) | [PDF](./reference_materials/06_distribuicoes_de_probabilidade.pdf) |
-| [07 - Inferência e Intervalos de Confiança](./07_inferencia_e_intervalos_de_confianca.ipynb) | [Guia](./reference_materials/07_inferencia_e_intervalos_de_confianca.pdf) · [Tabela t de Student](./reference_materials/tabela_t.pdf) |
+| [07 - Inferência e Intervalos de Confiança](./07_inferencia_e_intervalos_de_confianca.ipynb) | [Guia](./reference_materials/07_inferencia_e_intervalos_de_confianca.pdf) · [Tabela t de Student](./reference_materials/tabela_t.pdf) — fonte e direitos de redistribuição em revisão. |
 | [08 - Testes de Hipóteses](./08_testes_de_hipoteses.ipynb) | [PDF](./reference_materials/08_testes_de_hipoteses.pdf) |
 | [09 - Inferência Bayesiana](./09_inferencia_bayesiana.ipynb) | [PDF](./reference_materials/09_inferencia_bayesiana.pdf) |
 | [10 - Modelos Estatísticos Avançados](./10_modelos_estatisticos_avancados.ipynb) | [PDF](./reference_materials/10_modelos_estatisticos_avancados.pdf) |
@@ -59,12 +59,12 @@ Desenvolva o raciocínio estatístico desde a organização de dados e as medida
 
 #### Conjuntos de Dados
 
-A pasta `datasets/` contém três arquivos CSV de entrada utilizados nos notebooks de Estatística. A documentação dos datasets **não comprova autoria, integridade em relação à fonte ou autorização para redistribuição** quando faltam evidências.
+A pasta `datasets/` contém dois CSVs de entrada utilizados pelos notebooks e um CSV histórico arquivado para comparação de proveniência. A documentação dos datasets **não comprova autoria, integridade em relação à fonte ou autorização para redistribuição** quando faltam evidências.
 
 | Arquivo versionado | Registros | Notebooks | Evidências de origem e limitações |
 |---|---:|---|---|
 | [`candidatos_sinteticos.csv`](./datasets/candidatos_sinteticos.csv) | 24 registros fictícios | 01 e 02 | Base sintética independente, construída por regras aritméticas determinísticas, sem dados históricos. Não representa pessoas ou populações reais. |
-| [`tx_desocupacao_estados_br_original.csv`](./datasets/tx_desocupacao_estados_br_original.csv) | 27 unidades da Federação | Entrada histórica do notebook 02 | As taxas coincidem com os valores estaduais do **2º trimestre de 2020**, mencionados pela [PNAD Contínua do IBGE](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28700-desemprego-avanca-em-11-estados-no-2-trimestre-amapa-e-para-tem-queda). A cadeia completa de custódia do CSV histórico não está comprovada. |
+| [`tx_desocupacao_estados_br_original.csv`](./datasets/tx_desocupacao_estados_br_original.csv) | 27 unidades da Federação | Arquivo histórico; não lido pelo notebook 02 atual | Taxas estaduais selecionadas coincidem com as explicitamente informadas para o **2º trimestre de 2020** na notícia da [PNAD Contínua do IBGE](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28700-desemprego-avanca-em-11-estados-no-2-trimestre-amapa-e-para-tem-queda). A comparação integral com a tabela oficial, a cadeia de custódia e a autorização de redistribuição permanecem sem verificação nesta auditoria. |
 | [`tx_desocupacao_estados_br.csv`](./datasets/tx_desocupacao_estados_br.csv) | 27 unidades da Federação | 02 | Cópia normalizada do arquivo anterior: removidos BOM UTF-8 e espaços excedentes, separador alterado de ponto e vírgula para vírgula; taxas históricas preservadas. |
 
 O resumo de desocupação descreve a distribuição das taxas entre 27 unidades da Federação. Sua média simples (aproximadamente 13,44%) não é a taxa nacional de desocupação, cuja agregação exige os denominadores pertinentes da força de trabalho.
@@ -384,15 +384,15 @@ Em uma cópia de trabalho isolada, inicie o JupyterLab em `03_statistics/`, sele
 
 ### Licença
 
-Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
+Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes. Consulte também a [licença local do código](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
@@ -405,7 +405,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 <summary><strong>Direitos de Uso dos Datasets</strong></summary>
 
 - Os CSVs históricos **já estavam publicados** antes desta revisão. Este documento **não autoriza de forma independente a redistribuição** de conteúdos de terceiros nem aplica MIT ou CC BY-NC do repositório a dados externos.
-- **Registros de candidatos:** a base sintética independente substitui a dependência histórica na versão corrente proposta. A origem e os direitos da base anterior continuam sem comprovação; sua preservação privada e a eventual presença no histórico Git não equivalem a autorização de redistribuição.
+- **Registros de candidatos:** a base sintética independente substitui a dependência histórica na revisão publicada. A origem e os direitos da base anterior continuam sem comprovação; sua preservação privada e a eventual presença no histórico Git não equivalem a autorização de redistribuição.
 - Sexo, idade, escolaridade e histórico de empregos são usados apenas como **variáveis ilustrativas**, sem inferência sobre populações reais. Os dados não sustentam afirmações sobre indivíduos identificáveis.
 - As taxas do IBGE correspondem ao **2º trimestre de 2020**, não ao desemprego atual. A referência sustenta comparabilidade numérica histórica, mas não uma cadeia de proveniência ininterrupta nem a licença de qualquer arquivo derivado.
 

@@ -57,7 +57,7 @@ The collection is organized into 11 study areas, each with a dedicated bilingual
 <a id="related-repositories"></a>
 <a id="open-library"></a>
 
-A curated selection of core and further reading to deepen the study materials. Explore the references by study area. External links point to the referenced resources; hosted PDFs, when available, retain their respective third-party licenses.
+A curated selection of core and further reading to deepen the study materials. Explore the references by study area. External links point to the referenced resources; hosted third-party materials remain subject to their source-specific terms; see the documented provenance and unresolved rights conditions where applicable.
 
 | # | Area | Focus | Notebooks | Open Library |
 |:---:|---|---|:---:|:---:|
@@ -167,15 +167,15 @@ data-science-knowledge-base/
 
 ### License
 
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
+These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](./LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
@@ -186,10 +186,12 @@ These licenses apply only where the author holds the necessary rights; notebook 
 
 Publish reproducible notebook outputs whenever source-data rights, derived-data redistribution conditions, absence of sensitive information, and output integrity are established. The single root `.gitignore` does not exclude `outputs/` globally; it explicitly blocks certain local results whose provenance or redistribution rights remain unresolved, as well as unreviewed model binaries.
 
+Ignore rules apply to untracked files; they do not remove or protect files already tracked by Git. Check the tracked state and staged diff separately.
+
 > [!CAUTION]
 > **Visible in Git does not mean approved for publication.**
 
-Before committing any new dataset or generated output, review its source and usage rights (including derived-data restrictions), accidental personal/sensitive information, reproducibility and relevance; approve the specific files before staging. Use explicit Git paths and keep historical local files protected by `.gitignore` outside commits. Published third-party data are governed by their own license terms, not the repository’s MIT/CC BY-NC licenses. See the dataset registers for [area 03](./03_statistics/README.md#dataset-provenance), [area 09](./09_recommender_systems/README.md#dataset-provenance), and [area 10](./10_big_data_distributed_processing/README.md#dataset-provenance) for known limitations. The three audited Area 10 inputs (flights.csv, airports.csv and crx_data.data) are included under their documented licenses and attribution terms.
+Before committing any new dataset or generated output, review its source and usage rights (including derived-data restrictions), accidental personal/sensitive information, reproducibility and relevance; approve the specific files before staging. Use explicit Git paths and keep historical local files protected by `.gitignore` outside commits. Published third-party data are governed by their own license terms, not the repository’s MIT/CC BY-NC licenses. See the dataset registers for [area 03](./03_statistics/README.md#dataset-provenance), [area 09](./09_recommender_systems/README.md#dataset-provenance), and [area 10](./10_big_data_distributed_processing/README.md#dataset-provenance) for known limitations. The three Area 10 inputs (flights.csv, airports.csv and crx_data.data) are tracked in the published snapshot; consult their documented source-specific terms, attribution and unresolved provenance limitations before reuse or further redistribution.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

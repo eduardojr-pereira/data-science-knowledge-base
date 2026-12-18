@@ -44,7 +44,7 @@ Develop statistical reasoning from data organization and descriptive measures to
 | [04 - Sampling and Experiments](./04_amostragem_e_experimentos.ipynb) | [PDF](./reference_materials/04_amostragem_e_experimentos.pdf) |
 | [05 - Probability Fundamentals](./05_fundamentos_de_probabilidade.ipynb) | [PDF](./reference_materials/05_fundamentos_de_probabilidade.pdf) |
 | [06 - Probability Distributions](./06_distribuicoes_de_probabilidade.ipynb) | [PDF](./reference_materials/06_distribuicoes_de_probabilidade.pdf) |
-| [07 - Statistical Inference and Confidence Intervals](./07_inferencia_e_intervalos_de_confianca.ipynb) | [Guide](./reference_materials/07_inferencia_e_intervalos_de_confianca.pdf) · [Student’s t table](./reference_materials/tabela_t.pdf) |
+| [07 - Statistical Inference and Confidence Intervals](./07_inferencia_e_intervalos_de_confianca.ipynb) | [Guide](./reference_materials/07_inferencia_e_intervalos_de_confianca.pdf) · [Student’s t table](./reference_materials/tabela_t.pdf) — source and redistribution rights remain under review. |
 | [08 - Hypothesis Testing](./08_testes_de_hipoteses.ipynb) | [PDF](./reference_materials/08_testes_de_hipoteses.pdf) |
 | [09 - Bayesian Inference](./09_inferencia_bayesiana.ipynb) | [PDF](./reference_materials/09_inferencia_bayesiana.pdf) |
 | [10 - Advanced Statistical Models](./10_modelos_estatisticos_avancados.ipynb) | [PDF](./reference_materials/10_modelos_estatisticos_avancados.pdf) |
@@ -62,12 +62,12 @@ Develop statistical reasoning from data organization and descriptive measures to
 
 #### Datasets
 
-The `datasets/` directory contains three CSV input files used by the Statistics notebooks. Dataset documentation **does not establish ownership, source integrity, or redistribution permission** where evidence is missing.
+The `datasets/` directory contains two CSV inputs used by the notebooks and one archived historical CSV retained for provenance comparison. Dataset documentation **does not establish ownership, source integrity, or redistribution permission** where evidence is missing.
 
 | Tracked file | Observations | Notebook uses | Source evidence and limitations |
 |---|---:|---|---|
 | [`candidatos_sinteticos.csv`](./datasets/candidatos_sinteticos.csv) | 24 fictional records | 01 and 02 | Independent synthetic teaching fixture, built with deterministic arithmetic rules without historical records. Does not represent real people or populations. |
-| [`tx_desocupacao_estados_br_original.csv`](./datasets/tx_desocupacao_estados_br_original.csv) | 27 Brazilian federation units | Historical input for notebook 02 | The rates match the 2020 Q2 state-level figures referenced in [IBGE's PNAD Contínua report](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28700-desemprego-avanca-em-11-estados-no-2-trimestre-amapa-e-para-tem-queda). Complete chain of custody for this historical CSV is not established. |
+| [`tx_desocupacao_estados_br_original.csv`](./datasets/tx_desocupacao_estados_br_original.csv) | 27 Brazilian federation units | Historical archive; not read by the current notebook 02 | Selected state-level rates match those explicitly reported for 2020 Q2 in [IBGE's PNAD Contínua report](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28700-desemprego-avanca-em-11-estados-no-2-trimestre-amapa-e-para-tem-queda). Full comparison against the official table, chain of custody and redistribution permission remain unverified in this audit. |
 | [`tx_desocupacao_estados_br.csv`](./datasets/tx_desocupacao_estados_br.csv) | 27 federation units | 02 | Normalized copy of the preceding file: UTF-8 BOM removed, surrounding whitespace trimmed, and delimiter changed from semicolon to comma; historical rates remain unchanged. |
 
 The unemployment summary describes the distribution of rates across 27 federation units. Its unweighted mean (approximately 13.44%) is not the national unemployment rate, which requires aggregation using the relevant labour-force denominators.
@@ -387,15 +387,15 @@ In an isolated working copy, start JupyterLab in `03_statistics/`, choose the ap
 
 ### License
 
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
+These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
@@ -408,7 +408,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 <summary><strong>Dataset Publication and Usage Rights</strong></summary>
 
 - The historical CSVs were **already public** before this review. This document **does not independently authorize redistribution** of third-party content or apply repository MIT or CC BY-NC terms to external data.
-- **Candidate records:** the independent synthetic fixture replaces the historical dependency in the proposed current version. The former data remain of unresolved provenance and rights; private preservation and possible presence in Git history do not grant redistribution permission.
+- **Candidate records:** the independent synthetic fixture replaces the historical dependency in the published revision. The former data remain of unresolved provenance and rights; private preservation and possible presence in Git history do not grant redistribution permission.
 - Candidate sex, age, education and employment-history fields are used only as **illustrative variables**, with no inference about real populations. No external population estimates or identifiable individual claims are supported.
 - The IBGE figures refer to **2020 Q2**, not current unemployment. The source reference supports historical numerical comparability, not an unbroken provenance trail or a license for every archived derivative.
 

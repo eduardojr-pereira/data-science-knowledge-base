@@ -66,6 +66,8 @@ Desenvolva um fluxo disciplinado de aprendizado de máquina, do desenho experime
 
 Não há conjunto de dados de entrada obrigatório distribuído nesta área. Os notebooks geram ou carregam exemplos didáticos das bibliotecas instaladas; a execução isolada registrada não exigiu novos downloads de dados.
 
+Os exemplos utilizam os datasets Iris, Wine, Breast Cancer Wisconsin e Diabetes integrados ao scikit-learn, além de bases didáticas sintéticas e dados gerados. Consulte a [documentação de datasets da biblioteca](https://scikit-learn.org/stable/datasets/toy_dataset.html) para origem, variáveis e condições de uso. Esses benchmarks educacionais não constituem validação clínica ou operacional.
+
 Os exemplos Diabetes (01, 09 e 12) usam a entrada escalonada padrão da biblioteca. A centralização e o escalonamento dos atributos utilizam o conjunto completo antes da divisão. Essa é uma limitação de pré-processamento, não evidência por si só de métricas infladas. Para um protocolo estritamente segregado, carregue com `scaled=False` e ajuste as transformações aprendidas no treino ou dentro dos folds de treino.
 
 <details>
@@ -320,15 +322,15 @@ Em uma cópia de trabalho isolada, no JupyterLab, selecione o kernel correto e u
 
 ### Licença
 
-Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
+Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes. Consulte também a [licença local do código](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>

@@ -69,6 +69,8 @@ Develop a disciplined machine learning workflow, from experimental design and pr
 
 No mandatory input dataset is distributed in this area. The notebooks generate or load educational examples from the installed libraries; the recorded isolated run required no new dataset downloads.
 
+Examples use scikit-learn's bundled Iris, Wine, Breast Cancer Wisconsin and Diabetes datasets, as well as synthetic fixtures and generated datasets. See the [library's dataset documentation](https://scikit-learn.org/stable/datasets/toy_dataset.html) for origin, variables and usage conditions. These educational benchmarks are not clinical or operational validation.
+
 The Diabetes examples (01, 09 and 12) use the library’s default scaled input. Its feature centering and scaling use the full dataset before splitting. This is a preprocessing limitation, not evidence by itself of inflated metrics. For a strictly split-aware protocol, load with `scaled=False` and fit any learned transformations on training data or within training folds.
 
 <details>
@@ -323,15 +325,15 @@ In an isolated working copy, use JupyterLab to choose the appropriate kernel and
 
 ### License
 
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
+These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>

@@ -67,6 +67,8 @@ Desenvolva sistemas de recomendação desde dados de interação, baselines de p
 
 O repositório contém **dois** CSVs do **MovieLens Latest Small**, desenvolvido pelo **GroupLens Research, Universidade de Minnesota**. O [README oficial](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html) descreve uma versão gerada em **26 de setembro de 2018**, com 100.836 avaliações de 9.742 filmes. O subconjunto publicado aqui contém apenas `movies.csv` e `ratings.csv`; o pacote oficial também inclui `links.csv` e `tags.csv`, que **não estão incluídos neste repositório**.
 
+A GroupLens descreve Latest Small como conjunto de desenvolvimento sujeito a mudanças; não o apresente como benchmark fixo de pesquisa compartilhada.
+
 | Dataset | Registros | Finalidade |
 | --- | ---: | --- |
 | [`movies.csv`](./datasets/movies.csv) | 9.742 | Títulos e gêneros |
@@ -133,6 +135,8 @@ Os 32 outputs versionados abaixo incluem resumos descritivos, artefatos de avali
 O notebook [`16_estudo_integrador_movielens_livros.ipynb`](./16_estudo_integrador_movielens_livros.ipynb) gera, em Python, um pequeno catálogo fictício e interações simuladas. **Não** utiliza nem publica bases de livros de terceiros. **Nesse exemplo específico**, `0` significa interação sem avaliação explícita, enquanto notas de 1–10 são avaliações explícitas segundo a convenção didática. Esses registros não descrevem leitores reais.
 
 Os dois CSVs sintéticos gerados pelo notebook 16 passaram por revisão individual de conteúdo e proveniência e estão incluídos no repositório; o `.gitignore` da raiz continua bloqueando os dois arquivos históricos derivados de Book-Crossing (`16_ranking_livros_amostra.csv` e `16_resumo_feedback_livros.csv`) até comprovar os direitos de reutilização. Os demais outputs novos também exigem revisão antes do versionamento.
+
+Os dois outputs de livros fictícios são dados didáticos independentes: 12 interações, nove avaliações explícitas e três interações sem nota. Os hashes publicados identificam somente esses arquivos; não concedem direitos sobre dados históricos de terceiros.
 
 **Outputs sintéticos revisados (SHA-256 dos arquivos revisados):**
 
@@ -422,15 +426,15 @@ Confira o ambiente ativo com `python -m pip check`. Siga as [instruções de ins
 
 ### Licença
 
-Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
+Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes. Consulte também a [licença local do código](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
@@ -451,7 +455,7 @@ Os dados **não** estão cobertos pela licença MIT do código nem pela CC BY-NC
 - Reconhecer o uso do dataset nas publicações resultantes (referência abaixo).
 - Não alegar nem sugerir endosso da GroupLens ou da Universidade de Minnesota.
 - Redistribuir arquivos, inclusive transformações, somente sob as mesmas condições de uso do dataset.
-- Obter autorização prévia da GroupLens para uso comercial ou gerador de receita.
+- Obter autorização prévia de um membro docente do projeto GroupLens para uso comercial ou gerador de receita.
 
 Rankings, predições e resumos derivados publicados em `outputs/` também podem estar sujeitos às condições da fonte. A mera presença de arquivos no Git não concede novos direitos de uso.
 
