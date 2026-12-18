@@ -4,4 +4,5 @@ numpy
 pandas
 matplotlib
 openpyxl
+jupyterlab>=4.6.7
 ipykernel

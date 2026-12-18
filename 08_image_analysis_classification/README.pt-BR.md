@@ -187,7 +187,7 @@ Para uma instalação nova, crie um ambiente virtual próprio conforme as instru
 
 **1. Baixe somente esta área (Git 2.26 ou posterior)**
 
-No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
+No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o um histórico raso (`--depth 1`, apenas o commit mais recente da branch clonada). Consulte referências históricas no GitHub; o mínimo de Git indicado é funcional, não uma recomendação de segurança:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -207,7 +207,10 @@ Se já clonou o repositório integralmente, basta acessar `08_image_analysis_cla
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
+O ambiente de referência registrado na revisão R25 é Linux x86_64 com Python 3.14.4. Windows e macOS são alternativas de instalação, não plataformas com instalação limpa validada. Confira a versão do interpretador antes de criar o ambiente; se necessário, selecione um interpretador instalado compatível com os requisitos da disciplina. Laboratórios opcionais têm condições próprias de plataforma e autorização.
+
 ```bash
+python3 --version
 python3 -m venv .venv
 source .venv/bin/activate
 ```
@@ -216,22 +219,33 @@ source .venv/bin/activate
 <summary><strong>Alternativa no Windows PowerShell</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+Se a política do PowerShell impedir a ativação, não altere a política global. A partir da pasta da disciplina, use diretamente o interpretador do ambiente para as etapas 3 e 4 do núcleo (em vez dos comandos com `python` abaixo):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt ipykernel
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Confira `sys.executable` no kernel selecionado. Essa alternativa não autoriza laboratórios opcionais nem comprova compatibilidade em Windows.
 
 </details>
 
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt "jupyterlab>=4.6.7" ipykernel
+python -m pip install -r requirements.txt ipykernel
 python -m pip check
 ```
 
 O piso de JupyterLab corresponde à referência de segurança registrada; não garante segurança integral nem instalação limpa em todas as plataformas.
 
-As dependências principais não têm versões fixadas; não se trata de um lockfile multiplataforma validado. Registre as versões efetivamente instaladas e confira a compatibilidade antes de executar os notebooks.
+O JupyterLab está declarado nos requisitos; o ipykernel é instalado juntamente com eles. As dependências principais não têm versões fixadas; não se trata de um lockfile multiplataforma validado. Registre as versões efetivamente instaladas e confira a compatibilidade antes de executar os notebooks.
 
 **4. Selecione o ambiente e inicie o JupyterLab**
 

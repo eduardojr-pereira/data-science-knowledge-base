@@ -170,7 +170,7 @@ For a sparse checkout containing only this area, use the online source or add `0
 > Spreadsheet input and output
 
 > [!NOTE]
-> Direct notebook dependencies are listed in [`requirements.txt`](./requirements.txt); JupyterLab is installed separately in step 3. Additional tools and installation requirements are described in [Setup and Installation](#installation).
+> Direct notebook dependencies are listed in [`requirements.txt`](./requirements.txt). JupyterLab is included in the requirements. Additional tools and installation requirements are described in [Setup and Installation](#installation).
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -184,7 +184,7 @@ Run the steps in order. If you already have a compatible Python environment, act
 
 **1. Download only this area (Git 2.26 or later)**
 
-On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and recent Git history:
+On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and a shallow history (`--depth 1`, only the latest commit of the cloned branch). Consult historical references on GitHub; the stated Git minimum is functional, not a security recommendation:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -204,7 +204,10 @@ If you already cloned the full repository, simply open `01_python_programming`. 
 
 **2. Create and activate a virtual environment — Linux/macOS**
 
+The reference environment recorded in revision R25 is Linux x86_64 with Python 3.14.4. Windows and macOS are setup alternatives, not platforms with validated clean installations. Check the interpreter version before creating the environment; select an installed interpreter compatible with the area requirements if needed. Optional labs have separate platform and authorization conditions.
+
 ```bash
+python3 --version
 python3 -m venv .venv
 source .venv/bin/activate
 ```
@@ -213,16 +216,27 @@ source .venv/bin/activate
 <summary><strong>Windows PowerShell alternative</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+If PowerShell policy blocks activation, do not change the global policy. From the area directory, use the environment interpreter directly for core steps 3 and 4 (instead of the `python` commands below):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Check `sys.executable` in the selected kernel. This alternative does not authorize optional labs or establish Windows compatibility.
 
 </details>
 
 **3. Install dependencies and verify the environment**
 
 ```bash
-python -m pip install -r requirements.txt "jupyterlab>=4.6.7"
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
