@@ -8,6 +8,7 @@ __pycache__/
 venv/
 env/
 jupyter-env/
+kb-env/
 
 # Jupyter, operating systems and editors
 .ipynb_checkpoints/
@@ -25,6 +26,9 @@ Thumbs.db
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+*.kdbx
 secrets.json
 
 # Temporary files and non-curated legacy output directories
@@ -39,8 +43,12 @@ secrets.json
 /08_image_analysis_classification/**/*.h5
 /08_image_analysis_classification/**/*.onnx
 
+# Model binaries in Area 07: preserve the curated historical artifact.
+/07_deep_learning/outputs/*.joblib
+!/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib
+
 # Auxiliary renderer files and outputs with unresolved reuse rights: keep locally
-# Preserve the seven tracked Plotly iframe files referenced by saved notebook outputs.
+# Preserve the eight tracked Plotly iframe files referenced by saved notebook outputs.
 # Ignore additional generated renderer files; do not remove the tracked historical set.
 /02_data_analysis_visualization/outputs/iframe_figures/figure_*.html
 !/02_data_analysis_visualization/outputs/iframe_figures/figure_13.html
