@@ -177,7 +177,7 @@ Estes três CSVs são exportados pelos notebooks de representação textual, rec
 > Ferramentas linguísticas opcionais
 
 > [!NOTE]
-> As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
+> Os pacotes principais de PLN têm versões fixadas em [`requirements.txt`](./requirements.txt). JupyterLab e ipykernel são instalados separadamente nas versões registradas na etapa 3 de [Instalação e Configuração](#installation). Python 3.14.4 é o ambiente registrado, não um mínimo comprovado; a compatibilidade com outros ambientes e a instalação limpa não foram validadas.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -189,7 +189,7 @@ Estes três CSVs são exportados pelos notebooks de representação textual, rec
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Baixe somente esta área (Git 2.25 ou posterior)**
+**1. Baixe somente esta área (Git 2.26 ou posterior)**
 
 No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
 
@@ -207,12 +207,12 @@ git sparse-checkout add 06_natural_language_processing
 cd 06_natural_language_processing
 ```
 
-Se já clonou o repositório integralmente, basta acessar `06_natural_language_processing`. Os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
+Se já clonou o repositório integralmente, basta acessar `06_natural_language_processing`. No Sparse Checkout, os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -233,14 +233,17 @@ python -m pip install -r requirements.txt jupyterlab==4.6.7 ipykernel==7.4.0
 python -m pip check
 ```
 
-**4. Registre o kernel e inicie o JupyterLab**
+**4. Selecione o ambiente e inicie o JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Selecione o kernel associado ao ambiente ativo e confira `sys.executable` no notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas. Se precisar de um kernel nomeado, execute o comando opcional abaixo antes de iniciar o JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-06 --display-name "Data Science 06"
-jupyter lab
 ```
-
-Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
 spaCy e modelos linguísticos são opcionais e não fazem parte do fluxo principal.
 

@@ -174,14 +174,14 @@ Os dez CSVs são resultados locais do núcleo; não são evidências dos laborat
 
 > [`SQLite`](https://www.sqlite.org/docs.html) · [`pandas`](https://pandas.pydata.org/docs/) · [`Matplotlib`](https://matplotlib.org/stable/)
 >
-> Bancos locais e análise de dados
+> Bancos locais, análise tabular e suporte declarado à visualização
 
 > [`PostgreSQL`](https://www.postgresql.org/docs/) · [`MongoDB`](https://www.mongodb.com/docs/) · [`Apache Cassandra`](https://cassandra.apache.org/doc/latest/) · [`Docker Compose`](https://docs.docker.com/compose/)
 >
 > Laboratórios opcionais com bancos externos
 
 > [!NOTE]
-> Todas as dependências Python, incluindo psycopg, PyMongo e cassandra-driver, estão listadas em [`requirements.txt`](./requirements.txt). Os serviços de bancos externos continuam opcionais. Consulte [Instalação e Configuração](#installation).
+> As dependências Python do núcleo estão declaradas em [`requirements.txt`](./requirements.txt). Os drivers opcionais estão documentados como comentários e são instalados separadamente apenas para o laboratório escolhido. Os serviços externos continuam opcionais. Consulte [Instalação e Configuração](#installation).
 
 <details>
 <summary><strong>Referências Complementares</strong></summary>
@@ -198,9 +198,11 @@ Os dez CSVs são resultados locais do núcleo; não são evidências dos laborat
 
 ### Instalação e Configuração
 
+> Laboratórios reais opcionais: desativados por padrão; use exclusivamente projeto descartável dedicado. As instruções de ambiente virtual para Windows aplicam-se ao núcleo, não ao procedimento dos laboratórios reais.
+
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Baixe somente esta área (Git 2.25 ou posterior)**
+**1. Baixe somente esta área (Git 2.26 ou posterior)**
 
 No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
 
@@ -218,12 +220,12 @@ git sparse-checkout add 04_relational_nosql_databases
 cd 04_relational_nosql_databases
 ```
 
-Se já clonou o repositório integralmente, basta acessar `04_relational_nosql_databases`. Os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
+Se já clonou o repositório integralmente, basta acessar `04_relational_nosql_databases`. No Sparse Checkout, os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -240,23 +242,41 @@ py -m venv .venv
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt "jupyterlab>=4.6.7,<5"
 python -m pip check
 ```
 
-**4. Registre o kernel e inicie o JupyterLab**
+O piso de JupyterLab corresponde à referência de segurança registrada; não garante segurança integral nem instalação limpa em todas as plataformas.
+
+**4. Selecione o ambiente e inicie o JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Selecione o kernel associado ao ambiente ativo e confira `sys.executable` no notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas. Se precisar de um kernel nomeado, execute o comando opcional abaixo antes de iniciar o JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-04 --display-name "Data Science 04"
-jupyter lab
 ```
 
-Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
-
-Instalação adicional opcional (somente para os laboratórios correspondentes; verifique a compatibilidade da plataforma):
+Instalação adicional opcional: execute somente o comando do driver do laboratório selecionado após verificar a compatibilidade da plataforma e a revisão de segurança pendente dos laboratórios:
 
 ```bash
-python -m pip install "psycopg[binary]>=3.2,<4" "pymongo>=4.6,<5" "cassandra-driver>=3.29,<4"
+python -m pip install "psycopg[binary]>=3.2,<4"  # PostgreSQL
+```
+
+```bash
+python -m pip install "pymongo>=4.6,<5"  # MongoDB
+```
+
+```bash
+python -m pip install "cassandra-driver>=3.29,<4"  # Cassandra
+```
+
+Depois de instalar o driver selecionado:
+
+```bash
 python -m pip check
 ```
 
@@ -266,16 +286,25 @@ python -m pip check
 <details>
 <summary><strong>Laboratórios opcionais com bancos reais</strong></summary>
 
-Por padrão, os notebooks executam exemplos locais sem serviços externos. Somente em **ambiente isolado de estudos e previamente verificado** (nunca bases compartilhadas ou de produção), utilize os drivers já instalados e inicie **um serviço de cada vez**, a partir de `04_relational_nosql_databases/`:
+Por padrão, os notebooks executam exemplos locais sem serviços externos. Os laboratórios opcionais exigem Docker Engine local acessível em `/var/run/docker.sock`, Docker Compose e permissão para inspecionar esse daemon. Não contorne a guarda de isolamento em plataformas incompatíveis. MongoDB e Cassandra neste Compose não configuram autenticação; o vínculo a loopback não protege contra outros processos locais. Utilize somente ambiente descartável confiável.
+
+> [!CAUTION]
+> A imagem registrada do PostgreSQL 16.6 antecede correções de segurança, e as tags das imagens não são digests imutáveis. Não inicie os laboratórios reais existentes até a conclusão da revisão de segurança e compatibilidade da infraestrutura. Os comandos abaixo documentam o procedimento existente, não uma autorização para executá-lo.
+
+Após essa revisão e somente em **ambiente isolado de estudos e previamente verificado** (nunca bases compartilhadas ou de produção), utilize o driver selecionado já instalado e inicie **um serviço de cada vez**, a partir de `04_relational_nosql_databases/`:
 
 ```bash
-# PostgreSQL: configure POSTGRES_USER, POSTGRES_DB and POSTGRES_PASSWORD before up.
+# PostgreSQL: configure POSTGRES_USER, POSTGRES_DB e POSTGRES_PASSWORD antes de iniciar.
 export EP04_LAB_PROJECT="ep04-lab-$(python -c 'import secrets; print(secrets.token_hex(4))')"
 docker --host unix:///var/run/docker.sock compose -p "$EP04_LAB_PROJECT" -f infra/compose.yaml --profile postgres up -d
 # Substitua postgres por mongo ou cassandra para o laboratório correspondente.
 ```
 
-Configure credenciais por variáveis de ambiente, nunca no Git. Use um sufixo hexadecimal novo e exclusivo para cada projeto descartável; não reutilize volumes existentes. Após confirmar o isolamento e iniciar apenas o serviço desejado, inicie o JupyterLab com `RUN_LIVE_DB=1 EP04_LAB_CONFIRM=SIM` e `EP04_LAB_PROJECT` exportada. A guarda verifica metadados Docker locais, imagem, saúde, rede, porta e volumes; não comprova a proveniência de cada dado. Se falhar, não conecte. Não execute `sql/03_postgres.sql` em banco compartilhado.
+Para PostgreSQL, exporte `POSTGRES_USER`, `POSTGRES_DB` e uma `POSTGRES_PASSWORD` forte definida pelo usuário no shell que inicia Compose e JupyterLab. O arquivo `.env` de exemplo é um modelo, não uma configuração do kernel. Não versione credenciais. Use um sufixo hexadecimal novo e exclusivo para cada projeto descartável; não reutilize volumes existentes. Confira se a porta selecionada está livre e se a rede e os volumes são dedicados. Aguarde o serviço selecionado ficar saudável e confirme o isolamento antes de iniciar um novo processo JupyterLab com a autorização explícita abaixo, mantendo `EP04_LAB_PROJECT` exportada no mesmo shell. A guarda verifica metadados Docker locais, imagem, saúde, rede, porta e volumes; não comprova a proveniência de cada dado. Se falhar, não conecte.
+
+```bash
+RUN_LIVE_DB=1 EP04_LAB_CONFIRM=SIM python -m jupyterlab
+```
 
 Para desligar o serviço selecionado sem apagar seu volume de dados, execute:
 
@@ -283,6 +312,10 @@ Para desligar o serviço selecionado sem apagar seu volume de dados, execute:
 docker --host unix:///var/run/docker.sock compose -p "$EP04_LAB_PROJECT" -f infra/compose.yaml --profile postgres down
 # Altere o perfil para mongo ou cassandra conforme necessário; não use -v.
 ```
+
+Os volumes e objetos persistentes criados com sucesso permanecem após o desligamento; não reutilize o projeto para outro laboratório.
+
+Os scripts independentes são exemplos de referência, não as transações protegidas dos notebooks. `sql/03_postgres.sql` confirma uma transferência com COMMIT em tabela persistente e não é idempotente; não o reexecute para restaurar saldos. `sql/04_cassandra.cql` cria keyspace nomeado e tabelas persistentes. Execute-os apenas após a revisão de infraestrutura pendente e verificações explícitas de isolamento em banco descartável dedicado; não os execute automaticamente na validação do núcleo.
 
 O `ping` do MongoDB não comprova eleição de replica set nem sharding; testar isolamento no PostgreSQL exige sessões concorrentes; `SimpleStrategy` com fator de replicação 1 no Cassandra é apenas um exemplo de nó único, não uma implantação de produção. Consulte as [limitações documentadas dos laboratórios](#validation).
 
@@ -321,14 +354,19 @@ Os resultados históricos e incrementais são distinguidos abaixo:
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A revisão editorial anterior corrigiu e validou dez Guias Técnicos. O PostgreSQL usa tabela temporária e desfaz alterações por rollback. Os notebooks MongoDB 07–08 criam coleções persistentes exclusivas de laboratório; o notebook 09 apenas inspeciona o servidor. O Cassandra cria um keyspace persistente exclusivo. Após criação confirmada seguida de falha, o código tenta limpar somente aquele objeto. Criação ambígua ou falha de limpeza exige inspeção manual; objetos bem-sucedidos permanecem para inspeção.
+A revisão editorial anterior corrigiu e validou dez Guias Técnicos. O notebook PostgreSQL usa tabela temporária e desfaz alterações por rollback; o script SQL independente é um exemplo persistente separado. Os notebooks MongoDB 07–08 criam coleções persistentes exclusivas de laboratório; o notebook 09 apenas inspeciona o servidor. O Cassandra cria um keyspace persistente exclusivo. Após criação confirmada seguida de falha, o código tenta limpar somente aquele objeto. Criação ambígua ou falha de limpeza exige inspeção manual; objetos bem-sucedidos permanecem para inspeção.
 
 </details>
 
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Para reexecutar o núcleo, mantenha `RUN_LIVE_DB` e `EP04_LAB_CONFIRM` desativadas. A prática externa é opcional e depende das verificações de isolamento descritas acima.
+Para reexecutar o núcleo, encerre a sessão JupyterLab dedicada ao laboratório real e inicie um novo servidor com `RUN_LIVE_DB`, `EP04_LAB_CONFIRM` e `EP04_LAB_PROJECT` não definidas. Mantenha os laboratórios reais desativados. Alterações em outro terminal não modificam o ambiente do servidor existente.
+
+```bash
+unset RUN_LIVE_DB EP04_LAB_CONFIRM EP04_LAB_PROJECT
+python -m jupyterlab
+```
 
 Confira o ambiente Python ativo:
 
@@ -336,7 +374,7 @@ Confira o ambiente Python ativo:
 python -m pip check
 ```
 
-No JupyterLab, selecione o kernel correto e utilize **Restart Kernel → Run All Cells**. Inspecione tabelas, gráficos e arquivos exportados.
+Em uma cópia de trabalho isolada, selecione o kernel correto e utilize **Restart Kernel → Run All Cells**. Inspecione tabelas, gráficos e arquivos exportados.
 
 </details>
 

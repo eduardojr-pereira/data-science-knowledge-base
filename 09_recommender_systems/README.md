@@ -287,7 +287,7 @@ Surprise is optional; the core notebooks do not require it. The zero-filled `Tru
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
-**1. Download only this area (Git 2.25 or later)**
+**1. Download only this area (Git 2.26 or later)**
 
 On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and recent Git history:
 
@@ -305,12 +305,12 @@ git sparse-checkout add 09_recommender_systems
 cd 09_recommender_systems
 ```
 
-If you already cloned the full repository, simply open `09_recommender_systems`. Other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
+If you already cloned the full repository, simply open `09_recommender_systems`. With Sparse Checkout, other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
 
 **2. Create and activate a virtual environment — Linux/macOS**
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -331,14 +331,19 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-**4. Register the kernel and start JupyterLab**
+**4. Select the environment and start JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Select the kernel associated with the active environment and verify `sys.executable` in the notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent. If you need a named kernel, run the optional command below before starting JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-09 --display-name "Data Science 09"
-jupyter lab
 ```
 
-Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
+Resolved versions may differ from those recorded in the December 12, 2026 validation; dependency ranges do not constitute a fully locked environment.
 
 **Before running the notebooks:** `datasets/ratings.csv` and `datasets/movies.csv` are included when cloning this repository. Notebook 16 generates its own synthetic book catalog and interactions; no additional book files are needed. Do not commit private academic materials or datasets of uncertain redistribution status.
 

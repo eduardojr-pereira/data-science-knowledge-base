@@ -255,7 +255,7 @@ The final export sections write 24 CSV tables and 15 PNG figures. In the histori
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
-**1. Download only this area (Git 2.25 or later)**
+**1. Download only this area (Git 2.26 or later)**
 
 On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and recent Git history:
 
@@ -273,12 +273,12 @@ git sparse-checkout add 03_statistics
 cd 03_statistics
 ```
 
-If you already cloned the full repository, simply open `03_statistics`. Other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
+If you already cloned the full repository, simply open `03_statistics`. With Sparse Checkout, other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
 
 **2. Create and activate a virtual environment — Linux/macOS**
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -295,18 +295,23 @@ py -m venv .venv
 **3. Install dependencies and verify the environment**
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt "jupyterlab>=4.6.7"
 python -m pip check
 ```
 
-**4. Register the kernel and start JupyterLab**
+The JupyterLab minimum reflects the recorded security baseline; it does not guarantee comprehensive security or clean installation on every platform.
+
+**4. Select the environment and start JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Select the kernel associated with the active environment and verify `sys.executable` in the notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent. If you need a named kernel, run the optional command below before starting JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-03 --display-name "Data Science 03"
-jupyter lab
 ```
-
-Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

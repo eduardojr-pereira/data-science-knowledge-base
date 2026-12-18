@@ -197,7 +197,7 @@ Nove artefatos versionados: oito artefatos principais e o histórico de treiname
 > Laboratórios neurais opcionais
 
 > [!NOTE]
-> As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
+> As dependências Python principais estão fixadas em [`requirements.txt`](./requirements.txt); o JupyterLab é instalado separadamente. TensorFlow CPU e Keras são opcionais, com versões do runtime compartilhado testado descritas em [Instalação e Configuração](#installation).
 
 <details>
 <summary><strong>Referências Complementares</strong></summary>
@@ -217,7 +217,7 @@ Nove artefatos versionados: oito artefatos principais e o histórico de treiname
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Baixe somente esta área (Git 2.25 ou posterior)**
+**1. Baixe somente esta área (Git 2.26 ou posterior)**
 
 No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
 
@@ -235,12 +235,12 @@ git sparse-checkout add 07_deep_learning
 cd 07_deep_learning
 ```
 
-Se já clonou o repositório integralmente, basta acessar `07_deep_learning`. Os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
+Se já clonou o repositório integralmente, basta acessar `07_deep_learning`. No Sparse Checkout, os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -261,19 +261,22 @@ python -m pip install --only-binary=:all: -r requirements.txt "jupyterlab==4.6.7
 python -m pip check
 ```
 
-**4. Registre o kernel e inicie o JupyterLab**
+**4. Selecione o ambiente e inicie o JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Selecione o kernel associado ao ambiente ativo e confira `sys.executable` no notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas. Se precisar de um kernel nomeado, execute o comando opcional abaixo antes de iniciar o JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-07 --display-name "Data Science 07"
-jupyter lab
 ```
 
-Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
-
-Instalação adicional opcional (somente para os laboratórios correspondentes; verifique a compatibilidade da plataforma):
+Instalação adicional opcional (comando candidato; execute somente após conferir wheels compatíveis e o plano de instalação autenticado em ambiente isolado). Interrompa se a resolução exclusivamente binária falhar. Um `pip check` bem-sucedido, isoladamente, não comprova compatibilidade de runtime.
 
 ```bash
-python -m pip install "tensorflow-cpu==2.22.0" "keras==3.16.0"
+python -m pip install --only-binary=:all: "tensorflow-cpu==2.22.0" "keras==3.16.0"
 python -m pip check
 ```
 
@@ -282,23 +285,36 @@ python -m pip check
 
 **Ambiente validado:** `kb-env`, Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 e wrapt 2.5.2. Os laboratórios e o núcleo usam o mesmo kernel. Os outputs históricos foram produzidos com dependências pré-estáveis. Em 13 de dezembro de 2026, a regressão direcionada de 20 células em 17 notebooks passou em ambiente isolado com as versões estáveis; a atualização oficial posterior passou nos controles de dependências e testes direcionados de runtime compartilhado. Não se afirma nova execução integral da A07, instalação limpa ou validação em outras plataformas. `requirements.txt` fixa dependências diretas; não é um lock integral das transitivas. Em ambiente existente, verifique conflitos antes de instalar; não atualize ou rebaixe pacotes indiscriminadamente.
 
-O núcleo funciona com a autorização neural e de exportação desativadas por padrão. Para executar os laboratórios em CPU, encerre o servidor anterior e inicie o JupyterLab da pasta da disciplina:
+Escolha núcleo, execução neural ou execução neural com exportação isolada antes de iniciar um novo servidor. Encerre o servidor anterior e, em um terminal dedicado na pasta da disciplina, limpe as autorizações antigas. Os comandos abaixo são para Bash/Linux.
+
+```bash
+unset KBA_A07_NEURAL KBA_A07_EXPORT KBA_A07_NOTEBOOK_ROOT KBA_A07_EXPORT_DIR
+```
+
+Para o núcleo, prossiga diretamente ao lançamento abaixo. Para execução neural em CPU, defina:
 
 ```bash
 export KBA_A07_NEURAL=1
 export KERAS_BACKEND=tensorflow CUDA_VISIBLE_DEVICES=-1
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 export TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1
-python -m jupyterlab
 ```
 
-Para autorizar também a geração de novos artefatos, antes de iniciar o servidor, defina:
+Somente para execução neural com exportação isolada, defina também:
 
 ```bash
 export KBA_A07_NOTEBOOK_ROOT="$(pwd -P)"
 export KBA_A07_EXPORT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/kba-a07-exports.XXXXXX")"
 export KBA_A07_EXPORT=1
 ```
+
+Após todas as configurações escolhidas, inicie o JupyterLab uma única vez no mesmo terminal:
+
+```bash
+python -m jupyterlab
+```
+
+O notebook 14 exige treinamento real da CNN na sessão atual antes de exportar seu histórico. Não execute a célula final de exportação desse notebook sem treino neural. Para retornar ao núcleo, encerre o servidor autorizado, remova as quatro flags/variáveis acima e inicie outro servidor.
 
 O destino deve ser externo à árvore do notebook e a qualquer repositório Git. Cada exportação cria um diretório novo, sem sobrescrever os outputs versionados. Execute os notebooks individualmente, reinicie o kernel antes de executar todas as células e encerre-o ao terminar. Não carregue modelos Joblib de origem não confiável. A transferência real com MobileNetV2 não foi executada; nenhum peso externo foi baixado. Os comandos de autorização acima foram definidos para Linux; adapte a configuração do ambiente em outros sistemas compatíveis.
 
@@ -333,7 +349,7 @@ Foram preservadas as fontes e os IDs das 74 células na etapa manual. Os três p
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Confira o ambiente com `python -m pip check`. Use o kernel do ambiente ativo, autorize os laboratórios e a exportação isolada conforme a [instalação](#installation); reinicie e execute cada notebook, examine métricas, warnings, tabelas, gráficos e hashes. Não exija identidade binária de modelos ou históricos de treino potencialmente não determinísticos.
+Confira o ambiente com `python -m pip check`. Use o kernel do ambiente ativo, escolha o modo de execução conforme a [instalação](#installation) e autorize laboratórios ou exportação isolada apenas quando necessário; reinicie e execute cada notebook, examine métricas, warnings, tabelas, gráficos e hashes. Não exija identidade binária de modelos ou históricos de treino potencialmente não determinísticos.
 
 </details>
 

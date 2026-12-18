@@ -32,7 +32,7 @@ Explore representação de imagens, amostragem, filtragem, segmentação e extra
 ### Conteúdo
 
 
-**Ambiente e execução:** selecione o kernel do seu ambiente virtual isolado (`.venv`, por exemplo). OpenCV e scikit-image são obrigatórios nos capítulos que os importam. dlib, TensorFlow e ONNX são opcionais e desativados por padrão nos notebooks 13–15; altere a flag `EXECUTAR_DLIB`, `EXECUTAR_CNN` ou `EXECUTAR_ONNX` somente para execução manual deliberada e restaure `False` antes de salvar. Não há instalação automática. As validações e os ambientes históricos registrados abaixo não são requisitos de instalação.
+**Ambiente e execução:** selecione o kernel do seu ambiente virtual isolado (`.venv`, por exemplo). OpenCV e scikit-image são obrigatórios nos capítulos que os importam. dlib, TensorFlow e ONNX são opcionais e desativados por padrão nos notebooks 13–15; altere a flag `EXECUTAR_DLIB`, `EXECUTAR_CNN` ou `EXECUTAR_ONNX` somente para execução manual deliberada em cópias descartáveis, sem modificar os notebooks publicados. Não há instalação automática. As validações e os ambientes históricos registrados abaixo não são requisitos de instalação.
 
 #### Notebooks e Materiais de Estudo
 
@@ -169,6 +169,10 @@ Não há outputs obrigatórios publicados. Os resultados são exibidos nas célu
 
 Os laboratórios opcionais estão integrados aos notebooks 13–15 e desativados por padrão. No mesmo ambiente virtual do kernel, instale deliberadamente apenas as dependências opcionais necessárias: dlib, TensorFlow/Keras ou ONNX/ONNX Runtime. Confira a compatibilidade com seu Python e sistema; as versões dos testes históricos são referências, não garantia de instalação. Consulte os [procedimentos registrados](#optional-validation).
 
+Para os laboratórios opcionais, confira primeiro os pacotes necessários no mesmo ambiente isolado do kernel: dlib (13), TensorFlow/Keras (14) ou ONNX e ONNX Runtime (15). Utilize somente pacotes compatíveis e autorizados ou artefatos locais verificados. Não execute os comandos de ativação dos ambientes arquivados como instruções atuais. Se uma dependência estiver indisponível, mantenha o laboratório desativado e registre-o como não executado.
+
+Execute os laboratórios opcionais somente em cópias descartáveis dos notebooks, com a flag correspondente explicitamente habilitada e o interpretador do ambiente virtual ativo verificado. Não publique a flag habilitada nem substitua os outputs padrão canônicos pelos resultados opcionais. Laboratório ignorado não é aprovado. Outras plataformas e layouts de ambiente devem ser verificados separadamente.
+
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
@@ -179,7 +183,7 @@ Os laboratórios opcionais estão integrados aos notebooks 13–15 e desativados
 
 Para uma instalação nova, crie um ambiente virtual próprio conforme as instruções abaixo. Se já possui um ambiente Python compatível e isolado, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Baixe somente esta área (Git 2.25 ou posterior)**
+**1. Baixe somente esta área (Git 2.26 ou posterior)**
 
 No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
 
@@ -197,12 +201,12 @@ git sparse-checkout add 08_image_analysis_classification
 cd 08_image_analysis_classification
 ```
 
-Se já clonou o repositório integralmente, basta acessar `08_image_analysis_classification`. Os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
+Se já clonou o repositório integralmente, basta acessar `08_image_analysis_classification`. No Sparse Checkout, os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -219,18 +223,25 @@ py -m venv .venv
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab ipykernel
+python -m pip install -r requirements.txt "jupyterlab>=4.6.7" ipykernel
 python -m pip check
 ```
 
-**4. Registre o kernel e inicie o JupyterLab**
+O piso de JupyterLab corresponde à referência de segurança registrada; não garante segurança integral nem instalação limpa em todas as plataformas.
+
+As dependências principais não têm versões fixadas; não se trata de um lockfile multiplataforma validado. Registre as versões efetivamente instaladas e confira a compatibilidade antes de executar os notebooks.
+
+**4. Selecione o ambiente e inicie o JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Selecione o kernel associado ao ambiente ativo e confira `sys.executable` no notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas. Se precisar de um kernel nomeado, execute o comando opcional abaixo antes de iniciar o JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-08 --display-name "Data Science 08"
-jupyter lab
 ```
-
-Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
 No notebook 10, o arquivo `haarcascade_frontalface_default.xml` é obtido via `cv2.data.haarcascades`, da instalação local do OpenCV. Não se exige webcam, download externo nem dados biométricos privados. A compatibilidade de versões deve ser verificada no ambiente efetivamente utilizado.
 
@@ -300,7 +311,7 @@ Os **três testes complementares abaixo foram executados pelo autor**, separadam
 | 14 — TensorFlow/Keras | `~/deep-learning-env` · Python 3.14.4 · TensorFlow 2.22.0-rc0 · CPU | CNN de quatro camadas construída (3.826 parâmetros), saída `(1, 2)` e probabilidades `[0.17734568, 0.82265437]` | Inferência sintética de uma rede **não treinada** |
 | 15 — ONNX Runtime | `~/onnx-env` · `CPUExecutionProvider` | Entrada `[[1., 2., 3.]]` → saída `[[3., 5., 7.]]`, igual ao NumPy | Carregamento do grafo e inferência em CPU; **não** avalia modelo de imagens |
 
-Os ambientes permaneceram separados: o `jupyter-env` executa as células principais, enquanto o TensorFlow foi testado com o kernel `Python 3.14 — Deep Learning`. Não é necessário instalar as dependências opcionais juntas nem adicioná-las ao `requirements.txt` principal.
+Os ambientes permaneceram separados: o `jupyter-env` executava as células principais, enquanto o TensorFlow foi testado com o kernel `Python 3.14 — Deep Learning`. Não é necessário instalar as dependências opcionais juntas nem adicioná-las ao `requirements.txt` principal.
 
 **A. TensorFlow/Keras — notebook 14 (ambiente `deep-learning-env`):**
 

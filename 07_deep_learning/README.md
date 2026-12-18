@@ -200,7 +200,7 @@ Nine versioned artifacts: eight core artifacts and the optional CNN training his
 > Optional neural laboratories
 
 > [!NOTE]
-> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
+> Core Python dependencies are pinned in [`requirements.txt`](./requirements.txt); JupyterLab is installed separately. TensorFlow CPU and Keras are optional, with the tested shared-runtime versions documented under [Setup and Installation](#installation).
 
 <details>
 <summary><strong>Additional References</strong></summary>
@@ -220,7 +220,7 @@ Nine versioned artifacts: eight core artifacts and the optional CNN training his
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
-**1. Download only this area (Git 2.25 or later)**
+**1. Download only this area (Git 2.26 or later)**
 
 On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and recent Git history:
 
@@ -238,12 +238,12 @@ git sparse-checkout add 07_deep_learning
 cd 07_deep_learning
 ```
 
-If you already cloned the full repository, simply open `07_deep_learning`. Other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
+If you already cloned the full repository, simply open `07_deep_learning`. With Sparse Checkout, other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
 
 **2. Create and activate a virtual environment — Linux/macOS**
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -264,19 +264,22 @@ python -m pip install --only-binary=:all: -r requirements.txt "jupyterlab==4.6.7
 python -m pip check
 ```
 
-**4. Register the kernel and start JupyterLab**
+**4. Select the environment and start JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Select the kernel associated with the active environment and verify `sys.executable` in the notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent. If you need a named kernel, run the optional command below before starting JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-07 --display-name "Data Science 07"
-jupyter lab
 ```
 
-Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
-
-Optional additional installation (only for the corresponding labs; check platform compatibility):
+Optional additional installation (candidate command; run only after checking compatible wheels and the authenticated installation plan in an isolated environment). Stop if binary-only resolution fails. A successful `pip check` alone does not establish runtime compatibility.
 
 ```bash
-python -m pip install "tensorflow-cpu==2.22.0" "keras==3.16.0"
+python -m pip install --only-binary=:all: "tensorflow-cpu==2.22.0" "keras==3.16.0"
 python -m pip check
 ```
 
@@ -285,23 +288,36 @@ python -m pip check
 
 **Validated environment:** `kb-env`, Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Core exercises and neural laboratories use the same kernel. Earlier saved outputs were produced with prerelease dependencies. On December 13, 2026, targeted regression of 20 cells in 17 notebooks passed in an isolated environment with the stable versions; the subsequent official update passed dependency checks and targeted shared-runtime tests. No new full A07 execution, clean installation or other-platform validation is claimed. `requirements.txt` pins direct dependencies, not a full transitive lock. Check conflicts before installing into an existing environment; do not indiscriminately upgrade or downgrade packages.
 
-Neural and export authorization are disabled by default. For CPU laboratories, close the previous server and start JupyterLab from the discipline directory:
+Choose core-only, neural-only or neural plus isolated export before launching a new server. Stop the previous server and clear old authorization flags in a dedicated shell in the discipline directory. The commands below are for Bash/Linux.
+
+```bash
+unset KBA_A07_NEURAL KBA_A07_EXPORT KBA_A07_NOTEBOOK_ROOT KBA_A07_EXPORT_DIR
+```
+
+For core-only mode, proceed directly to the launch step below. For neural CPU execution, set:
 
 ```bash
 export KBA_A07_NEURAL=1
 export KERAS_BACKEND=tensorflow CUDA_VISIBLE_DEVICES=-1
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 export TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1
-python -m jupyterlab
 ```
 
-To authorize generation of new artifacts as well, set the following before launching the server:
+Only for neural execution with isolated export, also set:
 
 ```bash
 export KBA_A07_NOTEBOOK_ROOT="$(pwd -P)"
 export KBA_A07_EXPORT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/kba-a07-exports.XXXXXX")"
 export KBA_A07_EXPORT=1
 ```
+
+After all selected settings, launch JupyterLab once from the same shell:
+
+```bash
+python -m jupyterlab
+```
+
+Notebook 14 requires actual CNN training in the current session before exporting its history. Do not run its final export cell without neural training. To return to core-only mode, close the authorized server, unset the four authorization variables above and launch a new server.
 
 The destination must be outside the notebook tree and any Git repository. Each export creates a new directory without overwriting versioned outputs. Run notebooks individually, restart the kernel before running all cells, and shut it down afterwards. Never load untrusted Joblib models. Actual MobileNetV2 transfer learning was not executed; no external weights were downloaded. These authorization commands are for Linux; adapt environment configuration on other compatible platforms.
 
@@ -336,7 +352,7 @@ All 74 code sources and cell IDs were preserved in the manual stage. Three MLP c
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the environment with `python -m pip check`. Use its kernel, authorize laboratories and isolated exports as described in [installation](#installation); restart and run each notebook, inspect metrics, warnings, tables, plots and hashes. Do not require binary equality of potentially nondeterministic models or training histories.
+Check the environment with `python -m pip check`. Use its kernel, choose the execution mode as described in [installation](#installation) and authorize labs or isolated export only when needed; restart and run each notebook, inspect metrics, warnings, tables, plots and hashes. Do not require binary equality of potentially nondeterministic models or training histories.
 
 </details>
 

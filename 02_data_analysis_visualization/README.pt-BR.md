@@ -83,6 +83,8 @@ Os dez resultados definitivos são exportados nos respectivos notebooks. Os HTML
 
 Os dois gráficos independentes do Plotly e as duas exportações Bokeh incorporam seus recursos JavaScript. O arquivo `grafico_v2_cdn.html` exige acesso à internet; a exportação Altair exige acesso à internet para Vega, Vega-Lite e Vega-Embed. Os exemplos geográficos em iframe também exigem geometrias TopoJSON remotas. Abra os HTMLs baixados em um navegador, em vez de depender da prévia do GitHub.
 
+A exibição do Bokeh no notebook é opcional no primeiro exemplo: descomente `output_notebook()` e `show(p)` se desejar testá-la no JupyterLab. Como alternativa, abra o HTML exportado após executar a seção de exportação.
+
 </details>
 
 <details>
@@ -182,6 +184,8 @@ Os dois gráficos independentes do Plotly e as duas exportações Bokeh incorpor
 
 > [!NOTE]
 > As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
+>
+> O scikit-learn auxilia os exercícios complementares de ETL; Pillow valida as exportações PNG e IPython auxilia a exibição no notebook. ipykernel e nbformat dão suporte ao ambiente de notebooks.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -193,7 +197,7 @@ Os dois gráficos independentes do Plotly e as duas exportações Bokeh incorpor
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Baixe somente esta área (Git 2.25 ou posterior)**
+**1. Baixe somente esta área (Git 2.26 ou posterior)**
 
 No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
 
@@ -211,12 +215,12 @@ git sparse-checkout add 02_data_analysis_visualization
 cd 02_data_analysis_visualization
 ```
 
-Se já clonou o repositório integralmente, basta acessar `02_data_analysis_visualization`. Os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
+Se já clonou o repositório integralmente, basta acessar `02_data_analysis_visualization`. No Sparse Checkout, os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -233,18 +237,21 @@ py -m venv .venv
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt ipykernel
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-**4. Registre o kernel e inicie o JupyterLab**
+**4. Selecione o ambiente e inicie o JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Selecione o kernel associado ao ambiente ativo e confira `sys.executable` no notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas. Se precisar de um kernel nomeado, execute o comando opcional abaixo antes de iniciar o JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-02 --display-name "Data Science 02"
-jupyter lab
 ```
-
-Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
 Os requisitos especificam versões mínimas (e um limite superior para Altair), não um ambiente com versões travadas. Verifique novamente a compatibilidade se as versões dos pacotes mudarem.
 

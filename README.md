@@ -93,7 +93,7 @@ cd data-science-knowledge-base
 
 For progressive downloads, follow the Sparse Checkout instructions in the [README of your chosen area](#study-areas) instead. If you already use Sparse Checkout and want all areas, run `git sparse-checkout disable` from the repository root; there is no need to clone again.
 
-**Local execution:** follow the README of your chosen area, create an isolated virtual environment, install the declared dependencies and select that environment’s kernel in JupyterLab. The notebook kernel name `python3` is generic; check `sys.executable` if unsure. Run from the area directory and leave optional labs disabled on the first run. Recorded validation versions do not guarantee installation on other platforms.
+**Local execution:** follow the README of your chosen area, create an isolated virtual environment, install the declared dependencies and select that environment’s kernel in JupyterLab. The notebook kernel name `python3` is generic; check `sys.executable` if unsure. Run from the area directory and leave optional labs disabled on the first run. Each study area has its own `requirements.txt`. Use the area-specific instructions, not a combined installation of all areas. Optional laboratories have separate prerequisites and explicit opt-in. Recorded validation versions do not guarantee installation on other platforms.
 
 <details>
 <summary><strong>Repository tree</strong></summary>

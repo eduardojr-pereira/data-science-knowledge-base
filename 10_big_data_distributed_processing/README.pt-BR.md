@@ -229,7 +229,7 @@ PySpark 4.1.4 e Java 17 foram utilizados em laboratórios Spark locais opcionais
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Baixe somente esta área (Git 2.25 ou posterior)**
+**1. Baixe somente esta área (Git 2.26 ou posterior)**
 
 No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
 
@@ -247,12 +247,12 @@ git sparse-checkout add 10_big_data_distributed_processing
 cd 10_big_data_distributed_processing
 ```
 
-Se já clonou o repositório integralmente, basta acessar `10_big_data_distributed_processing`. Os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
+Se já clonou o repositório integralmente, basta acessar `10_big_data_distributed_processing`. No Sparse Checkout, os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -269,18 +269,21 @@ py -m venv .venv
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab ipykernel
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-**4. Registre o kernel e inicie o JupyterLab**
+**4. Selecione o ambiente e inicie o JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Selecione o kernel associado ao ambiente ativo e confira `sys.executable` no notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas. Se precisar de um kernel nomeado, execute o comando opcional abaixo antes de iniciar o JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-10 --display-name "Data Science 10"
-jupyter lab
 ```
-
-Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
 Instalação adicional opcional (somente para os laboratórios correspondentes; verifique a compatibilidade da plataforma):
 
@@ -304,10 +307,15 @@ python -m pip check
 export RUN_SPARK_LABS=1
 export SPARK_LAB_PYTHON="$(python -c 'import sys; print(sys.executable)')"
 export SPARK_LOCAL_IP=127.0.0.1
-jupyter lab
+python -m jupyterlab
 ```
 
-Selecione o kernel desse mesmo ambiente. Execute somente notebooks confiáveis. Confira `SPARK_LAB_OK_NN` no output; o opt-in isoladamente não comprova sucesso. Desative com `unset RUN_SPARK_LABS SPARK_LAB_PYTHON`. Os laboratórios são locais (`local[2]`).
+Selecione o kernel desse mesmo ambiente. Execute somente notebooks confiáveis. Confira `SPARK_LAB_OK_NN` no output; o opt-in isoladamente não comprova sucesso. Os laboratórios são locais (`local[2]`). Inicie um novo servidor JupyterLab após definir as variáveis de autorização. Para retornar ao núcleo, encerre o servidor dedicado e inicie outro a partir de um terminal sem `RUN_SPARK_LABS`, `SPARK_LAB_PYTHON` e `SPARK_LOCAL_IP`. Alterações em outro terminal não modificam o ambiente de um servidor existente.
+
+```bash
+unset RUN_SPARK_LABS SPARK_LAB_PYTHON SPARK_LOCAL_IP
+python -m jupyterlab
+```
 
 </details>
 

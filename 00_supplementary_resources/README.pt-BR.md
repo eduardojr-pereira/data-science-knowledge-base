@@ -166,7 +166,7 @@ O PDF de Sundnes está hospedado nesta área sob CC BY 4.0; consulte a seção [
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível dedicado a esta base de conhecimento, ative-o e pule a criação de `.venv`. Reutilize o mesmo ambiente entre disciplinas quando for compatível. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Baixe somente esta área (Git 2.25 ou posterior)**
+**1. Baixe somente esta área (Git 2.26 ou posterior)**
 
 No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
 
@@ -189,7 +189,7 @@ Se já clonou o repositório integralmente, basta acessar `00_supplementary_reso
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -218,7 +218,7 @@ python -m jupyterlab
 
 Selecione o kernel Python associado ao ambiente ativo e confira `sys.executable` no Notebook 01. Registre um kernel nomeado com `ipykernel` somente se necessário. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
-O `pyarrow` é opcional para conversões de Polars para pandas; instale-o no ambiente ativo somente se a conversão exigir essa dependência.
+O `pyarrow` não é necessário para os exemplos atuais. Algumas conversões entre Polars e pandas podem exigir essa dependência.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
