@@ -56,7 +56,7 @@ This study area develops Python programming skills for data science, progressing
 
 #### Datasets
 
-No external input dataset is required. Notebook 05 creates its own demonstration data for file-reading and transformation exercises.
+No external input dataset is required. Notebook 05 creates its own illustrative data for file-reading and transformation exercises.
 
 <details>
 <summary><strong>Generated Outputs</strong></summary>
@@ -268,7 +268,7 @@ The published notebook metadata records Python 3.14.4. Package versions are not 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The prior audit checked file structure, calculations and consistency against the previously versioned results. In `resultado.xlsx`, imputed product quantities are integers and a Boolean indicator distinguishes imputed values from observations. Notebook 05 also checks matrix dimensions and transformations, sales revenue arithmetic, Excel sheet names, the illustrative transaction balance (2,340) and the two imputed quantities.
+The prior audit checked file structure, calculations and consistency against the previously versioned results. In `resultado.xlsx`, imputed product quantities are integers and a Boolean indicator distinguishes imputed values from observations. In the eight-row imputation exercise, the two missing quantities are filled with the rounded observed mean (25 units each). Revenue remains unchanged and is not recalculated from the imputed quantities. This exercise is separate from the 40-row simulated sales CSV, whose revenue arithmetic is checked independently. Notebook 05 also checks matrix dimensions and transformations, sales revenue arithmetic, Excel sheet names, the illustrative transaction balance (2,340) and the two imputed quantities.
 
 </details>
 

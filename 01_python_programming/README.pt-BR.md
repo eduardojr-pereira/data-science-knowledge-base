@@ -53,7 +53,7 @@ Esta área desenvolve habilidades de programação Python para ciência de dados
 
 #### Conjuntos de Dados
 
-Nenhum conjunto de dados externo é necessário. O notebook 05 cria os dados de demonstração para os exercícios de leitura de arquivos e transformação.
+Nenhum conjunto de dados externo é necessário. O notebook 05 cria seus próprios dados ilustrativos para os exercícios de leitura de arquivos e transformação.
 
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
@@ -265,7 +265,7 @@ Os metadados dos notebooks publicados registram Python 3.14.4. As versões dos p
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A auditoria anterior verificou a estrutura dos arquivos, os cálculos e a consistência com os resultados anteriormente versionados. Em `resultado.xlsx`, as quantidades de produtos imputadas são inteiras e um indicador booleano distingue os valores imputados das observações. O notebook 05 também verifica dimensões e transformações de matrizes, cálculos de receita de vendas, nomes das abas do Excel, saldo ilustrativo de movimentações (2.340) e as duas quantidades imputadas.
+A auditoria anterior verificou a estrutura dos arquivos, os cálculos e a consistência com os resultados anteriormente versionados. Em `resultado.xlsx`, as quantidades de produtos imputadas são inteiras e um indicador booleano distingue os valores imputados das observações. No exercício de imputação de oito linhas, as duas quantidades ausentes são preenchidas pela média observada arredondada (25 unidades cada). A receita original permanece inalterada e não é recalculada a partir das quantidades imputadas. O exercício é independente do CSV de vendas simuladas de 40 linhas, cujos cálculos de receita são verificados separadamente. O notebook 05 também verifica dimensões e transformações de matrizes, cálculos de receita de vendas, nomes das abas do Excel, saldo ilustrativo de movimentações (2.340) e as duas quantidades imputadas.
 
 </details>
 

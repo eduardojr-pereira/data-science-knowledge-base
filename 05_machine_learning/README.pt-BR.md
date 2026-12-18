@@ -23,7 +23,7 @@
 
 ### Visão Geral
 
-Desenvolva um fluxo disciplinado de aprendizado de máquina, do desenho experimental e dos pipelines de preparação à classificação supervisionada, regressão, redução de dimensionalidade e agrupamento. Compare modelos de referência, escolha métricas adequadas à tarefa, ajuste modelos com os dados de treino e examine interpretabilidade e reprodutibilidade sem vazar informações do conjunto de teste reservado.
+Desenvolva um fluxo disciplinado de aprendizado de máquina, do desenho experimental e dos pipelines de preparação à classificação supervisionada, regressão, redução de dimensionalidade e agrupamento. Compare modelos de referência, escolha métricas adequadas à tarefa, ajuste modelos com os dados de treino e examine interpretabilidade e reprodutibilidade mantendo a seleção de modelos separada dos dados de teste reservados e examinando limitações de pré-processamento.
 
 ---
 
@@ -57,7 +57,7 @@ Desenvolva um fluxo disciplinado de aprendizado de máquina, do desenho experime
 > **Percurso de Aprendizagem Recomendado**
 >
 > 1. Configure o ambiente e revise desenho experimental, matemática e preparação antes de treinar modelos.
-> 2. Recrie divisões de treino e teste e use pipelines para evitar vazamento na preparação e na validação cruzada.
+> 2. Recrie divisões de treino e teste e use pipelines para ajustar as transformações aprendidas dentro dos folds de treino e reduzir riscos de vazamento.
 > 3. Compare classificadores e regressores com referências de desempenho; escolha métricas e ajuste hiperparâmetros apenas com dados de treino.
 > 4. Explore PCA, K-means, agrupamento hierárquico e DBSCAN; examine a escala e os pressupostos dos agrupamentos.
 > 5. Avalie o modelo final nos dados reservados, documente sementes e limitações e use guias para revisar os métodos.
@@ -65,6 +65,8 @@ Desenvolva um fluxo disciplinado de aprendizado de máquina, do desenho experime
 #### Conjuntos de Dados
 
 Não há conjunto de dados de entrada obrigatório distribuído nesta área. Os notebooks geram ou carregam exemplos didáticos das bibliotecas instaladas; a execução isolada registrada não exigiu novos downloads de dados.
+
+Os exemplos Diabetes (01, 09 e 12) usam a entrada escalonada padrão da biblioteca. A centralização e o escalonamento dos atributos utilizam o conjunto completo antes da divisão. Essa é uma limitação de pré-processamento, não evidência por si só de métricas infladas. Para um protocolo estritamente segregado, carregue com `scaled=False` e ajuste as transformações aprendidas no treino ou dentro dos folds de treino.
 
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
@@ -285,6 +287,12 @@ Evidência do ambiente registrado: Python 3.14.4 (metadados dos notebooks); scik
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
 O fluxo revisado seleciona limiares da logística na validação e compara buscas de hiperparâmetros nos folds de treino antes de consultar o teste reservado. A comparação histórica dos artefatos acima refere-se exclusivamente à versão anterior.
+
+No DBSCAN, informe o ARI de todas as observações e, separadamente, do subconjunto sem ruído, com denominador e cobertura. O cálculo sobre todas as observações trata o rótulo `-1` como um rótulo. A silhouette sem ruído só é definida com pelo menos dois agrupamentos e menos agrupamentos que observações retidas. Os rótulos sintéticos de referência sustentam comparação descritiva, não ajuste não supervisionado nem alegações de generalização.
+
+No notebook 07, a classe positiva é benigna (rótulo 1). O limiar é escolhido pelo F1 na validação e congelado antes da avaliação no teste. A precisão, o recall e o F1 binários referem-se a casos benignos, não à detecção de malignidade. As curvas precisão–recall no teste do notebook 10 são descritivas e não devem orientar a seleção do limiar.
+
+A importância por permutação no notebook 17 descreve o modelo de desenvolvimento na validação, não o modelo final retreinado. As métricas de subgrupos artificiais são omitidas abaixo do suporte didático de cinco observações por classe; isso não certifica precisão estatística, equidade ou causalidade.
 
 </details>
 

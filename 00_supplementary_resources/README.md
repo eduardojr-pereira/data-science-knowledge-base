@@ -54,7 +54,7 @@ This study area establishes the foundations for reproducible data science workfl
 
 #### Datasets
 
-No external input dataset is required. The notebooks generate their own examples.
+No external input dataset is required. The notebooks generate their own synthetic examples for educational purposes.
 
 <details>
 <summary><strong>Generated Outputs</strong></summary>

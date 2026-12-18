@@ -350,6 +350,10 @@ Verificação posterior do runtime estável (13/12/2026): regressão direcionada
 
 Foram preservadas as fontes e os IDs das 74 células na etapa manual. Os três problemas de convergência das MLPs foram resolvidos; os limites e iterações efetivas foram 1.500/179, 1.600/1.299 e 800/421. O modelo de regressão padroniza o alvo somente no treino; os três experimentos desativam o early stopping interno e preservam o teste externo. A CNN usa treino/validação/teste de 96/24/40 imagens sintéticas; o baseline linear pertence a experimento distinto. Persistência Keras e Joblib foi demonstrada apenas com modelos criados na sessão; nenhum binário histórico foi desserializado. A saída CNN contém cinco avisos de alocação de memória, sem erro de execução. Avisos internos de depreciação Keras/NumPy observados em replay anterior permanecem como ressalva da combinação de versões. Localizações de páginas históricas dos capítulos 06–20 não foram confirmadas. A instalação limpa, a generalização externa e a transferência real com pesos pré-treinados não foram avaliadas. Os PDFs não foram remediados nesta etapa.
 
+O experimento CNN registrado utiliza 160 imagens sintéticas 12×12 em escala de cinza, com barras horizontais ou verticais e ruído, não MNIST, Fashion-MNIST ou CIFAR. O CSV contém apenas histórico de treino e validação; a acurácia no teste separado de 40 imagens consta no stdout do notebook. Não há comprovação de generalização em imagens reais nem comparação direta com o experimento linear distinto.
+
+O notebook 19 avalia previsões de um passo à frente com valores anteriores observados, em 46 alvos cronológicos de teste. O CSV publicado resulta em MAE aproximado de 0,18873 (Ridge) e 0,18949 (baseline último valor); os resultados quase iguais não demonstram melhoria relevante nem previsão recursiva de longo horizonte.
+
 </details>
 
 <details>

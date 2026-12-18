@@ -58,7 +58,7 @@ Desenvolva sistemas de recomendação desde dados de interação, baselines de p
 > 1. Confira os arquivos MovieLens locais e suas condições de uso; siga os notebooks 01–16 consultando guias.
 > 2. Examine esparsidade e popularidade; diferencie notas não observadas de valores observados.
 > 3. Compare métodos de conteúdo, vizinhança e fatores latentes; confira sobreposição e pressupostos de regularização.
-> 4. Defina partições de treino, validação e teste antes de comparar previsão de notas e métricas Top-K com protocolo fixo de candidatos.
+> 4. Defina partições de treino, validação e teste; compare métodos somente dentro de protocolos de avaliação compatíveis, com candidatos e cobertura explícitos.
 > 5. Experimente cold start, diversidade e ranking híbrido; revise proveniência e direitos de cada artefato exportado.
 
 <a id="dataset-provenance"></a>
@@ -71,6 +71,8 @@ O repositório contém **dois** CSVs do **MovieLens Latest Small**, desenvolvido
 | --- | ---: | --- |
 | [`movies.csv`](./datasets/movies.csv) | 9.742 | Títulos e gêneros |
 | [`ratings.csv`](./datasets/ratings.csv) | 100.836 | Avaliações explícitas de usuários para filmes |
+
+A versão oficial contém 100.836 avaliações e um catálogo de 9.742 filmes. O subconjunto de dois arquivos registra 610 usuários ativos e 9.724 filmes avaliados (18 filmes do catálogo não têm nota no subconjunto). As notas variam de 0,5 a 5; uma interação não observada não equivale a nota zero. A densidade da matriz de usuários ativos por itens avaliados é de aproximadamente 1,70%.
 
 <details>
 <summary><strong>Proveniência e integridade</strong></summary>
@@ -371,6 +373,16 @@ A validação de 12/12 descreve a candidata da remediação. A inspeção estát
 A verificação de execução confirma que as células concluíram sem erro no ambiente testado, **não** demonstra validade científica, ausência de vazamento ou desempenho preditivo em produção.
 
 Em particular: zeros imputados não são notas observadas (05–09); `TruncatedSVD` não substitui um modelo de fatoração treinado sobre interações observadas (09); MAE/RMSE não substituem métricas Top-K (11–12); e os dados completos usados em demonstrações não devem ser reaproveitados como informação de treino numa avaliação fora da amostra (14).
+
+O exemplo de fatoração de notas observadas seleciona os 250 filmes mais populares do treino após a divisão aleatória. O RMSE é calculado sobre 5.801 pares warm (28,76% das 20.168 interações do holdout integral), com 14.366 interações excluídas pelo filtro de catálogo e um par frio no teste filtrado. Nesse mesmo recorte, o RMSE é 0,8246 para o modelo de fatores e 0,9640 para a média do treino. Não são resultados do holdout integral ou de cold start.
+
+O notebook 10 separa as predições exportadas do teste aleatório da avaliação por corte temporal global (80.669 interações de treino e 20.167 de teste). Apenas 1.310 interações de teste (6,50%) têm ambos os IDs conhecidos no treino. A tabela temporal apresenta erros globais e segmentados, incluindo os fallbacks para IDs frios. Os protocolos aleatório e temporal são distintos e não são diretamente comparáveis à fatoração somente warm nem ao ranking cronológico por usuário.
+
+A avaliação Top-10 cronológica por usuário exige pelo menos cinco itens distintos no treino e usa notas observadas no teste >= 4 como proxies de positivos. Dos 610 usuários elegíveis pelo treino, 590 possuem positivos observados elegíveis e são avaliados (cobertura de 96,72%); 19 não têm positivos observados e um não tem positivos elegíveis. P@10, R@10 condicional e NDCG@10 médios são 0,0500, 0,0403 e 0,0643. Nos mesmos 590 usuários, o recall médio considerando todos os positivos observados no teste é 0,0394. Apresente a cobertura junto às métricas condicionais. Trata-se de proxy offline sem logs de exposição, não medida de satisfação. O exemplo separado de um usuário é ilustrativo e selecionado pelos positivos do teste.
+
+O notebook 11 apresenta um bootstrap exploratório por usuário sobre 116 usuários de teste (20.167 interações, 500 replicações). A diferença de MAE entre a média por item e a média global é −0,0443, com intervalo percentil [−0,0710; −0,0159]. O intervalo é condicionado ao teste observado e não comprova desempenho futuro.
+
+O exemplo MMR compara diversidade de gêneros em um pool fixo de 100 candidatos (K=10, lambda=0,8); a distância média de Jaccard entre pares passa de 0,7679 para 0,7825. O exemplo híbrido usa interações de treino e exclui itens vistos; o pool observado é apenas proxy de disponibilidade histórica, e o histórico dos metadados não foi verificado. Ambos os rankings são descritivos, não evidência de maior satisfação ou eficácia fora da amostra.
 
 #### Reprodutibilidade e Integridade dos Dados
 

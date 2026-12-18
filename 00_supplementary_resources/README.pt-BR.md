@@ -51,7 +51,7 @@ Esta área estabelece os fundamentos de fluxos de trabalho reprodutíveis em ci�
 
 #### Conjuntos de Dados
 
-Nenhum conjunto de dados externo é necessário. Os notebooks geram seus próprios exemplos.
+Nenhum conjunto de dados externo é necessário. Os notebooks geram seus próprios exemplos sintéticos para fins educacionais.
 
 <details>
 <summary><strong>Resultados Gerados</strong></summary>

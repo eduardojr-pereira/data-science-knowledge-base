@@ -25,6 +25,8 @@
 
 Explore o processamento de linguagem natural desde a limpeza, tokenização e análise linguística de textos até representações vetoriais, recuperação, sumarização e classificação de sentimentos. Os notebooks finais introduzem embeddings, atenção, geração de linguagem, RAG e memória conversacional por demonstrações didáticas locais; avalie pressupostos, métricas de ranking, privacidade e limites de segurança antes de extrapolar para aplicações reais.
 
+Os conceitos de linguagem neural são demonstrados localmente com representações por SVD, atenção em NumPy, amostragem de bigramas, recuperação LSA e seleção extrativa de evidências. A execução não utiliza Word2Vec, BERT, encoder de sentenças pré-treinado ou gerador neural. A lematização e a classificação morfossintática com spaCy e seu modelo em português são opcionais e não foram executadas no ambiente registrado.
+
 ---
 
 <a id="contents"></a>
@@ -289,6 +291,14 @@ A inspeção estática dos notebooks publicados confirma 43 contadores sequencia
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
 A revisão abrange preservação da negação, avaliação ROUGE simplificada, validação cruzada em exemplo pequeno de sentimentos, indexação LSA independente da consulta, abstenção heurística em RAG, validação da amostragem de geração, limites de memória e pré-condições das métricas de ranking.
+
+O notebook 10 ilustra uma limitação da validação leave-one-out em um corpus balanceado muito pequeno (12 exemplos): o rótulo retido é sempre a classe minoritária no fold de treino, e tanto o baseline majoritário quanto TF-IDF/logística obtêm balanced accuracy zero. Outro corpus de 12 exemplos, desbalanceado, com dois folds estratificados, produz accuracy 0,667 e balanced accuracy 0,5 para ambos os modelos. Nenhum experimento comprova generalização; as duas previsões após ajustar todo o primeiro corpus são apenas ilustrativas.
+
+A aula de RAG é uma demonstração de recuperação extrativa: o limiar lexical de 0,15 é heurístico e não calibrado, e a regra de devolução é específica do exemplo. A evidência recuperada não comprova correção factual. O chatbot mantém estado limitado em memória por sessão; não valida persistência nem controles de privacidade. O exemplo de segurança usa rótulos de confiança atribuídos manualmente, não um detector de injeção de prompt.
+
+Uma consulta totalmente fora do vocabulário não oferece evidência lexical. O notebook 07 retorna ranking vazio quando todos os escores são zero, enquanto o notebook 14 exibe candidatos empatados em zero para ilustração. Escores zero e desempate determinístico não demonstram relevância. Precision@k divide por k e Recall@k pelo total de documentos relevantes, conforme as validações de entrada do exemplo.
+
+Os escores de NER usam correspondência exata de posição e tipo em um pequeno exemplo. As aulas de sumarização usam frequência, janela aproximada de Luhn, grafo semelhante ao TextRank e recall ROUGE-1 simplificado; sobreposição lexical não comprova fidelidade ou coerência do resumo.
 
 </details>
 

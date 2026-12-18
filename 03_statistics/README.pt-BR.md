@@ -52,8 +52,8 @@ Desenvolva o raciocínio estatístico desde a organização de dados e as medida
 > 1. Configure o ambiente Python e confira o kernel; consulte os guias durante o estudo.
 > 2. Resuma os dados e examine dispersão e relações sem confundir correlação com causalidade.
 > 3. Simule amostragens e distribuições de probabilidade; compare resultados empíricos com expectativas teóricas.
-> 4. Construa intervalos de confiança, realize testes e diferencie significância estatística de relevância prática.
-> 5. Varie as distribuições a priori e examine os pressupostos dos modelos; compare AIC apenas entre respostas e verossimilhanças comparáveis.
+> 4. Construa intervalos de confiança, realize testes e diferencie significância estatística de relevância prática; considere tamanhos de efeito e multiplicidade quando pertinentes.
+> 5. Varie as distribuições a priori e examine os pressupostos dos modelos; compare AIC apenas entre modelos com a mesma resposta, mesmas observações e verossimilhanças comparáveis.
 
 <a id="dataset-provenance"></a>
 
@@ -66,6 +66,8 @@ A pasta `datasets/` contém três arquivos CSV de entrada utilizados nos noteboo
 | [`candidatos_sinteticos.csv`](./datasets/candidatos_sinteticos.csv) | 24 registros fictícios | 01 e 02 | Base sintética independente, construída por regras aritméticas determinísticas, sem dados históricos. Não representa pessoas ou populações reais. |
 | [`tx_desocupacao_estados_br_original.csv`](./datasets/tx_desocupacao_estados_br_original.csv) | 27 unidades da Federação | Entrada histórica do notebook 02 | As taxas coincidem com os valores estaduais do **2º trimestre de 2020**, mencionados pela [PNAD Contínua do IBGE](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28700-desemprego-avanca-em-11-estados-no-2-trimestre-amapa-e-para-tem-queda). A cadeia completa de custódia do CSV histórico não está comprovada. |
 | [`tx_desocupacao_estados_br.csv`](./datasets/tx_desocupacao_estados_br.csv) | 27 unidades da Federação | 02 | Cópia normalizada do arquivo anterior: removidos BOM UTF-8 e espaços excedentes, separador alterado de ponto e vírgula para vírgula; taxas históricas preservadas. |
+
+O resumo de desocupação descreve a distribuição das taxas entre 27 unidades da Federação. Sua média simples (aproximadamente 13,44%) não é a taxa nacional de desocupação, cuja agregação exige os denominadores pertinentes da força de trabalho.
 
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
@@ -320,7 +322,7 @@ python -m ipykernel install --user --name ds-03 --display-name "Data Science 03"
 
 #### Resultados históricos da validação
 
-Os resultados históricos abaixo antecedem as revisões atuais. Reexecute os dez notebooks para regenerar os outputs; a execução e os controles científicos atuais devem ser confirmados separadamente. A exportação valida nomes, estrutura CSV e integridade PNG antes da promoção; a restauração cobre falhas ordinárias de substituição, não atomicidade do lote ou interrupção abrupta. A amostragem mantém a reposição constante; alguns CSVs explicitam eventos, contrastes, parâmetros de simulação e grupos de modelos comparáveis.
+Os resultados históricos abaixo antecedem as revisões atuais. Reexecute os dez notebooks para regenerar os outputs; a execução e os controles científicos atuais devem ser confirmados separadamente. A exportação valida nomes, estrutura CSV e integridade PNG antes da promoção; a restauração cobre falhas ordinárias de substituição, não atomicidade do lote ou interrupção abrupta. As amostras simples e intencionalmente seletiva são ambas sem reposição; o exemplo estratificado compara médias não ponderadas e ponderadas pelas proporções populacionais. Alguns CSVs explicitam eventos, contrastes, parâmetros de simulação e grupos de modelos comparáveis.
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -341,6 +343,10 @@ Os metadados dos notebooks registram Python 3.14.4. Os limites mínimos das depe
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
 A correção registrada acrescenta `tipo_resposta` a `10_comparacao_modelos.csv`. Valores de AIC de respostas de contagem e binárias não devem formar um ranking único. A revisão de proveniência de 17/11 está documentada em [Conjuntos de Dados](#dataset-provenance); a ressalva histórica no notebook 02 permanece inalterada.
+
+Compare AIC apenas entre modelos ajustados à mesma resposta e às mesmas observações, com verossimilhanças comparáveis. O exemplo binomial negativo fixa alfa em 1,0; não se trata de uma comparação com parâmetro de dispersão estimado. O modelo logístico pertence a um grupo de resposta separado. Um AIC menor não comprova desempenho fora da amostra nem causalidade.
+
+Intervalos de confiança frequentistas descrevem a cobertura de longo prazo sob o procedimento assumido; intervalos de credibilidade bayesianos descrevem probabilidade posterior condicionada ao modelo e à distribuição a priori. A simulação de cobertura do notebook 07 é independente da amostra de exemplo; o notebook 09 compara distribuições posteriores sintéticas assumidas.
 
 Execute os notebooks a partir de `03_statistics/` e preserve os CSVs em `datasets/`. Os exemplos escrevem os resultados gerados em `outputs/`; não sobrescreva os dados de entrada. Os hashes abaixo identificam a **cópia arquivada local conferida nesta documentação**, não são hashes oficiais das fontes.
 

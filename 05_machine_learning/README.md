@@ -23,7 +23,7 @@
 
 ### Overview
 
-Develop a disciplined machine learning workflow, from experimental design and preprocessing pipelines to supervised classification, regression, dimensionality reduction and clustering. Compare baselines, choose evaluation metrics that match the task, tune models using training data and examine interpretability and reproducibility without leaking information from the reserved test set.
+Develop a disciplined machine learning workflow, from experimental design and preprocessing pipelines to supervised classification, regression, dimensionality reduction and clustering. Compare baselines, choose evaluation metrics that match the task, tune models using training data and examine interpretability and reproducibility while keeping model selection separate from reserved test data and examining preprocessing limitations.
 
 > [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
@@ -60,7 +60,7 @@ Develop a disciplined machine learning workflow, from experimental design and pr
 > **Recommended Learning Path**
 >
 > 1. Configure the environment and review experimental design, mathematics and preprocessing before model training.
-> 2. Recreate train/test splits and use pipelines to prevent leakage during preprocessing and cross-validation.
+> 2. Recreate train/test splits and use pipelines to fit learned preprocessing within training folds and reduce leakage risks.
 > 3. Compare classifiers and regressors with baselines; choose metrics and tune hyperparameters using training data only.
 > 4. Explore PCA, K-means, hierarchical clustering and DBSCAN; examine scaling and cluster assumptions.
 > 5. Evaluate the final model on reserved data, document seeds and limitations, and use guides to review the methods.
@@ -68,6 +68,8 @@ Develop a disciplined machine learning workflow, from experimental design and pr
 #### Datasets
 
 No mandatory input dataset is distributed in this area. The notebooks generate or load educational examples from the installed libraries; the recorded isolated run required no new dataset downloads.
+
+The Diabetes examples (01, 09 and 12) use the library’s default scaled input. Its feature centering and scaling use the full dataset before splitting. This is a preprocessing limitation, not evidence by itself of inflated metrics. For a strictly split-aware protocol, load with `scaled=False` and fit any learned transformations on training data or within training folds.
 
 <details>
 <summary><strong>Generated Outputs</strong></summary>
@@ -288,6 +290,12 @@ Recorded environment evidence: Python 3.14.4 (notebook metadata); scikit-learn 1
 <summary><strong>Technical validation details</strong></summary>
 
 The revised workflow selects logistic thresholds on validation data and compares hyperparameter searches on training folds before consulting the reserved test set. The historical artifact comparison above applies only to the earlier version.
+
+For DBSCAN, report ARI for all observations and separately for the non-noise subset, including its denominator and coverage. The all-observation calculation treats label `-1` as a label. Silhouette excluding noise is defined only when there are at least two clusters and fewer clusters than retained observations. Synthetic reference labels support descriptive comparison, not unsupervised tuning or generalization claims.
+
+In notebook 07 the positive class is benign (label 1). The threshold is chosen by validation F1, then frozen before test evaluation. The reported binary precision, recall and F1 refer to benign cases, not malignant-case detection. Test-set precision–recall curves in notebook 10 are descriptive and must not guide threshold selection.
+
+Permutation importance in notebook 17 describes the development model on validation data, not the refitted final model. Artificial subgroup metrics are omitted below the teaching support threshold of five observations per class; this does not certify statistical precision, fairness or causality.
 
 </details>
 

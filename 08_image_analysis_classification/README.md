@@ -63,7 +63,7 @@ Explore image representation, sampling, filtering, segmentation and feature extr
 >
 > 1. Configure the core environment; review pixel representation and compare spatial resampling with intensity quantization.
 > 2. Experiment with filters, thresholds, morphology, interpolation and HOG; inspect the effect on image features.
-> 3. Compare classifiers and detectors on the same data protocol; check IoU and invalid boxes.
+> 3. Compare classifiers only under compatible protocols; distinguish detection from identification and check box formats and IoU.
 > 4. Use the guides to review assumptions, and run optional laboratories only with explicit opt-in in a compatible isolated virtual environment.
 > 5. Document the distinction between synthetic experiments and real-image evaluation, including fairness and privacy limits.
 
@@ -293,6 +293,12 @@ A subsequent static documentation review found 41/41 saved code-cell execution c
 
 Following the original November 14 review recorded below, the complete core was executed again in isolated notebook copies (**16/16 passed**). The scientific corrections to notebooks [02](./02_pixels_amostragem_quantizacao.ipynb) and [11](./11_deteccao_facial_pipeline.ipynb) were also executed locally without errors, as confirmed by the author. Notebook 02 now distinguishes spatial resampling from **2-bit and 4-bit intensity quantization**, with reconstruction comparisons. Notebook 11 handles invalid or zero-area XYXY boxes safely in the **intersection over union (IoU)** calculation.
 
+Haar detections use XYWH boxes; convert to XYXY before using notebook 11's IoU function. The function rejects malformed, non-finite or inverted boxes and returns zero for a zero-area union. The example boxes are synthetic. Candidate detections on demonstration images do not establish detection accuracy or biometric identification performance.
+
+The digits examples compare distinct pipelines: HOG + LinearSVC and scaled pixels + RBF SVC use the same recorded stratified split, whereas PCA + LDA uses a different seed. Differences are descriptive, not an isolated estimate of feature effects. The PCA + LDA example illustrates the mathematical idea of face descriptors on digits; it is not a face-recognition benchmark or an empirical validation of LBPH.
+
+The bootstrap examples are illustrative: resampling by person preserves within-person dependence in the grouped fixture, unlike independent observation resampling. Small samples and synthetic labels do not support demographic fairness conclusions or a general coverage guarantee.
+
 Executable, optional laboratories were added directly to notebooks 13–15. Historically they ran from the main Python kernel by invoking their respective isolated environments; these are the saved historical results:
 
 | Notebook | New integrated experiment | Observed result and scientific scope |
@@ -302,6 +308,8 @@ Executable, optional laboratories were added directly to notebooks 13–15. Hist
 | [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | ONNX arithmetic image-tensor graph evaluated in `~/onnx-env` | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; maximum numerical difference from NumPy **0.0**. **Not an image-classification model**. |
 
 The laboratory cells are optional; the environments listed above describe the historical runs; failure to locate an optional environment is **not** proof of a successful laboratory run. The notebooks contain saved outputs from the default runs; optional laboratory results are documented separately. No external datasets, mandatory exported artifacts, model-weight downloads, or new `outputs/` files are required. All results are educational demonstrations, not evidence of production-level accuracy, robustness, fairness, or biometric identification.
+
+The optional CNN trains from scratch on 80 synthetic RGB images with vertical or horizontal stripes: 60 training and 20 test images, two epochs, no separate validation split. The recorded 100% test accuracy is specific to this fixture. The ONNX exercise checks tensor layout and arithmetic agreement with NumPy, not visual classification or pretrained inference.
 
 **Historical note:** the separate smoke tests below describe the earlier November 14 validation, before these three laboratories were integrated into the notebooks. Those earlier tests remain documented for reproducibility.
 

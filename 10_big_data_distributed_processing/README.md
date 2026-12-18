@@ -106,6 +106,8 @@ Three published CSV summaries use source records matched to the CC0-licensed `pn
 
 The logistic-regression model has **balanced accuracy 0.500**, **ROC AUC approximately 0.552**, and **average precision approximately 0.174** (test prevalence approximately 0.159). These weak predictive results are retained as a transparent teaching example, **not** a production-ready classifier. The carrier summary accounts for all 10,000 local flight records. See [data provenance](#dataset-provenance) for the fixed upstream commit.
 
+The temporal experiment conditions on flights with observed arrival delay, valid dates and features: 9,925 of 10,000 rows (75 excluded). Training uses 7,538 records through September 30, 2014; testing uses 2,387 records from October 1, 2014. The target is arr_delay > 15 minutes; only carrier, origin and distance are predictors, with preprocessing fitted on training data. This does not evaluate cancellations or establish external validity.
+
 **Reviewed Output Integrity**
 
 The three published CSVs were reproduced locally and reconciled in the recorded validation; they are not inputs. Review Git tracking and ignore rules before any new release:
@@ -116,7 +118,9 @@ The three published CSVs were reproduced locally and reconciled in the recorded 
 | [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
 | [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | 11 carriers; 10,000 flights | `df5250feb324f5330970808c00cf44db579787349f91f062debbdd66884e632b` |
 
-The two classification summaries agree on shared metrics. The carrier summary is a descriptive aggregation of all 10,000 local records across 11 carrier codes. Counts and mean distances were independently reconciled against the published input in the recorded static review; this does not establish sampling representativeness or model performance.
+Notebooks 12 and 13 export identical summaries of the same temporal experiment, not independent validations. Both the logistic regression and the training-majority baseline classify all 2,387 test records as non-delayed at the evaluated decision rule (379 observed delays; positive-class recall 0). The slight ROC AUC and average-precision gains concern score ranking, not improved classification at that rule.
+
+The carrier summary is a descriptive aggregation of all 10,000 local records across 11 carrier codes. Counts and mean distances were independently reconciled against the published input in the recorded static review; this does not establish sampling representativeness or model performance.
 
 </details>
 
@@ -348,6 +352,8 @@ The December 13 execution record reports 87 saved outputs. A subsequent static i
 Recorded environment: Python 3.14.4, JupyterLab 4.6.7, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 and Py4J 0.10.9.9. No clean installation or manual kernel invocation was demonstrated. Historical JVM/Hadoop/BLAS and unencrypted kernel TCP transport warnings were retained. A subsequent targeted compatibility check replaced the deprecated liblinear solver with lbfgs, keeping the temporal split and features unchanged. All 2,387 test classifications were unchanged; probabilities and ranking metrics differed slightly. The two classification CSVs and notebook previews were updated from the targeted computation; export cells and the full notebooks were not rerun. No cluster scalability, multi-node failure tolerance, persistent streaming recovery or predictive generalization is inferred. Exercises and extensions were reviewed editorially, not each run independently.
 
 The local Spark checks are bounded API and invariant demonstrations. Notebook 08 checks the full 10,000-row schema example and a fixture; notebook 09 compares joins on the first 300 flight rows and a fixture. Spark ML examples in notebooks 12 and 13 use separate synthetic data, not the temporal flight classifier. `local[2]` does not establish multi-node scalability or fault tolerance.
+
+The optional Structured Streaming example reads four synthetic JSON events, checks three window/event aggregates, uses an availableNow trigger, complete mode, an in-memory sink and a temporary checkpoint. It does not validate late arrivals across batches, persistent recovery or end-to-end exactly-once guarantees.
 
 When using a fresh environment, choose the correct kernel and run **Restart Kernel → Run All Cells**. The optional Spark labs produce an explicit `SPARK_LAB_OK_NN` marker only after the real subprocess succeeds.
 

@@ -60,7 +60,7 @@ Explore representação de imagens, amostragem, filtragem, segmentação e extra
 >
 > 1. Configure o ambiente principal; revise a representação de pixels e compare reamostragem espacial com quantização de intensidades.
 > 2. Experimente filtros, limiares, morfologia, interpolação e HOG; examine o efeito nos atributos das imagens.
-> 3. Compare classificadores e detectores sob o mesmo protocolo; confira IoU e caixas inválidas.
+> 3. Compare classificadores apenas sob protocolos compatíveis; diferencie detecção de identificação e confira formatos das caixas e IoU.
 > 4. Use guias para revisar pressupostos e execute laboratórios opcionais apenas com opt-in explícito em ambiente virtual isolado e compatível.
 > 5. Documente a diferença entre experimentos sintéticos e avaliação com imagens reais, incluindo limites de equidade e privacidade.
 
@@ -290,6 +290,12 @@ Uma revisão documental estática posterior encontrou 41/41 contadores de execu�
 
 Após a revisão original de 14/11 documentada abaixo, o núcleo completo foi reexecutado em cópias isoladas (**16/16 aprovados**). As correções científicas dos notebooks [02](./02_pixels_amostragem_quantizacao.ipynb) e [11](./11_deteccao_facial_pipeline.ipynb) também foram executadas localmente sem erros, conforme confirmação do autor. O notebook 02 agora distingue reamostragem espacial de **quantização de intensidades em 2 e 4 bits**, com comparações de reconstrução. O notebook 11 trata com segurança caixas XYXY inválidas ou sem área no cálculo de **interseção sobre união (IoU)**.
 
+As detecções Haar utilizam caixas XYWH; converta para XYXY antes de usar a função IoU do notebook 11. A função rejeita caixas malformadas, não finitas ou invertidas e retorna zero para união de área nula. As caixas do exemplo são fictícias. Detecções candidatas em imagens demonstrativas não comprovam acurácia de detecção ou desempenho de identificação biométrica.
+
+Os exemplos de dígitos comparam pipelines distintos: HOG + LinearSVC e pixels escalonados + SVC RBF utilizam a mesma divisão estratificada registrada, enquanto PCA + LDA usa outra semente. As diferenças são descritivas, não uma estimativa isolada do efeito dos atributos. PCA + LDA ilustra em dígitos a ideia matemática de descritores faciais; não é benchmark de reconhecimento facial nem validação empírica do LBPH.
+
+Os exemplos de bootstrap são ilustrativos: a reamostragem por pessoa preserva a dependência intrapessoa no exemplo agrupado, ao contrário da reamostragem independente de observações. Amostras pequenas e rótulos sintéticos não sustentam conclusões sobre equidade demográfica nem garantia geral de cobertura.
+
 Historicamente, os laboratórios integrados aos notebooks 13–15 chamavam ambientes separados a partir do kernel principal. Estes são os resultados históricos salvos:
 
 | Notebook | Novo experimento integrado | Resultado observado e alcance científico |
@@ -299,6 +305,8 @@ Historicamente, os laboratórios integrados aos notebooks 13–15 chamavam ambie
 | [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | Grafo aritmético ONNX com tensor de imagem em `~/onnx-env` | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; diferença numérica máxima em relação ao NumPy **0,0**. **Não é um classificador de imagens**. |
 
 As células são opcionais; os ambientes indicados acima descrevem as execuções históricas; ausência de ambiente opcional **não** equivale à execução aprovada do laboratório. Os notebooks contêm outputs salvos das execuções padrão; os resultados dos laboratórios opcionais são documentados separadamente. Não são necessários datasets externos, artefatos exportados obrigatórios, downloads de pesos ou novos arquivos em `outputs/`. Os resultados são demonstrações didáticas, não comprovação de acurácia, robustez, justiça de modelo em produção ou identificação biométrica.
+
+A CNN opcional treina do zero em 80 imagens RGB sintéticas com listras verticais ou horizontais: 60 imagens de treino e 20 de teste, duas épocas, sem divisão de validação separada. A acurácia registrada de 100% é específica desse exemplo. O exercício ONNX verifica o layout do tensor e a concordância aritmética com NumPy, não classificação visual ou inferência pré-treinada.
 
 **Nota histórica:** os testes isolados descritos abaixo documentam a validação anterior, em 14/11, antes da integração dos três laboratórios aos notebooks. Permanecem registrados para reprodutibilidade.
 

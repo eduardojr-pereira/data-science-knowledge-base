@@ -103,6 +103,8 @@ Três resumos CSV publicados utilizam registros de entrada correspondentes à fo
 
 A regressão logística apresenta **balanced accuracy de 0,500**, **ROC AUC de aproximadamente 0,552** e **average precision de aproximadamente 0,174** (prevalência no teste de aproximadamente 0,159). É um desempenho preditivo fraco, mantido como exemplo didático transparente, **não** como classificador adequado à produção. O resumo por companhia cobre os 10.000 voos locais. Consulte a [proveniência dos dados](#dataset-provenance) para o commit público fixo.
 
+O experimento temporal é condicionado a voos com atraso de chegada observado, datas e atributos válidos: 9.925 de 10.000 registros (75 excluídos). O treino utiliza 7.538 registros até 30/09/2014; o teste utiliza 2.387 a partir de 01/10/2014. O alvo é arr_delay > 15 minutos; somente carrier, origin e distance são preditores, com pré-processamento ajustado no treino. Isso não avalia cancelamentos nem estabelece validade externa.
+
 **Integridade dos Outputs Revisados**
 
 Os três CSVs publicados foram reproduzidos localmente e reconciliados na validação registrada; não são entradas. Confira o rastreamento e as regras do Git antes de qualquer novo release:
@@ -113,7 +115,9 @@ Os três CSVs publicados foram reproduzidos localmente e reconciliados na valida
 | [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
 | [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | 11 companhias; 10.000 voos | `df5250feb324f5330970808c00cf44db579787349f91f062debbdd66884e632b` |
 
-As métricas comuns dos notebooks 12 e 13 coincidem. O resumo por companhia é uma agregação descritiva dos 10.000 registros locais entre 11 códigos de companhia. Contagens e distâncias médias foram reconciliadas de forma independente com a entrada publicada na inspeção estática registrada; isso não estabelece representatividade amostral nem desempenho de modelo.
+Os notebooks 12 e 13 exportam resumos idênticos do mesmo experimento temporal, não validações independentes. A regressão logística e o baseline majoritário do treino classificam os 2.387 registros de teste como sem atraso na regra avaliada (379 atrasos observados; recall positivo zero). Os pequenos ganhos de ROC AUC e average precision referem-se à ordenação dos escores, não à melhoria da classificação nessa regra.
+
+O resumo por companhia é uma agregação descritiva dos 10.000 registros locais entre 11 códigos de companhia. Contagens e distâncias médias foram reconciliadas de forma independente com a entrada publicada na inspeção estática registrada; isso não estabelece representatividade amostral nem desempenho de modelo.
 
 </details>
 
@@ -345,6 +349,8 @@ O registro de execução de 13/12 informa 87 outputs salvos. Inspeção estátic
 Ambiente registrado: Python 3.14.4, JupyterLab 4.6.7, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 e Py4J 0.10.9.9. Não foi demonstrada instalação limpa nem invocação manual do kernel. Avisos históricos JVM/Hadoop/BLAS e de transporte TCP sem criptografia foram preservados. Uma verificação dirigida posterior de compatibilidade substituiu o solver liblinear descontinuado por lbfgs, mantendo a divisão temporal e os atributos. As 2.387 classificações de teste permaneceram iguais; as probabilidades e métricas de ordenação diferiram ligeiramente. Os dois CSVs de classificação e as prévias dos notebooks foram atualizados a partir do cálculo dirigido; as células de exportação e os notebooks integrais não foram reexecutados. Não se infere escalabilidade, recuperação persistente em streaming, tolerância a falhas multinó ou generalização. Exercícios e extensões foram revisados editorialmente, não executados individualmente.
 
 Os controles Spark locais são demonstrações delimitadas de APIs e invariantes. O notebook 08 confere o exemplo integral de esquema de 10.000 linhas e uma fixture; o 09 compara joins nas primeiras 300 linhas de voos e uma fixture. Os exemplos Spark ML dos notebooks 12 e 13 usam dados sintéticos separados, não o classificador temporal de voos. `local[2]` não estabelece escalabilidade nem tolerância a falhas multinó.
+
+O exemplo opcional de Structured Streaming lê quatro eventos JSON sintéticos, confere três agregações por janela/evento, usa o trigger availableNow, modo complete, destino em memória e checkpoint temporário. Não valida chegadas atrasadas entre lotes, recuperação persistente nem garantias de exatamente uma vez ponta a ponta.
 
 Em ambiente novo, selecione o kernel correto e execute **Restart Kernel → Run All Cells**. Os laboratórios Spark opcionais só apresentam o marcador `SPARK_LAB_OK_NN` após sucesso efetivo do subprocesso.
 

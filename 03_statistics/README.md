@@ -55,8 +55,8 @@ Develop statistical reasoning from data organization and descriptive measures to
 > 1. Configure the Python environment and verify the kernel; review the guides as you progress.
 > 2. Summarize data and examine dispersion and relationships without confusing correlation with causality.
 > 3. Simulate sampling and probability distributions; compare empirical results with theoretical expectations.
-> 4. Construct confidence intervals, conduct hypothesis tests and distinguish statistical from practical significance.
-> 5. Vary Bayesian priors and inspect model assumptions; compare AIC only for comparable responses and likelihoods.
+> 4. Construct confidence intervals, conduct hypothesis tests and distinguish statistical from practical significance; consider effect sizes and multiplicity where relevant.
+> 5. Vary Bayesian priors and inspect model assumptions; compare AIC only for the same response, observations and comparable likelihoods.
 
 <a id="dataset-provenance"></a>
 
@@ -69,6 +69,8 @@ The `datasets/` directory contains three CSV input files used by the Statistics 
 | [`candidatos_sinteticos.csv`](./datasets/candidatos_sinteticos.csv) | 24 fictional records | 01 and 02 | Independent synthetic teaching fixture, built with deterministic arithmetic rules without historical records. Does not represent real people or populations. |
 | [`tx_desocupacao_estados_br_original.csv`](./datasets/tx_desocupacao_estados_br_original.csv) | 27 Brazilian federation units | Historical input for notebook 02 | The rates match the 2020 Q2 state-level figures referenced in [IBGE's PNAD Contínua report](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28700-desemprego-avanca-em-11-estados-no-2-trimestre-amapa-e-para-tem-queda). Complete chain of custody for this historical CSV is not established. |
 | [`tx_desocupacao_estados_br.csv`](./datasets/tx_desocupacao_estados_br.csv) | 27 federation units | 02 | Normalized copy of the preceding file: UTF-8 BOM removed, surrounding whitespace trimmed, and delimiter changed from semicolon to comma; historical rates remain unchanged. |
+
+The unemployment summary describes the distribution of rates across 27 federation units. Its unweighted mean (approximately 13.44%) is not the national unemployment rate, which requires aggregation using the relevant labour-force denominators.
 
 <details>
 <summary><strong>Generated Outputs</strong></summary>
@@ -323,7 +325,7 @@ python -m ipykernel install --user --name ds-03 --display-name "Data Science 03"
 
 #### Historical validation results
 
-The historical results below predate the current revisions. Re-run all ten notebooks to regenerate the outputs; the current execution and scientific checks must be confirmed separately. Export validation checks file names, CSV structure and PNG integrity before promotion; rollback covers ordinary replacement failures, not an atomic batch or abrupt interruption. The sampling example now holds replacement constant; selected CSV schemas identify statistical events, contrasts, simulation parameters and comparable model groups.
+The historical results below predate the current revisions. Re-run all ten notebooks to regenerate the outputs; the current execution and scientific checks must be confirmed separately. Export validation checks file names, CSV structure and PNG integrity before promotion; rollback covers ordinary replacement failures, not an atomic batch or abrupt interruption. The simple and deliberately selective samples both use sampling without replacement; the stratified example compares unweighted and population-share-weighted means. Selected CSV schemas identify statistical events, contrasts, simulation parameters and comparable model groups.
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -344,6 +346,10 @@ The notebook metadata records Python 3.14.4. The dependency minimums do not cons
 <summary><strong>Technical validation details</strong></summary>
 
 The recorded output correction adds `tipo_resposta` to `10_comparacao_modelos.csv`. AIC values for count and binary responses must not be ranked together. The November 17 provenance review is documented under [Datasets](#dataset-provenance); the historical caveat inside notebook 02 remains unchanged.
+
+Compare AIC only for models fitted to the same response and observations with comparable likelihoods. The negative-binomial example fixes alpha at 1.0; it is not a comparison with an estimated dispersion parameter. The logistic model belongs to a separate response group. A lower AIC does not establish out-of-sample performance or causality.
+
+Frequentist confidence intervals describe long-run coverage under the assumed procedure; Bayesian credible intervals describe posterior probability conditional on the model and prior. The coverage simulation in notebook 07 is independent of its example sample; notebook 09 compares assumed synthetic posterior distributions.
 
 Run the notebooks from `03_statistics/` and keep all files in `datasets/` unchanged. Examples write generated results to `outputs/`; do not overwrite input CSVs. The hashes below identify the **local archive snapshot checked for this documentation**; they are not official-source checksums.
 

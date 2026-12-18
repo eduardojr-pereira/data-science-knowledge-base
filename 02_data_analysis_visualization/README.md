@@ -66,6 +66,8 @@ The four CSV inputs are provided in `datasets/`. They are illustrative, not empi
 | [regioes_exemplo.csv](./datasets/regioes_exemplo.csv) | 4 | Regional reference and targets |
 | [vendas_exemplo.csv](./datasets/vendas_exemplo.csv) | 49 | Illustrative sales transactions |
 
+The ETL exercise removes one exact duplicate under a documented teaching assumption (49 raw records → 48). Missing regions are retained as an unknown category; one missing unit price makes its revenue unknown, not zero. Revenue summaries therefore report known revenue, not complete revenue.
+
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
@@ -73,11 +75,11 @@ The ten final outputs are exported in the corresponding notebooks. The Plotly `i
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
-| [02](./02_etl_e_preparacao_de_dados.ipynb) | [Monthly revenue](./outputs/receita_mensal.csv) | CSV |
+| [02](./02_etl_e_preparacao_de_dados.ipynb) | [Monthly known revenue](./outputs/receita_mensal.csv) | CSV |
 | [02](./02_etl_e_preparacao_de_dados.ipynb) | [Regional summary](./outputs/resumo_por_regiao.csv) | CSV |
 | [02](./02_etl_e_preparacao_de_dados.ipynb) | [ETL audit](./outputs/auditoria_v2.csv) | CSV |
 | [05](./05_visualizacao_com_matplotlib_e_seaborn.ipynb) | [Daily temperature](./outputs/temperatura_diaria.png) | PNG |
-| [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Interactive revenue chart](./outputs/receita_interativa.html) | HTML |
+| [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Interactive known-revenue chart](./outputs/receita_interativa.html) | HTML |
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Comparative dashboard](./outputs/painel_comparativo.html) | HTML |
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Bokeh product chart](./outputs/bokeh_produtos.html) | HTML |
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Interactive Bokeh chart](./outputs/bokeh_interativo.html) | HTML |

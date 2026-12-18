@@ -63,6 +63,8 @@ Os quatro CSVs de entrada estão em `datasets/`. São ilustrativos, não observa
 | [regioes_exemplo.csv](./datasets/regioes_exemplo.csv) | 4 | Referência e metas regionais |
 | [vendas_exemplo.csv](./datasets/vendas_exemplo.csv) | 49 | Transações de vendas ilustrativas |
 
+O exercício de ETL remove uma duplicata exata sob hipótese didática documentada (49 registros brutos → 48). A região ausente é preservada em uma categoria não informada; um preço unitário ausente torna a respectiva receita desconhecida, não zero. Os resumos apresentam, portanto, receita conhecida, não receita total completa.
+
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
 
@@ -70,11 +72,11 @@ Os dez resultados definitivos são exportados nos respectivos notebooks. Os HTML
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
-| [02](./02_etl_e_preparacao_de_dados.ipynb) | [Receita mensal](./outputs/receita_mensal.csv) | CSV |
+| [02](./02_etl_e_preparacao_de_dados.ipynb) | [Receita conhecida mensal](./outputs/receita_mensal.csv) | CSV |
 | [02](./02_etl_e_preparacao_de_dados.ipynb) | [Resumo por região](./outputs/resumo_por_regiao.csv) | CSV |
 | [02](./02_etl_e_preparacao_de_dados.ipynb) | [Auditoria de ETL](./outputs/auditoria_v2.csv) | CSV |
 | [05](./05_visualizacao_com_matplotlib_e_seaborn.ipynb) | [Temperatura diária](./outputs/temperatura_diaria.png) | PNG |
-| [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Gráfico interativo de receita](./outputs/receita_interativa.html) | HTML |
+| [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Gráfico interativo de receita conhecida](./outputs/receita_interativa.html) | HTML |
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Painel comparativo](./outputs/painel_comparativo.html) | HTML |
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Gráfico de produtos com Bokeh](./outputs/bokeh_produtos.html) | HTML |
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Gráfico interativo com Bokeh](./outputs/bokeh_interativo.html) | HTML |

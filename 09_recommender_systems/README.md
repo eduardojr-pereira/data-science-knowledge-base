@@ -61,7 +61,7 @@ Develop recommender systems from interaction data, popularity and content baseli
 > 1. Verify the local MovieLens files and their usage conditions; follow notebooks 01–16 using the guides.
 > 2. Inspect interaction sparsity and popularity; distinguish unobserved ratings from observed values.
 > 3. Compare content, neighborhood and latent-factor methods; check overlap and regularization assumptions.
-> 4. Define train, validation and test splits before comparing rating prediction and Top-K metrics with a fixed candidate protocol.
+> 4. Define train, validation and test splits; compare methods only within compatible evaluation protocols, with explicit candidate sets and coverage.
 > 5. Experiment with cold start, diversity and hybrid ranking; review the provenance and rights of every exported artifact.
 
 <a id="dataset-provenance"></a>
@@ -74,6 +74,8 @@ This repository tracks **two** MovieLens Latest Small CSV files from **GroupLens
 | --- | ---: | --- |
 | [`movies.csv`](./datasets/movies.csv) | 9,742 | Titles and genres |
 | [`ratings.csv`](./datasets/ratings.csv) | 100,836 | Explicit user–movie ratings |
+
+The official snapshot contains 100,836 ratings and a catalog of 9,742 movies. The two-file subset records 610 active users and 9,724 rated movies (18 catalog movies have no rating in the subset). Ratings range from 0.5 to 5; an unobserved interaction is not a zero rating. The active user–rated item matrix density is approximately 1.70%.
 
 <details>
 <summary><strong>Provenance and integrity</strong></summary>
@@ -374,6 +376,16 @@ The December 12 validation describes the remediation candidate. Static inspectio
 Successful execution shows that cells completed in the tested environment; it **does not** establish scientific validity, leakage freedom, or production predictive performance.
 
 In particular, imputed zeros are not observed ratings (05–09); `TruncatedSVD` is not a substitute for factorization trained on observed interactions (09); MAE/RMSE are not substitutes for Top-K metrics (11–12); and full-dataset signals must not be reused as training information in held-out evaluation (14).
+
+The observed-rating factorization example selects the 250 most popular training items after a random split. RMSE is reported on 5,801 warm user–item pairs (28.76% of the 20,168-interaction full holdout), with 14,366 interactions excluded by the catalog filter and one cold pair in the filtered test. On this same warm subset, RMSE is 0.8246 for the factor model and 0.9640 for the training-mean baseline. These are not full-holdout or cold-start results.
+
+Notebook 10 separates the random-test prediction export from the global-timestamp evaluation (80,669 training and 20,167 test interactions). Only 1,310 test interactions (6.50%) have both IDs known in training. The temporal table reports global and segmented errors, including fallback behavior for cold IDs. The random and temporal protocols are distinct; they are not directly comparable with the warm-only factorization or the per-user chronological ranking protocol.
+
+The per-user chronological Top-10 evaluation requires at least five distinct training items and uses observed test ratings >= 4 as positive proxies. Of 610 training-eligible users, 590 have eligible observed positives and are evaluated (96.72% coverage); 19 have no observed positives and one has none eligible. Mean P@10, conditional R@10 and NDCG@10 are 0.0500, 0.0403 and 0.0643. On the same 590 users, mean recall using all observed test positives is 0.0394. Report coverage with conditional metrics. This is an offline proxy without exposure logs, not a measure of user satisfaction. The separate single-user example is illustrative and selected using test positives.
+
+Notebook 11 reports an exploratory user-cluster bootstrap on 116 test users (20,167 interactions, 500 replicates). The MAE difference between the item-mean and global-mean baselines is −0.0443, with a percentile interval of [−0.0710, −0.0159]. This interval is conditional on the observed test and does not establish future performance.
+
+The MMR example compares genre-based diversity within a fixed pool of 100 candidates (K=10, lambda=0.8); mean pairwise Jaccard distance changes from 0.7679 to 0.7825. The hybrid example uses training interactions and excludes seen items; the observed pool is only a proxy for historical availability, and metadata history is unverified. Both rankings are descriptive, not evidence of improved satisfaction or held-out effectiveness.
 
 #### Dataset Reproducibility and Integrity
 

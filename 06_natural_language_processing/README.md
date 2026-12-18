@@ -25,6 +25,8 @@
 
 Explore natural language processing from text cleaning, tokenization and linguistic analysis to vector representations, retrieval, summarization and sentiment classification. The later notebooks introduce embeddings, attention, language generation, RAG and conversational memory through local educational demonstrations; evaluate their assumptions, ranking metrics, privacy and safety limits before extrapolating to real applications.
 
+The local neural-language concepts are demonstrated through SVD-based representations, NumPy attention, bigram sampling, LSA retrieval and extractive evidence selection. The run does not execute Word2Vec, BERT, a pretrained sentence encoder or a neural text generator. Lemmatization/POS using spaCy and its Portuguese model are optional and were not executed in the recorded environment.
+
 > [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
@@ -292,6 +294,14 @@ Static inspection of the published notebooks confirms 43 sequential code-cell co
 <summary><strong>Technical validation details</strong></summary>
 
 The review covers negation retention, simplified ROUGE evaluation, cross-validation on a very small sentiment dataset, query-independent LSA indexing, heuristic RAG abstention, generation sampling validation, conversation-memory limits and ranking metric preconditions.
+
+Notebook 10 illustrates a failure mode of leave-one-out validation on a tiny balanced corpus (12 examples): the held-out label is always the minority in the training fold, and both the majority baseline and the TF-IDF/logistic model have balanced accuracy 0. A separate imbalanced 12-example fixture with two stratified folds yields accuracy 0.667 and balanced accuracy 0.5 for both models. Neither experiment establishes generalization; the two predictions after fitting on the full first corpus are illustrative only.
+
+The RAG lesson is an extractive retrieval demonstration: the 0.15 lexical threshold is heuristic and uncalibrated, and the return-policy rule is fixture-specific. Retrieved evidence is not proof of factual correctness. The chatbot example keeps bounded in-memory session state; it does not validate persistent storage or privacy controls. The security example uses manually assigned trust labels, not a prompt-injection detector.
+
+A fully out-of-vocabulary query provides no lexical evidence. Notebook 07 returns no ranking for all-zero scores, while notebook 14 displays tied zero-score candidates for illustration. Zero scores and deterministic tie-breaking do not establish relevance. Precision@k divides by k and Recall@k by the number of relevant documents, subject to the example's input checks.
+
+NER scores use exact span-and-type matches on a tiny fixture. The summarization lessons use frequency scores, an approximate Luhn window, a TextRank-like graph and simplified ROUGE-1 recall; lexical overlap does not establish summary faithfulness or coherence.
 
 </details>
 

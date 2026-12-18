@@ -353,6 +353,10 @@ Stable-runtime follow-up (December 13, 2026): targeted regression of 20 cells ac
 
 All 74 code sources and cell IDs were preserved in the manual stage. Three MLP convergence problems were resolved; iteration limits/actual counts were 1,500/179, 1,600/1,299 and 800/421. The regressor scales its target using training data only; all three experiments disable internal early stopping and preserve the external test set. The CNN uses 96/24/40 synthetic training/validation/test images; the linear baseline is a different experiment. Keras and Joblib persistence were demonstrated only with models created in the session; no historical binary was deserialized. CNN output contains five memory-allocation warnings, without execution errors. Internal Keras/NumPy deprecation warnings from earlier replay remain a version-combination limitation. Historical page locations for chapters 06–20 were not confirmed. Clean installation, external generalization and actual pretrained transfer learning were not evaluated. PDFs were not remediated in this stage.
 
+The recorded CNN experiment uses 160 synthetic 12×12 grayscale images with horizontal or vertical bars and noise, not MNIST, Fashion-MNIST or CIFAR. The CSV contains training and validation history only; the separate 40-image test accuracy is recorded in notebook stdout. No real-image generalization or direct comparison against the separate linear experiment is established.
+
+Notebook 19 evaluates one-step-ahead forecasts with observed preceding values, on 46 chronological test targets. The published CSV yields MAE about 0.18873 (Ridge) and 0.18949 (last-value baseline); these nearly equal results do not demonstrate a meaningful improvement or recursive long-horizon forecasting.
+
 </details>
 
 <details>
