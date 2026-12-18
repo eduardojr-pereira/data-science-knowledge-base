@@ -305,9 +305,9 @@ python -m pip check
 Por padrão, os notebooks executam exemplos locais sem serviços externos. Os laboratórios opcionais exigem Docker Engine local acessível em `/var/run/docker.sock`, Docker Compose e permissão para inspecionar esse daemon. Não contorne a guarda de isolamento em plataformas incompatíveis. MongoDB e Cassandra neste Compose não configuram autenticação; o vínculo a loopback não protege contra outros processos locais. Utilize somente ambiente descartável confiável.
 
 > [!CAUTION]
-> A imagem registrada do PostgreSQL 16.6 antecede correções de segurança, e as tags das imagens não são digests imutáveis. Não inicie os laboratórios reais existentes até a conclusão da revisão de segurança e compatibilidade da infraestrutura. Os comandos abaixo documentam o procedimento existente, não uma autorização para executá-lo.
+> O Compose agora fixa PostgreSQL 16.16, MongoDB 7.0.50 e Cassandra 5.0.9 por digests imutáveis dos índices multiplataforma. Em 14/12/2026, os três passaram nos testes locais Linux/AMD64 de identidade da imagem, saúde, conectividade TCP, CRUD com dados fictícios e limpeza, com verificações de isolamento por transporte administrativo do Docker. Nenhum ramo real dos notebooks foi executado nesta rodada. A guarda Python nativa sem privilégios permaneceu bloqueada pelas permissões do socket Docker; as camadas das imagens não passaram por análise de vulnerabilidades. Mantenha os laboratórios reais desativados até resolver essas condições de segurança e acesso e a guarda nativa conseguir verificar o isolamento. Não execute o JupyterLab como root nem contorne a guarda. Os comandos abaixo documentam o procedimento, não uma autorização para executá-lo.
 
-Após essa revisão e somente em **ambiente isolado de estudos e previamente verificado** (nunca bases compartilhadas ou de produção), utilize o driver selecionado já instalado e inicie **um serviço de cada vez**, a partir de `04_relational_nosql_databases/`:
+Somente após resolver as condições restantes de segurança e acesso nativo, em **ambiente isolado de estudos e previamente verificado** (nunca bases compartilhadas ou de produção), utilize o driver selecionado já instalado e inicie **um serviço de cada vez**, a partir de `04_relational_nosql_databases/`:
 
 ```bash
 # PostgreSQL: configure POSTGRES_USER, POSTGRES_DB e POSTGRES_PASSWORD antes de iniciar.
@@ -331,7 +331,7 @@ docker --host unix:///var/run/docker.sock compose -p "$EP04_LAB_PROJECT" -f infr
 
 Os volumes e objetos persistentes criados com sucesso permanecem após o desligamento; não reutilize o projeto para outro laboratório.
 
-Os scripts independentes são exemplos de referência, não as transações protegidas dos notebooks. `sql/03_postgres.sql` confirma uma transferência com COMMIT em tabela persistente e não é idempotente; não o reexecute para restaurar saldos. `sql/04_cassandra.cql` cria keyspace nomeado e tabelas persistentes. Execute-os apenas após a revisão de infraestrutura pendente e verificações explícitas de isolamento em banco descartável dedicado; não os execute automaticamente na validação do núcleo.
+Os scripts independentes são exemplos de referência, não as transações protegidas dos notebooks. `sql/03_postgres.sql` confirma uma transferência com COMMIT em tabela persistente e não é idempotente; não o reexecute para restaurar saldos. `sql/04_cassandra.cql` cria keyspace nomeado e tabelas persistentes. Execute-os apenas após resolver as condições restantes de segurança e acesso à infraestrutura e concluir verificações explícitas de isolamento em banco descartável dedicado; não os execute automaticamente na validação do núcleo.
 
 O `ping` do MongoDB não comprova eleição de replica set nem sharding; testar isolamento no PostgreSQL exige sessões concorrentes; `SimpleStrategy` com fator de replicação 1 no Cassandra é apenas um exemplo de nó único, não uma implantação de produção. Consulte as [limitações documentadas dos laboratórios](#validation).
 
@@ -347,7 +347,7 @@ O `ping` do MongoDB não comprova eleição de replica set nem sharding; testar 
 
 #### Resultados da validação
 
-Revisão local: 10 notebooks e 75 células de código executados no kernel `kb-env`, sem erros registrados. Das 10 exportações CSV, oito foram preservadas e duas foram atualizadas conforme as correções de rollback e sharding. A execução local manteve os serviços externos desativados. Uma validação incremental posterior verificou as novas guardas e os mecanismos de recuperação em serviços reais isolados de PostgreSQL, MongoDB e Cassandra.
+Revisão local: 10 notebooks e 75 células de código executados no kernel `kb-env`, sem erros registrados. Das 10 exportações CSV, oito foram preservadas e duas foram atualizadas conforme as correções de rollback e sharding. A execução local manteve os serviços externos desativados. Uma validação incremental posterior verificou as novas guardas e os mecanismos de recuperação em serviços reais isolados de PostgreSQL, MongoDB e Cassandra. Os testes exclusivos de infraestrutura de 14/12/2026 passaram nas três imagens fixadas; não ampliam as alegações históricas de execução dos notebooks nem comprovam imagens livres de vulnerabilidades.
 
 Os notebooks publicados contêm contadores de execução nas 75 células de código e nenhuma saída de erro armazenada. Esta é uma evidência estática e não comprova independentemente a execução dos ramos reais opcionais.
 

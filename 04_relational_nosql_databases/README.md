@@ -308,9 +308,9 @@ python -m pip check
 Notebooks run local examples without external services by default. The optional labs require a local Docker Engine accessible at `/var/run/docker.sock`, Docker Compose and permission to inspect that daemon. Do not bypass the isolation guard on an incompatible platform. MongoDB and Cassandra in this Compose file do not configure authentication; loopback binding does not protect against other local processes. Use only a trusted disposable environment.
 
 > [!CAUTION]
-> The recorded PostgreSQL 16.6 image predates security fixes, and the image tags are not immutable digests. Do not start the existing live labs until the infrastructure security and compatibility review is completed. The commands below document the existing procedure, not authorization to execute it.
+> The Compose file now pins PostgreSQL 16.16, MongoDB 7.0.50 and Cassandra 5.0.9 by immutable multi-platform index digests. On 14 December 2026, all three passed local Linux/AMD64 image identity, health, TCP connectivity, synthetic CRUD and cleanup tests, with isolation checks using an administrative Docker transport. No notebook live branch was executed in this round. The native unprivileged Python guard remained blocked by Docker socket permissions; the image layers have not undergone a vulnerability scan. Keep live labs disabled until these remaining security and access conditions are resolved and the native guard can verify isolation. Do not run JupyterLab as root or bypass the guard. The commands below document the procedure, not authorization to execute it.
 
-After that review and only in a **verified, isolated study environment** (never a shared or production database), use the selected installed driver and start **one service at a time** from the `04_relational_nosql_databases/` directory:
+Only after the remaining security and native-access conditions are resolved, in a **verified, isolated study environment** (never a shared or production database), use the selected installed driver and start **one service at a time** from the `04_relational_nosql_databases/` directory:
 
 ```bash
 # PostgreSQL: configure POSTGRES_USER, POSTGRES_DB and POSTGRES_PASSWORD before up.
@@ -334,7 +334,7 @@ docker --host unix:///var/run/docker.sock compose -p "$EP04_LAB_PROJECT" -f infr
 
 Volumes and successfully created persistent objects remain after shutdown; do not reuse the project for another lab.
 
-The standalone scripts are reference examples, not the guarded notebook transactions. `sql/03_postgres.sql` commits a transfer in a persistent table and is not idempotent; do not rerun it to reset balances. `sql/04_cassandra.cql` creates a persistent named keyspace and tables. Run either only after the pending infrastructure review and explicit isolation checks in a dedicated disposable database; do not execute them automatically during core validation.
+The standalone scripts are reference examples, not the guarded notebook transactions. `sql/03_postgres.sql` commits a transfer in a persistent table and is not idempotent; do not rerun it to reset balances. `sql/04_cassandra.cql` creates a persistent named keyspace and tables. Run either only after the remaining infrastructure security and access conditions are resolved and explicit isolation checks are completed in a dedicated disposable database; do not execute them automatically during core validation.
 
 A MongoDB `ping` proves neither replica-set election nor sharding; PostgreSQL isolation tests require concurrent sessions; Cassandra `SimpleStrategy` with replication factor 1 is a single-node illustration, not a production deployment. Review the [documented lab limitations](#validation) before relying on these experiments.
 
@@ -350,7 +350,7 @@ A MongoDB `ping` proves neither replica-set election nor sharding; PostgreSQL is
 
 #### Validation
 
-Current local revision: 10 notebooks and 75 code cells executed in the `kb-env` kernel, with no recorded errors. Of the 10 CSV exports, eight were preserved and two changed as intended (rollback and sharding). The local run kept live services disabled. A subsequent incremental run verified the changed safeguards and recovery paths on isolated real PostgreSQL, MongoDB and Cassandra services. Historical results are distinguished below.
+Current local revision: 10 notebooks and 75 code cells executed in the `kb-env` kernel, with no recorded errors. Of the 10 CSV exports, eight were preserved and two changed as intended (rollback and sharding). The local run kept live services disabled. A subsequent incremental run verified the changed safeguards and recovery paths on isolated real PostgreSQL, MongoDB and Cassandra services. Historical results are distinguished below. The 14 December 2026 infrastructure-only tests passed for all three pinned images; they do not extend the historical notebook execution claims or establish a vulnerability-free image.
 
 The published notebooks contain execution counters for all 75 code cells and no stored error outputs. This is static evidence and does not independently establish execution of optional live branches.
 
