@@ -171,7 +171,7 @@ The ten CSVs are local core results; they are not evidence of the external-servi
 
 ### Technologies
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
 >
 > Programming and notebook development
 
@@ -189,7 +189,7 @@ The ten CSVs are local core results; they are not evidence of the external-servi
 <details>
 <summary><strong>Additional References</strong></summary>
 
-- [Python sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html)
+- [Python sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html) · [Python 3.14 reference](https://docs.python.org/3.14/library/sqlite3.html)
 
 </details>
 
@@ -344,7 +344,6 @@ Current local revision: 10 notebooks and 75 code cells executed in the `kb-env` 
 | MongoDB (07–08) (historical) | **Passed** | CRUD, aggregation, compound index and query-plan inspection |
 | MongoDB topology (09) (historical) | **Passed** | Inspection only; standalone server |
 | Cassandra (10) (historical) | **Passed** | Single-node lab: dedicated keyspace, two tables, inserts and CQL queries |
-
 | PostgreSQL (incremental) | **Passed** | Verified isolated target, temporary table, rollback and two SQL executions; total balance conserved |
 | MongoDB (incremental) | **Passed** | Positive/negative healthcheck, compensation after real writes, aggregation and index creation; no performance claim |
 | Cassandra (incremental) | **Passed** | Single-node consistency ONE, C1/C2 content and order, compensation after real write |

@@ -163,20 +163,20 @@ These three CSVs are exported by the notebooks on text representation, retrieval
 
 ### Technologies
 
-[`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
-
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+>
 > Programming and notebook development
 
-[`NumPy`](https://numpy.org/doc/stable/) · [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`pandas`](https://pandas.pydata.org/docs/)
-
+> [`NumPy`](https://numpy.org/doc/stable/) · [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`pandas`](https://pandas.pydata.org/docs/)
+>
 > Numerical computing and data analysis
 
-[`NLTK`](https://www.nltk.org/) · [`scikit-learn`](https://scikit-learn.org/stable/)
-
+> [`NLTK`](https://www.nltk.org/) · [`scikit-learn`](https://scikit-learn.org/stable/)
+>
 > Text processing and machine learning
 
-[`spaCy`](https://spacy.io/usage)
-
+> [`spaCy`](https://spacy.io/usage)
+>
 > Optional linguistic tools
 
 > [!NOTE]

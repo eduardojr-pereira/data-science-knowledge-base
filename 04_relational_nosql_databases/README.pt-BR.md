@@ -35,16 +35,16 @@ Estude modelagem relacional, normalização, consultas SQL e transações antes 
 
 | Notebook | Guia Técnico |
 | --- | :---: |
-| [01 - Fundamentos Bancos Dados](./01_fundamentos_bancos_dados.ipynb) | [PDF](./reference_materials/01_fundamentos_bancos_dados.pdf) |
-| [02 - Modelagem Relacional Normalizacao](./02_modelagem_relacional_normalizacao.ipynb) | [PDF](./reference_materials/02_modelagem_relacional_normalizacao.pdf) |
-| [03 - SQL Fundamentos Consultas](./03_sql_fundamentos_consultas.ipynb) | [PDF](./reference_materials/03_sql_fundamentos_consultas.pdf) |
-| [04 - SQL Avancado Otimizacao](./04_sql_avancado_otimizacao.ipynb) | [PDF](./reference_materials/04_sql_avancado_otimizacao.pdf) |
-| [05 - Transacoes Postgresql](./05_transacoes_postgresql.ipynb) | [PDF](./reference_materials/05_transacoes_postgresql.pdf) |
-| [06 - NoSQL Sistemas Distribuidos](./06_nosql_sistemas_distribuidos.ipynb) | [PDF](./reference_materials/06_nosql_sistemas_distribuidos.pdf) |
-| [07 - MongoDB Fundamentos Crud](./07_mongodb_fundamentos_crud.ipynb) | [PDF](./reference_materials/07_mongodb_fundamentos_crud.pdf) |
-| [08 - MongoDB Agregacoes Indices](./08_mongodb_agregacoes_indices.ipynb) | [PDF](./reference_materials/08_mongodb_agregacoes_indices.pdf) |
-| [09 - MongoDB Replicacao Sharding](./09_mongodb_replicacao_sharding.ipynb) | [PDF](./reference_materials/09_mongodb_replicacao_sharding.pdf) |
-| [10 - Cassandra Modelagem Cql](./10_cassandra_modelagem_cql.ipynb) | [PDF](./reference_materials/10_cassandra_modelagem_cql.pdf) |
+| [01 - Fundamentos de Bancos de Dados](./01_fundamentos_bancos_dados.ipynb) | [PDF](./reference_materials/01_fundamentos_bancos_dados.pdf) |
+| [02 - Modelagem Relacional e Normalização](./02_modelagem_relacional_normalizacao.ipynb) | [PDF](./reference_materials/02_modelagem_relacional_normalizacao.pdf) |
+| [03 - SQL: Fundamentos e Consultas](./03_sql_fundamentos_consultas.ipynb) | [PDF](./reference_materials/03_sql_fundamentos_consultas.pdf) |
+| [04 - SQL Avançado e Otimização](./04_sql_avancado_otimizacao.ipynb) | [PDF](./reference_materials/04_sql_avancado_otimizacao.pdf) |
+| [05 - Transações e PostgreSQL](./05_transacoes_postgresql.ipynb) | [PDF](./reference_materials/05_transacoes_postgresql.pdf) |
+| [06 - NoSQL e Sistemas Distribuídos](./06_nosql_sistemas_distribuidos.ipynb) | [PDF](./reference_materials/06_nosql_sistemas_distribuidos.pdf) |
+| [07 - MongoDB: Fundamentos e CRUD](./07_mongodb_fundamentos_crud.ipynb) | [PDF](./reference_materials/07_mongodb_fundamentos_crud.pdf) |
+| [08 - MongoDB: Agregações e Índices](./08_mongodb_agregacoes_indices.ipynb) | [PDF](./reference_materials/08_mongodb_agregacoes_indices.pdf) |
+| [09 - MongoDB: Replicação e Sharding](./09_mongodb_replicacao_sharding.ipynb) | [PDF](./reference_materials/09_mongodb_replicacao_sharding.pdf) |
+| [10 - Cassandra: Modelagem de Dados e CQL](./10_cassandra_modelagem_cql.ipynb) | [PDF](./reference_materials/10_cassandra_modelagem_cql.pdf) |
 
 > [!TIP]
 > **Percurso de Aprendizagem Recomendado**
@@ -168,7 +168,7 @@ Os dez CSVs são resultados locais do núcleo; não são evidências dos laborat
 
 ### Tecnologias
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
 >
 > Programação e desenvolvimento de notebooks
 
@@ -186,7 +186,7 @@ Os dez CSVs são resultados locais do núcleo; não são evidências dos laborat
 <details>
 <summary><strong>Referências Complementares</strong></summary>
 
-- [Documentação de sqlite3 no Python](https://docs.python.org/3/library/sqlite3.html)
+- [Documentação de sqlite3 no Python](https://docs.python.org/3/library/sqlite3.html) · [Referência Python 3.14](https://docs.python.org/3.14/library/sqlite3.html)
 
 </details>
 
@@ -343,7 +343,6 @@ Os resultados históricos e incrementais são distinguidos abaixo:
 | MongoDB (07–08) (histórico) | **Aprovado** | CRUD, agregação, índice composto e inspeção do plano de consulta |
 | Topologia MongoDB (09) (histórico) | **Aprovado** | Apenas inspeção; servidor standalone |
 | Cassandra (10) (histórico) | **Aprovado** | Laboratório em nó único: keyspace exclusivo, duas tabelas, inserções e consultas CQL |
-
 | PostgreSQL (incremental) | **Aprovado** | Destino isolado verificado, tabela temporária, rollback e duas execuções SQL; soma dos saldos preservada |
 | MongoDB (incremental) | **Aprovado** | Healthcheck positivo/negativo, compensação após escritas reais, agregação e criação de índice; sem alegação de desempenho |
 | Cassandra (incremental) | **Aprovado** | Nó único, consistência ONE, conteúdo e ordem de C1/C2, compensação após escrita real |

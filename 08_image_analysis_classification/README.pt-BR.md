@@ -148,7 +148,7 @@ Não há outputs obrigatórios publicados. Os resultados são exibidos nas célu
 
 ### Tecnologias
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
 >
 > Programação e desenvolvimento de notebooks
 
@@ -156,7 +156,7 @@ Não há outputs obrigatórios publicados. Os resultados são exibidos nas célu
 >
 > Computação científica e visualização
 
-> [`scikit-image`](https://scikit-image.org/docs/stable/) · [`scikit-learn`](https://scikit-learn.org/stable/) · [`OpenCV`](https://docs.opencv.org/4.x/)
+> [`scikit-image`](https://scikit-image.org/docs/stable/) · [`scikit-learn`](https://scikit-learn.org/stable/) · [`OpenCV 4.x`](https://docs.opencv.org/4.x/) · [OpenCV 5.x](https://docs.opencv.org/5.x/)
 >
 > Processamento e classificação de imagens
 

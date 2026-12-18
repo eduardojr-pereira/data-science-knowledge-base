@@ -58,7 +58,7 @@ Nenhum conjunto de dados externo é necessário. O notebook 05 cria os dados de 
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
 
-O notebook 05 cria arquivos CSV/Excel intermediários em um diretório temporário, valida-os e exporta os dez arquivos definitivos de demonstração em **Exportação de resultados**. Uma nova exportação substitui esses arquivos. O notebook 04 exibe as figuras Matplotlib no próprio notebook, sem exportar imagens separadas.
+O notebook 05 cria arquivos CSV/Excel intermediários em um diretório temporário, valida-os e exporta os dez arquivos definitivos de demonstração em **Exportação de resultados**. Uma nova exportação valida o lote preparado antes de substituir esses arquivos; utilize uma cópia de trabalho isolada. Se a promoção falhar, a rotina de exportação tenta restaurar o diretório anterior de resultados. O exercício de imputação de oito linhas é independente do CSV de vendas simuladas de 40 linhas. O notebook 04 exibe as figuras do Matplotlib no próprio notebook, sem exportar imagens separadas.
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
@@ -129,6 +129,8 @@ O CSV de vendas simuladas utiliza intencionalmente a codificação Windows-1252 
 | Think Python (3ª ed.) | Allen B. Downey | 2024 | [Online](https://allendowney.github.io/ThinkPython/) |
 | Introduction to Scientific Programming with Python | Joakim Sundnes | 2020 | [PDF](../00_supplementary_resources/open_library/sundnes_2020_introduction_to_scientific_programming_with_python.pdf) · [Fonte](https://link.springer.com/book/10.1007/978-3-030-50356-7) |
 
+Em um clone esparso que contém somente esta área, utilize a fonte online ou adicione `00_supplementary_resources` a partir da raiz do repositório para acessar o PDF local.
+
 #### Leituras Complementares
 
 | Obra | Autor(es) | Ano | Acesso |
@@ -144,7 +146,7 @@ O CSV de vendas simuladas utiliza intencionalmente a codificação Windows-1252 
 
 ### Tecnologias Utilizadas
 
-> [`Python`](https://docs.python.org/3/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/)
 >
 > Programação e automação
 
@@ -259,7 +261,7 @@ O ambiente básico não exige OpenCV, TensorFlow ou scikit-surprise. Mantenha as
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A auditoria anterior verificou a estrutura dos arquivos, os cálculos e a consistência com os resultados anteriormente versionados. Em `resultado.xlsx`, as quantidades de produtos imputadas são inteiras e um indicador booleano distingue os valores imputados das observações. O exercício de imputação usa uma tabela fictícia de oito linhas independente do CSV de 40 linhas. A exportação valida o lote candidato antes de substituir os arquivos anteriores. O notebook 05 também verifica dimensões e transformações de matrizes, cálculos de receita de vendas, nomes das abas do Excel, saldo ilustrativo de movimentações (2.340) e as duas quantidades imputadas.
+A auditoria anterior verificou a estrutura dos arquivos, os cálculos e a consistência com os resultados anteriormente versionados. Em `resultado.xlsx`, as quantidades de produtos imputadas são inteiras e um indicador booleano distingue os valores imputados das observações. O notebook 05 também verifica dimensões e transformações de matrizes, cálculos de receita de vendas, nomes das abas do Excel, saldo ilustrativo de movimentações (2.340) e as duas quantidades imputadas.
 
 </details>
 

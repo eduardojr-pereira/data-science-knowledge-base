@@ -41,6 +41,8 @@ O acervo de referências também inclui uma tabela t de Student. Todas as 11 ár
 
 ### Áreas de Estudo
 
+Consulte as [instruções de execução local](#local-execution) e os [limites da validação registrada](#validation-limits).
+
 O acervo está organizado em 11 áreas de estudo, cada uma com um README bilíngue que apresenta seus tópicos e oferece acesso a notebooks, Guias Técnicos e recursos complementares.
 
 > [!TIP]
@@ -52,7 +54,7 @@ O acervo está organizado em 11 áreas de estudo, cada uma com um README bilíng
 <a id="related-repositories"></a>
 <a id="open-library"></a>
 
-Seleção de leituras fundamentais e complementares para aprofundar os materiais de estudo. Consulte as referências por disciplina. Os links externos apontam para as fontes oficiais; os PDFs hospedados, quando disponíveis, seguem suas respectivas licenças de terceiros.
+Seleção de leituras fundamentais e complementares para aprofundar os materiais de estudo. Consulte as referências por disciplina. Os links externos apontam para os recursos referenciados; os PDFs hospedados, quando disponíveis, seguem suas respectivas licenças de terceiros.
 
 | # | Área | Foco | Notebooks | Biblioteca Aberta |
 |:---:|---|---|:---:|:---:|
@@ -67,6 +69,8 @@ Seleção de leituras fundamentais e complementares para aprofundar os materiais
 | 08 | [Análise e Classificação de Imagens](./08_image_analysis_classification/README.pt-BR.md) | Processamento de imagens, extração de características, detecção e classificação. | 16 | [Leituras](./08_image_analysis_classification/README.pt-BR.md#open-library) |
 | 09 | [Sistemas de Recomendação](./09_recommender_systems/README.pt-BR.md) | Filtragem colaborativa, ranqueamento de recomendações e avaliação. | 16 | [Leituras](./09_recommender_systems/README.pt-BR.md#open-library) |
 | 10 | [Big Data e Processamento Distribuído](./10_big_data_distributed_processing/README.pt-BR.md) | MapReduce, Hadoop, Spark e fluxos de engenharia de dados. | 16 | [Leituras](./10_big_data_distributed_processing/README.pt-BR.md#open-library) |
+
+<a id="validation-limits"></a>
 
 > [!CAUTION]
 > Os registros de execução e a disponibilidade de dados variam por área. A publicação não garante que todos os notebooks possam ser reexecutados a partir de um clone público. Os materiais apoiam o aprendizado e a demonstração de portfólio; o uso em produção exige validação independente.
@@ -90,10 +94,14 @@ cd data-science-knowledge-base
 
 Para baixar as disciplinas progressivamente, siga as instruções de Sparse Checkout no [README da área desejada](#study-areas). Se já utiliza Sparse Checkout e deseja todas as áreas, execute `git sparse-checkout disable` a partir da raiz do repositório; não é necessário clonar novamente.
 
+<a id="local-execution"></a>
+
 **Execução local:** siga o README da disciplina escolhida, crie um ambiente virtual isolado, instale as dependências declaradas e selecione no JupyterLab o kernel desse ambiente. O nome `python3` nos notebooks é genérico; confira `sys.executable` se houver dúvida. Execute a partir da pasta da disciplina e mantenha os laboratórios opcionais desativados na primeira execução. Cada área possui seu próprio `requirements.txt`. Siga as instruções da disciplina, não uma instalação combinada de todas as áreas. Laboratórios opcionais têm pré-requisitos separados e autorização explícita. As versões registradas nas validações não constituem garantia de instalação em outros sistemas.
 
 <details>
-<summary><strong>Árvore do repositório</strong></summary>
+<summary><strong>Árvore do repositório (diretórios selecionados)</strong></summary>
+
+Notebooks, READMEs e `requirements.txt` foram omitidos dentro de cada área para concisão.
 
 ```text
 data-science-knowledge-base/

@@ -133,7 +133,7 @@ The Sundnes PDF is hosted in this area under CC BY 4.0; see the [License](#licen
 
 ### Technologies
 
-> [`Python`](https://docs.python.org/3/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/)
 >
 > Programming and automation
 

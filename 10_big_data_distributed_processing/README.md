@@ -201,7 +201,7 @@ The two classification summaries agree on shared metrics; carrier distances and 
 
 ### Technologies
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
 >
 > Programming and notebook development
 
@@ -213,7 +213,7 @@ The two classification summaries agree on shared metrics; carrier distances and 
 >
 > Distributed computing concepts
 
-> [`Apache Spark`](https://spark.apache.org/docs/latest/) · [`PySpark`](https://spark.apache.org/docs/latest/api/python/)
+> [`Apache Spark`](https://spark.apache.org/docs/latest/) · [`PySpark`](https://spark.apache.org/docs/latest/api/python/) · [Spark 4.1.4](https://spark.apache.org/docs/4.1.4/) · [PySpark 4.1.4](https://spark.apache.org/docs/4.1.4/api/python/getting_started/index.html)
 >
 > Optional local Spark laboratories
 

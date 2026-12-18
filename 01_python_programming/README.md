@@ -61,7 +61,7 @@ No external input dataset is required. Notebook 05 creates its own demonstration
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
-Notebook 05 creates intermediate CSV/Excel files in a temporary directory, validates them and exports the ten final demonstration files in **Exportação de resultados**. Re-running the export validates a staged batch before replacing these files; use an isolated working copy. The eight-row imputation exercise is independent of the 40-row simulated sales CSV. Notebook 04 displays its Matplotlib figures inline rather than exporting separate images.
+Notebook 05 creates intermediate CSV/Excel files in a temporary directory, validates them and exports the ten final demonstration files in **Exportação de resultados**. Re-running the export validates a staged batch before replacing these files; use an isolated working copy. If promotion fails, the export routine attempts to restore the previous output directory. The eight-row imputation exercise is independent of the 40-row simulated sales CSV. Notebook 04 displays its Matplotlib figures inline rather than exporting separate images.
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
@@ -132,6 +132,8 @@ The simulated sales CSV intentionally uses Windows-1252 (`cp1252`) encoding. Rea
 | Think Python (3rd ed.) | Allen B. Downey | 2024 | [Online](https://allendowney.github.io/ThinkPython/) |
 | Introduction to Scientific Programming with Python | Joakim Sundnes | 2020 | [PDF](../00_supplementary_resources/open_library/sundnes_2020_introduction_to_scientific_programming_with_python.pdf) · [Source](https://link.springer.com/book/10.1007/978-3-030-50356-7) |
 
+For a sparse checkout containing only this area, use the online source or add `00_supplementary_resources` from the repository root to access the local PDF.
+
 #### Further Reading
 
 | Work | Author(s) | Year | Access |
@@ -147,7 +149,7 @@ The simulated sales CSV intentionally uses Windows-1252 (`cp1252`) encoding. Rea
 
 ### Technologies
 
-> [`Python`](https://docs.python.org/3/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/)
 >
 > Programming and automation
 

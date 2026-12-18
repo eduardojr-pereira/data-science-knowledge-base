@@ -164,7 +164,7 @@ Nove artefatos versionados: oito artefatos principais e o histórico de treiname
 | Obra | Autor(es) | Ano | Acesso |
 |---|---|:---:|---|
 | Understanding Deep Learning | Simon J. D. Prince | 2023 | [Online](https://udlbook.github.io/udlbook/) |
-| Dive into Deep Learning (2nd ed., online) | Alexander J. Smola | 2026 | [Online](https://d2l.ai/) |
+| Dive into Deep Learning (2ª ed., online; versão 2026.12.02 consultada em 14/12/2026) | Alexander J. Smola | 2026 | [Online](https://d2l.ai/) |
 
 #### Leituras Complementares
 
@@ -180,20 +180,20 @@ Nove artefatos versionados: oito artefatos principais e o histórico de treiname
 
 ### Tecnologias
 
-[`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
-
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+>
 > Programação e desenvolvimento de notebooks
 
-[`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/) · [`Matplotlib`](https://matplotlib.org/stable/)
-
+> [`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/) · [`Matplotlib`](https://matplotlib.org/stable/)
+>
 > Computação numérica e visualização
 
-[`scikit-learn`](https://scikit-learn.org/stable/) · [`joblib`](https://joblib.readthedocs.io/)
-
+> [`scikit-learn`](https://scikit-learn.org/stable/) · [`joblib`](https://joblib.readthedocs.io/)
+>
 > Aprendizado de máquina e persistência
 
-[`TensorFlow`](https://www.tensorflow.org/guide) · [`Keras`](https://keras.io/guides/)
-
+> [`TensorFlow`](https://www.tensorflow.org/guide) · [`Keras`](https://keras.io/guides/)
+>
 > Laboratórios neurais opcionais
 
 > [!NOTE]
@@ -203,7 +203,7 @@ Nove artefatos versionados: oito artefatos principais e o histórico de treiname
 <summary><strong>Referências Complementares</strong></summary>
 
 - [Deep Learning Book](https://www.deeplearningbook.org/)
-- [Keras guia de serialização e persistência](https://keras.io/guides/serialization_and_saving/)
+- [Guia de serialização e persistência do Keras](https://keras.io/guides/serialization_and_saving/)
 
 </details>
 

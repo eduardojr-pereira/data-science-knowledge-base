@@ -23,7 +23,7 @@
 
 ### Visão Geral
 
-Esta área aborda o fluxo analítico, da análise exploratória e ETL até agrupamentos comparativos, séries temporais, interpretação visual e gráficos interativos. Com dados sintéticos de vendas, reclamações e clima, os notebooks demonstram preparação de dados, comparações criteriosas e comunicação de resultados por meio de visualizações estáticas e interativas.
+Esta área aborda o fluxo analítico, da análise exploratória e ETL (extração, transformação e carga) até agrupamentos comparativos, séries temporais, interpretação visual e gráficos interativos. Com dados sintéticos de vendas, reclamações e clima, os notebooks demonstram preparação de dados, comparações criteriosas e comunicação de resultados por meio de visualizações estáticas e interativas.
 
 ---
 
@@ -162,7 +162,7 @@ A exibição do Bokeh no notebook é opcional no primeiro exemplo: descomente `o
 
 ### Tecnologias Utilizadas
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/)
 >
 > Programação e desenvolvimento em notebooks
 
@@ -278,7 +278,7 @@ Os requisitos especificam versões mínimas (e um limite superior para Altair), 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A auditoria de resultados registrada verificou a equivalência dos CSVs, a assinatura do PNG e a existência e o conteúdo não vazio dos seis HTMLs definitivos. Os notebooks revisados conferem o conteúdo dos CSVs candidatos, decodificam o PNG e inspecionam a estrutura e as referências a scripts externos dos seis HTMLs candidatos antes da publicação. Renderização e segurança exigem verificação separada. Essas verificações não comprovam a renderização no navegador nem o funcionamento dos controles interativos.
+A auditoria de resultados registrada verificou a equivalência dos CSVs, a assinatura do PNG e a existência e o conteúdo não vazio dos seis HTMLs definitivos. Os notebooks revisados conferem o conteúdo dos CSVs candidatos, decodificam o PNG e inspecionam a estrutura e as referências a scripts externos dos seis HTMLs candidatos antes da publicação. Renderização no navegador, comportamento interativo e segurança exigem verificação separada; as verificações estruturais dos arquivos não os comprovam.
 
 </details>
 

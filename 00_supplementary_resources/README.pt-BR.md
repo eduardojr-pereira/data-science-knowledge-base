@@ -130,7 +130,7 @@ O PDF de Sundnes está hospedado nesta área sob CC BY 4.0; consulte a seção [
 
 ### Tecnologias Utilizadas
 
-> [`Python`](https://docs.python.org/3/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/)
 >
 > Programação e automação
 

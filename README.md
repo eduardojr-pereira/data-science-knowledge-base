@@ -44,6 +44,8 @@ The reference collection also includes a Student’s t table. All 11 areas have 
 
 ### Study Areas
 
+See the [local execution instructions](#local-execution) and [recorded validation limitations](#validation-limits).
+
 The collection is organized into 11 study areas, each with a dedicated bilingual README that introduces its topics and provides access to notebooks, technical guides and supporting resources.
 
 > [!TIP]
@@ -55,7 +57,7 @@ The collection is organized into 11 study areas, each with a dedicated bilingual
 <a id="related-repositories"></a>
 <a id="open-library"></a>
 
-A curated selection of core and further reading to deepen the study materials. Explore the references by study area. External links point to official sources; hosted PDFs, when available, retain their respective third-party licenses.
+A curated selection of core and further reading to deepen the study materials. Explore the references by study area. External links point to the referenced resources; hosted PDFs, when available, retain their respective third-party licenses.
 
 | # | Area | Focus | Notebooks | Open Library |
 |:---:|---|---|:---:|:---:|
@@ -70,6 +72,8 @@ A curated selection of core and further reading to deepen the study materials. E
 | 08 | [Image Analysis & Classification](./08_image_analysis_classification/README.md) | Image processing, feature extraction, detection and classification. | 16 | [Reading](./08_image_analysis_classification/README.md#open-library) |
 | 09 | [Recommender Systems](./09_recommender_systems/README.md) | Collaborative filtering, recommendation ranking and evaluation. | 16 | [Reading](./09_recommender_systems/README.md#open-library) |
 | 10 | [Big Data & Distributed Processing](./10_big_data_distributed_processing/README.md) | MapReduce, Hadoop, Spark and data-engineering workflows. | 16 | [Reading](./10_big_data_distributed_processing/README.md#open-library) |
+
+<a id="validation-limits"></a>
 
 > [!CAUTION]
 > Recorded execution histories and data availability vary by area. Publication does not guarantee that every notebook can be rerun from a public clone. The materials support learning and portfolio demonstration; production use requires independent validation.
@@ -93,10 +97,14 @@ cd data-science-knowledge-base
 
 For progressive downloads, follow the Sparse Checkout instructions in the [README of your chosen area](#study-areas) instead. If you already use Sparse Checkout and want all areas, run `git sparse-checkout disable` from the repository root; there is no need to clone again.
 
+<a id="local-execution"></a>
+
 **Local execution:** follow the README of your chosen area, create an isolated virtual environment, install the declared dependencies and select that environment’s kernel in JupyterLab. The notebook kernel name `python3` is generic; check `sys.executable` if unsure. Run from the area directory and leave optional labs disabled on the first run. Each study area has its own `requirements.txt`. Use the area-specific instructions, not a combined installation of all areas. Optional laboratories have separate prerequisites and explicit opt-in. Recorded validation versions do not guarantee installation on other platforms.
 
 <details>
-<summary><strong>Repository tree</strong></summary>
+<summary><strong>Repository tree (selected directories)</strong></summary>
+
+Notebooks, READMEs and `requirements.txt` are omitted within each area for brevity.
 
 ```text
 data-science-knowledge-base/

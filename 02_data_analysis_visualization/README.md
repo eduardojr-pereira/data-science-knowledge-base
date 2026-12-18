@@ -23,7 +23,7 @@
 
 ### Overview
 
-This study area covers the analytical workflow from exploratory data analysis and ETL to comparative aggregation, time series, visual interpretation and interactive charts. Using synthetic sales, complaints and weather data, the notebooks demonstrate data preparation, defensible comparisons and the communication of findings through static and interactive visualizations.
+This study area covers the analytical workflow from exploratory data analysis and ETL (extract, transform, load) to comparative aggregation, time series, visual interpretation and interactive charts. Using synthetic sales, complaints and weather data, the notebooks demonstrate data preparation, defensible comparisons and the communication of findings through static and interactive visualizations.
 
 > [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
@@ -165,7 +165,7 @@ The Bokeh notebook display is optional in the first example: uncomment `output_n
 
 ### Technologies
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/)
 >
 > Programming and notebook development
 
@@ -281,7 +281,7 @@ The requirements specify minimum versions (and an Altair upper bound), not a loc
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The recorded output audit checked CSV equivalence, the PNG file signature and the existence and nonempty content of the six final HTML exports. The revised notebooks validate candidate CSV content, decode the PNG and inspect the structure and external script references of the six HTML candidates before publishing. Browser rendering and security still require separate verification. These checks do not verify browser rendering or the behavior of interactive controls.
+The recorded output audit checked CSV equivalence, the PNG file signature and the existence and nonempty content of the six final HTML exports. The revised notebooks validate candidate CSV content, decode the PNG and inspect the structure and external script references of the six HTML candidates before publishing. Browser rendering, interactive behavior and security require separate verification; structural file checks do not establish them.
 
 </details>
 

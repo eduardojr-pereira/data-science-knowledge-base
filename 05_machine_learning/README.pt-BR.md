@@ -35,23 +35,23 @@ Desenvolva um fluxo disciplinado de aprendizado de máquina, do desenho experime
 
 | Notebook | Guia Técnico |
 | --- | :---: |
-| [01 - Fundamentos Ml](./01_fundamentos_ml.ipynb) | [PDF](./reference_materials/01_fundamentos_ml.pdf) |
-| [02 - Matematica Aplicada](./02_matematica_aplicada.ipynb) | [PDF](./reference_materials/02_matematica_aplicada.pdf) |
-| [03 - Metodologia Experimentos](./03_metodologia_experimentos.ipynb) | [PDF](./reference_materials/03_metodologia_experimentos.pdf) |
-| [04 - Preparacao Pipelines](./04_preparacao_pipelines.ipynb) | [PDF](./reference_materials/04_preparacao_pipelines.pdf) |
+| [01 - Fundamentos de Aprendizado de Máquina](./01_fundamentos_ml.ipynb) | [PDF](./reference_materials/01_fundamentos_ml.pdf) |
+| [02 - Matemática Aplicada](./02_matematica_aplicada.ipynb) | [PDF](./reference_materials/02_matematica_aplicada.pdf) |
+| [03 - Metodologia de Experimentos](./03_metodologia_experimentos.ipynb) | [PDF](./reference_materials/03_metodologia_experimentos.pdf) |
+| [04 - Preparação de Dados e Pipelines](./04_preparacao_pipelines.ipynb) | [PDF](./reference_materials/04_preparacao_pipelines.pdf) |
 | [05 - KNN](./05_knn.ipynb) | [PDF](./reference_materials/05_knn.pdf) |
 | [06 - Naive Bayes](./06_naive_bayes.ipynb) | [PDF](./reference_materials/06_naive_bayes.pdf) |
-| [07 - Regressao Logistica](./07_regressao_logistica.ipynb) | [PDF](./reference_materials/07_regressao_logistica.pdf) |
+| [07 - Regressão Logística](./07_regressao_logistica.ipynb) | [PDF](./reference_materials/07_regressao_logistica.pdf) |
 | [08 - SVM](./08_svm.ipynb) | [PDF](./reference_materials/08_svm.pdf) |
-| [09 - Arvores Ensembles](./09_arvores_ensembles.ipynb) | [PDF](./reference_materials/09_arvores_ensembles.pdf) |
-| [10 - Avaliacao Classificadores](./10_avaliacao_classificadores.ipynb) | [PDF](./reference_materials/10_avaliacao_classificadores.pdf) |
-| [11 - Validacao Otimizacao](./11_validacao_otimizacao.ipynb) | [PDF](./reference_materials/11_validacao_otimizacao.pdf) |
-| [12 - Regressao Linear](./12_regressao_linear.ipynb) | [PDF](./reference_materials/12_regressao_linear.pdf) |
-| [13 - Regressao Nao Linear](./13_regressao_nao_linear.ipynb) | [PDF](./reference_materials/13_regressao_nao_linear.pdf) |
-| [14 - PCA Reducao](./14_pca_reducao.ipynb) | [PDF](./reference_materials/14_pca_reducao.pdf) |
-| [15 - Kmeans Hierarquico](./15_kmeans_hierarquico.ipynb) | [PDF](./reference_materials/15_kmeans_hierarquico.pdf) |
-| [16 - DBSCAN Avaliacao](./16_dbscan_avaliacao.ipynb) | [PDF](./reference_materials/16_dbscan_avaliacao.pdf) |
-| [17 - Interpretabilidade Reprodutibilidade](./17_interpretabilidade_reprodutibilidade.ipynb) | [PDF](./reference_materials/17_interpretabilidade_reprodutibilidade.pdf) |
+| [09 - Árvores de Decisão e Ensembles](./09_arvores_ensembles.ipynb) | [PDF](./reference_materials/09_arvores_ensembles.pdf) |
+| [10 - Avaliação de Classificadores](./10_avaliacao_classificadores.ipynb) | [PDF](./reference_materials/10_avaliacao_classificadores.pdf) |
+| [11 - Validação e Otimização](./11_validacao_otimizacao.ipynb) | [PDF](./reference_materials/11_validacao_otimizacao.pdf) |
+| [12 - Regressão Linear](./12_regressao_linear.ipynb) | [PDF](./reference_materials/12_regressao_linear.pdf) |
+| [13 - Regressão Não Linear](./13_regressao_nao_linear.ipynb) | [PDF](./reference_materials/13_regressao_nao_linear.pdf) |
+| [14 - PCA e Redução de Dimensionalidade](./14_pca_reducao.ipynb) | [PDF](./reference_materials/14_pca_reducao.pdf) |
+| [15 - K-means e Agrupamento Hierárquico](./15_kmeans_hierarquico.ipynb) | [PDF](./reference_materials/15_kmeans_hierarquico.pdf) |
+| [16 - DBSCAN e Avaliação de Agrupamentos](./16_dbscan_avaliacao.ipynb) | [PDF](./reference_materials/16_dbscan_avaliacao.pdf) |
+| [17 - Interpretabilidade e Reprodutibilidade](./17_interpretabilidade_reprodutibilidade.ipynb) | [PDF](./reference_materials/17_interpretabilidade_reprodutibilidade.pdf) |
 
 > [!TIP]
 > **Percurso de Aprendizagem Recomendado**
@@ -160,7 +160,7 @@ Os três resultados finais foram regenerados e conferidos na execução isolada 
 
 ### Tecnologias
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
 >
 > Programação e desenvolvimento de notebooks
 
