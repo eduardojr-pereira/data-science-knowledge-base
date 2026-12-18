@@ -72,6 +72,8 @@ The local exercises use two illustrative input files.
 
 The ten CSVs are local core results; they are not evidence of the external-service laboratories. Browse the [output directory](./outputs/).
 
+The rollback CSV records the local SQLite checks (72 rows before and after, complete state preserved and invalid transfer rejected). The sharding and Cassandra CSVs describe illustrative key choices and logical partitions, not distributed deployment measurements.
+
 | Notebook | File | Format |
 | :---: | --- | :---: |
 | [01](./01_fundamentos_bancos_dados.ipynb) | [`01_comparacao_modelos.csv`](./outputs/01_comparacao_modelos.csv) | CSV |
@@ -335,6 +337,8 @@ A MongoDB `ping` proves neither replica-set election nor sharding; PostgreSQL is
 #### Validation
 
 Current local revision: 10 notebooks and 75 code cells executed in the `kb-env` kernel, with no recorded errors. Of the 10 CSV exports, eight were preserved and two changed as intended (rollback and sharding). The local run kept live services disabled. A subsequent incremental run verified the changed safeguards and recovery paths on isolated real PostgreSQL, MongoDB and Cassandra services. Historical results are distinguished below.
+
+The published notebooks contain execution counters for all 75 code cells and no stored error outputs. This is static evidence and does not independently establish execution of optional live branches.
 
 | Verification | Status | Result |
 | --- | :---: | --- |

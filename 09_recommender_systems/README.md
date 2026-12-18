@@ -92,7 +92,7 @@ Launch JupyterLab **from `09_recommender_systems/`**, because notebooks use rela
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
-The 32 versioned outputs below include descriptive summaries, evaluation artifacts and provenance records. The two fictional-book CSVs are separate from MovieLens. New files require individual review before staging; reruns can overwrite local files. Descriptive rankings are not held-out metrics.
+The 32 versioned outputs below include descriptive summaries, evaluation artifacts and provenance records. The two fictional-book CSVs are separate from MovieLens. New files require individual review before staging; reruns can overwrite local files. Descriptive rankings are not held-out metrics. Reproduce in an isolated copy, preserving the published outputs.
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
@@ -366,6 +366,8 @@ Resolved versions may differ from those recorded in the December 12, 2026 valida
 
 *Local validation on December 12, 2026 (Brazil time), Python 3.14.4, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, JupyterLab 4.6.7 and ipykernel 7.4.0. This validation applies to the candidate revision, not the previously published version. Historical V4 records remain separately preserved.*
 
+The December 12 validation describes the remediation candidate. Static inspection of the current published snapshot found 16 notebooks with 103 non-null execution counters, no stored error outputs and no recorded stderr streams. This is not a new execution or authentication of the original validation receipt. Reconcile the candidate-to-publication identity before attributing the earlier run to the current snapshot.
+
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
@@ -389,12 +391,14 @@ python -c "import hashlib, sys; from pathlib import Path; print('\n'.join(f'{has
 
 Compare these values with the table. A matching SHA-256 validates your copy against the **repository snapshot**, not against an independently obtained GroupLens archive. Use explicit train/validation/test separation when interpreting recommendation metrics, and consult the [installation](#installation) and validation sections on this page.
 
+Notebook 15 records hashes of the input snapshot, serialized ranking and saved code-cell sources. Its reported byte-identical recomputation concerns the descriptive popularity ranking in the recorded environment, not the live kernel state, a full dependency lock, or held-out model performance.
+
 </details>
 
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the active environment with `python -m pip check`. Select the appropriate kernel in JupyterLab and restart it before running all cells. Follow the [installation instructions](#installation); inspect results, warnings and exported files. Document differences.
+Check the active environment with `python -m pip check`. Follow the [installation instructions](#installation). Reproduce in an isolated copy of the area, retaining the original data and notebook filenames. Save the intended code, select the appropriate kernel, restart it and run in order from the area directory, then inspect results, warnings and hashes. Reruns may overwrite outputs in that copy. Compare with the published snapshot before considering any separately authorized staging. Document differences.
 
 </details>
 

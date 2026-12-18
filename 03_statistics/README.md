@@ -321,7 +321,7 @@ python -m ipykernel install --user --name ds-03 --display-name "Data Science 03"
 
 ### Testing and Validation
 
-#### Validation results
+#### Historical validation results
 
 The historical results below predate the current revisions. Re-run all ten notebooks to regenerate the outputs; the current execution and scientific checks must be confirmed separately. Export validation checks file names, CSV structure and PNG integrity before promotion; rollback covers ordinary replacement failures, not an atomic batch or abrupt interruption. The sampling example now holds replacement constant; selected CSV schemas identify statistical events, contrasts, simulation parameters and comparable model groups.
 
@@ -336,12 +336,16 @@ The historical results below predate the current revisions. Re-run all ten noteb
 
 **Supplementary review, 13 December 2026:** 19 selected cells from 01–02 and two capture cells ran without stderr or errors; seven files were regenerated. Independent outputs, including PNAD, were preserved. Final export cells were not rerun and no new complete notebook run was performed.
 
+The published notebooks contain 111 non-null execution counters across 113 code cells and no stored error outputs. The final export cells in notebooks 01 and 02 have no recorded execution counter. This static evidence does not establish a new complete run or validation of every current output.
+
+The notebook metadata records Python 3.14.4. The dependency minimums do not constitute a locked environment, and the recorded Python version is not a minimum requirement or a guarantee of compatibility.
+
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
 The recorded output correction adds `tipo_resposta` to `10_comparacao_modelos.csv`. AIC values for count and binary responses must not be ranked together. The November 17 provenance review is documented under [Datasets](#dataset-provenance); the historical caveat inside notebook 02 remains unchanged.
 
-Run notebooks 01 and 02 from `03_statistics/` and keep all files in `datasets/` unchanged. Examples write generated results to `outputs/`; do not overwrite input CSVs. The hashes below identify the **local archive snapshot checked for this documentation**; they are not official-source checksums.
+Run the notebooks from `03_statistics/` and keep all files in `datasets/` unchanged. Examples write generated results to `outputs/`; do not overwrite input CSVs. The hashes below identify the **local archive snapshot checked for this documentation**; they are not official-source checksums.
 
 | Local input | SHA-256 of archived bytes |
 |---|---|
@@ -362,7 +366,7 @@ Check the active Python environment:
 python -m pip check
 ```
 
-In JupyterLab, choose the appropriate kernel and **Restart Kernel → Run All Cells**. Inspect tables, plots and exported files.
+In an isolated working copy, start JupyterLab in `03_statistics/`, choose the appropriate kernel and use **Restart Kernel → Run All Cells**. Inspect assertions, tables, plots and exported files. Preserve the archived inputs and published outputs separately.
 
 </details>
 

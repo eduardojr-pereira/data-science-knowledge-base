@@ -68,7 +68,7 @@ Study distributed-data concepts, Hadoop/HDFS and MapReduce simulations, then wor
 
 #### Datasets
 
-The three input files below were preserved in the audited local candidate. Their source-specific licenses and provenance remain applicable.
+The three input files below are tracked in the published snapshot. Their recorded provenance and source-specific license conditions remain applicable.
 
 | Dataset | Notebooks | Rows × columns | Source and license |
 |---|---|---|---|
@@ -96,7 +96,7 @@ The three input files below were preserved in the audited local candidate. Their
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
-Three candidate CSV summaries use source records matched to the CC0-licensed `pnwflights14` dataset.
+Three published CSV summaries use source records matched to the CC0-licensed `pnwflights14` dataset.
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
@@ -108,15 +108,15 @@ The logistic-regression model has **balanced accuracy 0.500**, **ROC AUC approxi
 
 **Reviewed Output Integrity**
 
-The three CSVs were reproduced locally and reconciled. They are not inputs; Git tracking and ignore rules must be checked before release:
+The three published CSVs were reproduced locally and reconciled in the recorded validation; they are not inputs. Review Git tracking and ignore rules before any new release:
 
-| Candidate derived output | Records | SHA-256 |
+| Published derived output | Records | SHA-256 |
 |---|---:|---|
 | [`12_avaliacao_temporal.csv`](./outputs/12_avaliacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
 | [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
 | [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | 11 carriers; 10,000 flights | `df5250feb324f5330970808c00cf44db579787349f91f062debbdd66884e632b` |
 
-The two classification summaries agree on shared metrics; carrier distances and counts match the local `flights.csv` when independently grouped.
+The two classification summaries agree on shared metrics. The carrier summary is a descriptive aggregation of all 10,000 local records across 11 carrier codes. Counts and mean distances were independently reconciled against the published input in the recorded static review; this does not establish sampling representativeness or model performance.
 
 </details>
 
@@ -297,7 +297,7 @@ python -m pip check
 
 The single requirements.txt installs the core; optional Spark versions are recorded in comments and in the command above. Spark execution requires compatible Java.
 
-**Before running the notebooks**, check the three files in `datasets/` and their hashes in [Provenance](#dataset-provenance). The local candidate includes the audited copies; public availability requires release review.
+**Before running the notebooks**, check the three files in `datasets/` and their hashes in [Provenance](#dataset-provenance). The published snapshot includes the three audited input copies; verify their hashes and preserve the applicable release-review requirements.
 
 <details>
 <summary><strong>Optional real Spark laboratories</strong></summary>
@@ -340,16 +340,20 @@ python -m jupyterlab
 
 *Recorded local validation: December 13, 2026. 16 independent programmatic kernels, 63 code cells, 87 saved outputs, nine Spark labs and three reconciled CSVs; zero saved errors. Subsequent focal formatting preserves AST and outputs.*
 
+The December 13 execution record reports 87 saved outputs. A subsequent static inspection of the published snapshot found 63 code cells with execution counters, 85 output objects, no stored error outputs and all nine stored Spark success markers. Reconcile the output-count difference against the original receipts and counting convention. This inspection is not a new execution; the later lbfgs update remains a targeted check.
+
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
 Recorded environment: Python 3.14.4, JupyterLab 4.6.7, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 and Py4J 0.10.9.9. No clean installation or manual kernel invocation was demonstrated. Historical JVM/Hadoop/BLAS and unencrypted kernel TCP transport warnings were retained. A subsequent targeted compatibility check replaced the deprecated liblinear solver with lbfgs, keeping the temporal split and features unchanged. All 2,387 test classifications were unchanged; probabilities and ranking metrics differed slightly. The two classification CSVs and notebook previews were updated from the targeted computation; export cells and the full notebooks were not rerun. No cluster scalability, multi-node failure tolerance, persistent streaming recovery or predictive generalization is inferred. Exercises and extensions were reviewed editorially, not each run independently.
 
+The local Spark checks are bounded API and invariant demonstrations. Notebook 08 checks the full 10,000-row schema example and a fixture; notebook 09 compares joins on the first 300 flight rows and a fixture. Spark ML examples in notebooks 12 and 13 use separate synthetic data, not the temporal flight classifier. `local[2]` does not establish multi-node scalability or fault tolerance.
+
 When using a fresh environment, choose the correct kernel and run **Restart Kernel → Run All Cells**. The optional Spark labs produce an explicit `SPARK_LAB_OK_NN` marker only after the real subprocess succeeds.
 
 #### Data Integrity and Git Protection
 
-The root [`.gitignore`](../.gitignore) and Git tracking state must be checked before release. The three required inputs are included in the local candidate. From the area directory, verify their hashes:
+The root [`.gitignore`](../.gitignore) and Git tracking state must be checked before release. The three required inputs are tracked in the published snapshot. From the area directory, verify their hashes:
 
 ```bash
 sha256sum datasets/flights.csv datasets/airports.csv datasets/crx_data.data
@@ -368,7 +372,7 @@ Compare with the provenance table; do not use `git add -f` to bypass other exclu
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the active environment with `python -m pip check`. Select the appropriate kernel in JupyterLab and restart it before running all cells. Follow the installation instructions for optional labs; inspect actual outputs and document differences.
+Check the active environment with `python -m pip check`. Reproduce in an isolated copy of the area, preserving relative paths and filenames. Select the appropriate kernel and restart it before running all cells; follow the installation instructions for optional labs. The export cells may replace individual CSVs; verify the new outputs against the recorded hashes and metrics before considering any publication. Individual replacement does not provide a transaction across all three files. Document differences.
 
 </details>
 
@@ -416,7 +420,7 @@ Before any local dataset or derivative is approved for a public commit, document
 - **Reproducibility:** exact filenames, expected columns, preprocessing steps, environment, and a test with the intended public inputs.
 - **Approval:** an explicit publication decision and corresponding updates to this register and `.gitignore` (if publication is authorized).
 
-**Historical record of November 24, 2026:** prior publication decision retained as history. The December 13 remediation does not authorize a new commit or redistribution; rights and Git status require release review.
+**Historical record of November 24, 2026:** prior publication decision retained as history. The December 13 remediation does not authorize a new commit or redistribution; rights and Git status require release review. Current Git tracking does not establish redistribution rights or authorize new commits or releases.
 
 </details>
 

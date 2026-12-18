@@ -86,6 +86,8 @@ Nove artefatos versionados: oito artefatos principais e o histórico de treiname
 | [17](./17_interpretabilidade_visao.ipynb) | [`17_mapa_saliencia_numerica.png`](./outputs/17_mapa_saliencia_numerica.png) | PNG |
 | [19](./19_sequencias_series_sentimentos.ipynb) | [`19_previsoes_series_temporais.csv`](./outputs/19_previsoes_series_temporais.csv) | CSV |
 
+Os CSVs dos notebooks 07, 09 e 11 registram exercícios MLP do scikit-learn, não históricos de treinamento Keras. No notebook 10, mean_test_score e std_test_score referem-se aos folds de validação dentro do treino (terminologia do GridSearchCV), não ao teste reservado. Os experimentos utilizam tarefas e métricas distintas e não devem ser ranqueados conjuntamente.
+
 </details>
 
 <details>
@@ -328,7 +330,9 @@ O destino deve ser externo à árvore do notebook e a qualquer repositório Git.
 
 ### Testes e Validação
 
-#### Resultados da validação
+<a id="resultados-da-validação"></a>
+
+#### Evidências registradas de escopo integral (12/12/2026)
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -338,6 +342,8 @@ O destino deve ser externo à árvore do notebook e a qualquer repositório Git.
 | Histórico CNN | **Aprovado** | 12 épocas finitas após treino real; 100% no teste sintético delimitado |
 
 *Validação registrada: 12/12/2026. Contadores e outputs salvos reconciliados com as fontes e com replay local; não constituem prova independente da invocação manual do kernel.*
+
+Verificação posterior do runtime estável (13/12/2026): regressão direcionada de 20 células em 17 notebooks e verificações do runtime compartilhado, conforme a instalação. Não foi uma nova execução integral nem teste de instalação limpa.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
@@ -357,6 +363,8 @@ Confira o ambiente com `python -m pip check`. Use o kernel do ambiente ativo, es
 > Os resultados são didáticos; não constituem validação de desempenho em produção. Nunca desserialize arquivos `.joblib` de origem não confiável.
 
 **Rastreabilidade histórica da serialização (notebook 12):** a saída histórica da célula de exportação registra Python 3.14.4, scikit-learn 1.9.1 e NumPy 2.5.4. A versão do Joblib não está estabelecida. O [artefato publicado](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/3f902438354cd571712bb69d91ce527e496ff5e6/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib) tem 1.409 bytes e blob Git `a554cb241754c2e11eccfe1fa913cf3a7b277b6a`. A versão do scikit-learn também consta nos bytes do binário. Trata-se de registro histórico, não de ambiente reproduzido ou lock de dependências; não comprova identidade binária com uma nova execução. Nenhuma desserialização do modelo histórico foi realizada nesta revisão.
+
+Par atualmente publicado (baseline 789c68c): o artefato Joblib de 1.418 bytes tem blob Git d10ca32c08384771407651b5a85040bc1620b58c e SHA-256 2a17e3bdddf825a54edb936a4604b0625ba9ed01dc936d35321de444cca024fe, coincidente com o manifesto JSON publicado. O manifesto registra Python 3.14.4, scikit-learn 1.10.0, NumPy 2.5.5 e Joblib 1.6.0. Trata-se de artefato distinto do histórico acima. Integridade dos bytes não comprova desserialização segura nem reprodução independente.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

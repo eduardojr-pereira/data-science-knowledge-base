@@ -71,7 +71,7 @@ Explore representação de imagens, amostragem, filtragem, segmentação e extra
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
 
-Não há outputs obrigatórios publicados. Os resultados são exibidos nas células dos notebooks; não é necessário criar uma pasta de resultados vazia.
+Não são necessários artefatos de saída separados. Figuras e resultados numéricos estão incorporados nos notebooks. O notebook 02 distingue reamostragem espacial e quantização de intensidades; seus erros de reconstrução referem-se à imagem demonstrativa específica e não medem tamanho de arquivos comprimidos. Não é necessário criar uma pasta de resultados vazia.
 
 </details>
 
@@ -253,7 +253,9 @@ No notebook 10, o arquivo `haarcascade_frontalface_default.xml` é obtido via `c
 
 ### Testes e Validação
 
-#### Validação focal atual P36 — 12 de dezembro de 2026
+<a id="validação-focal-atual-p36--12-de-dezembro-de-2026"></a>
+
+#### Validação P36 — 12–13 de dezembro de 2026
 
 | Verificação | Estado | Resultado |
 | --- | :---: | --- |
@@ -262,7 +264,13 @@ No notebook 10, o arquivo `haarcascade_frontalface_default.xml` é obtido via `c
 | Laboratório opcional ONNX | Aprovado | ONNX 1.23.2 / Runtime 1.32.0; CPU; erro absoluto máximo vs NumPy 0,0 |
 | Laboratório opcional dlib | Aprovado | dlib 20.0.1, compilado localmente a partir do código-fonte oficial para Python 3.14.4 (CPU); uma face candidata na imagem demonstrativa, zero no controle vazio; sem ground truth; opt-in permanece desativado |
 
-São resultados delimitados da execução anterior em `~/kb-env` (Python 3.14.4, scikit-image 0.26.0, OpenCV 5.1.0, TensorFlow CPU 2.22.0-rc0 e Keras nightly). Em 13 de dezembro de 2026, os 16 notebooks (41 células de código) foram executados em kernels locais separados, sem erros de execução; os três laboratórios opcionais também passaram em cópias separadas com opt-in. Os outputs salvos correspondem às execuções padrão, com opt-in desativado; os resultados opcionais são registrados acima. Os resultados de novembro abaixo permanecem históricos. Isso não equivale a benchmark de classificação de imagens reais ou biometria, validação de modelos pré-treinados, teste de instalação limpa ou multiplataforma, nem revisão de PDFs. O wheel dlib 20.0.1 compilado localmente a partir do código-fonte oficial (CPU, sem GUI) foi verificado por hash; a disponibilidade em outras plataformas não foi demonstrada. Os notebooks básicos não exigem essa compilação e não há instalação automática. A execução integral anterior utilizou versões pré-estáveis. Em 13 de dezembro de 2026, o `~/kb-env` oficial adotou TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 e wrapt 2.5.2. Os testes direcionados de runtime CNN e ONNX passaram no ambiente atualizado (acurácia sintética 1,0 e erro aritmético 0,0); as versões das outras 159 distribuições foram preservadas e o `pip check` passou. A execução integral dos 16 notebooks e a evidência opt-in dlib precedem essa atualização; os outputs salvos foram preservados, sem alegar nova execução integral.
+São resultados delimitados da execução anterior em `~/kb-env` (Python 3.14.4, scikit-image 0.26.0, OpenCV 5.1.0, TensorFlow CPU 2.22.0-rc0 e Keras nightly). Em 13 de dezembro de 2026, os 16 notebooks (41 células de código) foram executados em kernels locais separados, sem erros de execução; os três laboratórios opcionais também passaram em cópias separadas com opt-in. Os outputs salvos correspondem às execuções padrão, com opt-in desativado; os resultados opcionais são registrados acima. Os resultados de novembro abaixo permanecem históricos. Isso não equivale a benchmark de classificação de imagens reais ou biometria, validação de modelos pré-treinados, teste de instalação limpa ou multiplataforma, nem revisão de PDFs.
+
+O wheel dlib 20.0.1 compilado localmente a partir do código-fonte oficial (CPU, sem GUI) foi verificado por hash; a disponibilidade em outras plataformas não foi demonstrada. Os notebooks básicos não exigem essa compilação e não há instalação automática.
+
+A execução integral anterior utilizou versões pré-estáveis. Em 13 de dezembro de 2026, o `~/kb-env` oficial adotou TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 e wrapt 2.5.2. Os testes direcionados de runtime CNN e ONNX passaram no ambiente atualizado (acurácia sintética 1,0 e erro aritmético 0,0); as versões das outras 159 distribuições foram preservadas e o `pip check` passou. A execução integral dos 16 notebooks e a evidência opt-in dlib precedem essa atualização; os outputs salvos foram preservados, sem alegar nova execução integral.
+
+Uma revisão documental estática posterior encontrou 41/41 contadores de execução salvos em 16 notebooks, nenhum output de erro e as três flags opcionais desativadas. Essa inspeção não reproduz os testes opcionais nem autentica seus recibos originais.
 
 #### Resultados históricos da validação — novembro de 2026
 

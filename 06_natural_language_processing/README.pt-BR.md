@@ -77,6 +77,8 @@ Estes três CSVs são exportados pelos notebooks de representação textual, rec
 | [07](./07_similaridade_recuperacao.ipynb) | [`07_ranking_recuperacao.csv`](./outputs/07_ranking_recuperacao.csv) | CSV |
 | [08](./08_sumarizacao_frequencia_luhn.ipynb) | [`08_scores_sumarizacao.csv`](./outputs/08_scores_sumarizacao.csv) | CSV |
 
+O corpus local contém oito frases demonstrativas. Os três CSVs exportados usam exemplos independentes definidos nos notebooks: uma matriz de contagens de 3 por 6, três candidatos de recuperação com escores de cosseno e quatro escores de frequência de frases. Não são benchmarks do corpus completo.
+
 </details>
 
 <details>
@@ -257,7 +259,9 @@ Os requisitos principais não incluem torch, transformers ou sentence-transforme
 
 ### Testes e Validação
 
-#### Resultados da validação
+<a id="resultados-da-validação"></a>
+
+#### Resultados históricos da validação
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -275,9 +279,11 @@ Os requisitos principais não incluem torch, transformers ou sentence-transforme
 | Células de código salvas | **Aprovado** | 17 notebooks, 43 células de código com contadores sequenciais, saídas não vazias e sem outputs de erro |
 | Testes funcionais direcionados | **Aprovado** | 18/18 grupos no ambiente local |
 | Reprodução independente de stdout | **Aprovado** | 18/18 células em seis notebooks afetados; stdout salvo coincidente |
-| Releitura e regressão CSV | **Aprovado** | 3/3 arquivos idênticos byte a byte à referência histórica e às duas reproduções locais |
+| Releitura e regressão CSV | **Aprovado** | 3/3 arquivos relatados como idênticos byte a byte à referência autenticada da coleta e às duas reproduções locais; sem hash anterior à coleta. |
 
 Saídas salvas e contadores são evidências, não prova independente da invocação manual do kernel. Onze notebooks foram preservados byte a byte da R1 durante a R2. Os testes direcionados e a reprodução R2 não emitiram stderr. Os três CSVs têm referência autenticada da coleta, não hash anterior à coleta. Modelos opcionais, generalização em dados reais e instalação em ambiente limpo não foram validados.
+
+A inspeção estática dos notebooks publicados confirma 43 contadores sequenciais nas células de código, saídas salvas não vazias e nenhum output de erro armazenado; isso não constitui novo teste de execução.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
@@ -296,6 +302,8 @@ python -m pip check
 ```
 
 No JupyterLab, selecione o kernel correto e utilize **Restart Kernel → Run All Cells**. Inspecione tabelas, gráficos e arquivos exportados.
+
+Reproduza a partir de uma cópia isolada da pasta da disciplina. As três células de exportação CSV validam arquivos temporários antes de substituir resultados individuais; compare os arquivos gerados com a referência registrada antes de substituir qualquer artefato publicado.
 
 </details>
 

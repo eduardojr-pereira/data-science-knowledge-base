@@ -83,6 +83,8 @@ Os dez resultados definitivos são exportados nos respectivos notebooks. Os HTML
 
 Os dois gráficos independentes do Plotly e as duas exportações Bokeh incorporam seus recursos JavaScript. O arquivo `grafico_v2_cdn.html` exige acesso à internet; a exportação Altair exige acesso à internet para Vega, Vega-Lite e Vega-Embed. Os exemplos geográficos em iframe também exigem geometrias TopoJSON remotas. Abra os HTMLs baixados em um navegador, em vez de depender da prévia do GitHub.
 
+Oito arquivos HTML auxiliares estão atualmente versionados e são referenciados pelas saídas salvas do notebook. Preserve seus caminhos relativos; reexecutar as células correspondentes regenera esses arquivos. Se uma visualização incorporada falhar, abra o HTML correspondente baixado em um navegador. JavaScript incorporado não garante renderização offline dos mapas geográficos.
+
 A exibição do Bokeh no notebook é opcional no primeiro exemplo: descomente `output_notebook()` e `show(p)` se desejar testá-la no JupyterLab. Como alternativa, abra o HTML exportado após executar a seção de exportação.
 
 </details>
@@ -273,7 +275,13 @@ Os requisitos especificam versões mínimas (e um limite superior para Altair), 
 | Inspeção das saídas armazenadas | **Aprovado** | Nenhuma saída sensível detectada na auditoria registrada |
 | Interatividade no navegador | **Pendente** | A validação dos arquivos não comprova o comportamento visual ou interativo em outro ambiente |
 
-*Validação registrada: 16/11/2026. Evidência histórica da revisão anterior; os notebooks revisados devem ser reexecutados antes de atribuir estes resultados a eles.*
+*Validação histórica registrada: 16/11/2026 (revisão anterior).*
+
+#### Evidências posteriores de execução
+
+Os notebooks publicados contêm contadores de execução nas 95 células de código dos sete notebooks, sem saídas de erro armazenadas. Os resultados de exportação salvos registram verificações de CSV, PNG e HTML. Renderização no navegador, segurança e comportamento interativo não são comprovados por esses registros e exigem verificação separada.
+
+Os metadados dos notebooks publicados registram Python 3.14.4. Trata-se de um detalhe do ambiente registrado, não de um requisito mínimo de Python ou garantia de compatibilidade. Consulte os requisitos e as evidências de validação registradas ao reproduzir os exemplos.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
@@ -291,7 +299,7 @@ Verifique o ambiente Python ativo:
 python -m pip check
 ```
 
-No JupyterLab, selecione o kernel correto e escolha **Restart Kernel → Run All Cells**. Inspecione as tabelas, os gráficos, os controles interativos e os arquivos exportados conforme o notebook.
+Em uma cópia de trabalho isolada, selecione o kernel correto no JupyterLab e escolha **Restart Kernel → Run All Cells**. Inspecione as asserções, tabelas, gráficos e arquivos exportados. Teste separadamente a renderização no navegador e os controles interativos, incluindo visualizações que dependem de rede. Reexecutar células de exportação pode substituir resultados existentes.
 
 </details>
 

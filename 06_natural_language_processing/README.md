@@ -80,6 +80,8 @@ These three CSVs are exported by the notebooks on text representation, retrieval
 | [07](./07_similaridade_recuperacao.ipynb) | [`07_ranking_recuperacao.csv`](./outputs/07_ranking_recuperacao.csv) | CSV |
 | [08](./08_sumarizacao_frequencia_luhn.ipynb) | [`08_scores_sumarizacao.csv`](./outputs/08_scores_sumarizacao.csv) | CSV |
 
+The local corpus contains eight demonstration sentences. The three CSV exports use separate in-notebook fixtures: a 3-by-6 term-count matrix, three retrieval candidates with cosine scores, and four sentence-frequency scores. They are not corpus-wide benchmarks.
+
 </details>
 
 <details>
@@ -260,7 +262,9 @@ The core requirements do not include torch, transformers or sentence-transformer
 
 ### Testing and Validation
 
-#### Validation results
+<a id="validation-results"></a>
+
+#### Historical validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -278,9 +282,11 @@ The core requirements do not include torch, transformers or sentence-transformer
 | Saved notebook code cells | **Passed** | 17 notebooks, 43 code cells with sequential counters, nonempty outputs and no error outputs |
 | Targeted functional tests | **Passed** | 18/18 groups in the local environment |
 | Independent stdout replay | **Passed** | 18/18 cells in six affected notebooks; saved stdout matched |
-| CSV round-trip and regression | **Passed** | 3/3 files byte-identical to historical baseline and both local reproductions |
+| CSV round-trip and regression | **Passed** | 3/3 files reported byte-identical to the authenticated collection baseline and both local reproductions; no pre-collection hash available. |
 
 Saved outputs and counters are evidence, not independent proof of manual kernel invocation. Eleven notebooks were preserved byte-for-byte from R1 during R2. The R2 targeted tests and replay emitted no stderr. The three CSVs have an authenticated collection baseline, not a pre-collection hash. Optional models, real-world generalization and clean-environment installation were not validated.
+
+Static inspection of the published notebooks confirms 43 sequential code-cell counters, nonempty saved outputs and no stored error outputs; this is not a new runtime test.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
@@ -299,6 +305,8 @@ python -m pip check
 ```
 
 In JupyterLab, choose the appropriate kernel and **Restart Kernel → Run All Cells**. Inspect tables, plots and exported files.
+
+Reproduce from an isolated copy of the area directory. The three CSV export cells validate temporary files before replacing individual outputs; compare the generated files against the recorded baseline before replacing any published artifact.
 
 </details>
 

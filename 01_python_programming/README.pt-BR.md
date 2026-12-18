@@ -247,7 +247,7 @@ O ambiente básico não exige OpenCV, TensorFlow ou scikit-surprise. Mantenha as
 
 ### Testes e Validação
 
-#### Resultados da validação
+#### Resultados da validação histórica
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -256,7 +256,11 @@ O ambiente básico não exige OpenCV, TensorFlow ou scikit-surprise. Mantenha as
 | Comparação histórica | **Aprovado** | 9 arquivos analiticamente equivalentes; 1 mudança intencional em `resultado.xlsx` |
 | Inspeção das saídas armazenadas | **Aprovado** | Nenhum caminho local sensível identificado na inspeção registrada |
 
-*Validação registrada: 16/11/2026. Evidência histórica da versão anterior, não validação dos notebooks revisados. A versão revisada exige nova execução local antes da publicação.*
+*Validação registrada: 16/11/2026. Evidência histórica da versão anterior, não validação dos notebooks revisados.*
+
+Os notebooks publicados contêm registros de execução para os seis notebooks (201 células de código), sem saídas de erro armazenadas. Esses registros não constituem uma nova execução independente da revisão atual.
+
+Os metadados dos notebooks publicados registram Python 3.14.4. As versões dos pacotes não estão integralmente fixadas; instalações podem resolver versões diferentes. Esses metadados não estabelecem uma versão mínima do Python nem garantem compatibilidade.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
@@ -274,7 +278,7 @@ Verifique o ambiente Python ativo:
 python -m pip check
 ```
 
-No JupyterLab, selecione o kernel correto e escolha **Restart Kernel → Run All Cells**. Inspecione as tabelas, os gráficos, os controles interativos e os arquivos exportados conforme o notebook.
+Em uma cópia de trabalho isolada, selecione o kernel correto no JupyterLab e escolha **Restart Kernel → Run All Cells**. Inspecione as asserções, tabelas, gráficos e arquivos exportados conforme o notebook.
 
 </details>
 

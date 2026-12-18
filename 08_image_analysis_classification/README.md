@@ -74,7 +74,7 @@ Explore image representation, sampling, filtering, segmentation and feature extr
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
-No mandatory outputs are published. Results are displayed in notebook cells; no empty output directory is required.
+No separate output artifacts are required. Figures and numeric results are embedded in notebooks. Notebook 02 distinguishes spatial resampling and intensity quantization; its reconstruction errors refer to the specific demonstration image and are not compression-file size measurements. No empty output directory is required.
 
 </details>
 
@@ -256,7 +256,9 @@ Notebook 10 reads `haarcascade_frontalface_default.xml` from the installed OpenC
 
 ### Testing and Validation
 
-#### Current P36 focused validation — December 12, 2026
+<a id="current-p36-focused-validation--december-12-2026"></a>
+
+#### P36 validation — December 12–13, 2026
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -265,7 +267,13 @@ Notebook 10 reads `haarcascade_frontalface_default.xml` from the installed OpenC
 | ONNX optional laboratory | Passed | ONNX 1.23.2 / Runtime 1.32.0; CPU; maximum absolute error vs NumPy 0.0 |
 | dlib optional laboratory | Passed | dlib 20.0.1, locally built from official source for Python 3.14.4 (CPU); one candidate on the sample image, zero on the blank control; no ground truth; opt-in remains disabled |
 
-These are bounded results from the earlier execution in `~/kb-env` (Python 3.14.4, scikit-image 0.26.0, OpenCV 5.1.0, TensorFlow CPU 2.22.0-rc0 and Keras nightly). On December 13, 2026, all 16 notebooks (41 code cells) ran in separate local kernels without execution errors; the three optional laboratories also passed in separate opt-in copies. Saved outputs correspond to the default runs, with opt-in disabled; the optional results are reported above. The November results below remain historical. This is not a real-image classification or biometric benchmark, a pretrained-model validation, a clean or cross-platform installation test, or a PDF review. The dlib 20.0.1 wheel locally built from official source (CPU, no GUI) was hash-verified; availability on other platforms is not established. Core notebooks do not require this build and no automatic installation is performed. The earlier full execution used prerelease versions. On December 13, 2026, the official `~/kb-env` adopted TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Targeted CNN and ONNX runtime tests passed on the updated environment (synthetic accuracy 1.0 and arithmetic error 0.0); 159 other distribution versions were preserved and `pip check` passed. The 16-notebook full run and dlib opt-in evidence predate this update; saved outputs were retained, not represented as a new full run.
+These are bounded results from the earlier execution in `~/kb-env` (Python 3.14.4, scikit-image 0.26.0, OpenCV 5.1.0, TensorFlow CPU 2.22.0-rc0 and Keras nightly). On December 13, 2026, all 16 notebooks (41 code cells) ran in separate local kernels without execution errors; the three optional laboratories also passed in separate opt-in copies. Saved outputs correspond to the default runs, with opt-in disabled; the optional results are reported above. The November results below remain historical. This is not a real-image classification or biometric benchmark, a pretrained-model validation, a clean or cross-platform installation test, or a PDF review.
+
+The dlib 20.0.1 wheel locally built from official source (CPU, no GUI) was hash-verified; availability on other platforms is not established. Core notebooks do not require this build and no automatic installation is performed.
+
+The earlier full execution used prerelease versions. On December 13, 2026, the official `~/kb-env` adopted TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Targeted CNN and ONNX runtime tests passed on the updated environment (synthetic accuracy 1.0 and arithmetic error 0.0); 159 other distribution versions were preserved and `pip check` passed. The 16-notebook full run and dlib opt-in evidence predate this update; saved outputs were retained, not represented as a new full run.
+
+A subsequent static documentation review found 41/41 saved code-cell execution counters across 16 notebooks, no stored error outputs, and all three optional flags disabled. This inspection does not reproduce the optional tests or authenticate their original receipts.
 
 #### Historical validation results — November 2026
 

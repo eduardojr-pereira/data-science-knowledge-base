@@ -29,7 +29,7 @@ Este repositório reúne materiais de estudo estruturados para desenvolver compe
 | :---: | :---: | :---: |
 | 11 | 139 | 140 |
 
-O acervo de referências também inclui uma tabela t de Student. Todas as 11 áreas possuem READMEs bilíngues.
+O acervo reúne 140 guias técnicos, uma tabela t de Student e um livro complementar (142 PDFs no total). Todas as 11 áreas possuem READMEs bilíngues.
 
 ---
 

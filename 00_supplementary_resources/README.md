@@ -59,7 +59,7 @@ No external input dataset is required. The notebooks generate their own examples
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
-Notebook 04 uses temporary CSV/Parquet files for intermediate demonstrations and exports the six final files in its **Exportação de resultados** section. Re-running this section stages and validates all six results before replacing the corresponding files. Start the notebook in the area directory; do not run concurrent writers.
+Notebook 04 uses temporary CSV/Parquet files for intermediate demonstrations and exports the six final files in its **Exportação de resultados** section. Re-running this section stages and validates all six results before replacing the corresponding files. Start the notebook in the area directory; do not run concurrent writers. If file replacement fails, the export routine attempts to restore previously replaced files.
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
@@ -213,6 +213,8 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
+Dependency versions may differ between installations. Consult the recorded environment when investigating compatibility issues.
+
 **4. Select the environment and start JupyterLab**
 
 ```bash
@@ -240,12 +242,25 @@ Select the Python kernel associated with the active environment and verify `sys.
 | Generated outputs | **Passed** | 6/6 files (5 CSV, 1 Parquet) |
 | Data integrity and consistency | **Passed** | Dimensions, schemas, CSV/Parquet equivalence and sales aggregation checks |
 
-*Recorded validation: November 16, 2026 (previous revision). The revised notebooks require a fresh local run before these results can be attributed to the current revision.*
+*Recorded validation: November 16, 2026 (previous revision). These historical results apply only to that revision.*
+
+#### Subsequent execution evidence
+
+The four published notebooks contain recorded execution counts for all 57 code cells, with no stored error outputs. These records reflect a specific local environment and do not independently establish reproducibility or compatibility with other systems.
+
+<details>
+<summary><strong>Recorded Environment</strong></summary>
+
+Python 3.14.4 · JupyterLab 4.6.7 · ipykernel 7.4.0 · ipywidgets 8.1.9 · NumPy 2.5.5 · pandas 3.1.2 · Polars 2.2.0.
+
+These are recorded versions, not strict installation requirements or a complete dependency inventory.
+
+</details>
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The previous validation reconciled the **630.00 illustrative net revenue** across the source sales table and the regional, monthly and category/month summaries. Notebook 04 stages and checks equality and schemas of each table before publishing the results, and compares the total units by product.
+The previous validation reconciled the **630.00 illustrative net revenue** across the source sales table and the regional, monthly and category/month summaries. Notebook 04 stages and checks equality and schemas of each table before publishing the results, and compares the total units by product. The expected results for the illustrative dataset include eight sales records, 24 units sold and a total net revenue of 630.00.
 
 </details>
 

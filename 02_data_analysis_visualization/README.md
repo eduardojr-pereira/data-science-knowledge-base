@@ -86,6 +86,8 @@ The ten final outputs are exported in the corresponding notebooks. The Plotly `i
 
 The two standalone Plotly charts and two Bokeh exports embed their JavaScript resources. `grafico_v2_cdn.html` requires internet access; the Altair export requires internet access for Vega, Vega-Lite and Vega-Embed. The geographic iframe examples also require remote TopoJSON geometry. Open the downloaded HTML files in a browser rather than relying on GitHub preview.
 
+Eight auxiliary HTML files are currently tracked and referenced by the saved notebook outputs. Preserve their relative paths; rerunning the corresponding cells regenerates these files. If an embedded view fails, open the corresponding downloaded HTML in a browser. Embedded JavaScript does not guarantee offline rendering of geographic maps.
+
 The Bokeh notebook display is optional in the first example: uncomment `output_notebook()` and `show(p)` if you want to test it in JupyterLab. Alternatively, open the exported HTML after running the export section.
 
 </details>
@@ -276,7 +278,13 @@ The requirements specify minimum versions (and an Altair upper bound), not a loc
 | Saved output scan | **Passed** | No sensitive saved output detected in the recorded audit |
 | Browser interactivity | **Pending** | File validation does not establish visual or interactive behavior in a new environment |
 
-*Recorded validation: November 16, 2026. Historical evidence for the previous revision; the revised notebooks must be re-executed before these results can be attributed to them.*
+*Recorded historical validation: November 16, 2026 (previous revision).*
+
+#### Subsequent execution evidence
+
+The published notebooks contain execution counters for all 95 code cells across seven notebooks, with no stored error outputs. Saved export results report CSV, PNG and HTML checks. Browser rendering, security and interactive behavior are not established by these records and require separate verification.
+
+The published notebook metadata records Python 3.14.4. This is a recorded environment detail, not a minimum Python requirement or a guarantee of compatibility. Consult the requirements and recorded validation evidence when reproducing the examples.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
@@ -294,7 +302,7 @@ Check the active Python environment:
 python -m pip check
 ```
 
-In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All Cells**. Inspect tables, plots, interactive controls and exported files as appropriate to the notebook.
+In an isolated working copy, select the correct kernel in JupyterLab and choose **Restart Kernel → Run All Cells**. Inspect assertions, tables, plots and exported files. Test browser rendering and interactive controls separately, including network-dependent views. Rerunning export cells may replace existing outputs.
 
 </details>
 

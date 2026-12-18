@@ -29,7 +29,7 @@ This repository brings together structured study materials for developing practi
 | :---: | :---: | :---: |
 | 11 | 139 | 140 |
 
-The reference collection also includes a Student’s t table. All 11 areas have bilingual READMEs.
+The collection includes 140 technical guides, a Student’s t table and one supplementary book (142 PDFs in total). All 11 areas have bilingual READMEs.
 
 > [!NOTE]
 > Notebooks and most study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.

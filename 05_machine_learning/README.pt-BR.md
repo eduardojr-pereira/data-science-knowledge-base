@@ -77,6 +77,10 @@ Os três resultados finais foram regenerados e conferidos na execução isolada 
 | [15](./15_kmeans_hierarquico.ipynb) | [`15_kmeans_sintetico.png`](./outputs/15_kmeans_sintetico.png) | PNG |
 | [16](./16_dbscan_avaliacao.ipynb) | [`16_dbscan_sintetico.png`](./outputs/16_dbscan_sintetico.png) | PNG |
 
+O CSV KNN apresenta a média da balanced accuracy e o desvio-padrão entre cinco folds estratificados de treino para k = 1, 3, 7 e 15. Não são métricas do teste reservado nem intervalos de confiança.
+
+Os PNGs de K-means e DBSCAN são exemplos sintéticos de visualização independentes (180 e 240 observações, respectivamente), não figuras diretas dos experimentos principais de avaliação com 220 e 300 observações.
+
 </details>
 
 <details>
@@ -259,11 +263,13 @@ python -m ipykernel install --user --name ds-05 --display-name "Data Science 05"
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
-| Execução dos notebooks | **Aprovado** | 17/17 notebooks, 60 células de código; nenhum erro registrado (scikit-learn 1.10.0) |
+| Execução dos notebooks | **Aprovado** | 17/17 notebooks, 60 células de código — evidências combinadas R1/R2; 3 notebooks reexecutados na R2, 14 preservam evidências R1; nenhum erro registrado (scikit-learn 1.10.0). |
 | CSV KNN e PNG K-Means | **Aprovado** | Idênticos byte a byte aos artefatos históricos |
 | PNG DBSCAN | **Aprovado** | Regenerado; ruído identificado por marcador e legenda |
 
 A R2 atualiza o solver/API de regularização da logística, explicita denominadores do ARI e complementa soluções dos exercícios. Os três notebooks afetados (03, 07 e 16) foram reexecutados no mesmo ambiente sem erros ou avisos registrados; os outros quatorze preservam a evidência de execução R1. Os dez grupos de testes complementares passaram; o PNG DBSCAN regenerado é idêntico em pixels ao R1. Esses resultados de execução e testes direcionados não comprovam generalização externa.
+
+Evidência do ambiente registrado: Python 3.14.4 (metadados dos notebooks); scikit-learn 1.10.0, pandas 3.1.2 e NumPy 2.5.5 (saída armazenada do notebook 17). Não é um lockfile completo. Reproduza em cópia de trabalho isolada e compare as saídas antes de substituir artefatos publicados.
 
 #### Resultados históricos da validação
 
@@ -291,7 +297,7 @@ Confira o ambiente Python ativo:
 python -m pip check
 ```
 
-No JupyterLab, selecione o kernel correto e utilize **Restart Kernel → Run All Cells**. Inspecione tabelas, gráficos e arquivos exportados.
+Em uma cópia de trabalho isolada, no JupyterLab, selecione o kernel correto e utilize **Restart Kernel → Run All Cells**. Inspecione tabelas, gráficos e arquivos exportados.
 
 </details>
 

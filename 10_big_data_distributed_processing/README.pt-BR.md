@@ -65,7 +65,7 @@ Estude conceitos de dados distribuídos, Hadoop/HDFS e simulações de MapReduce
 
 #### Conjuntos de Dados
 
-Os três arquivos de entrada abaixo foram preservados no candidato local auditado. As licenças específicas das fontes e a proveniência permanecem aplicáveis.
+Os três arquivos de entrada abaixo estão rastreados na cópia publicada. A proveniência registrada e as condições de licença específicas das fontes permanecem aplicáveis.
 
 | Dataset | Notebooks | Registros × colunas | Fonte e licença |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Os três arquivos de entrada abaixo foram preservados no candidato local auditad
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
 
-Três resumos CSV candidatos utilizam registros de entrada correspondentes à fonte `pnwflights14`, licenciada sob CC0.
+Três resumos CSV publicados utilizam registros de entrada correspondentes à fonte `pnwflights14`, licenciada sob CC0.
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
@@ -105,15 +105,15 @@ A regressão logística apresenta **balanced accuracy de 0,500**, **ROC AUC de a
 
 **Integridade dos Outputs Revisados**
 
-Os três CSVs foram reproduzidos localmente e reconciliados. Não são entradas; o estado de rastreamento e as regras Git devem ser conferidos antes de publicação:
+Os três CSVs publicados foram reproduzidos localmente e reconciliados na validação registrada; não são entradas. Confira o rastreamento e as regras do Git antes de qualquer novo release:
 
-| Output derivado candidato | Registros | SHA-256 |
+| Output derivado publicado | Registros | SHA-256 |
 |---|---:|---|
 | [`12_avaliacao_temporal.csv`](./outputs/12_avaliacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
 | [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
 | [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | 11 companhias; 10.000 voos | `df5250feb324f5330970808c00cf44db579787349f91f062debbdd66884e632b` |
 
-As métricas comuns dos notebooks 12 e 13 coincidem; as contagens e distâncias por companhia conferem com o agrupamento independente de `flights.csv`.
+As métricas comuns dos notebooks 12 e 13 coincidem. O resumo por companhia é uma agregação descritiva dos 10.000 registros locais entre 11 códigos de companhia. Contagens e distâncias médias foram reconciliadas de forma independente com a entrada publicada na inspeção estática registrada; isso não estabelece representatividade amostral nem desempenho de modelo.
 
 </details>
 
@@ -294,7 +294,7 @@ python -m pip check
 
 O requirements.txt único instala o núcleo; as versões Spark opcionais estão registradas como comentários e no comando acima. A execução Spark exige Java compatível.
 
-**Antes de executar os notebooks**, confira os três arquivos em `datasets/` e os hashes da seção [Proveniência](#dataset-provenance). As cópias auditadas estão presentes no candidato local; sua disponibilidade pública requer revisão de release.
+**Antes de executar os notebooks**, confira os três arquivos em `datasets/` e os hashes da seção [Proveniência](#dataset-provenance). A cópia publicada contém os três arquivos de entrada auditados; confira os hashes e preserve os requisitos aplicáveis de revisão de release.
 
 <details>
 <summary><strong>Laboratórios Spark reais opcionais</strong></summary>
@@ -337,16 +337,20 @@ python -m jupyterlab
 
 *Validação local registrada: 13/12/2026. 16 kernels programáticos independentes, 63 células de código, 87 outputs, nove laboratórios Spark e três CSVs reconciliados; zero erros salvos. A formatação focal posterior preserva AST e outputs.*
 
+O registro de execução de 13/12 informa 87 outputs salvos. Inspeção estática posterior da cópia publicada encontrou 63 células de código com contadores, 85 objetos de output, nenhum output de erro armazenado e os nove marcadores Spark salvos. Reconciliar a diferença de contagem com os recibos originais e a convenção de contagem. Esta inspeção não constitui nova execução; a atualização posterior para lbfgs permanece uma verificação dirigida.
+
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
 Ambiente registrado: Python 3.14.4, JupyterLab 4.6.7, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 e Py4J 0.10.9.9. Não foi demonstrada instalação limpa nem invocação manual do kernel. Avisos históricos JVM/Hadoop/BLAS e de transporte TCP sem criptografia foram preservados. Uma verificação dirigida posterior de compatibilidade substituiu o solver liblinear descontinuado por lbfgs, mantendo a divisão temporal e os atributos. As 2.387 classificações de teste permaneceram iguais; as probabilidades e métricas de ordenação diferiram ligeiramente. Os dois CSVs de classificação e as prévias dos notebooks foram atualizados a partir do cálculo dirigido; as células de exportação e os notebooks integrais não foram reexecutados. Não se infere escalabilidade, recuperação persistente em streaming, tolerância a falhas multinó ou generalização. Exercícios e extensões foram revisados editorialmente, não executados individualmente.
 
+Os controles Spark locais são demonstrações delimitadas de APIs e invariantes. O notebook 08 confere o exemplo integral de esquema de 10.000 linhas e uma fixture; o 09 compara joins nas primeiras 300 linhas de voos e uma fixture. Os exemplos Spark ML dos notebooks 12 e 13 usam dados sintéticos separados, não o classificador temporal de voos. `local[2]` não estabelece escalabilidade nem tolerância a falhas multinó.
+
 Em ambiente novo, selecione o kernel correto e execute **Restart Kernel → Run All Cells**. Os laboratórios Spark opcionais só apresentam o marcador `SPARK_LAB_OK_NN` após sucesso efetivo do subprocesso.
 
 #### Integridade dos Dados e Proteção no Git
 
-O estado do [`.gitignore` da raiz](../.gitignore) e do rastreamento Git deve ser conferido antes de publicação. Os três datasets necessários constam do candidato local. Confira os hashes na raiz da área:
+O estado do [`.gitignore` da raiz](../.gitignore) e do rastreamento Git deve ser conferido antes de publicação. Os três datasets necessários estão rastreados na cópia publicada. Confira os hashes na raiz da área:
 
 ```bash
 sha256sum datasets/flights.csv datasets/airports.csv datasets/crx_data.data
@@ -365,7 +369,7 @@ Compare com a tabela de proveniência; não use `git add -f` para contornar outr
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriado no JupyterLab e reinicie-o antes de executar todas as células. Siga as instruções de instalação dos laboratórios opcionais; examine os resultados reais e documente diferenças.
+Confira o ambiente ativo com `python -m pip check`. Reproduza em uma cópia isolada da disciplina, preservando caminhos relativos e nomes dos arquivos. Selecione o kernel apropriado e reinicie-o antes de executar todas as células; siga as instruções de instalação dos laboratórios opcionais. As células de exportação podem substituir CSVs individuais; confira os novos resultados em relação aos hashes e métricas registrados antes de considerar qualquer publicação. A substituição individual não constitui transação dos três arquivos. Documente diferenças.
 
 </details>
 
@@ -413,7 +417,7 @@ Antes de aprovar o commit público de qualquer dataset local ou derivado, docume
 - **Reprodutibilidade:** nomes dos arquivos, colunas esperadas, pré-processamento, ambiente e testes com as entradas destinadas ao público.
 - **Aprovação:** decisão explícita de publicação e atualização deste registro e do `.gitignore`, se a publicação for autorizada.
 
-**Registro histórico de 24/11/2026:** decisão de publicação anterior preservada como histórico. A remediação de 13/12/2026 não autoriza novo commit ou redistribuição; direitos e estado Git exigem revisão de release.
+**Registro histórico de 24/11/2026:** decisão de publicação anterior preservada como histórico. A remediação de 13/12/2026 não autoriza novo commit ou redistribuição; direitos e estado Git exigem revisão de release. A presença atual no Git não comprova direitos de redistribuição nem autoriza novos commits ou releases.
 
 </details>
 

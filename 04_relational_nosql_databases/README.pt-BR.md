@@ -69,6 +69,8 @@ Os exercícios locais utilizam dois arquivos de entrada ilustrativos.
 
 Os dez CSVs são resultados locais do núcleo; não são evidências dos laboratórios com serviços externos. Consulte a [pasta de resultados](./outputs/).
 
+O CSV de rollback registra as verificações locais do SQLite (72 registros antes e depois, estado integral preservado e transferência inválida rejeitada). Os CSVs de sharding e Cassandra descrevem escolhas ilustrativas de chaves e partições lógicas, não medições de uma implantação distribuída.
+
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
 | [01](./01_fundamentos_bancos_dados.ipynb) | [`01_comparacao_modelos.csv`](./outputs/01_comparacao_modelos.csv) | CSV |
@@ -332,6 +334,8 @@ O `ping` do MongoDB não comprova eleição de replica set nem sharding; testar 
 #### Resultados da validação
 
 Revisão local: 10 notebooks e 75 células de código executados no kernel `kb-env`, sem erros registrados. Das 10 exportações CSV, oito foram preservadas e duas foram atualizadas conforme as correções de rollback e sharding. A execução local manteve os serviços externos desativados. Uma validação incremental posterior verificou as novas guardas e os mecanismos de recuperação em serviços reais isolados de PostgreSQL, MongoDB e Cassandra.
+
+Os notebooks publicados contêm contadores de execução nas 75 células de código e nenhuma saída de erro armazenada. Esta é uma evidência estática e não comprova independentemente a execução dos ramos reais opcionais.
 
 Os resultados históricos e incrementais são distinguidos abaixo:
 

@@ -56,7 +56,7 @@ Nenhum conjunto de dados externo é necessário. Os notebooks geram seus própri
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
 
-O notebook 04 utiliza arquivos CSV/Parquet temporários nas demonstrações intermediárias e exporta os seis arquivos definitivos na seção **Exportação de resultados**. Uma nova execução dessa seção prepara e valida os seis resultados antes de substituir os arquivos correspondentes. Execute na pasta da disciplina e evite gravações concorrentes.
+O notebook 04 utiliza arquivos CSV/Parquet temporários nas demonstrações intermediárias e exporta os seis arquivos definitivos na seção **Exportação de resultados**. Uma nova execução dessa seção prepara e valida os seis resultados antes de substituir os arquivos correspondentes. Execute na pasta da disciplina e evite gravações concorrentes. Se ocorrer uma falha durante a substituição dos arquivos, a rotina de exportação tenta restaurar os arquivos substituídos anteriormente.
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
@@ -210,6 +210,8 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
+As versões das dependências podem variar entre instalações. Consulte o ambiente de referência ao investigar problemas de compatibilidade.
+
 **4. Selecione o ambiente e inicie o JupyterLab**
 
 ```bash
@@ -237,12 +239,25 @@ O `pyarrow` não é necessário para os exemplos atuais. Algumas conversões ent
 | Resultados gerados | **Aprovado** | 6/6 arquivos (5 CSV, 1 Parquet) |
 | Integridade e consistência dos dados | **Aprovado** | Dimensões, esquemas, equivalência CSV/Parquet e verificações das agregações de vendas |
 
-*Validação registrada: 16/11/2026 (revisão anterior). Os notebooks revisados exigem nova execução local antes de atribuir esses resultados à revisão atual.*
+*Validação registrada: 16/11/2026 (revisão anterior). Esses resultados históricos se aplicam apenas àquela revisão.*
+
+#### Evidências posteriores de execução
+
+Os quatro notebooks publicados contêm contadores de execução registrados para todas as 57 células de código, sem saídas de erro armazenadas. Esses registros refletem um ambiente local específico e não comprovam, isoladamente, a reprodutibilidade ou a compatibilidade com outros sistemas.
+
+<details>
+<summary><strong>Ambiente de Referência</strong></summary>
+
+Python 3.14.4 · JupyterLab 4.6.7 · ipykernel 7.4.0 · ipywidgets 8.1.9 · NumPy 2.5.5 · pandas 3.1.2 · Polars 2.2.0.
+
+Estas são as versões registradas, não requisitos estritos de instalação nem um inventário completo de dependências.
+
+</details>
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A validação anterior conciliou a **receita líquida ilustrativa de 630,00** entre a tabela de vendas e os resumos por região, mês e categoria/mês. O notebook 04 prepara e verifica a igualdade e o esquema de cada tabela antes de publicar os resultados, e compara o total de unidades por produto.
+A validação anterior conciliou a **receita líquida ilustrativa de 630,00** entre a tabela de vendas e os resumos por região, mês e categoria/mês. O notebook 04 prepara e verifica a igualdade e o esquema de cada tabela antes de publicar os resultados, e compara o total de unidades por produto. Os resultados esperados para o conjunto de dados ilustrativo incluem oito registros de vendas, 24 unidades vendidas e receita líquida total de 630,00.
 
 </details>
 

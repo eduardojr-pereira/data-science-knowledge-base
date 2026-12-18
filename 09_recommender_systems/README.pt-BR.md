@@ -89,7 +89,7 @@ Inicie o JupyterLab **na pasta `09_recommender_systems/`**, pois os notebooks us
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
 
-Os 32 outputs versionados abaixo incluem resumos descritivos, artefatos de avaliação e registros de proveniência. Os dois CSVs de livros fictícios são separados do MovieLens. Novos arquivos exigem revisão individual antes do staging; reexecuções podem sobrescrever arquivos locais. Rankings descritivos não são métricas fora da amostra.
+Os 32 outputs versionados abaixo incluem resumos descritivos, artefatos de avaliação e registros de proveniência. Os dois CSVs de livros fictícios são separados do MovieLens. Novos arquivos exigem revisão individual antes do staging; reexecuções podem sobrescrever arquivos locais. Rankings descritivos não são métricas fora da amostra. Reproduza em cópia isolada, preservando os outputs publicados.
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
@@ -363,6 +363,8 @@ As versões resolvidas podem diferir das registradas na validação de 12/12/202
 
 *Validação local em 12/12/2026 (horário do Brasil), Python 3.14.4, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, JupyterLab 4.6.7 e ipykernel 7.4.0. A validação refere-se à revisão candidata; não comprova a execução da versão anteriormente publicada. Os registros históricos V4 permanecem preservados separadamente.*
 
+A validação de 12/12 descreve a candidata da remediação. A inspeção estática da cópia atualmente publicada encontrou 16 notebooks com 103 contadores de execução não nulos, nenhum output de erro e nenhum stream stderr armazenado. Isso não constitui nova execução nem autenticação do recibo original. Reconcilie a identidade entre candidata e publicação antes de atribuir a execução anterior à cópia atual.
+
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
@@ -386,12 +388,14 @@ python -c "import hashlib, sys; from pathlib import Path; print('\n'.join(f'{has
 
 Compare os valores com a tabela. Um SHA-256 igual comprova integridade em relação à **cópia publicada no repositório**, não ao download original da GroupLens. Para interpretar métricas de recomendação, mantenha separação explícita entre treino, validação e teste e consulte as seções de [instalação](#installation) e validação desta página.
 
+O notebook 15 registra hashes da cópia de entrada, do ranking serializado e das fontes salvas das células de código. Sua recomputação relatada como idêntica byte a byte refere-se ao ranking descritivo de popularidade no ambiente registrado, não ao estado do kernel, a um lock integral de dependências ou a desempenho fora da amostra.
+
 </details>
 
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriado no JupyterLab e reinicie-o antes de executar todas as células. Siga as [instruções de instalação](#installation); examine os resultados, advertências e arquivos exportados. Documente diferenças.
+Confira o ambiente ativo com `python -m pip check`. Siga as [instruções de instalação](#installation). Reproduza em cópia isolada da disciplina, mantendo dados e nomes originais dos notebooks. Salve o código pretendido, selecione o kernel apropriado, reinicie-o e execute em ordem a partir da pasta da área; depois confira resultados, advertências e hashes. Reexecuções podem sobrescrever outputs dessa cópia. Compare com a versão publicada antes de considerar qualquer staging autorizado separadamente. Documente diferenças.
 
 </details>
 

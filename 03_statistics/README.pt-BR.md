@@ -318,7 +318,7 @@ python -m ipykernel install --user --name ds-03 --display-name "Data Science 03"
 
 ### Testes e Validação
 
-#### Resultados da validação
+#### Resultados históricos da validação
 
 Os resultados históricos abaixo antecedem as revisões atuais. Reexecute os dez notebooks para regenerar os outputs; a execução e os controles científicos atuais devem ser confirmados separadamente. A exportação valida nomes, estrutura CSV e integridade PNG antes da promoção; a restauração cobre falhas ordinárias de substituição, não atomicidade do lote ou interrupção abrupta. A amostragem mantém a reposição constante; alguns CSVs explicitam eventos, contrastes, parâmetros de simulação e grupos de modelos comparáveis.
 
@@ -333,12 +333,16 @@ Os resultados históricos abaixo antecedem as revisões atuais. Reexecute os dez
 
 **Revisão complementar de 13/12/2026:** 19 células selecionadas de 01–02 e duas células auxiliares executadas sem stderr ou erros; sete arquivos regenerados. Os outputs independentes, incluindo PNAD, foram preservados. As células finais de exportação não foram reexecutadas e não houve nova execução integral dos notebooks.
 
+Os notebooks publicados contêm 111 contadores de execução não nulos em 113 células de código e nenhuma saída de erro armazenada. As células finais de exportação dos notebooks 01 e 02 não possuem contador de execução registrado. Essa evidência estática não comprova nova execução integral nem validação de todas as saídas atuais.
+
+Os metadados dos notebooks registram Python 3.14.4. Os limites mínimos das dependências não constituem um ambiente com versões fixadas, e a versão registrada de Python não é requisito mínimo nem garantia de compatibilidade.
+
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
 A correção registrada acrescenta `tipo_resposta` a `10_comparacao_modelos.csv`. Valores de AIC de respostas de contagem e binárias não devem formar um ranking único. A revisão de proveniência de 17/11 está documentada em [Conjuntos de Dados](#dataset-provenance); a ressalva histórica no notebook 02 permanece inalterada.
 
-Execute os notebooks 01 e 02 a partir de `03_statistics/` e preserve os CSVs em `datasets/`. Os exemplos escrevem os resultados gerados em `outputs/`; não sobrescreva os dados de entrada. Os hashes abaixo identificam a **cópia arquivada local conferida nesta documentação**, não são hashes oficiais das fontes.
+Execute os notebooks a partir de `03_statistics/` e preserve os CSVs em `datasets/`. Os exemplos escrevem os resultados gerados em `outputs/`; não sobrescreva os dados de entrada. Os hashes abaixo identificam a **cópia arquivada local conferida nesta documentação**, não são hashes oficiais das fontes.
 
 | Arquivo de entrada local | SHA-256 dos bytes arquivados |
 |---|---|
@@ -359,7 +363,7 @@ Confira o ambiente Python ativo:
 python -m pip check
 ```
 
-No JupyterLab, selecione o kernel correto e utilize **Restart Kernel → Run All Cells**. Inspecione tabelas, gráficos e arquivos exportados.
+Em uma cópia de trabalho isolada, inicie o JupyterLab em `03_statistics/`, selecione o kernel apropriado e utilize **Restart Kernel → Run All Cells**. Inspecione as asserções, tabelas, gráficos e arquivos exportados. Preserve separadamente as entradas arquivadas e os resultados publicados.
 
 </details>
 

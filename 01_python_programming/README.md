@@ -250,7 +250,7 @@ The basic environment does not require OpenCV, TensorFlow or scikit-surprise. Ke
 
 ### Testing and Validation
 
-#### Validation results
+#### Historical validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -259,7 +259,11 @@ The basic environment does not require OpenCV, TensorFlow or scikit-surprise. Ke
 | Historical comparison | **Passed** | 9 analytically equivalent files; 1 intentional change in `resultado.xlsx` |
 | Saved output scan | **Passed** | No sensitive local paths identified in the recorded scan |
 
-*Recorded validation: November 16, 2026. Historical evidence for the earlier version, not validation of the revised notebooks. The revised notebooks require a fresh local execution before release.*
+*Recorded validation: November 16, 2026. Historical evidence for the earlier version, not validation of the revised notebooks.*
+
+The published notebooks contain execution records for all six notebooks (201 code cells), with no stored error outputs. These records do not constitute an independent rerun of the current revision.
+
+The published notebook metadata records Python 3.14.4. Package versions are not fully pinned; installations may resolve different versions. This metadata is not a minimum Python requirement or a guarantee of compatibility.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
@@ -277,7 +281,7 @@ Check the active Python environment:
 python -m pip check
 ```
 
-In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All Cells**. Inspect tables, plots, interactive controls and exported files as appropriate to the notebook.
+In an isolated working copy, select the correct kernel in JupyterLab and choose **Restart Kernel → Run All Cells**. Inspect assertions, tables, plots and exported files as appropriate to the notebook.
 
 </details>
 

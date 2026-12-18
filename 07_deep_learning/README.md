@@ -89,6 +89,8 @@ Nine versioned artifacts: eight core artifacts and the optional CNN training his
 | [17](./17_interpretabilidade_visao.ipynb) | [`17_mapa_saliencia_numerica.png`](./outputs/17_mapa_saliencia_numerica.png) | PNG |
 | [19](./19_sequencias_series_sentimentos.ipynb) | [`19_previsoes_series_temporais.csv`](./outputs/19_previsoes_series_temporais.csv) | CSV |
 
+The CSVs for notebooks 07, 09 and 11 report scikit-learn MLP exercises, not Keras training histories. In notebook 10, mean_test_score and std_test_score refer to validation folds within training data (GridSearchCV terminology), not the reserved holdout. The experiments use distinct tasks and metrics and should not be ranked together.
+
 </details>
 
 <details>
@@ -331,7 +333,9 @@ The destination must be outside the notebook tree and any Git repository. Each e
 
 ### Testing and Validation
 
-#### Validation results
+<a id="validation-results"></a>
+
+#### Recorded full-scope evidence (December 12, 2026)
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -341,6 +345,8 @@ The destination must be outside the notebook tree and any Git repository. Each e
 | CNN training history | **Passed** | 12 finite epochs after actual training; 100% on the bounded synthetic test |
 
 *Recorded validation: December 12, 2026. Saved counters and outputs reconciled with sources and local replay; not independent proof of manual kernel invocation.*
+
+Stable-runtime follow-up (December 13, 2026): targeted regression of 20 cells across 17 notebooks and shared-runtime checks, as described under Installation. This was not a new full execution or clean-installation test.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
@@ -360,6 +366,8 @@ Check the environment with `python -m pip check`. Use its kernel, choose the exe
 > Results are educational; they are not production-performance validation. Never deserialize untrusted `.joblib` files.
 
 **Historical serialization traceability (notebook 12):** the historical export-cell output records Python 3.14.4, scikit-learn 1.9.1 and NumPy 2.5.4. The Joblib version is not established. The [published artifact](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/3f902438354cd571712bb69d91ce527e496ff5e6/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib) is 1,409 bytes, Git blob `a554cb241754c2e11eccfe1fa913cf3a7b277b6a`. The scikit-learn version is also present in the binary bytes. This is a historical record, not a reproduced environment or dependency lock; it does not establish binary identity with a new execution. The historical model was not deserialized in this review.
+
+Current published pair (baseline 789c68c): the 1,418-byte Joblib artifact has Git blob d10ca32c08384771407651b5a85040bc1620b58c and SHA-256 2a17e3bdddf825a54edb936a4604b0625ba9ed01dc936d35321de444cca024fe, matching the published JSON manifest. The manifest records Python 3.14.4, scikit-learn 1.10.0, NumPy 2.5.5 and Joblib 1.6.0. This is distinct from the historical artifact above. Byte integrity does not establish safe deserialization or independent reproduction.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

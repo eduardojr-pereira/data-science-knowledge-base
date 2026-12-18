@@ -80,6 +80,10 @@ The three final artifacts were regenerated and checked in the recorded isolated 
 | [15](./15_kmeans_hierarquico.ipynb) | [`15_kmeans_sintetico.png`](./outputs/15_kmeans_sintetico.png) | PNG |
 | [16](./16_dbscan_avaliacao.ipynb) | [`16_dbscan_sintetico.png`](./outputs/16_dbscan_sintetico.png) | PNG |
 
+The KNN CSV reports mean balanced accuracy and standard deviation across five stratified training folds for k = 1, 3, 7 and 15. These are not holdout scores or confidence intervals.
+
+The K-means and DBSCAN PNGs are separate synthetic visualization fixtures (180 and 240 observations, respectively), not direct plots of the main 220- and 300-observation evaluation experiments.
+
 </details>
 
 <details>
@@ -262,11 +266,13 @@ python -m ipykernel install --user --name ds-05 --display-name "Data Science 05"
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Notebook execution | **Passed** | 17/17 notebooks, 60 code cells; no recorded errors (scikit-learn 1.10.0) |
+| Notebook execution | **Passed** | 17/17 notebooks, 60 code cells — combined R1/R2 execution evidence; 3 notebooks re-executed in R2, 14 retain R1 evidence; no recorded errors (scikit-learn 1.10.0). |
 | KNN CSV and K-Means PNG | **Passed** | Byte-identical to the historical artifacts |
 | DBSCAN PNG | **Passed** | Regenerated; noise has an explicit marker and legend |
 
 R2 updates the logistic regression solver/regularization API, reports ARI denominators and expands exercise solutions. The three affected notebooks (03, 07 and 16) were re-executed in the same environment with no recorded errors or warnings; the other fourteen retain the R1 execution evidence. All ten supplementary test groups passed; the regenerated DBSCAN PNG is pixel-identical to R1. These are execution and targeted test results, not proof of external generalization.
+
+Recorded environment evidence: Python 3.14.4 (notebook metadata); scikit-learn 1.10.0, pandas 3.1.2 and NumPy 2.5.5 (notebook 17 saved output). This is not a complete lockfile. Reproduce in an isolated working copy and compare outputs before replacing published artifacts.
 
 #### Historical validation results
 
@@ -294,7 +300,7 @@ Check the active Python environment:
 python -m pip check
 ```
 
-In JupyterLab, choose the appropriate kernel and **Restart Kernel → Run All Cells**. Inspect tables, plots and exported files.
+In an isolated working copy, use JupyterLab to choose the appropriate kernel and **Restart Kernel → Run All Cells**. Inspect tables, plots and exported files.
 
 </details>
 
