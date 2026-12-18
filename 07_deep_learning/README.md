@@ -72,6 +72,8 @@ Study neural networks from tensor operations, optimization and backpropagation t
 
 No mandatory external dataset is included. The notebooks use synthetic examples or datasets distributed with scikit-learn; optional neural labs should not download external model weights without explicit setup.
 
+The experiments use synthetic data and bundled scikit-learn datasets. Architecture construction, shape checks and forward passes are not equivalent to end-to-end training. The MobileNetV2 transfer-learning procedure is documentary; no pretrained weights were downloaded or used in that experiment.
+
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
@@ -88,6 +90,8 @@ Nine versioned artifacts: eight core artifacts and the optional CNN training his
 | [14](./14_cnn_na_pratica.ipynb) | [`14_historico_treinamento_cnn.csv`](./outputs/14_historico_treinamento_cnn.csv) | CSV |
 | [17](./17_interpretabilidade_visao.ipynb) | [`17_mapa_saliencia_numerica.png`](./outputs/17_mapa_saliencia_numerica.png) | PNG |
 | [19](./19_sequencias_series_sentimentos.ipynb) | [`19_previsoes_series_temporais.csv`](./outputs/19_previsoes_series_temporais.csv) | CSV |
+
+The CSVs for notebooks 07, 09 and 11 report scikit-learn MLP exercises, not Keras training histories. In notebook 10, mean_test_score and std_test_score refer to validation folds within training data (GridSearchCV terminology), not the reserved holdout. The experiments use distinct tasks and metrics and should not be ranked together.
 
 </details>
 
@@ -167,7 +171,7 @@ Nine versioned artifacts: eight core artifacts and the optional CNN training his
 | Work | Author(s) | Year | Access |
 |---|---|:---:|---|
 | Understanding Deep Learning | Simon J. D. Prince | 2023 | [Online](https://udlbook.github.io/udlbook/) |
-| Dive into Deep Learning (2nd ed., online) | Alexander J. Smola | 2026 | [Online](https://d2l.ai/) |
+| Dive into Deep Learning (2nd ed., online; version 2026.12.02 consulted on December 14, 2026) | Alexander J. Smola | 2026 | [Online](https://d2l.ai/) |
 
 #### Further Reading
 
@@ -183,24 +187,24 @@ Nine versioned artifacts: eight core artifacts and the optional CNN training his
 
 ### Technologies
 
-[`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
-
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+>
 > Programming and notebook development
 
-[`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/) · [`Matplotlib`](https://matplotlib.org/stable/)
-
+> [`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/) · [`Matplotlib`](https://matplotlib.org/stable/)
+>
 > Numerical computing and visualization
 
-[`scikit-learn`](https://scikit-learn.org/stable/) · [`joblib`](https://joblib.readthedocs.io/)
-
+> [`scikit-learn`](https://scikit-learn.org/stable/) · [`joblib`](https://joblib.readthedocs.io/)
+>
 > Machine learning and persistence
 
-[`TensorFlow`](https://www.tensorflow.org/guide) · [`Keras`](https://keras.io/guides/)
-
+> [`TensorFlow`](https://www.tensorflow.org/guide) · [`Keras`](https://keras.io/guides/)
+>
 > Optional neural laboratories
 
 > [!NOTE]
-> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
+> Core Python dependencies are pinned in [`requirements.txt`](./requirements.txt); JupyterLab is installed separately. TensorFlow CPU and Keras are optional, with the tested shared-runtime versions documented under [Setup and Installation](#installation).
 
 <details>
 <summary><strong>Additional References</strong></summary>
@@ -220,9 +224,9 @@ Nine versioned artifacts: eight core artifacts and the optional CNN training his
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
-**1. Download only this area (Git 2.25 or later)**
+**1. Download only this area (Git 2.26 or later)**
 
-On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and recent Git history:
+On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and a shallow history (`--depth 1`, only the latest commit of the cloned branch). Consult historical references on GitHub; the stated Git minimum is functional, not a security recommendation:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -238,12 +242,15 @@ git sparse-checkout add 07_deep_learning
 cd 07_deep_learning
 ```
 
-If you already cloned the full repository, simply open `07_deep_learning`. Other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
+If you already cloned the full repository, simply open `07_deep_learning`. With Sparse Checkout, other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
 
 **2. Create and activate a virtual environment — Linux/macOS**
 
+The reference environment recorded in revision R25 is Linux x86_64 with Python 3.14.4. Windows and macOS are setup alternatives, not platforms with validated clean installations. Check the interpreter version before creating the environment; select an installed interpreter compatible with the area requirements if needed. Optional labs have separate platform and authorization conditions.
+
 ```bash
-python -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -251,9 +258,20 @@ source .venv/bin/activate
 <summary><strong>Windows PowerShell alternative</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+If PowerShell policy blocks activation, do not change the global policy. From the area directory, use the environment interpreter directly for core steps 3 and 4 (instead of the `python` commands below):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt "jupyterlab==4.6.7"
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Check `sys.executable` in the selected kernel. This alternative does not authorize optional labs or establish Windows compatibility.
 
 </details>
 
@@ -264,19 +282,22 @@ python -m pip install --only-binary=:all: -r requirements.txt "jupyterlab==4.6.7
 python -m pip check
 ```
 
-**4. Register the kernel and start JupyterLab**
+**4. Select the environment and start JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Select the kernel associated with the active environment and verify `sys.executable` in the notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent. If you need a named kernel, run the optional command below before starting JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-07 --display-name "Data Science 07"
-jupyter lab
 ```
 
-Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
-
-Optional additional installation (only for the corresponding labs; check platform compatibility):
+Optional additional installation (candidate command; run only after checking compatible wheels and the authenticated installation plan in an isolated environment). Stop if binary-only resolution fails. A successful `pip check` alone does not establish runtime compatibility.
 
 ```bash
-python -m pip install "tensorflow-cpu==2.22.0" "keras==3.16.0"
+python -m pip install --only-binary=:all: "tensorflow-cpu==2.22.0" "keras==3.16.0"
 python -m pip check
 ```
 
@@ -285,23 +306,36 @@ python -m pip check
 
 **Validated environment:** `kb-env`, Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Core exercises and neural laboratories use the same kernel. Earlier saved outputs were produced with prerelease dependencies. On December 13, 2026, targeted regression of 20 cells in 17 notebooks passed in an isolated environment with the stable versions; the subsequent official update passed dependency checks and targeted shared-runtime tests. No new full A07 execution, clean installation or other-platform validation is claimed. `requirements.txt` pins direct dependencies, not a full transitive lock. Check conflicts before installing into an existing environment; do not indiscriminately upgrade or downgrade packages.
 
-Neural and export authorization are disabled by default. For CPU laboratories, close the previous server and start JupyterLab from the discipline directory:
+Choose core-only, neural-only or neural plus isolated export before launching a new server. Stop the previous server and clear old authorization flags in a dedicated shell in the discipline directory. The commands below are for Bash/Linux.
+
+```bash
+unset KBA_A07_NEURAL KBA_A07_EXPORT KBA_A07_NOTEBOOK_ROOT KBA_A07_EXPORT_DIR
+```
+
+For core-only mode, proceed directly to the launch step below. For neural CPU execution, set:
 
 ```bash
 export KBA_A07_NEURAL=1
 export KERAS_BACKEND=tensorflow CUDA_VISIBLE_DEVICES=-1
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 export TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1
-python -m jupyterlab
 ```
 
-To authorize generation of new artifacts as well, set the following before launching the server:
+Only for neural execution with isolated export, also set:
 
 ```bash
 export KBA_A07_NOTEBOOK_ROOT="$(pwd -P)"
 export KBA_A07_EXPORT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/kba-a07-exports.XXXXXX")"
 export KBA_A07_EXPORT=1
 ```
+
+After all selected settings, launch JupyterLab once from the same shell:
+
+```bash
+python -m jupyterlab
+```
+
+Notebook 14 requires actual CNN training in the current session before exporting its history. Do not run its final export cell without neural training. To return to core-only mode, close the authorized server, unset the four authorization variables above and launch a new server.
 
 The destination must be outside the notebook tree and any Git repository. Each export creates a new directory without overwriting versioned outputs. Run notebooks individually, restart the kernel before running all cells, and shut it down afterwards. Never load untrusted Joblib models. Actual MobileNetV2 transfer learning was not executed; no external weights were downloaded. These authorization commands are for Linux; adapt environment configuration on other compatible platforms.
 
@@ -315,7 +349,9 @@ The destination must be outside the notebook tree and any Git repository. Each e
 
 ### Testing and Validation
 
-#### Validation results
+<a id="validation-results"></a>
+
+#### Recorded full-scope evidence (December 12, 2026)
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -326,17 +362,23 @@ The destination must be outside the notebook tree and any Git repository. Each e
 
 *Recorded validation: December 12, 2026. Saved counters and outputs reconciled with sources and local replay; not independent proof of manual kernel invocation.*
 
+Stable-runtime follow-up (December 13, 2026): targeted regression of 20 cells across 17 notebooks and shared-runtime checks, as described under Installation. This was not a new full execution or clean-installation test.
+
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
 All 74 code sources and cell IDs were preserved in the manual stage. Three MLP convergence problems were resolved; iteration limits/actual counts were 1,500/179, 1,600/1,299 and 800/421. The regressor scales its target using training data only; all three experiments disable internal early stopping and preserve the external test set. The CNN uses 96/24/40 synthetic training/validation/test images; the linear baseline is a different experiment. Keras and Joblib persistence were demonstrated only with models created in the session; no historical binary was deserialized. CNN output contains five memory-allocation warnings, without execution errors. Internal Keras/NumPy deprecation warnings from earlier replay remain a version-combination limitation. Historical page locations for chapters 06–20 were not confirmed. Clean installation, external generalization and actual pretrained transfer learning were not evaluated. PDFs were not remediated in this stage.
+
+The recorded CNN experiment uses 160 synthetic 12×12 grayscale images with horizontal or vertical bars and noise, not MNIST, Fashion-MNIST or CIFAR. The CSV contains training and validation history only; the separate 40-image test accuracy is recorded in notebook stdout. No real-image generalization or direct comparison against the separate linear experiment is established.
+
+Notebook 19 evaluates one-step-ahead forecasts with observed preceding values, on 46 chronological test targets. The published CSV yields MAE about 0.18873 (Ridge) and 0.18949 (last-value baseline); these nearly equal results do not demonstrate a meaningful improvement or recursive long-horizon forecasting.
 
 </details>
 
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the environment with `python -m pip check`. Use its kernel, authorize laboratories and isolated exports as described in [installation](#installation); restart and run each notebook, inspect metrics, warnings, tables, plots and hashes. Do not require binary equality of potentially nondeterministic models or training histories.
+Check the environment with `python -m pip check`. Use its kernel, choose the execution mode as described in [installation](#installation) and authorize labs or isolated export only when needed; restart and run each notebook, inspect metrics, warnings, tables, plots and hashes. Do not require binary equality of potentially nondeterministic models or training histories.
 
 </details>
 
@@ -344,6 +386,8 @@ Check the environment with `python -m pip check`. Use its kernel, authorize labo
 > Results are educational; they are not production-performance validation. Never deserialize untrusted `.joblib` files.
 
 **Historical serialization traceability (notebook 12):** the historical export-cell output records Python 3.14.4, scikit-learn 1.9.1 and NumPy 2.5.4. The Joblib version is not established. The [published artifact](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/3f902438354cd571712bb69d91ce527e496ff5e6/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib) is 1,409 bytes, Git blob `a554cb241754c2e11eccfe1fa913cf3a7b277b6a`. The scikit-learn version is also present in the binary bytes. This is a historical record, not a reproduced environment or dependency lock; it does not establish binary identity with a new execution. The historical model was not deserialized in this review.
+
+Current published pair (baseline 789c68c): the 1,418-byte Joblib artifact has Git blob d10ca32c08384771407651b5a85040bc1620b58c and SHA-256 2a17e3bdddf825a54edb936a4604b0625ba9ed01dc936d35321de444cca024fe, matching the published JSON manifest. The manifest records Python 3.14.4, scikit-learn 1.10.0, NumPy 2.5.5 and Joblib 1.6.0. This is distinct from the historical artifact above. Byte integrity does not establish safe deserialization or independent reproduction.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -353,15 +397,15 @@ Check the environment with `python -m pip check`. Use its kernel, authorize labo
 
 ### License
 
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
+These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>

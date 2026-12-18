@@ -1,7 +1,7 @@
 name: biblioteca-bancos
 services:
   postgres:
-    image: postgres:16.6
+    image: postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     profiles: [postgres]
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-estudos}
@@ -14,7 +14,7 @@ services:
       interval: 10s
       retries: 10
   mongodb:
-    image: mongo:7.0
+    image: mongo:7.0.50@sha256:3210401160ca092340cc794e2c26a428032b9b7b17cefc96a7e347d894bb1e02
     profiles: [mongo]
     ports: ["127.0.0.1:27017:27017"]
     volumes: [mongodata:/data/db, mongoconfig:/data/configdb]
@@ -23,7 +23,7 @@ services:
       interval: 10s
       retries: 10
   cassandra:
-    image: cassandra:5.0
+    image: cassandra:5.0.9@sha256:2f273c245a9252da83fae68a926036c4ed7988c69a847c7b6e73e8f802eada31
     profiles: [cassandra]
     environment:
       MAX_HEAP_SIZE: 1G

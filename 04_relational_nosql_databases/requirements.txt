@@ -1,6 +1,6 @@
 # Dependências Python do núcleo da Área 04; drivers opcionais documentados abaixo
 pandas>=2,<4
-jupyterlab>=4,<5
+jupyterlab>=4.6.7,<5
 ipykernel>=6,<8
 matplotlib>=3.8,<4
 # Optional: psycopg[binary]>=3.2,<4

@@ -6,9 +6,9 @@ import subprocess
 from contextlib import contextmanager
 
 SERVICES = {
-    'postgres': ('postgres:16.6', '5432/tcp', '5433', '/var/lib/postgresql/data', 'pgdata'),
-    'mongodb': ('mongo:7.0', '27017/tcp', '27017', '/data/db', 'mongodata'),
-    'cassandra': ('cassandra:5.0', '9042/tcp', '9042', '/var/lib/cassandra', 'cassandradata'),
+    'postgres': ('postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a', '5432/tcp', '5433', '/var/lib/postgresql/data', 'pgdata'),
+    'mongodb': ('mongo:7.0.50@sha256:3210401160ca092340cc794e2c26a428032b9b7b17cefc96a7e347d894bb1e02', '27017/tcp', '27017', '/data/db', 'mongodata'),
+    'cassandra': ('cassandra:5.0.9@sha256:2f273c245a9252da83fae68a926036c4ed7988c69a847c7b6e73e8f802eada31', '9042/tcp', '9042', '/var/lib/cassandra', 'cassandradata'),
 }
 
 
@@ -47,6 +47,13 @@ def verify_lab(service):
             'Identidade Compose divergente.')
     require(config.get('Image') == image and state.get('Running') and state.get('Health', {}).get('Status') == 'healthy',
             'Imagem ou saúde do serviço não confirmada.')
+    # Resolve the pinned repository digest locally; never pull an image.
+    repository = image.split('@', 1)[0].rsplit(':', 1)[0]
+    digest = image.split('@', 1)[1]
+    pinned_ref = repository + '@' + digest
+    pinned, = json.loads(docker('image', 'inspect', pinned_ref))
+    require(bool(pinned.get('Id')) and info.get('Image') == pinned.get('Id'),
+            'Identidade local da imagem fixada não confirmada.')
     require(not host.get('Privileged') and host.get('NetworkMode') not in ('host', 'none') and not host.get('NetworkMode', '').startswith('container:'),
             'Modo de execução não isolado.')
     bindings = info['NetworkSettings']['Ports'].get(internal)

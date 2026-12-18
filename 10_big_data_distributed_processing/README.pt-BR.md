@@ -65,7 +65,7 @@ Estude conceitos de dados distribuídos, Hadoop/HDFS e simulações de MapReduce
 
 #### Conjuntos de Dados
 
-Os três arquivos de entrada abaixo foram preservados no candidato local auditado. As licenças específicas das fontes e a proveniência permanecem aplicáveis.
+Os três arquivos de entrada abaixo estão rastreados na cópia publicada. A proveniência registrada e as condições de licença específicas das fontes permanecem aplicáveis.
 
 | Dataset | Notebooks | Registros × colunas | Fonte e licença |
 |---|---|---|---|
@@ -78,7 +78,9 @@ Os três arquivos de entrada abaixo foram preservados no candidato local auditad
 
 - **Voos:** a auditoria de 19/11/2026 confirmou os 10.000 registros, incluindo multiplicidades, nos 162.049 registros da fonte fixa. O [`DESCRIPTION` do commit](https://github.com/ismayc/pnwflights14/blob/0a122d90c17075aad22ecedfade7d581310e0fcc/DESCRIPTION) declara CC0 conforme o registro da auditoria; o método original de seleção da amostra é desconhecido. O hash da cópia apresentada em 24/11 coincide com o auditado.
 - **Aeroportos:** o pacote histórico publicado em 22/07/2014 declara CC0 e identifica [OpenFlights](https://openflights.org/data.php) como fonte coletada em 27/06/2014. Comparação integral do objeto `airports.rda` com o CSV em 24/11/2026: 1.397 linhas, sete colunas, 9.779 valores, quatro diferenças de arredondamento decimal inferiores a 1e-10 e nenhuma divergência substantiva. O CSV é uma representação da base histórica; para preservar os termos da fonte, a redistribuição adota ODbL/DbCL (licenças declaradas atualmente pelo OpenFlights). Não se conhece toda a cadeia de custódia intermediária. Dados históricos, não um cadastro aeroportuário atual.
-- **Crédito:** J. R. Quinlan, [Credit Approval, UCI](https://doi.org/10.24432/C5FS30), CC BY 4.0. O arquivo local renomeado foi validado quanto ao esquema, 690 registros e 16 campos; identidade binária integral upstream não demonstrada nesta remediação. Uso didático; não autoriza redistribuição nem decisões reais.
+- **Crédito:** J. R. Quinlan, [Credit Approval, UCI](https://doi.org/10.24432/C5FS30), CC BY 4.0. O arquivo local renomeado foi validado quanto ao esquema, 690 registros e 16 campos; identidade binária integral upstream não demonstrada nesta remediação. O exercício tem finalidade didática e não fundamenta decisões reais. A licença da fonte exige atribuição e indicação de alterações, quando aplicável; a revisão não comprova nova autorização para redistribuir a cópia local.
+
+O notebook de crédito perfila o contrato estrutural da cópia local de 690 registros, incluindo marcadores de ausência e rótulos históricos; não infere o significado semântico de atributos codificados nem treina um modelo operacional de decisão de crédito. Preserve lacunas de proveniência e termos específicos das fontes, exigindo revisão explícita para nova redistribuição.
 
 | Arquivo | SHA-256 da cópia local |
 |---|---|
@@ -93,7 +95,7 @@ Os três arquivos de entrada abaixo foram preservados no candidato local auditad
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
 
-Três resumos CSV candidatos utilizam registros de entrada correspondentes à fonte `pnwflights14`, licenciada sob CC0.
+Três resumos CSV publicados utilizam registros de entrada correspondentes à fonte `pnwflights14`, licenciada sob CC0.
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
@@ -103,17 +105,21 @@ Três resumos CSV candidatos utilizam registros de entrada correspondentes à fo
 
 A regressão logística apresenta **balanced accuracy de 0,500**, **ROC AUC de aproximadamente 0,552** e **average precision de aproximadamente 0,174** (prevalência no teste de aproximadamente 0,159). É um desempenho preditivo fraco, mantido como exemplo didático transparente, **não** como classificador adequado à produção. O resumo por companhia cobre os 10.000 voos locais. Consulte a [proveniência dos dados](#dataset-provenance) para o commit público fixo.
 
+O experimento temporal é condicionado a voos com atraso de chegada observado, datas e atributos válidos: 9.925 de 10.000 registros (75 excluídos). O treino utiliza 7.538 registros até 30/09/2014; o teste utiliza 2.387 a partir de 01/10/2014. O alvo é arr_delay > 15 minutos; somente carrier, origin e distance são preditores, com pré-processamento ajustado no treino. Isso não avalia cancelamentos nem estabelece validade externa.
+
 **Integridade dos Outputs Revisados**
 
-Os três CSVs foram reproduzidos localmente e reconciliados. Não são entradas; o estado de rastreamento e as regras Git devem ser conferidos antes de publicação:
+Os três CSVs publicados foram reproduzidos localmente e reconciliados na validação registrada; não são entradas. Confira o rastreamento e as regras do Git antes de qualquer novo release:
 
-| Output derivado candidato | Registros | SHA-256 |
+| Output derivado publicado | Registros | SHA-256 |
 |---|---:|---|
 | [`12_avaliacao_temporal.csv`](./outputs/12_avaliacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
 | [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
 | [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | 11 companhias; 10.000 voos | `df5250feb324f5330970808c00cf44db579787349f91f062debbdd66884e632b` |
 
-As métricas comuns dos notebooks 12 e 13 coincidem; as contagens e distâncias por companhia conferem com o agrupamento independente de `flights.csv`.
+Os notebooks 12 e 13 exportam resumos idênticos do mesmo experimento temporal, não validações independentes. A regressão logística e o baseline majoritário do treino classificam os 2.387 registros de teste como sem atraso na regra avaliada (379 atrasos observados; recall positivo zero). Os pequenos ganhos de ROC AUC e average precision referem-se à ordenação dos escores, não à melhoria da classificação nessa regra.
+
+O resumo por companhia é uma agregação descritiva dos 10.000 registros locais entre 11 códigos de companhia. Contagens e distâncias médias foram reconciliadas de forma independente com a entrada publicada na inspeção estática registrada; isso não estabelece representatividade amostral nem desempenho de modelo.
 
 </details>
 
@@ -198,7 +204,7 @@ As métricas comuns dos notebooks 12 e 13 coincidem; as contagens e distâncias 
 
 ### Tecnologias
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
 >
 > Programação e desenvolvimento de notebooks
 
@@ -210,7 +216,7 @@ As métricas comuns dos notebooks 12 e 13 coincidem; as contagens e distâncias 
 >
 > Conceitos de computação distribuída
 
-> [`Apache Spark`](https://spark.apache.org/docs/latest/) · [`PySpark`](https://spark.apache.org/docs/latest/api/python/)
+> [`Apache Spark`](https://spark.apache.org/docs/latest/) · [`PySpark`](https://spark.apache.org/docs/latest/api/python/) · [Spark 4.1.4](https://spark.apache.org/docs/4.1.4/) · [PySpark 4.1.4](https://spark.apache.org/docs/4.1.4/api/python/getting_started/index.html)
 >
 > Laboratórios Spark locais opcionais
 
@@ -229,9 +235,9 @@ PySpark 4.1.4 e Java 17 foram utilizados em laboratórios Spark locais opcionais
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Baixe somente esta área (Git 2.25 ou posterior)**
+**1. Baixe somente esta área (Git 2.26 ou posterior)**
 
-No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
+No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o um histórico raso (`--depth 1`, apenas o commit mais recente da branch clonada). Consulte referências históricas no GitHub; o mínimo de Git indicado é funcional, não uma recomendação de segurança:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -247,12 +253,15 @@ git sparse-checkout add 10_big_data_distributed_processing
 cd 10_big_data_distributed_processing
 ```
 
-Se já clonou o repositório integralmente, basta acessar `10_big_data_distributed_processing`. Os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
+Se já clonou o repositório integralmente, basta acessar `10_big_data_distributed_processing`. No Sparse Checkout, os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
+O ambiente de referência registrado na revisão R25 é Linux x86_64 com Python 3.14.4. Windows e macOS são alternativas de instalação, não plataformas com instalação limpa validada. Confira a versão do interpretador antes de criar o ambiente; se necessário, selecione um interpretador instalado compatível com os requisitos da disciplina. Laboratórios opcionais têm condições próprias de plataforma e autorização.
+
 ```bash
-python -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -260,27 +269,41 @@ source .venv/bin/activate
 <summary><strong>Alternativa no Windows PowerShell</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+Se a política do PowerShell impedir a ativação, não altere a política global. A partir da pasta da disciplina, use diretamente o interpretador do ambiente para as etapas 3 e 4 do núcleo (em vez dos comandos com `python` abaixo):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Confira `sys.executable` no kernel selecionado. Essa alternativa não autoriza laboratórios opcionais nem comprova compatibilidade em Windows.
 
 </details>
 
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab ipykernel
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-**4. Registre o kernel e inicie o JupyterLab**
+**4. Selecione o ambiente e inicie o JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Selecione o kernel associado ao ambiente ativo e confira `sys.executable` no notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas. Se precisar de um kernel nomeado, execute o comando opcional abaixo antes de iniciar o JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-10 --display-name "Data Science 10"
-jupyter lab
 ```
-
-Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
 Instalação adicional opcional (somente para os laboratórios correspondentes; verifique a compatibilidade da plataforma):
 
@@ -291,7 +314,7 @@ python -m pip check
 
 O requirements.txt único instala o núcleo; as versões Spark opcionais estão registradas como comentários e no comando acima. A execução Spark exige Java compatível.
 
-**Antes de executar os notebooks**, confira os três arquivos em `datasets/` e os hashes da seção [Proveniência](#dataset-provenance). As cópias auditadas estão presentes no candidato local; sua disponibilidade pública requer revisão de release.
+**Antes de executar os notebooks**, confira os três arquivos em `datasets/` e os hashes da seção [Proveniência](#dataset-provenance). A cópia publicada contém os três arquivos de entrada auditados; confira os hashes e preserve os requisitos aplicáveis de revisão de release.
 
 <details>
 <summary><strong>Laboratórios Spark reais opcionais</strong></summary>
@@ -304,10 +327,15 @@ python -m pip check
 export RUN_SPARK_LABS=1
 export SPARK_LAB_PYTHON="$(python -c 'import sys; print(sys.executable)')"
 export SPARK_LOCAL_IP=127.0.0.1
-jupyter lab
+python -m jupyterlab
 ```
 
-Selecione o kernel desse mesmo ambiente. Execute somente notebooks confiáveis. Confira `SPARK_LAB_OK_NN` no output; o opt-in isoladamente não comprova sucesso. Desative com `unset RUN_SPARK_LABS SPARK_LAB_PYTHON`. Os laboratórios são locais (`local[2]`).
+Selecione o kernel desse mesmo ambiente. Execute somente notebooks confiáveis. Confira `SPARK_LAB_OK_NN` no output; o opt-in isoladamente não comprova sucesso. Os laboratórios são locais (`local[2]`). Inicie um novo servidor JupyterLab após definir as variáveis de autorização. Para retornar ao núcleo, encerre o servidor dedicado e inicie outro a partir de um terminal sem `RUN_SPARK_LABS`, `SPARK_LAB_PYTHON` e `SPARK_LOCAL_IP`. Alterações em outro terminal não modificam o ambiente de um servidor existente.
+
+```bash
+unset RUN_SPARK_LABS SPARK_LAB_PYTHON SPARK_LOCAL_IP
+python -m jupyterlab
+```
 
 </details>
 
@@ -329,16 +357,22 @@ Selecione o kernel desse mesmo ambiente. Execute somente notebooks confiáveis. 
 
 *Validação local registrada: 13/12/2026. 16 kernels programáticos independentes, 63 células de código, 87 outputs, nove laboratórios Spark e três CSVs reconciliados; zero erros salvos. A formatação focal posterior preserva AST e outputs.*
 
+O registro de execução de 13/12 informa 87 outputs salvos. Inspeção estática posterior da cópia publicada encontrou 63 células de código com contadores, 85 objetos de output, nenhum output de erro armazenado e os nove marcadores Spark salvos. Reconciliar a diferença de contagem com os recibos originais e a convenção de contagem. Esta inspeção não constitui nova execução; a atualização posterior para lbfgs permanece uma verificação dirigida.
+
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
 Ambiente registrado: Python 3.14.4, JupyterLab 4.6.7, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 e Py4J 0.10.9.9. Não foi demonstrada instalação limpa nem invocação manual do kernel. Avisos históricos JVM/Hadoop/BLAS e de transporte TCP sem criptografia foram preservados. Uma verificação dirigida posterior de compatibilidade substituiu o solver liblinear descontinuado por lbfgs, mantendo a divisão temporal e os atributos. As 2.387 classificações de teste permaneceram iguais; as probabilidades e métricas de ordenação diferiram ligeiramente. Os dois CSVs de classificação e as prévias dos notebooks foram atualizados a partir do cálculo dirigido; as células de exportação e os notebooks integrais não foram reexecutados. Não se infere escalabilidade, recuperação persistente em streaming, tolerância a falhas multinó ou generalização. Exercícios e extensões foram revisados editorialmente, não executados individualmente.
 
+Os controles Spark locais são demonstrações delimitadas de APIs e invariantes. O notebook 08 confere o exemplo integral de esquema de 10.000 linhas e uma fixture; o 09 compara joins nas primeiras 300 linhas de voos e uma fixture. Os exemplos Spark ML dos notebooks 12 e 13 usam dados sintéticos separados, não o classificador temporal de voos. `local[2]` não estabelece escalabilidade nem tolerância a falhas multinó.
+
+O exemplo opcional de Structured Streaming lê quatro eventos JSON sintéticos, confere três agregações por janela/evento, usa o trigger availableNow, modo complete, destino em memória e checkpoint temporário. Não valida chegadas atrasadas entre lotes, recuperação persistente nem garantias de exatamente uma vez ponta a ponta.
+
 Em ambiente novo, selecione o kernel correto e execute **Restart Kernel → Run All Cells**. Os laboratórios Spark opcionais só apresentam o marcador `SPARK_LAB_OK_NN` após sucesso efetivo do subprocesso.
 
 #### Integridade dos Dados e Proteção no Git
 
-O estado do [`.gitignore` da raiz](../.gitignore) e do rastreamento Git deve ser conferido antes de publicação. Os três datasets necessários constam do candidato local. Confira os hashes na raiz da área:
+O estado do [`.gitignore` da raiz](../.gitignore) e do rastreamento Git deve ser conferido antes de publicação. Os três datasets necessários estão rastreados na cópia publicada. Confira os hashes na raiz da área:
 
 ```bash
 sha256sum datasets/flights.csv datasets/airports.csv datasets/crx_data.data
@@ -357,7 +391,7 @@ Compare com a tabela de proveniência; não use `git add -f` para contornar outr
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriado no JupyterLab e reinicie-o antes de executar todas as células. Siga as instruções de instalação dos laboratórios opcionais; examine os resultados reais e documente diferenças.
+Confira o ambiente ativo com `python -m pip check`. Reproduza em uma cópia isolada da disciplina, preservando caminhos relativos e nomes dos arquivos. Selecione o kernel apropriado e reinicie-o antes de executar todas as células; siga as instruções de instalação dos laboratórios opcionais. As células de exportação podem substituir CSVs individuais; confira os novos resultados em relação aos hashes e métricas registrados antes de considerar qualquer publicação. A substituição individual não constitui transação dos três arquivos. Documente diferenças.
 
 </details>
 
@@ -372,15 +406,15 @@ Confira o ambiente ativo com `python -m pip check`. Selecione o kernel apropriad
 
 ### Licença
 
-Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
+Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes. Consulte também a [licença local do código](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
@@ -405,7 +439,7 @@ Antes de aprovar o commit público de qualquer dataset local ou derivado, docume
 - **Reprodutibilidade:** nomes dos arquivos, colunas esperadas, pré-processamento, ambiente e testes com as entradas destinadas ao público.
 - **Aprovação:** decisão explícita de publicação e atualização deste registro e do `.gitignore`, se a publicação for autorizada.
 
-**Registro histórico de 24/11/2026:** decisão de publicação anterior preservada como histórico. A remediação de 13/12/2026 não autoriza novo commit ou redistribuição; direitos e estado Git exigem revisão de release.
+**Registro histórico de 24/11/2026:** decisão de publicação anterior preservada como histórico. A remediação de 13/12/2026 não autoriza novo commit ou redistribuição; direitos e estado Git exigem revisão de release. A presença atual no Git não comprova direitos de redistribuição nem autoriza novos commits ou releases.
 
 </details>
 

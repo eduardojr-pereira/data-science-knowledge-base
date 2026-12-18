@@ -23,7 +23,7 @@
 
 ### Overview
 
-This study area covers the analytical workflow from exploratory data analysis and ETL to comparative aggregation, time series, visual interpretation and interactive charts. Using synthetic sales, complaints and weather data, the notebooks demonstrate data preparation, defensible comparisons and the communication of findings through static and interactive visualizations.
+This study area covers the analytical workflow from exploratory data analysis and ETL (extract, transform, load) to comparative aggregation, time series, visual interpretation and interactive charts. Using synthetic sales, complaints and weather data, the notebooks demonstrate data preparation, defensible comparisons and the communication of findings through static and interactive visualizations.
 
 > [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
@@ -66,6 +66,8 @@ The four CSV inputs are provided in `datasets/`. They are illustrative, not empi
 | [regioes_exemplo.csv](./datasets/regioes_exemplo.csv) | 4 | Regional reference and targets |
 | [vendas_exemplo.csv](./datasets/vendas_exemplo.csv) | 49 | Illustrative sales transactions |
 
+The ETL exercise removes one exact duplicate under a documented teaching assumption (49 raw records → 48). Missing regions are retained as an unknown category; one missing unit price makes its revenue unknown, not zero. Revenue summaries therefore report known revenue, not complete revenue.
+
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
@@ -73,11 +75,11 @@ The ten final outputs are exported in the corresponding notebooks. The Plotly `i
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
-| [02](./02_etl_e_preparacao_de_dados.ipynb) | [Monthly revenue](./outputs/receita_mensal.csv) | CSV |
+| [02](./02_etl_e_preparacao_de_dados.ipynb) | [Monthly known revenue](./outputs/receita_mensal.csv) | CSV |
 | [02](./02_etl_e_preparacao_de_dados.ipynb) | [Regional summary](./outputs/resumo_por_regiao.csv) | CSV |
 | [02](./02_etl_e_preparacao_de_dados.ipynb) | [ETL audit](./outputs/auditoria_v2.csv) | CSV |
 | [05](./05_visualizacao_com_matplotlib_e_seaborn.ipynb) | [Daily temperature](./outputs/temperatura_diaria.png) | PNG |
-| [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Interactive revenue chart](./outputs/receita_interativa.html) | HTML |
+| [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Interactive known-revenue chart](./outputs/receita_interativa.html) | HTML |
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Comparative dashboard](./outputs/painel_comparativo.html) | HTML |
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Bokeh product chart](./outputs/bokeh_produtos.html) | HTML |
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Interactive Bokeh chart](./outputs/bokeh_interativo.html) | HTML |
@@ -85,6 +87,10 @@ The ten final outputs are exported in the corresponding notebooks. The Plotly `i
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Plotly chart (CDN)](./outputs/grafico_v2_cdn.html) | HTML |
 
 The two standalone Plotly charts and two Bokeh exports embed their JavaScript resources. `grafico_v2_cdn.html` requires internet access; the Altair export requires internet access for Vega, Vega-Lite and Vega-Embed. The geographic iframe examples also require remote TopoJSON geometry. Open the downloaded HTML files in a browser rather than relying on GitHub preview.
+
+Eight auxiliary HTML files are currently tracked and referenced by the saved notebook outputs. Preserve their relative paths; rerunning the corresponding cells regenerates these files. If an embedded view fails, open the corresponding downloaded HTML in a browser. Embedded JavaScript does not guarantee offline rendering of geographic maps.
+
+The Bokeh notebook display is optional in the first example: uncomment `output_notebook()` and `show(p)` if you want to test it in JupyterLab. Alternatively, open the exported HTML after running the export section.
 
 </details>
 
@@ -163,7 +169,7 @@ The two standalone Plotly charts and two Bokeh exports embed their JavaScript re
 
 ### Technologies
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/)
 >
 > Programming and notebook development
 
@@ -185,6 +191,8 @@ The two standalone Plotly charts and two Bokeh exports embed their JavaScript re
 
 > [!NOTE]
 > Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
+>
+> scikit-learn supports the supplementary ETL exercises; Pillow validates PNG exports, and IPython supports notebook display. ipykernel and nbformat support the notebook environment.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -196,9 +204,9 @@ The two standalone Plotly charts and two Bokeh exports embed their JavaScript re
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
-**1. Download only this area (Git 2.25 or later)**
+**1. Download only this area (Git 2.26 or later)**
 
-On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and recent Git history:
+On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and a shallow history (`--depth 1`, only the latest commit of the cloned branch). Consult historical references on GitHub; the stated Git minimum is functional, not a security recommendation:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -214,12 +222,15 @@ git sparse-checkout add 02_data_analysis_visualization
 cd 02_data_analysis_visualization
 ```
 
-If you already cloned the full repository, simply open `02_data_analysis_visualization`. Other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
+If you already cloned the full repository, simply open `02_data_analysis_visualization`. With Sparse Checkout, other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
 
 **2. Create and activate a virtual environment — Linux/macOS**
 
+The reference environment recorded in revision R25 is Linux x86_64 with Python 3.14.4. Windows and macOS are setup alternatives, not platforms with validated clean installations. Check the interpreter version before creating the environment; select an installed interpreter compatible with the area requirements if needed. Optional labs have separate platform and authorization conditions.
+
 ```bash
-python -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -227,27 +238,41 @@ source .venv/bin/activate
 <summary><strong>Windows PowerShell alternative</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+If PowerShell policy blocks activation, do not change the global policy. From the area directory, use the environment interpreter directly for core steps 3 and 4 (instead of the `python` commands below):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Check `sys.executable` in the selected kernel. This alternative does not authorize optional labs or establish Windows compatibility.
 
 </details>
 
 **3. Install dependencies and verify the environment**
 
 ```bash
-python -m pip install -r requirements.txt ipykernel
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-**4. Register the kernel and start JupyterLab**
+**4. Select the environment and start JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Select the kernel associated with the active environment and verify `sys.executable` in the notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent. If you need a named kernel, run the optional command below before starting JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-02 --display-name "Data Science 02"
-jupyter lab
 ```
-
-Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
 
 The requirements specify minimum versions (and an Altair upper bound), not a locked environment. Recheck compatibility if package versions change.
 
@@ -269,12 +294,18 @@ The requirements specify minimum versions (and an Altair upper bound), not a loc
 | Saved output scan | **Passed** | No sensitive saved output detected in the recorded audit |
 | Browser interactivity | **Pending** | File validation does not establish visual or interactive behavior in a new environment |
 
-*Recorded validation: November 16, 2026. Historical evidence for the previous revision; the revised notebooks must be re-executed before these results can be attributed to them.*
+*Recorded historical validation: November 16, 2026 (previous revision).*
+
+#### Subsequent execution evidence
+
+The published notebooks contain execution counters for all 95 code cells across seven notebooks, with no stored error outputs. Saved export results report CSV, PNG and HTML checks. Browser rendering, security and interactive behavior are not established by these records and require separate verification.
+
+The published notebook metadata records Python 3.14.4. This is a recorded environment detail, not a minimum Python requirement or a guarantee of compatibility. Consult the requirements and recorded validation evidence when reproducing the examples.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The recorded output audit checked CSV equivalence, the PNG file signature and the existence and nonempty content of the six final HTML exports. The revised notebooks validate candidate CSV content, decode the PNG and inspect the structure and external script references of the six HTML candidates before publishing. Browser rendering and security still require separate verification. These checks do not verify browser rendering or the behavior of interactive controls.
+The recorded output audit checked CSV equivalence, the PNG file signature and the existence and nonempty content of the six final HTML exports. The revised notebooks validate candidate CSV content, decode the PNG and inspect the structure and external script references of the six HTML candidates before publishing. Browser rendering, interactive behavior and security require separate verification; structural file checks do not establish them.
 
 </details>
 
@@ -287,7 +318,7 @@ Check the active Python environment:
 python -m pip check
 ```
 
-In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All Cells**. Inspect tables, plots, interactive controls and exported files as appropriate to the notebook.
+In an isolated working copy, select the correct kernel in JupyterLab and choose **Restart Kernel → Run All Cells**. Inspect assertions, tables, plots and exported files. Test browser rendering and interactive controls separately, including network-dependent views. Rerunning export cells may replace existing outputs.
 
 </details>
 
@@ -302,15 +333,15 @@ In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All
 
 ### License
 
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
+These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>

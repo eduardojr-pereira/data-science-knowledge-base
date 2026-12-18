@@ -32,7 +32,7 @@ Explore representação de imagens, amostragem, filtragem, segmentação e extra
 ### Conteúdo
 
 
-**Ambiente e execução:** selecione o kernel do seu ambiente virtual isolado (`.venv`, por exemplo). OpenCV e scikit-image são obrigatórios nos capítulos que os importam. dlib, TensorFlow e ONNX são opcionais e desativados por padrão nos notebooks 13–15; altere a flag `EXECUTAR_DLIB`, `EXECUTAR_CNN` ou `EXECUTAR_ONNX` somente para execução manual deliberada e restaure `False` antes de salvar. Não há instalação automática. As validações e os ambientes históricos registrados abaixo não são requisitos de instalação.
+**Ambiente e execução:** selecione o kernel do seu ambiente virtual isolado (`.venv`, por exemplo). OpenCV e scikit-image são obrigatórios nos capítulos que os importam. dlib, TensorFlow e ONNX são opcionais e desativados por padrão nos notebooks 13–15; altere a flag `EXECUTAR_DLIB`, `EXECUTAR_CNN` ou `EXECUTAR_ONNX` somente para execução manual deliberada em cópias descartáveis, sem modificar os notebooks publicados. Não há instalação automática. As validações e os ambientes históricos registrados abaixo não são requisitos de instalação.
 
 #### Notebooks e Materiais de Estudo
 
@@ -60,7 +60,7 @@ Explore representação de imagens, amostragem, filtragem, segmentação e extra
 >
 > 1. Configure o ambiente principal; revise a representação de pixels e compare reamostragem espacial com quantização de intensidades.
 > 2. Experimente filtros, limiares, morfologia, interpolação e HOG; examine o efeito nos atributos das imagens.
-> 3. Compare classificadores e detectores sob o mesmo protocolo; confira IoU e caixas inválidas.
+> 3. Compare classificadores apenas sob protocolos compatíveis; diferencie detecção de identificação e confira formatos das caixas e IoU.
 > 4. Use guias para revisar pressupostos e execute laboratórios opcionais apenas com opt-in explícito em ambiente virtual isolado e compatível.
 > 5. Documente a diferença entre experimentos sintéticos e avaliação com imagens reais, incluindo limites de equidade e privacidade.
 
@@ -68,10 +68,12 @@ Explore representação de imagens, amostragem, filtragem, segmentação e extra
 
 **Não há dataset externo obrigatório e não há arquivos próprios a disponibilizar em `datasets/`.** Os notebooks 01, 08, 09 e 12 utilizam `load_digits()` do scikit-learn; os notebooks 02–07, 10, 13 e 14 utilizam imagens de demonstração do `scikit-image` (por exemplo, `camera()`, `astronaut()` e `coins()`); os demais utilizam arrays sintéticos ou exemplos NumPy. Os dados de exemplo são carregados pelas bibliotecas instaladas e não devem ser confundidos com uma base para validar modelos em ambientes reais.
 
+Consulte a documentação original dos dados e imagens ([digits do scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html), [dados do scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html)). Os termos das imagens e bases de terceiros também se aplicam às figuras incorporadas nos notebooks.
+
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
 
-Não há outputs obrigatórios publicados. Os resultados são exibidos nas células dos notebooks; não é necessário criar uma pasta de resultados vazia.
+Não são necessários artefatos de saída separados. Figuras e resultados numéricos estão incorporados nos notebooks. O notebook 02 distingue reamostragem espacial e quantização de intensidades; seus erros de reconstrução referem-se à imagem demonstrativa específica e não medem tamanho de arquivos comprimidos. Não é necessário criar uma pasta de resultados vazia.
 
 </details>
 
@@ -148,7 +150,7 @@ Não há outputs obrigatórios publicados. Os resultados são exibidos nas célu
 
 ### Tecnologias
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
 >
 > Programação e desenvolvimento de notebooks
 
@@ -156,7 +158,7 @@ Não há outputs obrigatórios publicados. Os resultados são exibidos nas célu
 >
 > Computação científica e visualização
 
-> [`scikit-image`](https://scikit-image.org/docs/stable/) · [`scikit-learn`](https://scikit-learn.org/stable/) · [`OpenCV`](https://docs.opencv.org/4.x/)
+> [`scikit-image`](https://scikit-image.org/docs/stable/) · [`scikit-learn`](https://scikit-learn.org/stable/) · [`OpenCV 4.x`](https://docs.opencv.org/4.x/) · [OpenCV 5.x](https://docs.opencv.org/5.x/)
 >
 > Processamento e classificação de imagens
 
@@ -169,6 +171,10 @@ Não há outputs obrigatórios publicados. Os resultados são exibidos nas célu
 
 Os laboratórios opcionais estão integrados aos notebooks 13–15 e desativados por padrão. No mesmo ambiente virtual do kernel, instale deliberadamente apenas as dependências opcionais necessárias: dlib, TensorFlow/Keras ou ONNX/ONNX Runtime. Confira a compatibilidade com seu Python e sistema; as versões dos testes históricos são referências, não garantia de instalação. Consulte os [procedimentos registrados](#optional-validation).
 
+Para os laboratórios opcionais, confira primeiro os pacotes necessários no mesmo ambiente isolado do kernel: dlib (13), TensorFlow/Keras (14) ou ONNX e ONNX Runtime (15). Utilize somente pacotes compatíveis e autorizados ou artefatos locais verificados. Não execute os comandos de ativação dos ambientes arquivados como instruções atuais. Se uma dependência estiver indisponível, mantenha o laboratório desativado e registre-o como não executado.
+
+Execute os laboratórios opcionais somente em cópias descartáveis dos notebooks, com a flag correspondente explicitamente habilitada e o interpretador do ambiente virtual ativo verificado. Não publique a flag habilitada nem substitua os outputs padrão canônicos pelos resultados opcionais. Laboratório ignorado não é aprovado. Outras plataformas e layouts de ambiente devem ser verificados separadamente.
+
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
@@ -179,9 +185,9 @@ Os laboratórios opcionais estão integrados aos notebooks 13–15 e desativados
 
 Para uma instalação nova, crie um ambiente virtual próprio conforme as instruções abaixo. Se já possui um ambiente Python compatível e isolado, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Baixe somente esta área (Git 2.25 ou posterior)**
+**1. Baixe somente esta área (Git 2.26 ou posterior)**
 
-No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
+No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o um histórico raso (`--depth 1`, apenas o commit mais recente da branch clonada). Consulte referências históricas no GitHub; o mínimo de Git indicado é funcional, não uma recomendação de segurança:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -197,12 +203,15 @@ git sparse-checkout add 08_image_analysis_classification
 cd 08_image_analysis_classification
 ```
 
-Se já clonou o repositório integralmente, basta acessar `08_image_analysis_classification`. Os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
+Se já clonou o repositório integralmente, basta acessar `08_image_analysis_classification`. No Sparse Checkout, os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
+O ambiente de referência registrado na revisão R25 é Linux x86_64 com Python 3.14.4. Windows e macOS são alternativas de instalação, não plataformas com instalação limpa validada. Confira a versão do interpretador antes de criar o ambiente; se necessário, selecione um interpretador instalado compatível com os requisitos da disciplina. Laboratórios opcionais têm condições próprias de plataforma e autorização.
+
 ```bash
-python -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -210,27 +219,45 @@ source .venv/bin/activate
 <summary><strong>Alternativa no Windows PowerShell</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+Se a política do PowerShell impedir a ativação, não altere a política global. A partir da pasta da disciplina, use diretamente o interpretador do ambiente para as etapas 3 e 4 do núcleo (em vez dos comandos com `python` abaixo):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt ipykernel
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Confira `sys.executable` no kernel selecionado. Essa alternativa não autoriza laboratórios opcionais nem comprova compatibilidade em Windows.
 
 </details>
 
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab ipykernel
+python -m pip install -r requirements.txt ipykernel
 python -m pip check
 ```
 
-**4. Registre o kernel e inicie o JupyterLab**
+O piso de JupyterLab corresponde à referência de segurança registrada; não garante segurança integral nem instalação limpa em todas as plataformas.
+
+O JupyterLab está declarado nos requisitos; o ipykernel é instalado juntamente com eles. As dependências principais não têm versões fixadas; não se trata de um lockfile multiplataforma validado. Registre as versões efetivamente instaladas e confira a compatibilidade antes de executar os notebooks.
+
+**4. Selecione o ambiente e inicie o JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Selecione o kernel associado ao ambiente ativo e confira `sys.executable` no notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas. Se precisar de um kernel nomeado, execute o comando opcional abaixo antes de iniciar o JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-08 --display-name "Data Science 08"
-jupyter lab
 ```
-
-Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
 No notebook 10, o arquivo `haarcascade_frontalface_default.xml` é obtido via `cv2.data.haarcascades`, da instalação local do OpenCV. Não se exige webcam, download externo nem dados biométricos privados. A compatibilidade de versões deve ser verificada no ambiente efetivamente utilizado.
 
@@ -242,7 +269,9 @@ No notebook 10, o arquivo `haarcascade_frontalface_default.xml` é obtido via `c
 
 ### Testes e Validação
 
-#### Validação focal atual P36 — 12 de dezembro de 2026
+<a id="validação-focal-atual-p36--12-de-dezembro-de-2026"></a>
+
+#### Validação P36 — 12–13 de dezembro de 2026
 
 | Verificação | Estado | Resultado |
 | --- | :---: | --- |
@@ -251,7 +280,13 @@ No notebook 10, o arquivo `haarcascade_frontalface_default.xml` é obtido via `c
 | Laboratório opcional ONNX | Aprovado | ONNX 1.23.2 / Runtime 1.32.0; CPU; erro absoluto máximo vs NumPy 0,0 |
 | Laboratório opcional dlib | Aprovado | dlib 20.0.1, compilado localmente a partir do código-fonte oficial para Python 3.14.4 (CPU); uma face candidata na imagem demonstrativa, zero no controle vazio; sem ground truth; opt-in permanece desativado |
 
-São resultados delimitados da execução anterior em `~/kb-env` (Python 3.14.4, scikit-image 0.26.0, OpenCV 5.1.0, TensorFlow CPU 2.22.0-rc0 e Keras nightly). Em 13 de dezembro de 2026, os 16 notebooks (41 células de código) foram executados em kernels locais separados, sem erros de execução; os três laboratórios opcionais também passaram em cópias separadas com opt-in. Os outputs salvos correspondem às execuções padrão, com opt-in desativado; os resultados opcionais são registrados acima. Os resultados de novembro abaixo permanecem históricos. Isso não equivale a benchmark de classificação de imagens reais ou biometria, validação de modelos pré-treinados, teste de instalação limpa ou multiplataforma, nem revisão de PDFs. O wheel dlib 20.0.1 compilado localmente a partir do código-fonte oficial (CPU, sem GUI) foi verificado por hash; a disponibilidade em outras plataformas não foi demonstrada. Os notebooks básicos não exigem essa compilação e não há instalação automática. A execução integral anterior utilizou versões pré-estáveis. Em 13 de dezembro de 2026, o `~/kb-env` oficial adotou TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 e wrapt 2.5.2. Os testes direcionados de runtime CNN e ONNX passaram no ambiente atualizado (acurácia sintética 1,0 e erro aritmético 0,0); as versões das outras 159 distribuições foram preservadas e o `pip check` passou. A execução integral dos 16 notebooks e a evidência opt-in dlib precedem essa atualização; os outputs salvos foram preservados, sem alegar nova execução integral.
+São resultados delimitados da execução anterior em `~/kb-env` (Python 3.14.4, scikit-image 0.26.0, OpenCV 5.1.0, TensorFlow CPU 2.22.0-rc0 e Keras nightly). Em 13 de dezembro de 2026, os 16 notebooks (41 células de código) foram executados em kernels locais separados, sem erros de execução; os três laboratórios opcionais também passaram em cópias separadas com opt-in. Os outputs salvos correspondem às execuções padrão, com opt-in desativado; os resultados opcionais são registrados acima. Os resultados de novembro abaixo permanecem históricos. Isso não equivale a benchmark de classificação de imagens reais ou biometria, validação de modelos pré-treinados, teste de instalação limpa ou multiplataforma, nem revisão de PDFs.
+
+O wheel dlib 20.0.1 compilado localmente a partir do código-fonte oficial (CPU, sem GUI) foi verificado por hash; a disponibilidade em outras plataformas não foi demonstrada. Os notebooks básicos não exigem essa compilação e não há instalação automática.
+
+A execução integral anterior utilizou versões pré-estáveis. Em 13 de dezembro de 2026, o `~/kb-env` oficial adotou TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 e wrapt 2.5.2. Os testes direcionados de runtime CNN e ONNX passaram no ambiente atualizado (acurácia sintética 1,0 e erro aritmético 0,0); as versões das outras 159 distribuições foram preservadas e o `pip check` passou. A execução integral dos 16 notebooks e a evidência opt-in dlib precedem essa atualização; os outputs salvos foram preservados, sem alegar nova execução integral.
+
+Uma revisão documental estática posterior encontrou 41/41 contadores de execução salvos em 16 notebooks, nenhum output de erro e as três flags opcionais desativadas. Essa inspeção não reproduz os testes opcionais nem autentica seus recibos originais.
 
 #### Resultados históricos da validação — novembro de 2026
 
@@ -271,6 +306,12 @@ São resultados delimitados da execução anterior em `~/kb-env` (Python 3.14.4,
 
 Após a revisão original de 14/11 documentada abaixo, o núcleo completo foi reexecutado em cópias isoladas (**16/16 aprovados**). As correções científicas dos notebooks [02](./02_pixels_amostragem_quantizacao.ipynb) e [11](./11_deteccao_facial_pipeline.ipynb) também foram executadas localmente sem erros, conforme confirmação do autor. O notebook 02 agora distingue reamostragem espacial de **quantização de intensidades em 2 e 4 bits**, com comparações de reconstrução. O notebook 11 trata com segurança caixas XYXY inválidas ou sem área no cálculo de **interseção sobre união (IoU)**.
 
+As detecções Haar utilizam caixas XYWH; converta para XYXY antes de usar a função IoU do notebook 11. A função rejeita caixas malformadas, não finitas ou invertidas e retorna zero para união de área nula. As caixas do exemplo são fictícias. Detecções candidatas em imagens demonstrativas não comprovam acurácia de detecção ou desempenho de identificação biométrica.
+
+Os exemplos de dígitos comparam pipelines distintos: HOG + LinearSVC e pixels escalonados + SVC RBF utilizam a mesma divisão estratificada registrada, enquanto PCA + LDA usa outra semente. As diferenças são descritivas, não uma estimativa isolada do efeito dos atributos. PCA + LDA ilustra em dígitos a ideia matemática de descritores faciais; não é benchmark de reconhecimento facial nem validação empírica do LBPH.
+
+Os exemplos de bootstrap são ilustrativos: a reamostragem por pessoa preserva a dependência intrapessoa no exemplo agrupado, ao contrário da reamostragem independente de observações. Amostras pequenas e rótulos sintéticos não sustentam conclusões sobre equidade demográfica nem garantia geral de cobertura.
+
 Historicamente, os laboratórios integrados aos notebooks 13–15 chamavam ambientes separados a partir do kernel principal. Estes são os resultados históricos salvos:
 
 | Notebook | Novo experimento integrado | Resultado observado e alcance científico |
@@ -280,6 +321,8 @@ Historicamente, os laboratórios integrados aos notebooks 13–15 chamavam ambie
 | [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | Grafo aritmético ONNX com tensor de imagem em `~/onnx-env` | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; diferença numérica máxima em relação ao NumPy **0,0**. **Não é um classificador de imagens**. |
 
 As células são opcionais; os ambientes indicados acima descrevem as execuções históricas; ausência de ambiente opcional **não** equivale à execução aprovada do laboratório. Os notebooks contêm outputs salvos das execuções padrão; os resultados dos laboratórios opcionais são documentados separadamente. Não são necessários datasets externos, artefatos exportados obrigatórios, downloads de pesos ou novos arquivos em `outputs/`. Os resultados são demonstrações didáticas, não comprovação de acurácia, robustez, justiça de modelo em produção ou identificação biométrica.
+
+A CNN opcional treina do zero em 80 imagens RGB sintéticas com listras verticais ou horizontais: 60 imagens de treino e 20 de teste, duas épocas, sem divisão de validação separada. A acurácia registrada de 100% é específica desse exemplo. O exercício ONNX verifica o layout do tensor e a concordância aritmética com NumPy, não classificação visual ou inferência pré-treinada.
 
 **Nota histórica:** os testes isolados descritos abaixo documentam a validação anterior, em 14/11, antes da integração dos três laboratórios aos notebooks. Permanecem registrados para reprodutibilidade.
 
@@ -300,7 +343,7 @@ Os **três testes complementares abaixo foram executados pelo autor**, separadam
 | 14 — TensorFlow/Keras | `~/deep-learning-env` · Python 3.14.4 · TensorFlow 2.22.0-rc0 · CPU | CNN de quatro camadas construída (3.826 parâmetros), saída `(1, 2)` e probabilidades `[0.17734568, 0.82265437]` | Inferência sintética de uma rede **não treinada** |
 | 15 — ONNX Runtime | `~/onnx-env` · `CPUExecutionProvider` | Entrada `[[1., 2., 3.]]` → saída `[[3., 5., 7.]]`, igual ao NumPy | Carregamento do grafo e inferência em CPU; **não** avalia modelo de imagens |
 
-Os ambientes permaneceram separados: o `jupyter-env` executa as células principais, enquanto o TensorFlow foi testado com o kernel `Python 3.14 — Deep Learning`. Não é necessário instalar as dependências opcionais juntas nem adicioná-las ao `requirements.txt` principal.
+Os ambientes permaneceram separados: o `jupyter-env` executava as células principais, enquanto o TensorFlow foi testado com o kernel `Python 3.14 — Deep Learning`. Não é necessário instalar as dependências opcionais juntas nem adicioná-las ao `requirements.txt` principal.
 
 **A. TensorFlow/Keras — notebook 14 (ambiente `deep-learning-env`):**
 
@@ -403,15 +446,15 @@ Confira o ambiente ativo com `python -m pip check`. Selecione o kernel do seu am
 
 ### Licença
 
-Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
+Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes. Consulte também a [licença local do código](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>

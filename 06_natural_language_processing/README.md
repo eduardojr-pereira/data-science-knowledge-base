@@ -25,6 +25,8 @@
 
 Explore natural language processing from text cleaning, tokenization and linguistic analysis to vector representations, retrieval, summarization and sentiment classification. The later notebooks introduce embeddings, attention, language generation, RAG and conversational memory through local educational demonstrations; evaluate their assumptions, ranking metrics, privacy and safety limits before extrapolating to real applications.
 
+The local neural-language concepts are demonstrated through SVD-based representations, NumPy attention, bigram sampling, LSA retrieval and extractive evidence selection. The run does not execute Word2Vec, BERT, a pretrained sentence encoder or a neural text generator. Lemmatization/POS using spaCy and its Portuguese model are optional and were not executed in the recorded environment.
+
 > [!NOTE]
 > Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
@@ -79,6 +81,8 @@ These three CSVs are exported by the notebooks on text representation, retrieval
 | [06](./06_bow_tfidf_ngramas.ipynb) | [`06_bag_of_words_exemplo.csv`](./outputs/06_bag_of_words_exemplo.csv) | CSV |
 | [07](./07_similaridade_recuperacao.ipynb) | [`07_ranking_recuperacao.csv`](./outputs/07_ranking_recuperacao.csv) | CSV |
 | [08](./08_sumarizacao_frequencia_luhn.ipynb) | [`08_scores_sumarizacao.csv`](./outputs/08_scores_sumarizacao.csv) | CSV |
+
+The local corpus contains eight demonstration sentences. The three CSV exports use separate in-notebook fixtures: a 3-by-6 term-count matrix, three retrieval candidates with cosine scores, and four sentence-frequency scores. They are not corpus-wide benchmarks.
 
 </details>
 
@@ -163,24 +167,24 @@ These three CSVs are exported by the notebooks on text representation, retrieval
 
 ### Technologies
 
-[`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
-
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+>
 > Programming and notebook development
 
-[`NumPy`](https://numpy.org/doc/stable/) · [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`pandas`](https://pandas.pydata.org/docs/)
-
+> [`NumPy`](https://numpy.org/doc/stable/) · [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`pandas`](https://pandas.pydata.org/docs/)
+>
 > Numerical computing and data analysis
 
-[`NLTK`](https://www.nltk.org/) · [`scikit-learn`](https://scikit-learn.org/stable/)
-
+> [`NLTK`](https://www.nltk.org/) · [`scikit-learn`](https://scikit-learn.org/stable/)
+>
 > Text processing and machine learning
 
-[`spaCy`](https://spacy.io/usage)
-
+> [`spaCy`](https://spacy.io/usage)
+>
 > Optional linguistic tools
 
 > [!NOTE]
-> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
+> Core NLP packages are pinned in [`requirements.txt`](./requirements.txt). JupyterLab and ipykernel are installed separately at the recorded versions in step 3 of [Setup and Installation](#installation). Python 3.14.4 is the recorded environment, not a proven minimum; compatibility with other environments and a clean installation has not been validated.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -192,9 +196,9 @@ These three CSVs are exported by the notebooks on text representation, retrieval
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
-**1. Download only this area (Git 2.25 or later)**
+**1. Download only this area (Git 2.26 or later)**
 
-On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and recent Git history:
+On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and a shallow history (`--depth 1`, only the latest commit of the cloned branch). Consult historical references on GitHub; the stated Git minimum is functional, not a security recommendation:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -210,12 +214,15 @@ git sparse-checkout add 06_natural_language_processing
 cd 06_natural_language_processing
 ```
 
-If you already cloned the full repository, simply open `06_natural_language_processing`. Other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
+If you already cloned the full repository, simply open `06_natural_language_processing`. With Sparse Checkout, other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
 
 **2. Create and activate a virtual environment — Linux/macOS**
 
+The reference environment recorded in revision R25 is Linux x86_64 with Python 3.14.4. Windows and macOS are setup alternatives, not platforms with validated clean installations. Check the interpreter version before creating the environment; select an installed interpreter compatible with the area requirements if needed. Optional labs have separate platform and authorization conditions.
+
 ```bash
-python -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -223,9 +230,20 @@ source .venv/bin/activate
 <summary><strong>Windows PowerShell alternative</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+If PowerShell policy blocks activation, do not change the global policy. From the area directory, use the environment interpreter directly for core steps 3 and 4 (instead of the `python` commands below):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt jupyterlab==4.6.7 ipykernel==7.4.0
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Check `sys.executable` in the selected kernel. This alternative does not authorize optional labs or establish Windows compatibility.
 
 </details>
 
@@ -236,14 +254,17 @@ python -m pip install -r requirements.txt jupyterlab==4.6.7 ipykernel==7.4.0
 python -m pip check
 ```
 
-**4. Register the kernel and start JupyterLab**
+**4. Select the environment and start JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Select the kernel associated with the active environment and verify `sys.executable` in the notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent. If you need a named kernel, run the optional command below before starting JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-06 --display-name "Data Science 06"
-jupyter lab
 ```
-
-Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
 
 spaCy and its language models are optional and are not required for the core workflow.
 
@@ -257,7 +278,9 @@ The core requirements do not include torch, transformers or sentence-transformer
 
 ### Testing and Validation
 
-#### Validation results
+<a id="validation-results"></a>
+
+#### Historical validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -275,14 +298,24 @@ The core requirements do not include torch, transformers or sentence-transformer
 | Saved notebook code cells | **Passed** | 17 notebooks, 43 code cells with sequential counters, nonempty outputs and no error outputs |
 | Targeted functional tests | **Passed** | 18/18 groups in the local environment |
 | Independent stdout replay | **Passed** | 18/18 cells in six affected notebooks; saved stdout matched |
-| CSV round-trip and regression | **Passed** | 3/3 files byte-identical to historical baseline and both local reproductions |
+| CSV round-trip and regression | **Passed** | 3/3 files reported byte-identical to the authenticated collection baseline and both local reproductions; no pre-collection hash available. |
 
 Saved outputs and counters are evidence, not independent proof of manual kernel invocation. Eleven notebooks were preserved byte-for-byte from R1 during R2. The R2 targeted tests and replay emitted no stderr. The three CSVs have an authenticated collection baseline, not a pre-collection hash. Optional models, real-world generalization and clean-environment installation were not validated.
+
+Static inspection of the published notebooks confirms 43 sequential code-cell counters, nonempty saved outputs and no stored error outputs; this is not a new runtime test.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
 The review covers negation retention, simplified ROUGE evaluation, cross-validation on a very small sentiment dataset, query-independent LSA indexing, heuristic RAG abstention, generation sampling validation, conversation-memory limits and ranking metric preconditions.
+
+Notebook 10 illustrates a failure mode of leave-one-out validation on a tiny balanced corpus (12 examples): the held-out label is always the minority in the training fold, and both the majority baseline and the TF-IDF/logistic model have balanced accuracy 0. A separate imbalanced 12-example fixture with two stratified folds yields accuracy 0.667 and balanced accuracy 0.5 for both models. Neither experiment establishes generalization; the two predictions after fitting on the full first corpus are illustrative only.
+
+The RAG lesson is an extractive retrieval demonstration: the 0.15 lexical threshold is heuristic and uncalibrated, and the return-policy rule is fixture-specific. Retrieved evidence is not proof of factual correctness. The chatbot example keeps bounded in-memory session state; it does not validate persistent storage or privacy controls. The security example uses manually assigned trust labels, not a prompt-injection detector.
+
+A fully out-of-vocabulary query provides no lexical evidence. Notebook 07 returns no ranking for all-zero scores, while notebook 14 displays tied zero-score candidates for illustration. Zero scores and deterministic tie-breaking do not establish relevance. Precision@k divides by k and Recall@k by the number of relevant documents, subject to the example's input checks.
+
+NER scores use exact span-and-type matches on a tiny fixture. The summarization lessons use frequency scores, an approximate Luhn window, a TextRank-like graph and simplified ROUGE-1 recall; lexical overlap does not establish summary faithfulness or coherence.
 
 </details>
 
@@ -297,6 +330,8 @@ python -m pip check
 
 In JupyterLab, choose the appropriate kernel and **Restart Kernel → Run All Cells**. Inspect tables, plots and exported files.
 
+Reproduce from an isolated copy of the area directory. The three CSV export cells validate temporary files before replacing individual outputs; compare the generated files against the recorded baseline before replacing any published artifact.
+
 </details>
 
 > [!CAUTION]
@@ -310,15 +345,15 @@ In JupyterLab, choose the appropriate kernel and **Restart Kernel → Run All Ce
 
 ### License
 
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
+These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>

@@ -29,7 +29,7 @@ Este repositório reúne materiais de estudo estruturados para desenvolver compe
 | :---: | :---: | :---: |
 | 11 | 139 | 140 |
 
-O acervo de referências também inclui uma tabela t de Student. Todas as 11 áreas possuem READMEs bilíngues.
+O acervo reúne 140 guias técnicos, uma tabela t de Student e um livro complementar (142 PDFs no total). Todas as 11 áreas possuem READMEs bilíngues.
 
 ---
 
@@ -40,6 +40,8 @@ O acervo de referências também inclui uma tabela t de Student. Todas as 11 ár
 <a id="study-areas"></a>
 
 ### Áreas de Estudo
+
+Consulte as [instruções de execução local](#local-execution) e os [limites da validação registrada](#validation-limits).
 
 O acervo está organizado em 11 áreas de estudo, cada uma com um README bilíngue que apresenta seus tópicos e oferece acesso a notebooks, Guias Técnicos e recursos complementares.
 
@@ -52,7 +54,7 @@ O acervo está organizado em 11 áreas de estudo, cada uma com um README bilíng
 <a id="related-repositories"></a>
 <a id="open-library"></a>
 
-Seleção de leituras fundamentais e complementares para aprofundar os materiais de estudo. Consulte as referências por disciplina. Os links externos apontam para as fontes oficiais; os PDFs hospedados, quando disponíveis, seguem suas respectivas licenças de terceiros.
+Seleção de leituras fundamentais e complementares para aprofundar os materiais de estudo. Consulte as referências por disciplina. Os links externos apontam para os recursos referenciados; materiais de terceiros hospedados permanecem sujeitos aos termos específicos de suas fontes; consulte a proveniência documentada e as condições de direitos ainda pendentes, quando aplicável.
 
 | # | Área | Foco | Notebooks | Biblioteca Aberta |
 |:---:|---|---|:---:|:---:|
@@ -67,6 +69,8 @@ Seleção de leituras fundamentais e complementares para aprofundar os materiais
 | 08 | [Análise e Classificação de Imagens](./08_image_analysis_classification/README.pt-BR.md) | Processamento de imagens, extração de características, detecção e classificação. | 16 | [Leituras](./08_image_analysis_classification/README.pt-BR.md#open-library) |
 | 09 | [Sistemas de Recomendação](./09_recommender_systems/README.pt-BR.md) | Filtragem colaborativa, ranqueamento de recomendações e avaliação. | 16 | [Leituras](./09_recommender_systems/README.pt-BR.md#open-library) |
 | 10 | [Big Data e Processamento Distribuído](./10_big_data_distributed_processing/README.pt-BR.md) | MapReduce, Hadoop, Spark e fluxos de engenharia de dados. | 16 | [Leituras](./10_big_data_distributed_processing/README.pt-BR.md#open-library) |
+
+<a id="validation-limits"></a>
 
 > [!CAUTION]
 > Os registros de execução e a disponibilidade de dados variam por área. A publicação não garante que todos os notebooks possam ser reexecutados a partir de um clone público. Os materiais apoiam o aprendizado e a demonstração de portfólio; o uso em produção exige validação independente.
@@ -90,10 +94,14 @@ cd data-science-knowledge-base
 
 Para baixar as disciplinas progressivamente, siga as instruções de Sparse Checkout no [README da área desejada](#study-areas). Se já utiliza Sparse Checkout e deseja todas as áreas, execute `git sparse-checkout disable` a partir da raiz do repositório; não é necessário clonar novamente.
 
-**Execução local:** siga o README da disciplina escolhida, crie um ambiente virtual isolado, instale as dependências declaradas e selecione no JupyterLab o kernel desse ambiente. O nome `python3` nos notebooks é genérico; confira `sys.executable` se houver dúvida. Execute a partir da pasta da disciplina e mantenha os laboratórios opcionais desativados na primeira execução. As versões registradas nas validações não constituem garantia de instalação em outros sistemas.
+<a id="local-execution"></a>
+
+**Execução local:** siga o README da disciplina escolhida, crie um ambiente virtual isolado, instale as dependências declaradas e selecione no JupyterLab o kernel desse ambiente. O nome `python3` nos notebooks é genérico; confira `sys.executable` se houver dúvida. Execute a partir da pasta da disciplina e mantenha os laboratórios opcionais desativados na primeira execução. Cada área possui seu próprio `requirements.txt`. Siga as instruções da disciplina, não uma instalação combinada de todas as áreas. Laboratórios opcionais têm pré-requisitos separados e autorização explícita. As versões registradas nas validações não constituem garantia de instalação em outros sistemas.
 
 <details>
-<summary><strong>Árvore do repositório</strong></summary>
+<summary><strong>Árvore do repositório (diretórios selecionados)</strong></summary>
+
+Notebooks, READMEs e `requirements.txt` foram omitidos dentro de cada área para concisão.
 
 ```text
 data-science-knowledge-base/
@@ -156,15 +164,15 @@ data-science-knowledge-base/
 
 ### Licença
 
-Estas licenças aplicam-se apenas aos materiais sobre os quais o autor possui os direitos necessários; o código dos notebooks e o texto educacional podem ter licenças diferentes.
+Estas licenças aplicam-se apenas aos materiais sobre os quais o autor possui os direitos necessários; o código dos notebooks e o texto educacional podem ter licenças diferentes. Consulte também a [licença local do código](./LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Explicações, READMEs e guias originais.</td>
 </tr>
 <tr>
@@ -175,10 +183,12 @@ Estas licenças aplicam-se apenas aos materiais sobre os quais o autor possui os
 
 Publique outputs reproduzíveis dos notebooks sempre que estiverem comprovados os direitos sobre os dados de origem, as condições de redistribuição dos dados derivados, a ausência de informações sensíveis e a integridade dos resultados. O único `.gitignore`, na raiz, não exclui `outputs/` globalmente; bloqueia explicitamente determinados resultados locais cuja proveniência ou direitos de redistribuição permanecem pendentes, além de modelos binários não revisados.
 
+As regras de exclusão se aplicam a arquivos não rastreados; não removem nem protegem arquivos já rastreados pelo Git. Confira separadamente o estado de rastreamento e o diff em staging.
+
 > [!CAUTION]
 > **Aparecer no Git não significa estar aprovado para publicação.**
 
-Antes de versionar qualquer novo dataset ou output gerado, verifique sua fonte e os direitos de uso (incluindo restrições sobre dados derivados), a presença indevida de informações pessoais ou sensíveis, a reprodutibilidade e a pertinência; aprove os arquivos específicos antes de adicioná-los ao staging. Use caminhos explícitos no Git e mantenha os arquivos históricos locais protegidos pelo `.gitignore` fora dos commits. Os dados publicados de terceiros seguem suas próprias licenças, não as licenças MIT/CC BY-NC do repositório. Consulte os registros de datasets das áreas [03](./03_statistics/README.pt-BR.md#dataset-provenance), [09](./09_recommender_systems/README.pt-BR.md#dataset-provenance) e [10](./10_big_data_distributed_processing/README.pt-BR.md#dataset-provenance) para conhecer as limitações identificadas. Os três datasets de entrada auditados da área 10 (flights.csv, airports.csv e crx_data.data) estão incluídos sob suas respectivas licenças e condições de atribuição documentadas.
+Antes de versionar qualquer novo dataset ou output gerado, verifique sua fonte e os direitos de uso (incluindo restrições sobre dados derivados), a presença indevida de informações pessoais ou sensíveis, a reprodutibilidade e a pertinência; aprove os arquivos específicos antes de adicioná-los ao staging. Use caminhos explícitos no Git e mantenha os arquivos históricos locais protegidos pelo `.gitignore` fora dos commits. Os dados publicados de terceiros seguem suas próprias licenças, não as licenças MIT/CC BY-NC do repositório. Consulte os registros de datasets das áreas [03](./03_statistics/README.pt-BR.md#dataset-provenance), [09](./09_recommender_systems/README.pt-BR.md#dataset-provenance) e [10](./10_big_data_distributed_processing/README.pt-BR.md#dataset-provenance) para conhecer as limitações identificadas. Os três arquivos de entrada da área 10 (flights.csv, airports.csv e crx_data.data) estão rastreados na cópia publicada; consulte os termos específicos das fontes, atribuições e limitações de proveniência ainda não resolvidas antes de reutilizar ou redistribuir.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

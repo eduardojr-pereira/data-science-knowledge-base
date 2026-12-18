@@ -72,6 +72,8 @@ The local exercises use two illustrative input files.
 
 The ten CSVs are local core results; they are not evidence of the external-service laboratories. Browse the [output directory](./outputs/).
 
+The rollback CSV records the local SQLite checks (72 rows before and after, complete state preserved and invalid transfer rejected). The sharding and Cassandra CSVs describe illustrative key choices and logical partitions, not distributed deployment measurements.
+
 | Notebook | File | Format |
 | :---: | --- | :---: |
 | [01](./01_fundamentos_bancos_dados.ipynb) | [`01_comparacao_modelos.csv`](./outputs/01_comparacao_modelos.csv) | CSV |
@@ -171,25 +173,25 @@ The ten CSVs are local core results; they are not evidence of the external-servi
 
 ### Technologies
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
 >
 > Programming and notebook development
 
 > [`SQLite`](https://www.sqlite.org/docs.html) · [`pandas`](https://pandas.pydata.org/docs/) · [`Matplotlib`](https://matplotlib.org/stable/)
 >
-> Local databases and data analysis
+> Local databases, tabular analysis and declared visualization support
 
 > [`PostgreSQL`](https://www.postgresql.org/docs/) · [`MongoDB`](https://www.mongodb.com/docs/) · [`Apache Cassandra`](https://cassandra.apache.org/doc/latest/) · [`Docker Compose`](https://docs.docker.com/compose/)
 >
 > Optional external database laboratories
 
 > [!NOTE]
-> All Python dependencies, including psycopg, PyMongo and cassandra-driver, are listed in [`requirements.txt`](./requirements.txt). External database services remain optional. See [Setup and Installation](#installation).
+> Core Python dependencies are declared in [`requirements.txt`](./requirements.txt). Optional drivers are documented there as comments and installed separately only for the selected lab. External database services remain optional. See [Setup and Installation](#installation).
 
 <details>
 <summary><strong>Additional References</strong></summary>
 
-- [Python sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html)
+- [Python sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html) · [Python 3.14 reference](https://docs.python.org/3.14/library/sqlite3.html)
 
 </details>
 
@@ -201,13 +203,13 @@ The ten CSVs are local core results; they are not evidence of the external-servi
 
 ### Setup and Installation
 
-> Optional live labs are disabled by default; use a dedicated disposable project only.
+> Optional live labs are disabled by default; use a dedicated disposable project only. The Windows virtual-environment instructions apply to the core notebooks, not to the live-lab procedure.
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
-**1. Download only this area (Git 2.25 or later)**
+**1. Download only this area (Git 2.26 or later)**
 
-On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and recent Git history:
+On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and a shallow history (`--depth 1`, only the latest commit of the cloned branch). Consult historical references on GitHub; the stated Git minimum is functional, not a security recommendation:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -223,12 +225,15 @@ git sparse-checkout add 04_relational_nosql_databases
 cd 04_relational_nosql_databases
 ```
 
-If you already cloned the full repository, simply open `04_relational_nosql_databases`. Other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
+If you already cloned the full repository, simply open `04_relational_nosql_databases`. With Sparse Checkout, other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
 
 **2. Create and activate a virtual environment — Linux/macOS**
 
+The reference environment recorded in revision R25 is Linux x86_64 with Python 3.14.4. Windows and macOS are setup alternatives, not platforms with validated clean installations. Check the interpreter version before creating the environment; select an installed interpreter compatible with the area requirements if needed. Optional labs have separate platform and authorization conditions.
+
 ```bash
-python -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -236,9 +241,20 @@ source .venv/bin/activate
 <summary><strong>Windows PowerShell alternative</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+If PowerShell policy blocks activation, do not change the global policy. From the area directory, use the environment interpreter directly for core steps 3 and 4 (instead of the `python` commands below):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Check `sys.executable` in the selected kernel. This alternative does not authorize optional labs or establish Windows compatibility.
 
 </details>
 
@@ -249,19 +265,37 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-**4. Register the kernel and start JupyterLab**
+The JupyterLab minimum reflects the recorded security baseline; it does not guarantee comprehensive security or clean installation on every platform.
+
+**4. Select the environment and start JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Select the kernel associated with the active environment and verify `sys.executable` in the notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent. If you need a named kernel, run the optional command below before starting JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-04 --display-name "Data Science 04"
-jupyter lab
 ```
 
-Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
-
-Optional additional installation (only for the corresponding labs; check platform compatibility):
+Optional additional installation: run only the driver command for the selected lab after checking platform compatibility and the pending lab security review:
 
 ```bash
-python -m pip install "psycopg[binary]>=3.2,<4" "pymongo>=4.6,<5" "cassandra-driver>=3.29,<4"
+python -m pip install "psycopg[binary]>=3.2,<4"  # PostgreSQL
+```
+
+```bash
+python -m pip install "pymongo>=4.6,<5"  # MongoDB
+```
+
+```bash
+python -m pip install "cassandra-driver>=3.29,<4"  # Cassandra
+```
+
+After installing the selected driver:
+
+```bash
 python -m pip check
 ```
 
@@ -271,7 +305,12 @@ python -m pip check
 <details>
 <summary><strong>Optional live-database labs</strong></summary>
 
-Notebooks run local examples without external services by default. Only for a **verified, isolated study environment** (never a shared or production database), use the already installed drivers and start **one service at a time** from the `04_relational_nosql_databases/` directory:
+Notebooks run local examples without external services by default. The optional labs require a local Docker Engine accessible at `/var/run/docker.sock`, Docker Compose and permission to inspect that daemon. Do not bypass the isolation guard on an incompatible platform. MongoDB and Cassandra in this Compose file do not configure authentication; loopback binding does not protect against other local processes. Use only a trusted disposable environment.
+
+> [!CAUTION]
+> The Compose file now pins PostgreSQL 16.16, MongoDB 7.0.50 and Cassandra 5.0.9 by immutable multi-platform index digests. On 14 December 2026, all three passed local Linux/AMD64 image identity, health, TCP connectivity, synthetic CRUD and cleanup tests, with isolation checks using an administrative Docker transport. No notebook live branch was executed in this round. The native unprivileged Python guard remained blocked by Docker socket permissions; the image layers have not undergone a vulnerability scan. Keep live labs disabled until these remaining security and access conditions are resolved and the native guard can verify isolation. Do not run JupyterLab as root or bypass the guard. The commands below document the procedure, not authorization to execute it.
+
+Only after the remaining security and native-access conditions are resolved, in a **verified, isolated study environment** (never a shared or production database), use the selected installed driver and start **one service at a time** from the `04_relational_nosql_databases/` directory:
 
 ```bash
 # PostgreSQL: configure POSTGRES_USER, POSTGRES_DB and POSTGRES_PASSWORD before up.
@@ -280,7 +319,11 @@ docker --host unix:///var/run/docker.sock compose -p "$EP04_LAB_PROJECT" -f infr
 # Replace postgres with mongo or cassandra to run the corresponding lab.
 ```
 
-Configure credentials via environment variables, never in Git. Use a fresh unique hexadecimal project suffix for each disposable lab; do not reuse existing volumes. After verifying isolation and starting only the intended service, launch JupyterLab with `RUN_LIVE_DB=1 EP04_LAB_CONFIRM=SIM` and exported `EP04_LAB_PROJECT`. The guard checks local Docker metadata, image, health, network, port and volumes; it does not establish every stored row’s provenance. On failure, do not connect. Never run `sql/03_postgres.sql` against a shared database.
+For PostgreSQL, export `POSTGRES_USER`, `POSTGRES_DB` and a user-chosen strong `POSTGRES_PASSWORD` in the shell that starts Compose and JupyterLab. The example `.env` file is a template, not a kernel configuration. Do not commit credentials. Use a fresh unique hexadecimal project suffix for each disposable lab; do not reuse existing volumes. Check that the selected port is available and that the network and volumes are dedicated. Wait until the selected service is healthy and verify isolation before starting a new JupyterLab process with the explicit opt-in below, keeping `EP04_LAB_PROJECT` exported in the same shell. The guard checks local Docker metadata, image, health, network, port and volumes; it does not establish every stored row’s provenance. On failure, do not connect.
+
+```bash
+RUN_LIVE_DB=1 EP04_LAB_CONFIRM=SIM python -m jupyterlab
+```
 
 To shut down the selected service without deleting its data volume, run:
 
@@ -288,6 +331,10 @@ To shut down the selected service without deleting its data volume, run:
 docker --host unix:///var/run/docker.sock compose -p "$EP04_LAB_PROJECT" -f infra/compose.yaml --profile postgres down
 # Change the profile to mongo or cassandra as appropriate; do not add -v.
 ```
+
+Volumes and successfully created persistent objects remain after shutdown; do not reuse the project for another lab.
+
+The standalone scripts are reference examples, not the guarded notebook transactions. `sql/03_postgres.sql` commits a transfer in a persistent table and is not idempotent; do not rerun it to reset balances. `sql/04_cassandra.cql` creates a persistent named keyspace and tables. Run either only after the remaining infrastructure security and access conditions are resolved and explicit isolation checks are completed in a dedicated disposable database; do not execute them automatically during core validation.
 
 A MongoDB `ping` proves neither replica-set election nor sharding; PostgreSQL isolation tests require concurrent sessions; Cassandra `SimpleStrategy` with replication factor 1 is a single-node illustration, not a production deployment. Review the [documented lab limitations](#validation) before relying on these experiments.
 
@@ -303,7 +350,9 @@ A MongoDB `ping` proves neither replica-set election nor sharding; PostgreSQL is
 
 #### Validation
 
-Current local revision: 10 notebooks and 75 code cells executed in the `kb-env` kernel, with no recorded errors. Of the 10 CSV exports, eight were preserved and two changed as intended (rollback and sharding). The local run kept live services disabled. A subsequent incremental run verified the changed safeguards and recovery paths on isolated real PostgreSQL, MongoDB and Cassandra services. Historical results are distinguished below.
+Current local revision: 10 notebooks and 75 code cells executed in the `kb-env` kernel, with no recorded errors. Of the 10 CSV exports, eight were preserved and two changed as intended (rollback and sharding). The local run kept live services disabled. A subsequent incremental run verified the changed safeguards and recovery paths on isolated real PostgreSQL, MongoDB and Cassandra services. Historical results are distinguished below. The 14 December 2026 infrastructure-only tests passed for all three pinned images; they do not extend the historical notebook execution claims or establish a vulnerability-free image.
+
+The published notebooks contain execution counters for all 75 code cells and no stored error outputs. This is static evidence and does not independently establish execution of optional live branches.
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -313,7 +362,6 @@ Current local revision: 10 notebooks and 75 code cells executed in the `kb-env` 
 | MongoDB (07–08) (historical) | **Passed** | CRUD, aggregation, compound index and query-plan inspection |
 | MongoDB topology (09) (historical) | **Passed** | Inspection only; standalone server |
 | Cassandra (10) (historical) | **Passed** | Single-node lab: dedicated keyspace, two tables, inserts and CQL queries |
-
 | PostgreSQL (incremental) | **Passed** | Verified isolated target, temporary table, rollback and two SQL executions; total balance conserved |
 | MongoDB (incremental) | **Passed** | Positive/negative healthcheck, compensation after real writes, aggregation and index creation; no performance claim |
 | Cassandra (incremental) | **Passed** | Single-node consistency ONE, C1/C2 content and order, compensation after real write |
@@ -324,14 +372,19 @@ Current local revision: 10 notebooks and 75 code cells executed in the `kb-env` 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The earlier editorial review corrected and validated ten Technical Guides. PostgreSQL uses a temporary table and rolls back changes. MongoDB notebooks 07–08 create uniquely named persistent lab collections; notebook 09 only inspects the server. Cassandra creates a dedicated persistent keyspace. On acknowledged creation followed by failure, the code attempts cleanup only of that object. Inspect ambiguous creation or failed cleanup manually; successful objects remain for inspection.
+The earlier editorial review corrected and validated ten Technical Guides. The PostgreSQL notebook uses a temporary table and rolls back changes; the standalone SQL script is a separate persistent example. MongoDB notebooks 07–08 create uniquely named persistent lab collections; notebook 09 only inspects the server. Cassandra creates a dedicated persistent keyspace. On acknowledged creation followed by failure, the code attempts cleanup only of that object. Inspect ambiguous creation or failed cleanup manually; successful objects remain for inspection.
 
 </details>
 
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-For a core rerun, leave `RUN_LIVE_DB` and `EP04_LAB_CONFIRM` unset. Optional live practice requires the isolation checks described above.
+For a core rerun, stop the dedicated live-lab JupyterLab session and launch a new server with `RUN_LIVE_DB`, `EP04_LAB_CONFIRM` and `EP04_LAB_PROJECT` unset. Keep live labs disabled. Changes in another shell do not modify the existing server environment.
+
+```bash
+unset RUN_LIVE_DB EP04_LAB_CONFIRM EP04_LAB_PROJECT
+python -m jupyterlab
+```
 
 Check the active Python environment:
 
@@ -339,7 +392,7 @@ Check the active Python environment:
 python -m pip check
 ```
 
-In JupyterLab, choose the appropriate kernel and **Restart Kernel → Run All Cells**. Inspect tables, plots and exported files.
+In an isolated working copy, choose the appropriate kernel and **Restart Kernel → Run All Cells**. Inspect tables, plots and exported files.
 
 </details>
 
@@ -354,15 +407,15 @@ In JupyterLab, choose the appropriate kernel and **Restart Kernel → Run All Ce
 
 ### License
 
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
+These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>

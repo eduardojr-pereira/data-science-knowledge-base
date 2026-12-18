@@ -1,5 +1,5 @@
 # Pacotes necessários aos notebooks (sem upgrade global do ambiente)
-jupyterlab>=4
+jupyterlab>=4.6.7
 ipykernel>=6
 numpy>=1.24
 pandas>=2.0

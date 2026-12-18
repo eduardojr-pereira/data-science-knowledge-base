@@ -35,7 +35,7 @@ Explore image representation, sampling, filtering, segmentation and feature extr
 ### Contents
 
 
-**Environment and execution:** select the kernel of your own isolated virtual environment (for example, `.venv`). OpenCV and scikit-image are required in chapters that import them. dlib, TensorFlow and ONNX are optional and disabled by default in notebooks 13–15; set `EXECUTAR_DLIB`, `EXECUTAR_CNN` or `EXECUTAR_ONNX` only for deliberate manual execution, restoring `False` before saving. No automatic installation. Historical environments and validation results below are not installation requirements.
+**Environment and execution:** select the kernel of your own isolated virtual environment (for example, `.venv`). OpenCV and scikit-image are required in chapters that import them. dlib, TensorFlow and ONNX are optional and disabled by default in notebooks 13–15; set `EXECUTAR_DLIB`, `EXECUTAR_CNN` or `EXECUTAR_ONNX` only for deliberate manual execution in disposable copies, without modifying the published notebooks. No automatic installation. Historical environments and validation results below are not installation requirements.
 
 #### Notebooks and Learning Materials
 
@@ -63,7 +63,7 @@ Explore image representation, sampling, filtering, segmentation and feature extr
 >
 > 1. Configure the core environment; review pixel representation and compare spatial resampling with intensity quantization.
 > 2. Experiment with filters, thresholds, morphology, interpolation and HOG; inspect the effect on image features.
-> 3. Compare classifiers and detectors on the same data protocol; check IoU and invalid boxes.
+> 3. Compare classifiers only under compatible protocols; distinguish detection from identification and check box formats and IoU.
 > 4. Use the guides to review assumptions, and run optional laboratories only with explicit opt-in in a compatible isolated virtual environment.
 > 5. Document the distinction between synthetic experiments and real-image evaluation, including fairness and privacy limits.
 
@@ -71,10 +71,12 @@ Explore image representation, sampling, filtering, segmentation and feature extr
 
 **No external dataset is mandatory, and no local `datasets/` files need to be distributed.** Notebooks 01, 08, 09 and 12 use scikit-learn `load_digits()`; notebooks 02–07, 10, 13 and 14 use scikit-image demonstration images (`camera()`, `astronaut()`, `coins()`, etc.); the remaining notebooks use synthetic arrays or NumPy examples. These built-in teaching examples must not be presented as real-world model-validation datasets.
 
+See the original dataset and image documentation ([scikit-learn digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html), [scikit-image data](https://scikit-image.org/docs/stable/api/skimage.data.html)). Third-party image and dataset terms apply also to embedded notebook figures.
+
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
-No mandatory outputs are published. Results are displayed in notebook cells; no empty output directory is required.
+No separate output artifacts are required. Figures and numeric results are embedded in notebooks. Notebook 02 distinguishes spatial resampling and intensity quantization; its reconstruction errors refer to the specific demonstration image and are not compression-file size measurements. No empty output directory is required.
 
 </details>
 
@@ -151,7 +153,7 @@ No mandatory outputs are published. Results are displayed in notebook cells; no 
 
 ### Technologies
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
 >
 > Programming and notebook development
 
@@ -159,7 +161,7 @@ No mandatory outputs are published. Results are displayed in notebook cells; no 
 >
 > Scientific computing and visualization
 
-> [`scikit-image`](https://scikit-image.org/docs/stable/) · [`scikit-learn`](https://scikit-learn.org/stable/) · [`OpenCV`](https://docs.opencv.org/4.x/)
+> [`scikit-image`](https://scikit-image.org/docs/stable/) · [`scikit-learn`](https://scikit-learn.org/stable/) · [`OpenCV 4.x`](https://docs.opencv.org/4.x/) · [OpenCV 5.x](https://docs.opencv.org/5.x/)
 >
 > Image processing and classification
 
@@ -172,6 +174,10 @@ No mandatory outputs are published. Results are displayed in notebook cells; no 
 
 The optional laboratories are integrated into notebooks 13–15 and disabled by default. In the same virtual environment as the kernel, deliberately install only the optional dependencies needed: dlib, TensorFlow/Keras or ONNX/ONNX Runtime. Check compatibility with your Python and platform; historical test versions are references, not installation guarantees. See the [recorded laboratory procedures](#optional-validation).
 
+For optional laboratories, first verify the required packages in the same isolated environment as the notebook kernel: dlib (13), TensorFlow/Keras (14), or ONNX and ONNX Runtime (15). Use only compatible, authorized packages or locally verified artifacts. Do not execute the archived environment activation commands as current setup instructions. If a dependency is unavailable, leave the laboratory disabled and record it as not executed.
+
+Run optional laboratories only in disposable notebook copies, with the corresponding flag explicitly enabled and the active virtual-environment interpreter verified. Do not publish the enabled flag or replace the canonical default outputs with optional-run outputs. A skipped lab is not a pass. Other platforms and environment layouts must be verified separately.
+
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
@@ -182,9 +188,9 @@ The optional laboratories are integrated into notebooks 13–15 and disabled by 
 
 For a fresh installation, create your own virtual environment as described below. If you already have a compatible isolated Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
-**1. Download only this area (Git 2.25 or later)**
+**1. Download only this area (Git 2.26 or later)**
 
-On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and recent Git history:
+On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and a shallow history (`--depth 1`, only the latest commit of the cloned branch). Consult historical references on GitHub; the stated Git minimum is functional, not a security recommendation:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -200,12 +206,15 @@ git sparse-checkout add 08_image_analysis_classification
 cd 08_image_analysis_classification
 ```
 
-If you already cloned the full repository, simply open `08_image_analysis_classification`. Other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
+If you already cloned the full repository, simply open `08_image_analysis_classification`. With Sparse Checkout, other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
 
 **2. Create and activate a virtual environment — Linux/macOS**
 
+The reference environment recorded in revision R25 is Linux x86_64 with Python 3.14.4. Windows and macOS are setup alternatives, not platforms with validated clean installations. Check the interpreter version before creating the environment; select an installed interpreter compatible with the area requirements if needed. Optional labs have separate platform and authorization conditions.
+
 ```bash
-python -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -213,27 +222,45 @@ source .venv/bin/activate
 <summary><strong>Windows PowerShell alternative</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+If PowerShell policy blocks activation, do not change the global policy. From the area directory, use the environment interpreter directly for core steps 3 and 4 (instead of the `python` commands below):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt ipykernel
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Check `sys.executable` in the selected kernel. This alternative does not authorize optional labs or establish Windows compatibility.
 
 </details>
 
 **3. Install dependencies and verify the environment**
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab ipykernel
+python -m pip install -r requirements.txt ipykernel
 python -m pip check
 ```
 
-**4. Register the kernel and start JupyterLab**
+The JupyterLab minimum reflects the recorded security baseline; it does not guarantee comprehensive security or clean installation on every platform.
+
+JupyterLab is declared in the requirements; ipykernel is installed alongside them. The core dependencies are unpinned; this is not a validated cross-platform lockfile. Record the resolved versions and check compatibility before running the notebooks.
+
+**4. Select the environment and start JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Select the kernel associated with the active environment and verify `sys.executable` in the notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent. If you need a named kernel, run the optional command below before starting JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-08 --display-name "Data Science 08"
-jupyter lab
 ```
-
-Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
 
 Notebook 10 reads `haarcascade_frontalface_default.xml` from the installed OpenCV package via `cv2.data.haarcascades`; it does not require webcam access, downloading data or using personal biometric data. Validate installed package compatibility on your platform.
 
@@ -245,7 +272,9 @@ Notebook 10 reads `haarcascade_frontalface_default.xml` from the installed OpenC
 
 ### Testing and Validation
 
-#### Current P36 focused validation — December 12, 2026
+<a id="current-p36-focused-validation--december-12-2026"></a>
+
+#### P36 validation — December 12–13, 2026
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -254,7 +283,13 @@ Notebook 10 reads `haarcascade_frontalface_default.xml` from the installed OpenC
 | ONNX optional laboratory | Passed | ONNX 1.23.2 / Runtime 1.32.0; CPU; maximum absolute error vs NumPy 0.0 |
 | dlib optional laboratory | Passed | dlib 20.0.1, locally built from official source for Python 3.14.4 (CPU); one candidate on the sample image, zero on the blank control; no ground truth; opt-in remains disabled |
 
-These are bounded results from the earlier execution in `~/kb-env` (Python 3.14.4, scikit-image 0.26.0, OpenCV 5.1.0, TensorFlow CPU 2.22.0-rc0 and Keras nightly). On December 13, 2026, all 16 notebooks (41 code cells) ran in separate local kernels without execution errors; the three optional laboratories also passed in separate opt-in copies. Saved outputs correspond to the default runs, with opt-in disabled; the optional results are reported above. The November results below remain historical. This is not a real-image classification or biometric benchmark, a pretrained-model validation, a clean or cross-platform installation test, or a PDF review. The dlib 20.0.1 wheel locally built from official source (CPU, no GUI) was hash-verified; availability on other platforms is not established. Core notebooks do not require this build and no automatic installation is performed. The earlier full execution used prerelease versions. On December 13, 2026, the official `~/kb-env` adopted TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Targeted CNN and ONNX runtime tests passed on the updated environment (synthetic accuracy 1.0 and arithmetic error 0.0); 159 other distribution versions were preserved and `pip check` passed. The 16-notebook full run and dlib opt-in evidence predate this update; saved outputs were retained, not represented as a new full run.
+These are bounded results from the earlier execution in `~/kb-env` (Python 3.14.4, scikit-image 0.26.0, OpenCV 5.1.0, TensorFlow CPU 2.22.0-rc0 and Keras nightly). On December 13, 2026, all 16 notebooks (41 code cells) ran in separate local kernels without execution errors; the three optional laboratories also passed in separate opt-in copies. Saved outputs correspond to the default runs, with opt-in disabled; the optional results are reported above. The November results below remain historical. This is not a real-image classification or biometric benchmark, a pretrained-model validation, a clean or cross-platform installation test, or a PDF review.
+
+The dlib 20.0.1 wheel locally built from official source (CPU, no GUI) was hash-verified; availability on other platforms is not established. Core notebooks do not require this build and no automatic installation is performed.
+
+The earlier full execution used prerelease versions. On December 13, 2026, the official `~/kb-env` adopted TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Targeted CNN and ONNX runtime tests passed on the updated environment (synthetic accuracy 1.0 and arithmetic error 0.0); 159 other distribution versions were preserved and `pip check` passed. The 16-notebook full run and dlib opt-in evidence predate this update; saved outputs were retained, not represented as a new full run.
+
+A subsequent static documentation review found 41/41 saved code-cell execution counters across 16 notebooks, no stored error outputs, and all three optional flags disabled. This inspection does not reproduce the optional tests or authenticate their original receipts.
 
 #### Historical validation results — November 2026
 
@@ -274,6 +309,12 @@ These are bounded results from the earlier execution in `~/kb-env` (Python 3.14.
 
 Following the original November 14 review recorded below, the complete core was executed again in isolated notebook copies (**16/16 passed**). The scientific corrections to notebooks [02](./02_pixels_amostragem_quantizacao.ipynb) and [11](./11_deteccao_facial_pipeline.ipynb) were also executed locally without errors, as confirmed by the author. Notebook 02 now distinguishes spatial resampling from **2-bit and 4-bit intensity quantization**, with reconstruction comparisons. Notebook 11 handles invalid or zero-area XYXY boxes safely in the **intersection over union (IoU)** calculation.
 
+Haar detections use XYWH boxes; convert to XYXY before using notebook 11's IoU function. The function rejects malformed, non-finite or inverted boxes and returns zero for a zero-area union. The example boxes are synthetic. Candidate detections on demonstration images do not establish detection accuracy or biometric identification performance.
+
+The digits examples compare distinct pipelines: HOG + LinearSVC and scaled pixels + RBF SVC use the same recorded stratified split, whereas PCA + LDA uses a different seed. Differences are descriptive, not an isolated estimate of feature effects. The PCA + LDA example illustrates the mathematical idea of face descriptors on digits; it is not a face-recognition benchmark or an empirical validation of LBPH.
+
+The bootstrap examples are illustrative: resampling by person preserves within-person dependence in the grouped fixture, unlike independent observation resampling. Small samples and synthetic labels do not support demographic fairness conclusions or a general coverage guarantee.
+
 Executable, optional laboratories were added directly to notebooks 13–15. Historically they ran from the main Python kernel by invoking their respective isolated environments; these are the saved historical results:
 
 | Notebook | New integrated experiment | Observed result and scientific scope |
@@ -283,6 +324,8 @@ Executable, optional laboratories were added directly to notebooks 13–15. Hist
 | [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | ONNX arithmetic image-tensor graph evaluated in `~/onnx-env` | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; maximum numerical difference from NumPy **0.0**. **Not an image-classification model**. |
 
 The laboratory cells are optional; the environments listed above describe the historical runs; failure to locate an optional environment is **not** proof of a successful laboratory run. The notebooks contain saved outputs from the default runs; optional laboratory results are documented separately. No external datasets, mandatory exported artifacts, model-weight downloads, or new `outputs/` files are required. All results are educational demonstrations, not evidence of production-level accuracy, robustness, fairness, or biometric identification.
+
+The optional CNN trains from scratch on 80 synthetic RGB images with vertical or horizontal stripes: 60 training and 20 test images, two epochs, no separate validation split. The recorded 100% test accuracy is specific to this fixture. The ONNX exercise checks tensor layout and arithmetic agreement with NumPy, not visual classification or pretrained inference.
 
 **Historical note:** the separate smoke tests below describe the earlier November 14 validation, before these three laboratories were integrated into the notebooks. Those earlier tests remain documented for reproducibility.
 
@@ -303,7 +346,7 @@ The following **three separate smoke tests were executed by the author** after t
 | 14 — TensorFlow/Keras | `~/deep-learning-env` · Python 3.14.4 · TensorFlow 2.22.0-rc0 · CPU | A four-layer CNN was built (3,826 parameters) and returned shape `(1, 2)` with probabilities `[0.17734568, 0.82265437]` | Synthetic forward pass of an **untrained** network |
 | 15 — ONNX Runtime | `~/onnx-env` · `CPUExecutionProvider` | Input `[[1., 2., 3.]]` → output `[[3., 5., 7.]]`, matching NumPy | ONNX graph loading and CPU inference; **not** image-model inference |
 
-These were separate tests: the standard `jupyter-env` is used for the main notebook cells; TensorFlow was checked using the registered `Python 3.14 — Deep Learning` kernel. The optional dependencies do **not** need to be installed together or added to `requirements.txt`.
+These were separate tests: the standard `jupyter-env` was used for the main notebook cells; TensorFlow was checked using the registered `Python 3.14 — Deep Learning` kernel. The optional dependencies do **not** need to be installed together or added to `requirements.txt`.
 
 **A. TensorFlow/Keras — notebook 14 (run in `deep-learning-env`):**
 
@@ -406,15 +449,15 @@ Check the active environment with `python -m pip check`. Select the kernel of yo
 
 ### License
 
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
+These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>

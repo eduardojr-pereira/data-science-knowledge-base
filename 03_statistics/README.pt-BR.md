@@ -41,7 +41,7 @@ Desenvolva o raciocínio estatístico desde a organização de dados e as medida
 | [04 - Amostragem e Experimentos](./04_amostragem_e_experimentos.ipynb) | [PDF](./reference_materials/04_amostragem_e_experimentos.pdf) |
 | [05 - Fundamentos de Probabilidade](./05_fundamentos_de_probabilidade.ipynb) | [PDF](./reference_materials/05_fundamentos_de_probabilidade.pdf) |
 | [06 - Distribuições de Probabilidade](./06_distribuicoes_de_probabilidade.ipynb) | [PDF](./reference_materials/06_distribuicoes_de_probabilidade.pdf) |
-| [07 - Inferência e Intervalos de Confiança](./07_inferencia_e_intervalos_de_confianca.ipynb) | [Guia](./reference_materials/07_inferencia_e_intervalos_de_confianca.pdf) · [Tabela t de Student](./reference_materials/tabela_t.pdf) |
+| [07 - Inferência e Intervalos de Confiança](./07_inferencia_e_intervalos_de_confianca.ipynb) | [Guia](./reference_materials/07_inferencia_e_intervalos_de_confianca.pdf) · [Tabela t de Student](./reference_materials/tabela_t.pdf) — fonte e direitos de redistribuição em revisão. |
 | [08 - Testes de Hipóteses](./08_testes_de_hipoteses.ipynb) | [PDF](./reference_materials/08_testes_de_hipoteses.pdf) |
 | [09 - Inferência Bayesiana](./09_inferencia_bayesiana.ipynb) | [PDF](./reference_materials/09_inferencia_bayesiana.pdf) |
 | [10 - Modelos Estatísticos Avançados](./10_modelos_estatisticos_avancados.ipynb) | [PDF](./reference_materials/10_modelos_estatisticos_avancados.pdf) |
@@ -52,20 +52,22 @@ Desenvolva o raciocínio estatístico desde a organização de dados e as medida
 > 1. Configure o ambiente Python e confira o kernel; consulte os guias durante o estudo.
 > 2. Resuma os dados e examine dispersão e relações sem confundir correlação com causalidade.
 > 3. Simule amostragens e distribuições de probabilidade; compare resultados empíricos com expectativas teóricas.
-> 4. Construa intervalos de confiança, realize testes e diferencie significância estatística de relevância prática.
-> 5. Varie as distribuições a priori e examine os pressupostos dos modelos; compare AIC apenas entre respostas e verossimilhanças comparáveis.
+> 4. Construa intervalos de confiança, realize testes e diferencie significância estatística de relevância prática; considere tamanhos de efeito e multiplicidade quando pertinentes.
+> 5. Varie as distribuições a priori e examine os pressupostos dos modelos; compare AIC apenas entre modelos com a mesma resposta, mesmas observações e verossimilhanças comparáveis.
 
 <a id="dataset-provenance"></a>
 
 #### Conjuntos de Dados
 
-A pasta `datasets/` contém três arquivos CSV de entrada utilizados nos notebooks de Estatística. A documentação dos datasets **não comprova autoria, integridade em relação à fonte ou autorização para redistribuição** quando faltam evidências.
+A pasta `datasets/` contém dois CSVs de entrada utilizados pelos notebooks e um CSV histórico arquivado para comparação de proveniência. A documentação dos datasets **não comprova autoria, integridade em relação à fonte ou autorização para redistribuição** quando faltam evidências.
 
 | Arquivo versionado | Registros | Notebooks | Evidências de origem e limitações |
 |---|---:|---|---|
 | [`candidatos_sinteticos.csv`](./datasets/candidatos_sinteticos.csv) | 24 registros fictícios | 01 e 02 | Base sintética independente, construída por regras aritméticas determinísticas, sem dados históricos. Não representa pessoas ou populações reais. |
-| [`tx_desocupacao_estados_br_original.csv`](./datasets/tx_desocupacao_estados_br_original.csv) | 27 unidades da Federação | Entrada histórica do notebook 02 | As taxas coincidem com os valores estaduais do **2º trimestre de 2020**, mencionados pela [PNAD Contínua do IBGE](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28700-desemprego-avanca-em-11-estados-no-2-trimestre-amapa-e-para-tem-queda). A cadeia completa de custódia do CSV histórico não está comprovada. |
+| [`tx_desocupacao_estados_br_original.csv`](./datasets/tx_desocupacao_estados_br_original.csv) | 27 unidades da Federação | Arquivo histórico; não lido pelo notebook 02 atual | Taxas estaduais selecionadas coincidem com as explicitamente informadas para o **2º trimestre de 2020** na notícia da [PNAD Contínua do IBGE](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28700-desemprego-avanca-em-11-estados-no-2-trimestre-amapa-e-para-tem-queda). A comparação integral com a tabela oficial, a cadeia de custódia e a autorização de redistribuição permanecem sem verificação nesta auditoria. |
 | [`tx_desocupacao_estados_br.csv`](./datasets/tx_desocupacao_estados_br.csv) | 27 unidades da Federação | 02 | Cópia normalizada do arquivo anterior: removidos BOM UTF-8 e espaços excedentes, separador alterado de ponto e vírgula para vírgula; taxas históricas preservadas. |
+
+O resumo de desocupação descreve a distribuição das taxas entre 27 unidades da Federação. Sua média simples (aproximadamente 13,44%) não é a taxa nacional de desocupação, cuja agregação exige os denominadores pertinentes da força de trabalho.
 
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
@@ -223,7 +225,7 @@ As seções finais de exportação gravam 24 tabelas CSV e 15 figuras PNG. Na co
 
 ### Tecnologias
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
 >
 > Programação e desenvolvimento de notebooks
 
@@ -237,7 +239,7 @@ As seções finais de exportação gravam 24 tabelas CSV e 15 figuras PNG. Na co
 
 > [`Matplotlib`](https://matplotlib.org/stable/) · [`Pillow`](https://pillow.readthedocs.io/)
 >
-> Visualização de dados
+> Visualização de dados e verificações de integridade de PNG
 
 > [!NOTE]
 > As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
@@ -252,9 +254,9 @@ As seções finais de exportação gravam 24 tabelas CSV e 15 figuras PNG. Na co
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Baixe somente esta área (Git 2.25 ou posterior)**
+**1. Baixe somente esta área (Git 2.26 ou posterior)**
 
-No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
+No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o um histórico raso (`--depth 1`, apenas o commit mais recente da branch clonada). Consulte referências históricas no GitHub; o mínimo de Git indicado é funcional, não uma recomendação de segurança:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -270,12 +272,15 @@ git sparse-checkout add 03_statistics
 cd 03_statistics
 ```
 
-Se já clonou o repositório integralmente, basta acessar `03_statistics`. Os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
+Se já clonou o repositório integralmente, basta acessar `03_statistics`. No Sparse Checkout, os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
+O ambiente de referência registrado na revisão R25 é Linux x86_64 com Python 3.14.4. Windows e macOS são alternativas de instalação, não plataformas com instalação limpa validada. Confira a versão do interpretador antes de criar o ambiente; se necessário, selecione um interpretador instalado compatível com os requisitos da disciplina. Laboratórios opcionais têm condições próprias de plataforma e autorização.
+
 ```bash
-python -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -283,9 +288,20 @@ source .venv/bin/activate
 <summary><strong>Alternativa no Windows PowerShell</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+Se a política do PowerShell impedir a ativação, não altere a política global. A partir da pasta da disciplina, use diretamente o interpretador do ambiente para as etapas 3 e 4 do núcleo (em vez dos comandos com `python` abaixo):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Confira `sys.executable` no kernel selecionado. Essa alternativa não autoriza laboratórios opcionais nem comprova compatibilidade em Windows.
 
 </details>
 
@@ -296,14 +312,19 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-**4. Registre o kernel e inicie o JupyterLab**
+O piso de JupyterLab corresponde à referência de segurança registrada; não garante segurança integral nem instalação limpa em todas as plataformas.
+
+**4. Selecione o ambiente e inicie o JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Selecione o kernel associado ao ambiente ativo e confira `sys.executable` no notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas. Se precisar de um kernel nomeado, execute o comando opcional abaixo antes de iniciar o JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-03 --display-name "Data Science 03"
-jupyter lab
 ```
-
-Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -313,9 +334,9 @@ Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área pa
 
 ### Testes e Validação
 
-#### Resultados da validação
+#### Resultados históricos da validação
 
-Os resultados históricos abaixo antecedem as revisões atuais. Reexecute os dez notebooks para regenerar os outputs; a execução e os controles científicos atuais devem ser confirmados separadamente. A exportação valida nomes, estrutura CSV e integridade PNG antes da promoção; a restauração cobre falhas ordinárias de substituição, não atomicidade do lote ou interrupção abrupta. A amostragem mantém a reposição constante; alguns CSVs explicitam eventos, contrastes, parâmetros de simulação e grupos de modelos comparáveis.
+Os resultados históricos abaixo antecedem as revisões atuais. Reexecute os dez notebooks para regenerar os outputs; a execução e os controles científicos atuais devem ser confirmados separadamente. A exportação valida nomes, estrutura CSV e integridade PNG antes da promoção; a restauração cobre falhas ordinárias de substituição, não atomicidade do lote ou interrupção abrupta. As amostras simples e intencionalmente seletiva são ambas sem reposição; o exemplo estratificado compara médias não ponderadas e ponderadas pelas proporções populacionais. Alguns CSVs explicitam eventos, contrastes, parâmetros de simulação e grupos de modelos comparáveis.
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -328,12 +349,20 @@ Os resultados históricos abaixo antecedem as revisões atuais. Reexecute os dez
 
 **Revisão complementar de 13/12/2026:** 19 células selecionadas de 01–02 e duas células auxiliares executadas sem stderr ou erros; sete arquivos regenerados. Os outputs independentes, incluindo PNAD, foram preservados. As células finais de exportação não foram reexecutadas e não houve nova execução integral dos notebooks.
 
+Os notebooks publicados contêm 111 contadores de execução não nulos em 113 células de código e nenhuma saída de erro armazenada. As células finais de exportação dos notebooks 01 e 02 não possuem contador de execução registrado. Essa evidência estática não comprova nova execução integral nem validação de todas as saídas atuais.
+
+Os metadados dos notebooks registram Python 3.14.4. Os limites mínimos das dependências não constituem um ambiente com versões fixadas, e a versão registrada de Python não é requisito mínimo nem garantia de compatibilidade.
+
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
 A correção registrada acrescenta `tipo_resposta` a `10_comparacao_modelos.csv`. Valores de AIC de respostas de contagem e binárias não devem formar um ranking único. A revisão de proveniência de 17/11 está documentada em [Conjuntos de Dados](#dataset-provenance); a ressalva histórica no notebook 02 permanece inalterada.
 
-Execute os notebooks 01 e 02 a partir de `03_statistics/` e preserve os CSVs em `datasets/`. Os exemplos escrevem os resultados gerados em `outputs/`; não sobrescreva os dados de entrada. Os hashes abaixo identificam a **cópia arquivada local conferida nesta documentação**, não são hashes oficiais das fontes.
+Compare AIC apenas entre modelos ajustados à mesma resposta e às mesmas observações, com verossimilhanças comparáveis. O exemplo binomial negativo fixa alfa em 1,0; não se trata de uma comparação com parâmetro de dispersão estimado. O modelo logístico pertence a um grupo de resposta separado. Um AIC menor não comprova desempenho fora da amostra nem causalidade.
+
+Intervalos de confiança frequentistas descrevem a cobertura de longo prazo sob o procedimento assumido; intervalos de credibilidade bayesianos descrevem probabilidade posterior condicionada ao modelo e à distribuição a priori. A simulação de cobertura do notebook 07 é independente da amostra de exemplo; o notebook 09 compara distribuições posteriores sintéticas assumidas.
+
+Execute os notebooks a partir de `03_statistics/` e preserve os CSVs em `datasets/`. Os exemplos escrevem os resultados gerados em `outputs/`; não sobrescreva os dados de entrada. Os hashes abaixo identificam a **cópia arquivada local conferida nesta documentação**, não são hashes oficiais das fontes.
 
 | Arquivo de entrada local | SHA-256 dos bytes arquivados |
 |---|---|
@@ -354,7 +383,7 @@ Confira o ambiente Python ativo:
 python -m pip check
 ```
 
-No JupyterLab, selecione o kernel correto e utilize **Restart Kernel → Run All Cells**. Inspecione tabelas, gráficos e arquivos exportados.
+Em uma cópia de trabalho isolada, inicie o JupyterLab em `03_statistics/`, selecione o kernel apropriado e utilize **Restart Kernel → Run All Cells**. Inspecione as asserções, tabelas, gráficos e arquivos exportados. Preserve separadamente as entradas arquivadas e os resultados publicados.
 
 </details>
 
@@ -369,15 +398,15 @@ No JupyterLab, selecione o kernel correto e utilize **Restart Kernel → Run All
 
 ### Licença
 
-Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
+Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes. Consulte também a [licença local do código](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
@@ -390,7 +419,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 <summary><strong>Direitos de Uso dos Datasets</strong></summary>
 
 - Os CSVs históricos **já estavam publicados** antes desta revisão. Este documento **não autoriza de forma independente a redistribuição** de conteúdos de terceiros nem aplica MIT ou CC BY-NC do repositório a dados externos.
-- **Registros de candidatos:** a base sintética independente substitui a dependência histórica na versão corrente proposta. A origem e os direitos da base anterior continuam sem comprovação; sua preservação privada e a eventual presença no histórico Git não equivalem a autorização de redistribuição.
+- **Registros de candidatos:** a base sintética independente substitui a dependência histórica na revisão publicada. A origem e os direitos da base anterior continuam sem comprovação; sua preservação privada e a eventual presença no histórico Git não equivalem a autorização de redistribuição.
 - Sexo, idade, escolaridade e histórico de empregos são usados apenas como **variáveis ilustrativas**, sem inferência sobre populações reais. Os dados não sustentam afirmações sobre indivíduos identificáveis.
 - As taxas do IBGE correspondem ao **2º trimestre de 2020**, não ao desemprego atual. A referência sustenta comparabilidade numérica histórica, mas não uma cadeia de proveniência ininterrupta nem a licença de qualquer arquivo derivado.
 

@@ -51,12 +51,12 @@ Esta área estabelece os fundamentos de fluxos de trabalho reprodutíveis em ci�
 
 #### Conjuntos de Dados
 
-Nenhum conjunto de dados externo é necessário. Os notebooks geram seus próprios exemplos.
+Nenhum conjunto de dados externo é necessário. Os notebooks geram seus próprios exemplos sintéticos para fins educacionais.
 
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
 
-O notebook 04 utiliza arquivos CSV/Parquet temporários nas demonstrações intermediárias e exporta os seis arquivos definitivos na seção **Exportação de resultados**. Uma nova execução dessa seção prepara e valida os seis resultados antes de substituir os arquivos correspondentes. Execute na pasta da disciplina e evite gravações concorrentes.
+O notebook 04 utiliza arquivos CSV/Parquet temporários nas demonstrações intermediárias e exporta os seis arquivos definitivos na seção **Exportação de resultados**. Uma nova execução dessa seção prepara e valida os seis resultados antes de substituir os arquivos correspondentes. Execute na pasta da disciplina e evite gravações concorrentes. Se ocorrer uma falha durante a substituição dos arquivos, a rotina de exportação tenta restaurar os arquivos substituídos anteriormente.
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
@@ -130,7 +130,7 @@ O PDF de Sundnes está hospedado nesta área sob CC BY 4.0; consulte a seção [
 
 ### Tecnologias Utilizadas
 
-> [`Python`](https://docs.python.org/3/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/)
 >
 > Programação e automação
 
@@ -166,9 +166,9 @@ O PDF de Sundnes está hospedado nesta área sob CC BY 4.0; consulte a seção [
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível dedicado a esta base de conhecimento, ative-o e pule a criação de `.venv`. Reutilize o mesmo ambiente entre disciplinas quando for compatível. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Baixe somente esta área (Git 2.25 ou posterior)**
+**1. Baixe somente esta área (Git 2.26 ou posterior)**
 
-No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
+No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o um histórico raso (`--depth 1`, apenas o commit mais recente da branch clonada). Consulte referências históricas no GitHub; o mínimo de Git indicado é funcional, não uma recomendação de segurança:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -188,8 +188,11 @@ Se já clonou o repositório integralmente, basta acessar `00_supplementary_reso
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
+O ambiente de referência registrado na revisão R25 é Linux x86_64 com Python 3.14.4. Windows e macOS são alternativas de instalação, não plataformas com instalação limpa validada. Confira a versão do interpretador antes de criar o ambiente; se necessário, selecione um interpretador instalado compatível com os requisitos da disciplina. Laboratórios opcionais têm condições próprias de plataforma e autorização.
+
 ```bash
-python -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -197,9 +200,20 @@ source .venv/bin/activate
 <summary><strong>Alternativa no Windows PowerShell</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+Se a política do PowerShell impedir a ativação, não altere a política global. A partir da pasta da disciplina, use diretamente o interpretador do ambiente para as etapas 3 e 4 do núcleo (em vez dos comandos com `python` abaixo):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Confira `sys.executable` no kernel selecionado. Essa alternativa não autoriza laboratórios opcionais nem comprova compatibilidade em Windows.
 
 </details>
 
@@ -210,6 +224,8 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
+As versões das dependências podem variar entre instalações. Consulte o ambiente de referência ao investigar problemas de compatibilidade.
+
 **4. Selecione o ambiente e inicie o JupyterLab**
 
 ```bash
@@ -218,7 +234,7 @@ python -m jupyterlab
 
 Selecione o kernel Python associado ao ambiente ativo e confira `sys.executable` no Notebook 01. Registre um kernel nomeado com `ipykernel` somente se necessário. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
-O `pyarrow` é opcional para conversões de Polars para pandas; instale-o no ambiente ativo somente se a conversão exigir essa dependência.
+O `pyarrow` não é necessário para os exemplos atuais. Algumas conversões entre Polars e pandas podem exigir essa dependência.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -237,12 +253,25 @@ O `pyarrow` é opcional para conversões de Polars para pandas; instale-o no amb
 | Resultados gerados | **Aprovado** | 6/6 arquivos (5 CSV, 1 Parquet) |
 | Integridade e consistência dos dados | **Aprovado** | Dimensões, esquemas, equivalência CSV/Parquet e verificações das agregações de vendas |
 
-*Validação registrada: 16/11/2026 (revisão anterior). Os notebooks revisados exigem nova execução local antes de atribuir esses resultados à revisão atual.*
+*Validação registrada: 16/11/2026 (revisão anterior). Esses resultados históricos se aplicam apenas àquela revisão.*
+
+#### Evidências posteriores de execução
+
+Os quatro notebooks publicados contêm contadores de execução registrados para todas as 57 células de código, sem saídas de erro armazenadas. Esses registros refletem um ambiente local específico e não comprovam, isoladamente, a reprodutibilidade ou a compatibilidade com outros sistemas.
+
+<details>
+<summary><strong>Ambiente de Referência</strong></summary>
+
+Python 3.14.4 · JupyterLab 4.6.7 · ipykernel 7.4.0 · ipywidgets 8.1.9 · NumPy 2.5.5 · pandas 3.1.2 · Polars 2.2.0.
+
+Estas são as versões registradas, não requisitos estritos de instalação nem um inventário completo de dependências.
+
+</details>
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A validação anterior conciliou a **receita líquida ilustrativa de 630,00** entre a tabela de vendas e os resumos por região, mês e categoria/mês. O notebook 04 prepara e verifica a igualdade e o esquema de cada tabela antes de publicar os resultados, e compara o total de unidades por produto.
+A validação anterior conciliou a **receita líquida ilustrativa de 630,00** entre a tabela de vendas e os resumos por região, mês e categoria/mês. O notebook 04 prepara e verifica a igualdade e o esquema de cada tabela antes de publicar os resultados, e compara o total de unidades por produto. Os resultados esperados para o conjunto de dados ilustrativo incluem oito registros de vendas, 24 unidades vendidas e receita líquida total de 630,00.
 
 </details>
 
@@ -270,15 +299,15 @@ No JupyterLab, selecione o kernel correto e escolha **Restart Kernel → Run All
 
 ### Licença
 
-Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
+Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes. Consulte também a [licença local do código](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>
@@ -287,7 +316,7 @@ Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os
 </tr>
 </table>
 
-**Biblioteca Aberta — material de terceiros.** Joakim Sundnes, *Introduction to Scientific Programming with Python* (Springer, 2020), [DOI](https://doi.org/10.1007/978-3-030-50356-7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). PDF oficial redistribuído sem modificações; os avisos originais foram preservados. A licença geral do repositório não substitui a licença da obra.
+**Biblioteca Aberta — material de terceiros.** Joakim Sundnes, *Introduction to Scientific Programming with Python* (Springer, 2020), [DOI](https://doi.org/10.1007/978-3-030-50356-7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). PDF oficial redistribuído sem modificações; os avisos originais foram preservados. A licença geral do repositório não substitui a licença da obra. A licença da edição não comprova direitos sobre materiais de terceiros com créditos próprios.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

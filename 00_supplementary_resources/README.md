@@ -54,12 +54,12 @@ This study area establishes the foundations for reproducible data science workfl
 
 #### Datasets
 
-No external input dataset is required. The notebooks generate their own examples.
+No external input dataset is required. The notebooks generate their own synthetic examples for educational purposes.
 
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
-Notebook 04 uses temporary CSV/Parquet files for intermediate demonstrations and exports the six final files in its **Exportação de resultados** section. Re-running this section stages and validates all six results before replacing the corresponding files. Start the notebook in the area directory; do not run concurrent writers.
+Notebook 04 uses temporary CSV/Parquet files for intermediate demonstrations and exports the six final files in its **Exportação de resultados** section. Re-running this section stages and validates all six results before replacing the corresponding files. Start the notebook in the area directory; do not run concurrent writers. If file replacement fails, the export routine attempts to restore previously replaced files.
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
@@ -133,7 +133,7 @@ The Sundnes PDF is hosted in this area under CC BY 4.0; see the [License](#licen
 
 ### Technologies
 
-> [`Python`](https://docs.python.org/3/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/)
 >
 > Programming and automation
 
@@ -169,9 +169,9 @@ The Sundnes PDF is hosted in this area under CC BY 4.0; see the [License](#licen
 
 Run the steps in order. If you already have a compatible Python environment dedicated to this knowledge base, activate it and skip creating `.venv`. Reuse the same environment across study areas when compatible. Follow the option in step 1 that matches your existing checkout.
 
-**1. Download only this area (Git 2.25 or later)**
+**1. Download only this area (Git 2.26 or later)**
 
-On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and recent Git history:
+On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and a shallow history (`--depth 1`, only the latest commit of the cloned branch). Consult historical references on GitHub; the stated Git minimum is functional, not a security recommendation:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -191,8 +191,11 @@ If you already cloned the full repository, simply open `00_supplementary_resourc
 
 **2. Create and activate a virtual environment — Linux/macOS**
 
+The reference environment recorded in revision R25 is Linux x86_64 with Python 3.14.4. Windows and macOS are setup alternatives, not platforms with validated clean installations. Check the interpreter version before creating the environment; select an installed interpreter compatible with the area requirements if needed. Optional labs have separate platform and authorization conditions.
+
 ```bash
-python -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -200,9 +203,20 @@ source .venv/bin/activate
 <summary><strong>Windows PowerShell alternative</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+If PowerShell policy blocks activation, do not change the global policy. From the area directory, use the environment interpreter directly for core steps 3 and 4 (instead of the `python` commands below):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Check `sys.executable` in the selected kernel. This alternative does not authorize optional labs or establish Windows compatibility.
 
 </details>
 
@@ -213,6 +227,8 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
+Dependency versions may differ between installations. Consult the recorded environment when investigating compatibility issues.
+
 **4. Select the environment and start JupyterLab**
 
 ```bash
@@ -221,7 +237,7 @@ python -m jupyterlab
 
 Select the Python kernel associated with the active environment and verify `sys.executable` in Notebook 01. Register a named kernel with `ipykernel` only if needed. Start JupyterLab in the area directory to keep relative data and output paths consistent.
 
-`pyarrow` is optional for conversions from Polars to pandas; install it in the active environment only if a conversion requires it.
+`pyarrow` is not required for the current examples. Some conversions between Polars and pandas may require it.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -240,12 +256,25 @@ Select the Python kernel associated with the active environment and verify `sys.
 | Generated outputs | **Passed** | 6/6 files (5 CSV, 1 Parquet) |
 | Data integrity and consistency | **Passed** | Dimensions, schemas, CSV/Parquet equivalence and sales aggregation checks |
 
-*Recorded validation: November 16, 2026 (previous revision). The revised notebooks require a fresh local run before these results can be attributed to the current revision.*
+*Recorded validation: November 16, 2026 (previous revision). These historical results apply only to that revision.*
+
+#### Subsequent execution evidence
+
+The four published notebooks contain recorded execution counts for all 57 code cells, with no stored error outputs. These records reflect a specific local environment and do not independently establish reproducibility or compatibility with other systems.
+
+<details>
+<summary><strong>Recorded Environment</strong></summary>
+
+Python 3.14.4 · JupyterLab 4.6.7 · ipykernel 7.4.0 · ipywidgets 8.1.9 · NumPy 2.5.5 · pandas 3.1.2 · Polars 2.2.0.
+
+These are recorded versions, not strict installation requirements or a complete dependency inventory.
+
+</details>
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The previous validation reconciled the **630.00 illustrative net revenue** across the source sales table and the regional, monthly and category/month summaries. Notebook 04 stages and checks equality and schemas of each table before publishing the results, and compares the total units by product.
+The previous validation reconciled the **630.00 illustrative net revenue** across the source sales table and the regional, monthly and category/month summaries. Notebook 04 stages and checks equality and schemas of each table before publishing the results, and compares the total units by product. The expected results for the illustrative dataset include eight sales records, 24 units sold and a total net revenue of 630.00.
 
 </details>
 
@@ -273,15 +302,15 @@ In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All
 
 ### License
 
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
+These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
@@ -290,7 +319,7 @@ These licenses apply only where the author holds the necessary rights; notebook 
 </tr>
 </table>
 
-**Open Library — third-party material.** Joakim Sundnes, *Introduction to Scientific Programming with Python* (Springer, 2020), [DOI](https://doi.org/10.1007/978-3-030-50356-7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Official PDF redistributed unchanged; original notices are preserved. The repository's general licenses do not supersede the book's license.
+**Open Library — third-party material.** Joakim Sundnes, *Introduction to Scientific Programming with Python* (Springer, 2020), [DOI](https://doi.org/10.1007/978-3-030-50356-7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Official PDF redistributed unchanged; original notices are preserved. The repository's general licenses do not supersede the book's license. The edition's licence does not establish rights in separately credited third-party material.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

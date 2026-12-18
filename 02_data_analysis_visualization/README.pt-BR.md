@@ -23,7 +23,7 @@
 
 ### Visão Geral
 
-Esta área aborda o fluxo analítico, da análise exploratória e ETL até agrupamentos comparativos, séries temporais, interpretação visual e gráficos interativos. Com dados sintéticos de vendas, reclamações e clima, os notebooks demonstram preparação de dados, comparações criteriosas e comunicação de resultados por meio de visualizações estáticas e interativas.
+Esta área aborda o fluxo analítico, da análise exploratória e ETL (extração, transformação e carga) até agrupamentos comparativos, séries temporais, interpretação visual e gráficos interativos. Com dados sintéticos de vendas, reclamações e clima, os notebooks demonstram preparação de dados, comparações criteriosas e comunicação de resultados por meio de visualizações estáticas e interativas.
 
 ---
 
@@ -63,6 +63,8 @@ Os quatro CSVs de entrada estão em `datasets/`. São ilustrativos, não observa
 | [regioes_exemplo.csv](./datasets/regioes_exemplo.csv) | 4 | Referência e metas regionais |
 | [vendas_exemplo.csv](./datasets/vendas_exemplo.csv) | 49 | Transações de vendas ilustrativas |
 
+O exercício de ETL remove uma duplicata exata sob hipótese didática documentada (49 registros brutos → 48). A região ausente é preservada em uma categoria não informada; um preço unitário ausente torna a respectiva receita desconhecida, não zero. Os resumos apresentam, portanto, receita conhecida, não receita total completa.
+
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
 
@@ -70,11 +72,11 @@ Os dez resultados definitivos são exportados nos respectivos notebooks. Os HTML
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
-| [02](./02_etl_e_preparacao_de_dados.ipynb) | [Receita mensal](./outputs/receita_mensal.csv) | CSV |
+| [02](./02_etl_e_preparacao_de_dados.ipynb) | [Receita conhecida mensal](./outputs/receita_mensal.csv) | CSV |
 | [02](./02_etl_e_preparacao_de_dados.ipynb) | [Resumo por região](./outputs/resumo_por_regiao.csv) | CSV |
 | [02](./02_etl_e_preparacao_de_dados.ipynb) | [Auditoria de ETL](./outputs/auditoria_v2.csv) | CSV |
 | [05](./05_visualizacao_com_matplotlib_e_seaborn.ipynb) | [Temperatura diária](./outputs/temperatura_diaria.png) | PNG |
-| [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Gráfico interativo de receita](./outputs/receita_interativa.html) | HTML |
+| [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Gráfico interativo de receita conhecida](./outputs/receita_interativa.html) | HTML |
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Painel comparativo](./outputs/painel_comparativo.html) | HTML |
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Gráfico de produtos com Bokeh](./outputs/bokeh_produtos.html) | HTML |
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Gráfico interativo com Bokeh](./outputs/bokeh_interativo.html) | HTML |
@@ -82,6 +84,10 @@ Os dez resultados definitivos são exportados nos respectivos notebooks. Os HTML
 | [07](./07_visualizacao_interativa_com_plotly_e_bokeh.ipynb) | [Gráfico Plotly (CDN)](./outputs/grafico_v2_cdn.html) | HTML |
 
 Os dois gráficos independentes do Plotly e as duas exportações Bokeh incorporam seus recursos JavaScript. O arquivo `grafico_v2_cdn.html` exige acesso à internet; a exportação Altair exige acesso à internet para Vega, Vega-Lite e Vega-Embed. Os exemplos geográficos em iframe também exigem geometrias TopoJSON remotas. Abra os HTMLs baixados em um navegador, em vez de depender da prévia do GitHub.
+
+Oito arquivos HTML auxiliares estão atualmente versionados e são referenciados pelas saídas salvas do notebook. Preserve seus caminhos relativos; reexecutar as células correspondentes regenera esses arquivos. Se uma visualização incorporada falhar, abra o HTML correspondente baixado em um navegador. JavaScript incorporado não garante renderização offline dos mapas geográficos.
+
+A exibição do Bokeh no notebook é opcional no primeiro exemplo: descomente `output_notebook()` e `show(p)` se desejar testá-la no JupyterLab. Como alternativa, abra o HTML exportado após executar a seção de exportação.
 
 </details>
 
@@ -160,7 +166,7 @@ Os dois gráficos independentes do Plotly e as duas exportações Bokeh incorpor
 
 ### Tecnologias Utilizadas
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/)
 >
 > Programação e desenvolvimento em notebooks
 
@@ -182,6 +188,8 @@ Os dois gráficos independentes do Plotly e as duas exportações Bokeh incorpor
 
 > [!NOTE]
 > As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
+>
+> O scikit-learn auxilia os exercícios complementares de ETL; Pillow valida as exportações PNG e IPython auxilia a exibição no notebook. ipykernel e nbformat dão suporte ao ambiente de notebooks.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -193,9 +201,9 @@ Os dois gráficos independentes do Plotly e as duas exportações Bokeh incorpor
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Baixe somente esta área (Git 2.25 ou posterior)**
+**1. Baixe somente esta área (Git 2.26 ou posterior)**
 
-No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
+No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o um histórico raso (`--depth 1`, apenas o commit mais recente da branch clonada). Consulte referências históricas no GitHub; o mínimo de Git indicado é funcional, não uma recomendação de segurança:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -211,12 +219,15 @@ git sparse-checkout add 02_data_analysis_visualization
 cd 02_data_analysis_visualization
 ```
 
-Se já clonou o repositório integralmente, basta acessar `02_data_analysis_visualization`. Os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
+Se já clonou o repositório integralmente, basta acessar `02_data_analysis_visualization`. No Sparse Checkout, os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
+O ambiente de referência registrado na revisão R25 é Linux x86_64 com Python 3.14.4. Windows e macOS são alternativas de instalação, não plataformas com instalação limpa validada. Confira a versão do interpretador antes de criar o ambiente; se necessário, selecione um interpretador instalado compatível com os requisitos da disciplina. Laboratórios opcionais têm condições próprias de plataforma e autorização.
+
 ```bash
-python -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -224,27 +235,41 @@ source .venv/bin/activate
 <summary><strong>Alternativa no Windows PowerShell</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+Se a política do PowerShell impedir a ativação, não altere a política global. A partir da pasta da disciplina, use diretamente o interpretador do ambiente para as etapas 3 e 4 do núcleo (em vez dos comandos com `python` abaixo):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Confira `sys.executable` no kernel selecionado. Essa alternativa não autoriza laboratórios opcionais nem comprova compatibilidade em Windows.
 
 </details>
 
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt ipykernel
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-**4. Registre o kernel e inicie o JupyterLab**
+**4. Selecione o ambiente e inicie o JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Selecione o kernel associado ao ambiente ativo e confira `sys.executable` no notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas. Se precisar de um kernel nomeado, execute o comando opcional abaixo antes de iniciar o JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-02 --display-name "Data Science 02"
-jupyter lab
 ```
-
-Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
 Os requisitos especificam versões mínimas (e um limite superior para Altair), não um ambiente com versões travadas. Verifique novamente a compatibilidade se as versões dos pacotes mudarem.
 
@@ -266,12 +291,18 @@ Os requisitos especificam versões mínimas (e um limite superior para Altair), 
 | Inspeção das saídas armazenadas | **Aprovado** | Nenhuma saída sensível detectada na auditoria registrada |
 | Interatividade no navegador | **Pendente** | A validação dos arquivos não comprova o comportamento visual ou interativo em outro ambiente |
 
-*Validação registrada: 16/11/2026. Evidência histórica da revisão anterior; os notebooks revisados devem ser reexecutados antes de atribuir estes resultados a eles.*
+*Validação histórica registrada: 16/11/2026 (revisão anterior).*
+
+#### Evidências posteriores de execução
+
+Os notebooks publicados contêm contadores de execução nas 95 células de código dos sete notebooks, sem saídas de erro armazenadas. Os resultados de exportação salvos registram verificações de CSV, PNG e HTML. Renderização no navegador, segurança e comportamento interativo não são comprovados por esses registros e exigem verificação separada.
+
+Os metadados dos notebooks publicados registram Python 3.14.4. Trata-se de um detalhe do ambiente registrado, não de um requisito mínimo de Python ou garantia de compatibilidade. Consulte os requisitos e as evidências de validação registradas ao reproduzir os exemplos.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A auditoria de resultados registrada verificou a equivalência dos CSVs, a assinatura do PNG e a existência e o conteúdo não vazio dos seis HTMLs definitivos. Os notebooks revisados conferem o conteúdo dos CSVs candidatos, decodificam o PNG e inspecionam a estrutura e as referências a scripts externos dos seis HTMLs candidatos antes da publicação. Renderização e segurança exigem verificação separada. Essas verificações não comprovam a renderização no navegador nem o funcionamento dos controles interativos.
+A auditoria de resultados registrada verificou a equivalência dos CSVs, a assinatura do PNG e a existência e o conteúdo não vazio dos seis HTMLs definitivos. Os notebooks revisados conferem o conteúdo dos CSVs candidatos, decodificam o PNG e inspecionam a estrutura e as referências a scripts externos dos seis HTMLs candidatos antes da publicação. Renderização no navegador, comportamento interativo e segurança exigem verificação separada; as verificações estruturais dos arquivos não os comprovam.
 
 </details>
 
@@ -284,7 +315,7 @@ Verifique o ambiente Python ativo:
 python -m pip check
 ```
 
-No JupyterLab, selecione o kernel correto e escolha **Restart Kernel → Run All Cells**. Inspecione as tabelas, os gráficos, os controles interativos e os arquivos exportados conforme o notebook.
+Em uma cópia de trabalho isolada, selecione o kernel correto no JupyterLab e escolha **Restart Kernel → Run All Cells**. Inspecione as asserções, tabelas, gráficos e arquivos exportados. Teste separadamente a renderização no navegador e os controles interativos, incluindo visualizações que dependem de rede. Reexecutar células de exportação pode substituir resultados existentes.
 
 </details>
 
@@ -299,15 +330,15 @@ No JupyterLab, selecione o kernel correto e escolha **Restart Kernel → Run All
 
 ### Licença
 
-Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
+Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes. Consulte também a [licença local do código](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>

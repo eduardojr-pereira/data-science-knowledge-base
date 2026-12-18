@@ -53,12 +53,12 @@ Esta área desenvolve habilidades de programação Python para ciência de dados
 
 #### Conjuntos de Dados
 
-Nenhum conjunto de dados externo é necessário. O notebook 05 cria os dados de demonstração para os exercícios de leitura de arquivos e transformação.
+Nenhum conjunto de dados externo é necessário. O notebook 05 cria seus próprios dados ilustrativos para os exercícios de leitura de arquivos e transformação.
 
 <details>
 <summary><strong>Resultados Gerados</strong></summary>
 
-O notebook 05 cria arquivos CSV/Excel intermediários em um diretório temporário, valida-os e exporta os dez arquivos definitivos de demonstração em **Exportação de resultados**. Uma nova exportação substitui esses arquivos. O notebook 04 exibe as figuras Matplotlib no próprio notebook, sem exportar imagens separadas.
+O notebook 05 cria arquivos CSV/Excel intermediários em um diretório temporário, valida-os e exporta os dez arquivos definitivos de demonstração em **Exportação de resultados**. Uma nova exportação valida o lote preparado antes de substituir esses arquivos; utilize uma cópia de trabalho isolada. Se a promoção falhar, a rotina de exportação tenta restaurar o diretório anterior de resultados. O exercício de imputação de oito linhas é independente do CSV de vendas simuladas de 40 linhas. O notebook 04 exibe as figuras do Matplotlib no próprio notebook, sem exportar imagens separadas.
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
@@ -129,6 +129,8 @@ O CSV de vendas simuladas utiliza intencionalmente a codificação Windows-1252 
 | Think Python (3ª ed.) | Allen B. Downey | 2024 | [Online](https://allendowney.github.io/ThinkPython/) |
 | Introduction to Scientific Programming with Python | Joakim Sundnes | 2020 | [PDF](../00_supplementary_resources/open_library/sundnes_2020_introduction_to_scientific_programming_with_python.pdf) · [Fonte](https://link.springer.com/book/10.1007/978-3-030-50356-7) |
 
+Em um clone esparso que contém somente esta área, utilize a fonte online ou adicione `00_supplementary_resources` a partir da raiz do repositório para acessar o PDF local.
+
 #### Leituras Complementares
 
 | Obra | Autor(es) | Ano | Acesso |
@@ -144,7 +146,7 @@ O CSV de vendas simuladas utiliza intencionalmente a codificação Windows-1252 
 
 ### Tecnologias Utilizadas
 
-> [`Python`](https://docs.python.org/3/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/)
 >
 > Programação e automação
 
@@ -165,7 +167,7 @@ O CSV de vendas simuladas utiliza intencionalmente a codificação Windows-1252 
 > Leitura e gravação de planilhas
 
 > [!NOTE]
-> As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
+> As dependências diretas dos notebooks estão listadas em [`requirements.txt`](./requirements.txt). O JupyterLab está incluído nos requisitos. Ferramentas adicionais e requisitos de instalação são descritos em [Instalação e Configuração](#installation).
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -177,9 +179,9 @@ O CSV de vendas simuladas utiliza intencionalmente a codificação Windows-1252 
 
 Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
 
-**1. Baixe somente esta área (Git 2.25 ou posterior)**
+**1. Baixe somente esta área (Git 2.26 ou posterior)**
 
-No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o histórico recente do Git:
+No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o um histórico raso (`--depth 1`, apenas o commit mais recente da branch clonada). Consulte referências históricas no GitHub; o mínimo de Git indicado é funcional, não uma recomendação de segurança:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -195,12 +197,15 @@ git sparse-checkout add 01_python_programming
 cd 01_python_programming
 ```
 
-Se já clonou o repositório integralmente, basta acessar `01_python_programming`. Os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
+Se já clonou o repositório integralmente, basta acessar `01_python_programming`. No Sparse Checkout, os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
 
 **2. Crie e ative o ambiente virtual — Linux/macOS**
 
+O ambiente de referência registrado na revisão R25 é Linux x86_64 com Python 3.14.4. Windows e macOS são alternativas de instalação, não plataformas com instalação limpa validada. Confira a versão do interpretador antes de criar o ambiente; se necessário, selecione um interpretador instalado compatível com os requisitos da disciplina. Laboratórios opcionais têm condições próprias de plataforma e autorização.
+
 ```bash
-python -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -208,27 +213,43 @@ source .venv/bin/activate
 <summary><strong>Alternativa no Windows PowerShell</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+Se a política do PowerShell impedir a ativação, não altere a política global. A partir da pasta da disciplina, use diretamente o interpretador do ambiente para as etapas 3 e 4 do núcleo (em vez dos comandos com `python` abaixo):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Confira `sys.executable` no kernel selecionado. Essa alternativa não autoriza laboratórios opcionais nem comprova compatibilidade em Windows.
 
 </details>
 
 **3. Instale as dependências e verifique o ambiente**
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-**4. Registre o kernel e inicie o JupyterLab**
+O piso de JupyterLab corresponde à referência de segurança registrada; não garante segurança integral nem instalação limpa em todas as plataformas.
+
+**4. Selecione o ambiente e inicie o JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Selecione o kernel associado ao ambiente ativo e confira `sys.executable` no notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas. Se precisar de um kernel nomeado, execute o comando opcional abaixo antes de iniciar o JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-01 --display-name "Data Science 01"
-jupyter lab
 ```
-
-Selecione esse kernel em cada notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas.
 
 O ambiente básico não exige OpenCV, TensorFlow ou scikit-surprise. Mantenha as dependências de outras áreas em ambientes separados quando houver conflitos.
 
@@ -240,7 +261,7 @@ O ambiente básico não exige OpenCV, TensorFlow ou scikit-surprise. Mantenha as
 
 ### Testes e Validação
 
-#### Resultados da validação
+#### Resultados da validação histórica
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -249,12 +270,16 @@ O ambiente básico não exige OpenCV, TensorFlow ou scikit-surprise. Mantenha as
 | Comparação histórica | **Aprovado** | 9 arquivos analiticamente equivalentes; 1 mudança intencional em `resultado.xlsx` |
 | Inspeção das saídas armazenadas | **Aprovado** | Nenhum caminho local sensível identificado na inspeção registrada |
 
-*Validação registrada: 16/11/2026. Evidência histórica da versão anterior, não validação dos notebooks revisados. A versão revisada exige nova execução local antes da publicação.*
+*Validação registrada: 16/11/2026. Evidência histórica da versão anterior, não validação dos notebooks revisados.*
+
+Os notebooks publicados contêm registros de execução para os seis notebooks (201 células de código), sem saídas de erro armazenadas. Esses registros não constituem uma nova execução independente da revisão atual.
+
+Os metadados dos notebooks publicados registram Python 3.14.4. As versões dos pacotes não estão integralmente fixadas; instalações podem resolver versões diferentes. Esses metadados não estabelecem uma versão mínima do Python nem garantem compatibilidade.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A auditoria anterior verificou a estrutura dos arquivos, os cálculos e a consistência com os resultados anteriormente versionados. Em `resultado.xlsx`, as quantidades de produtos imputadas são inteiras e um indicador booleano distingue os valores imputados das observações. O exercício de imputação usa uma tabela fictícia de oito linhas independente do CSV de 40 linhas. A exportação valida o lote candidato antes de substituir os arquivos anteriores. O notebook 05 também verifica dimensões e transformações de matrizes, cálculos de receita de vendas, nomes das abas do Excel, saldo ilustrativo de movimentações (2.340) e as duas quantidades imputadas.
+A auditoria anterior verificou a estrutura dos arquivos, os cálculos e a consistência com os resultados anteriormente versionados. Em `resultado.xlsx`, as quantidades de produtos imputadas são inteiras e um indicador booleano distingue os valores imputados das observações. No exercício de imputação de oito linhas, as duas quantidades ausentes são preenchidas pela média observada arredondada (25 unidades cada). A receita original permanece inalterada e não é recalculada a partir das quantidades imputadas. O exercício é independente do CSV de vendas simuladas de 40 linhas, cujos cálculos de receita são verificados separadamente. O notebook 05 também verifica dimensões e transformações de matrizes, cálculos de receita de vendas, nomes das abas do Excel, saldo ilustrativo de movimentações (2.340) e as duas quantidades imputadas.
 
 </details>
 
@@ -267,7 +292,7 @@ Verifique o ambiente Python ativo:
 python -m pip check
 ```
 
-No JupyterLab, selecione o kernel correto e escolha **Restart Kernel → Run All Cells**. Inspecione as tabelas, os gráficos, os controles interativos e os arquivos exportados conforme o notebook.
+Em uma cópia de trabalho isolada, selecione o kernel correto no JupyterLab e escolha **Restart Kernel → Run All Cells**. Inspecione as asserções, tabelas, gráficos e arquivos exportados conforme o notebook.
 
 </details>
 
@@ -282,15 +307,15 @@ No JupyterLab, selecione o kernel correto e escolha **Restart Kernel → Run All
 
 ### Licença
 
-Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes.
+Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes. Consulte também a [licença local do código](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
 </tr>
 <tr>

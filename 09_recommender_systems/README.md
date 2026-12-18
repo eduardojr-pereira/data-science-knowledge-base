@@ -61,7 +61,7 @@ Develop recommender systems from interaction data, popularity and content baseli
 > 1. Verify the local MovieLens files and their usage conditions; follow notebooks 01–16 using the guides.
 > 2. Inspect interaction sparsity and popularity; distinguish unobserved ratings from observed values.
 > 3. Compare content, neighborhood and latent-factor methods; check overlap and regularization assumptions.
-> 4. Define train, validation and test splits before comparing rating prediction and Top-K metrics with a fixed candidate protocol.
+> 4. Define train, validation and test splits; compare methods only within compatible evaluation protocols, with explicit candidate sets and coverage.
 > 5. Experiment with cold start, diversity and hybrid ranking; review the provenance and rights of every exported artifact.
 
 <a id="dataset-provenance"></a>
@@ -70,10 +70,14 @@ Develop recommender systems from interaction data, popularity and content baseli
 
 This repository tracks **two** MovieLens Latest Small CSV files from **GroupLens Research, University of Minnesota**. The [official dataset README](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html) describes a dataset generated on **September 26, 2018**, containing 100,836 ratings across 9,742 movies. The published subset below contains only `movies.csv` and `ratings.csv`; the official archive also includes `links.csv` and `tags.csv`, which are **not included here**.
 
+GroupLens describes Latest Small as a development dataset that may change; do not present it as a fixed shared research benchmark.
+
 | Dataset | Rows | Purpose |
 | --- | ---: | --- |
 | [`movies.csv`](./datasets/movies.csv) | 9,742 | Titles and genres |
 | [`ratings.csv`](./datasets/ratings.csv) | 100,836 | Explicit user–movie ratings |
+
+The official snapshot contains 100,836 ratings and a catalog of 9,742 movies. The two-file subset records 610 active users and 9,724 rated movies (18 catalog movies have no rating in the subset). Ratings range from 0.5 to 5; an unobserved interaction is not a zero rating. The active user–rated item matrix density is approximately 1.70%.
 
 <details>
 <summary><strong>Provenance and integrity</strong></summary>
@@ -92,7 +96,7 @@ Launch JupyterLab **from `09_recommender_systems/`**, because notebooks use rela
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
-The 32 versioned outputs below include descriptive summaries, evaluation artifacts and provenance records. The two fictional-book CSVs are separate from MovieLens. New files require individual review before staging; reruns can overwrite local files. Descriptive rankings are not held-out metrics.
+The 32 versioned outputs below include descriptive summaries, evaluation artifacts and provenance records. The two fictional-book CSVs are separate from MovieLens. New files require individual review before staging; reruns can overwrite local files. Descriptive rankings are not held-out metrics. Reproduce in an isolated copy, preserving the published outputs.
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
@@ -134,6 +138,8 @@ The 32 versioned outputs below include descriptive summaries, evaluation artifac
 Notebook [`16_estudo_integrador_movielens_livros.ipynb`](./16_estudo_integrador_movielens_livros.ipynb) creates a small fictional book catalog and interactions in Python. It does **not** use or publish a third-party book dataset. In this **example only**, `0` means an interaction without an explicit rating; scores 1–10 are explicitly defined ratings. These records are not evidence about real readers.
 
 Two synthetic CSVs produced by notebook 16 have passed individual content and provenance review and are included in the repository; the root `.gitignore` continues to block the two historical Book-Crossing-derived files (`16_ranking_livros_amostra.csv` and `16_resumo_feedback_livros.csv`) pending reuse-rights clearance. All other new outputs likewise require review before staging.
+
+The two fictional-book exports are independent teaching data: 12 interactions, nine explicit ratings and three interactions without ratings. Their published hashes identify these files only; they confer no rights over historical third-party data.
 
 **Reviewed synthetic outputs (SHA-256 of the publication candidates):**
 
@@ -256,7 +262,7 @@ These files are produced from in-notebook fictional book records, **not** from M
 
 ### Technologies
 
-> [`Python`](https://docs.python.org/3/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
+> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
 >
 > Programming and notebook development
 
@@ -287,9 +293,9 @@ Surprise is optional; the core notebooks do not require it. The zero-filled `Tru
 
 Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
 
-**1. Download only this area (Git 2.25 or later)**
+**1. Download only this area (Git 2.26 or later)**
 
-On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and recent Git history:
+On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and a shallow history (`--depth 1`, only the latest commit of the cloned branch). Consult historical references on GitHub; the stated Git minimum is functional, not a security recommendation:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -305,12 +311,15 @@ git sparse-checkout add 09_recommender_systems
 cd 09_recommender_systems
 ```
 
-If you already cloned the full repository, simply open `09_recommender_systems`. Other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
+If you already cloned the full repository, simply open `09_recommender_systems`. With Sparse Checkout, other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
 
 **2. Create and activate a virtual environment — Linux/macOS**
 
+The reference environment recorded in revision R25 is Linux x86_64 with Python 3.14.4. Windows and macOS are setup alternatives, not platforms with validated clean installations. Check the interpreter version before creating the environment; select an installed interpreter compatible with the area requirements if needed. Optional labs have separate platform and authorization conditions.
+
 ```bash
-python -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -318,9 +327,20 @@ source .venv/bin/activate
 <summary><strong>Windows PowerShell alternative</strong></summary>
 
 ```powershell
+py --version
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+If PowerShell policy blocks activation, do not change the global policy. From the area directory, use the environment interpreter directly for core steps 3 and 4 (instead of the `python` commands below):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Check `sys.executable` in the selected kernel. This alternative does not authorize optional labs or establish Windows compatibility.
 
 </details>
 
@@ -331,14 +351,19 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-**4. Register the kernel and start JupyterLab**
+**4. Select the environment and start JupyterLab**
+
+```bash
+python -m jupyterlab
+```
+
+Select the kernel associated with the active environment and verify `sys.executable` in the notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent. If you need a named kernel, run the optional command below before starting JupyterLab:
 
 ```bash
 python -m ipykernel install --user --name ds-09 --display-name "Data Science 09"
-jupyter lab
 ```
 
-Select this kernel in each notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent.
+Resolved versions may differ from those recorded in the December 12, 2026 validation; dependency ranges do not constitute a fully locked environment.
 
 **Before running the notebooks:** `datasets/ratings.csv` and `datasets/movies.csv` are included when cloning this repository. Notebook 16 generates its own synthetic book catalog and interactions; no additional book files are needed. Do not commit private academic materials or datasets of uncertain redistribution status.
 
@@ -361,12 +386,24 @@ Select this kernel in each notebook. Start JupyterLab in the area directory to k
 
 *Local validation on December 12, 2026 (Brazil time), Python 3.14.4, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, JupyterLab 4.6.7 and ipykernel 7.4.0. This validation applies to the candidate revision, not the previously published version. Historical V4 records remain separately preserved.*
 
+The December 12 validation describes the remediation candidate. Static inspection of the current published snapshot found 16 notebooks with 103 non-null execution counters, no stored error outputs and no recorded stderr streams. This is not a new execution or authentication of the original validation receipt. Reconcile the candidate-to-publication identity before attributing the earlier run to the current snapshot.
+
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
 Successful execution shows that cells completed in the tested environment; it **does not** establish scientific validity, leakage freedom, or production predictive performance.
 
 In particular, imputed zeros are not observed ratings (05–09); `TruncatedSVD` is not a substitute for factorization trained on observed interactions (09); MAE/RMSE are not substitutes for Top-K metrics (11–12); and full-dataset signals must not be reused as training information in held-out evaluation (14).
+
+The observed-rating factorization example selects the 250 most popular training items after a random split. RMSE is reported on 5,801 warm user–item pairs (28.76% of the 20,168-interaction full holdout), with 14,366 interactions excluded by the catalog filter and one cold pair in the filtered test. On this same warm subset, RMSE is 0.8246 for the factor model and 0.9640 for the training-mean baseline. These are not full-holdout or cold-start results.
+
+Notebook 10 separates the random-test prediction export from the global-timestamp evaluation (80,669 training and 20,167 test interactions). Only 1,310 test interactions (6.50%) have both IDs known in training. The temporal table reports global and segmented errors, including fallback behavior for cold IDs. The random and temporal protocols are distinct; they are not directly comparable with the warm-only factorization or the per-user chronological ranking protocol.
+
+The per-user chronological Top-10 evaluation requires at least five distinct training items and uses observed test ratings >= 4 as positive proxies. Of 610 training-eligible users, 590 have eligible observed positives and are evaluated (96.72% coverage); 19 have no observed positives and one has none eligible. Mean P@10, conditional R@10 and NDCG@10 are 0.0500, 0.0403 and 0.0643. On the same 590 users, mean recall using all observed test positives is 0.0394. Report coverage with conditional metrics. This is an offline proxy without exposure logs, not a measure of user satisfaction. The separate single-user example is illustrative and selected using test positives.
+
+Notebook 11 reports an exploratory user-cluster bootstrap on 116 test users (20,167 interactions, 500 replicates). The MAE difference between the item-mean and global-mean baselines is −0.0443, with a percentile interval of [−0.0710, −0.0159]. This interval is conditional on the observed test and does not establish future performance.
+
+The MMR example compares genre-based diversity within a fixed pool of 100 candidates (K=10, lambda=0.8); mean pairwise Jaccard distance changes from 0.7679 to 0.7825. The hybrid example uses training interactions and excludes seen items; the observed pool is only a proxy for historical availability, and metadata history is unverified. Both rankings are descriptive, not evidence of improved satisfaction or held-out effectiveness.
 
 #### Dataset Reproducibility and Integrity
 
@@ -384,12 +421,14 @@ python -c "import hashlib, sys; from pathlib import Path; print('\n'.join(f'{has
 
 Compare these values with the table. A matching SHA-256 validates your copy against the **repository snapshot**, not against an independently obtained GroupLens archive. Use explicit train/validation/test separation when interpreting recommendation metrics, and consult the [installation](#installation) and validation sections on this page.
 
+Notebook 15 records hashes of the input snapshot, serialized ranking and saved code-cell sources. Its reported byte-identical recomputation concerns the descriptive popularity ranking in the recorded environment, not the live kernel state, a full dependency lock, or held-out model performance.
+
 </details>
 
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the active environment with `python -m pip check`. Select the appropriate kernel in JupyterLab and restart it before running all cells. Follow the [installation instructions](#installation); inspect results, warnings and exported files. Document differences.
+Check the active environment with `python -m pip check`. Follow the [installation instructions](#installation). Reproduce in an isolated copy of the area, retaining the original data and notebook filenames. Save the intended code, select the appropriate kernel, restart it and run in order from the area directory, then inspect results, warnings and hashes. Reruns may overwrite outputs in that copy. Compare with the published snapshot before considering any separately authorized staging. Document differences.
 
 </details>
 
@@ -404,15 +443,15 @@ Check the active environment with `python -m pip check`. Select the appropriate 
 
 ### License
 
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses.
+These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](../LICENSE-CODE.txt).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
 <td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
 <td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
 </tr>
 <tr>
@@ -433,7 +472,7 @@ The dataset is **not** covered by this repository's MIT code license or CC BY-NC
 - Acknowledge the dataset in resulting publications (citation below).
 - Do not state or imply endorsement by GroupLens or the University of Minnesota.
 - Redistribution, including transformed files, is permitted only under the same dataset usage conditions.
-- Obtain prior GroupLens permission for commercial or revenue-bearing uses.
+- Obtain prior permission from a GroupLens faculty member for commercial or revenue-bearing uses.
 
 Treat published derived rankings, predictions and summaries in `outputs/` as potentially subject to these upstream terms; the mere presence of files in Git does not create new rights.
 
