@@ -6,7 +6,7 @@
 
 # License
 
-*Licensing terms governing the use, modification and redistribution of source code, educational content and third-party materials in this repository.*
+*How the materials in this repository may be used, adapted and shared.*
 
 </div>
 
@@ -14,21 +14,23 @@
 
 ### Licensing Scope
 
-This repository adopts separate licenses for source code and educational content. Third-party resources remain subject to their respective terms.
+Source code and educational materials are covered by different licenses, as outlined below.
 
 | Material | License |
 |---|---|
-| Source code | [MIT](#mit) |
-| Educational content | [CC BY-NC 4.0](#cc-by-nc-4-0) |
-| Third-party materials | Original license terms |
+| Original source code | [MIT](#mit) |
+| Original educational content | [CC BY-NC 4.0](#cc-by-nc-4-0) |
+| Third-party materials | Respective license terms |
 
-These licenses apply only to materials for which the author holds the necessary rights.
+These licenses apply only to materials the author has the right to license.
 
 ---
 
 <a id="mit"></a>
 
 ### Source Code — MIT
+
+The original source code may be used, modified and distributed, including for commercial purposes, under the terms of the MIT License.
 
 MIT License
 
@@ -58,14 +60,11 @@ SOFTWARE.
 
 ### Educational Content — CC BY-NC 4.0
 
-Original educational content, including explanations, documentation and study guides, is licensed under the [Creative Commons Attribution-NonCommercial 4.0 International License](https://creativecommons.org/licenses/by-nc/4.0/).
+Original explanations, study guides and educational documentation may be shared and adapted for noncommercial purposes.
 
-This license permits sharing and adaptation under the following conditions:
+Please give appropriate credit, include a link to the license and indicate any changes you make. Do not impose additional restrictions that prevent others from exercising the rights granted by the license.
 
-- **Attribution:** appropriate credit must be given, a link to the license provided, and any modifications indicated.
-- **NonCommercial:** the material may not be used for commercial purposes.
-
-No additional legal or technological restrictions may be imposed that prevent others from exercising the rights granted by the license.
+For the full terms, see the [Creative Commons Attribution-NonCommercial 4.0 International License](https://creativecommons.org/licenses/by-nc/4.0/).
 
 ---
 
@@ -73,11 +72,9 @@ No additional legal or technological restrictions may be imposed that prevent ot
 
 ### Third-Party Materials
 
-Third-party materials, including datasets, publications, images, trademarks and external resources, remain subject to their respective licenses and terms of use.
+Some materials in this repository come from external sources, including datasets, publications, images and trademarks. They remain subject to their own licensing terms and are not covered by the repository's licenses.
 
-Their inclusion in this repository does not imply ownership, endorsement or authorization for further redistribution.
-
-Dataset sources, attribution requirements and known provenance limitations are documented in the corresponding study areas.
+Information about dataset sources, attribution and known limitations is available in the corresponding study areas.
 
 | Study area | Documentation |
 |---|---|
@@ -85,25 +82,20 @@ Dataset sources, attribution requirements and known provenance limitations are d
 | 09 — Recommender Systems | [Dataset provenance](./09_recommender_systems/README.md#dataset-provenance) |
 | 10 — Big Data and Distributed Processing | [Dataset provenance](./10_big_data_distributed_processing/README.md#dataset-provenance) |
 
-The files `flights.csv`, `airports.csv` and `crx_data.data` remain subject to documented source-specific terms and unresolved provenance limitations.
+The provenance and redistribution conditions of `flights.csv`, `airports.csv` and `crx_data.data` have not yet been fully resolved.
 
 ---
 
 ### Redistribution
 
-Redistribution of original materials is permitted under their applicable licenses.
+You are welcome to share original materials under their applicable licenses.
 
-Before redistributing third-party datasets or generated outputs, verify:
-
-- Source licenses and redistribution rights.
-- Restrictions applicable to derived data.
-- Attribution and provenance requirements.
-- Protection of personal and sensitive information.
+Before sharing third-party data or generated outputs, check the original terms, attribution requirements, restrictions on derived data and the presence of personal or sensitive information.
 
 > [!CAUTION]
-> Public availability does not imply authorization for redistribution.
+> Public access to a resource does not necessarily grant permission to redistribute it.
 
-Materials with unresolved rights must not be further redistributed without appropriate authorization or another valid legal basis.
+Where redistribution rights remain unclear, obtain appropriate permission or establish another valid legal basis before sharing the material.
 
 ---
 
@@ -128,23 +120,23 @@ Before committing any new dataset or generated output, review its source and usa
 
 # Licença
 
-*Termos de licenciamento que regem o uso, a modificação e a redistribuição do código-fonte, conteúdo educacional e materiais de terceiros deste repositório.*
+*Condições de uso, adaptação e compartilhamento dos materiais deste repositório.*
 
 </div>
 
 ---
 
-### Escopo de Licenciamento
+### Escopo do Licenciamento
 
-Este repositório adota licenças distintas para código-fonte e conteúdo educacional. Recursos de terceiros permanecem sujeitos aos seus respectivos termos.
+O código-fonte e o conteúdo educacional seguem licenças distintas, conforme indicado abaixo.
 
 | Material | Licença |
 |---|---|
-| Código-fonte | [MIT](#mit-pt-br) |
-| Conteúdo educacional | [CC BY-NC 4.0](#cc-by-nc-4-0-pt-br) |
-| Materiais de terceiros | Termos das licenças originais |
+| Código-fonte original | [MIT](#mit-pt-br) |
+| Conteúdo educacional original | [CC BY-NC 4.0](#cc-by-nc-4-0-pt-br) |
+| Materiais de terceiros | Respectivos termos de licença |
 
-Estas licenças aplicam-se somente aos materiais sobre os quais o autor possui os direitos necessários.
+Essas licenças se aplicam apenas aos materiais que o autor tem direito de licenciar.
 
 ---
 
@@ -152,9 +144,9 @@ Estas licenças aplicam-se somente aos materiais sobre os quais o autor possui o
 
 ### Código-fonte — MIT
 
-A licença MIT permite o uso, a modificação e a distribuição do código-fonte, inclusive para fins comerciais, desde que sejam preservados o aviso de direitos autorais e os termos da licença.
+O código-fonte original pode ser utilizado, modificado e distribuído, inclusive para fins comerciais, desde que sejam respeitadas as condições da licença MIT.
 
-Consulte o [texto oficial da licença MIT](#mit) em inglês.
+Consulte o [texto integral da licença em inglês](#mit).
 
 ---
 
@@ -162,14 +154,11 @@ Consulte o [texto oficial da licença MIT](#mit) em inglês.
 
 ### Conteúdo Educacional — CC BY-NC 4.0
 
-O conteúdo educacional original, incluindo explicações, documentação e guias de estudo, está licenciado sob a [Creative Commons Atribuição-NãoComercial 4.0 Internacional](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br).
+As explicações, os guias de estudo e a documentação educacional de autoria própria podem ser compartilhados e adaptados para fins não comerciais.
 
-Esta licença permite o compartilhamento e a adaptação sob as seguintes condições:
+Ao reutilizar esses materiais, atribua os devidos créditos, inclua um link para a licença e indique as alterações realizadas. Não imponha restrições adicionais que impeçam outras pessoas de exercer os direitos concedidos pela licença.
 
-- **Atribuição:** devem ser concedidos os créditos apropriados, fornecido um link para a licença e indicadas eventuais modificações.
-- **NãoComercial:** o material não pode ser utilizado para fins comerciais.
-
-Não podem ser impostas restrições jurídicas ou tecnológicas adicionais que impeçam terceiros de exercer os direitos concedidos pela licença.
+Consulte os termos completos da [Creative Commons Atribuição-NãoComercial 4.0 Internacional](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br).
 
 ---
 
@@ -177,11 +166,9 @@ Não podem ser impostas restrições jurídicas ou tecnológicas adicionais que 
 
 ### Materiais de Terceiros
 
-Materiais de terceiros, incluindo datasets, publicações, imagens, marcas e recursos externos, permanecem sujeitos às suas respectivas licenças e condições de uso.
+Parte do acervo reúne materiais de fontes externas, como datasets, publicações, imagens e marcas. Esses recursos permanecem sujeitos às suas próprias condições de licenciamento e não estão abrangidos pelas licenças do repositório.
 
-Sua inclusão neste repositório não implica titularidade, endosso ou autorização para redistribuição posterior.
-
-As fontes dos datasets, os requisitos de atribuição e as limitações de proveniência conhecidas estão documentados nas respectivas áreas de estudo.
+As informações sobre as fontes dos datasets, os créditos e as limitações conhecidas estão disponíveis nas respectivas áreas de estudo.
 
 | Área de estudo | Documentação |
 |---|---|
@@ -189,25 +176,20 @@ As fontes dos datasets, os requisitos de atribuição e as limitações de prove
 | 09 — Sistemas de Recomendação | [Proveniência dos datasets](./09_recommender_systems/README.pt-BR.md#dataset-provenance) |
 | 10 — Big Data e Processamento Distribuído | [Proveniência dos datasets](./10_big_data_distributed_processing/README.pt-BR.md#dataset-provenance) |
 
-Os arquivos `flights.csv`, `airports.csv` e `crx_data.data` permanecem sujeitos aos termos específicos de suas fontes e às limitações de proveniência ainda não resolvidas.
+A origem e as condições de redistribuição dos arquivos `flights.csv`, `airports.csv` e `crx_data.data` ainda não foram plenamente esclarecidas.
 
 ---
 
 ### Redistribuição
 
-A redistribuição de materiais originais é permitida nos termos das respectivas licenças.
+Os materiais originais podem ser compartilhados de acordo com suas respectivas licenças.
 
-Antes de redistribuir datasets de terceiros ou resultados gerados, verifique:
-
-- Licenças das fontes e direitos de redistribuição.
-- Restrições aplicáveis aos dados derivados.
-- Requisitos de atribuição e proveniência.
-- Proteção de informações pessoais e sensíveis.
+Antes de compartilhar dados de terceiros ou resultados gerados, verifique as condições de uso das fontes, os requisitos de atribuição, as restrições sobre dados derivados e a presença de informações pessoais ou sensíveis.
 
 > [!CAUTION]
-> A disponibilidade pública não implica autorização para redistribuição.
+> O acesso público a um recurso não significa necessariamente que sua redistribuição seja autorizada.
 
-Materiais com direitos ainda não esclarecidos não devem ser redistribuídos sem autorização adequada ou outro fundamento jurídico válido.
+Quando as condições de redistribuição não estiverem claras, obtenha a autorização necessária ou confirme outro fundamento jurídico válido antes de compartilhar o material.
 
 ---
 
