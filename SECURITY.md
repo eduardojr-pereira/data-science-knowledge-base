@@ -6,7 +6,7 @@
 
 # Security Policy
 
-*Guidelines for reporting security vulnerabilities and responsible disclosure.*
+*How to report security concerns and help protect the integrity of this repository.*
 
 </div>
 
@@ -14,32 +14,41 @@
 
 ### Scope
 
-This policy covers the academic notebooks, learning materials, datasets distributed by this repository, and associated code and dependencies.
+This policy covers the notebooks, educational materials, datasets, source code and software dependencies associated with this repository.
 
-Report security issues that affect this repository. For issues in third-party software, report them to the upstream maintainer as well, where appropriate. Ordinary bugs and academic or analytical corrections are not security vulnerabilities.
+Security concerns affecting these materials are welcome. Issues involving third-party software should also be reported to the original maintainer, where appropriate.
+
+Ordinary bugs and academic or analytical corrections are not considered security vulnerabilities.
 
 ---
 
 ### Reporting a Vulnerability
 
-Use GitHub's [private vulnerability reporting](https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new) feature to submit a report privately.
+If you discover a security vulnerability, please report it through GitHub's [private vulnerability reporting](https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new) feature.
 
-Include, where applicable:
+To help understand and investigate the issue, include the following whenever possible:
 
-- The affected component, file, version, or commit.
-- A description of the vulnerability and its potential impact.
-- Reproduction steps using a safe, controlled environment.
-- A CWE classification and any relevant evidence, with sensitive information removed.
+- The affected file, component, version or commit.
+- A description of the issue and its potential impact.
+- Steps to reproduce the issue in a safe environment.
+- Relevant evidence, with sensitive information removed, and a CWE classification if known.
 
-Do not post vulnerabilities, credentials, personal data, or exploit details in public issues, discussions, or pull requests.
+> [!CAUTION]
+> Do not share vulnerability details, credentials or sensitive information in public issues, discussions or pull requests.
 
 ---
 
 ### Responsible Disclosure
 
-Avoid accessing, modifying, or disclosing other people's data or disrupting services. Do not test against systems without authorization. Share only the minimum evidence needed to demonstrate the issue. Coordinate any public disclosure with the maintainer through the private report.
+When investigating a vulnerability, respect the privacy of others, avoid disrupting services and test only within authorized environments.
 
-Reports are reviewed on a best-effort basis. Confirmed issues are assessed according to their impact and available remediation options. This policy does not establish a guaranteed response time or a bug bounty program.
+Share only the information needed to demonstrate the issue and coordinate any public disclosure through the private report.
+
+Reports are reviewed as availability permits, taking into account the severity of the issue and the available solutions.
+
+There is no guaranteed response time or bug bounty program.
+
+Thank you for helping keep this repository safe and reliable.
 
 ---
 
@@ -51,7 +60,7 @@ Reports are reviewed on a best-effort basis. Confirmed issues are assessed accor
 
 # Política de Segurança
 
-*Diretrizes para o relato de vulnerabilidades de segurança e divulgação responsável.*
+*Como comunicar problemas de segurança e contribuir para a proteção e a integridade deste repositório.*
 
 </div>
 
@@ -59,29 +68,38 @@ Reports are reviewed on a best-effort basis. Confirmed issues are assessed accor
 
 ### Escopo
 
-Esta política abrange os notebooks acadêmicos, materiais de estudo, datasets distribuídos neste repositório, bem como o código e as dependências associados.
+Esta política abrange os notebooks, materiais educacionais, datasets, código-fonte e dependências de software associados a este repositório.
 
-Relate problemas de segurança que afetem este repositório. Para problemas em softwares de terceiros, informe também o mantenedor original, quando apropriado. Bugs comuns e correções acadêmicas ou analíticas não constituem vulnerabilidades de segurança.
+Relatos de problemas de segurança que afetem esses materiais são bem-vindos. Quando envolverem softwares de terceiros, informe também o mantenedor original, quando apropriado.
+
+Bugs comuns e correções acadêmicas ou analíticas não são considerados vulnerabilidades de segurança.
 
 ---
 
 ### Relato de Vulnerabilidades
 
-Utilize o recurso de [relato privado de vulnerabilidades](https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new) do GitHub para enviar um relato de forma privada.
+Caso identifique uma vulnerabilidade de segurança, utilize o recurso de [relato privado de vulnerabilidades](https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new) do GitHub.
 
-Inclua, quando aplicável:
+Para facilitar a compreensão e a investigação do problema, inclua, sempre que possível:
 
-- O componente, arquivo, versão ou commit afetado.
-- Uma descrição da vulnerabilidade e de seu impacto potencial.
-- Etapas de reprodução em um ambiente seguro e controlado.
-- Uma classificação CWE e evidências relevantes, com informações sensíveis removidas.
+- O arquivo, componente, versão ou commit afetado.
+- Uma descrição do problema e de seu possível impacto.
+- Etapas para reproduzir o problema em um ambiente seguro.
+- Evidências relevantes, sem informações sensíveis, e a classificação CWE, caso seja conhecida.
 
-Não publique vulnerabilidades, credenciais, dados pessoais ou detalhes de exploração em issues, discussões ou pull requests públicos.
+> [!CAUTION]
+> Não compartilhe detalhes de vulnerabilidades, credenciais ou informações sensíveis em issues, discussões ou pull requests públicos.
 
 ---
 
 ### Divulgação Responsável
 
-Evite acessar, modificar ou divulgar dados de outras pessoas ou interromper serviços. Não realize testes em sistemas sem autorização. Compartilhe apenas as evidências mínimas necessárias para demonstrar o problema. Coordene qualquer divulgação pública com o mantenedor por meio do relato privado.
+Ao investigar uma vulnerabilidade, respeite a privacidade de outras pessoas, evite interromper serviços e realize testes apenas em ambientes autorizados.
 
-Os relatos são analisados conforme a disponibilidade. Problemas confirmados são avaliados de acordo com seu impacto e as opções de correção disponíveis. Esta política não estabelece prazo garantido de resposta nem programa de recompensa por vulnerabilidades.
+Compartilhe somente as informações necessárias para demonstrar o problema e combine qualquer divulgação pública por meio do relato privado.
+
+Os relatos são analisados conforme a disponibilidade, considerando a gravidade do problema e as soluções disponíveis.
+
+Não há prazo garantido de resposta nem programa de recompensa por vulnerabilidades.
+
+Obrigado por contribuir para a segurança e a confiabilidade deste repositório.
