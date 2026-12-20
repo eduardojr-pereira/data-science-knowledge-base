@@ -1,10 +1,10 @@
 <a id="english"></a>
 
-<p align="center"><a href="#portugues">Ler em português</a></p>
-
 <div align="center">
 
 # License
+
+<p align="center"><a href="#portugues">Ler em português</a></p>
 
 *How the materials in this repository may be used, adapted and shared.*
 
@@ -120,11 +120,11 @@ Information about data sources and redistribution limitations is documented in t
 
 <a id="portugues"></a>
 
-<p align="center"><a href="#english">Read in English</a></p>
-
 <div align="center">
 
 # Licença
+
+<p align="center"><a href="#english">Read in English</a></p>
 
 *Condições de uso, adaptação e compartilhamento dos materiais deste repositório.*
 
