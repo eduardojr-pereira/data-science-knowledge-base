@@ -99,16 +99,22 @@ Where redistribution rights remain unclear, obtain appropriate permission or est
 
 ---
 
-### Operational Publication Guidelines
+### Publication Guidelines
 
-Publish reproducible notebook outputs whenever source-data rights, derived-data redistribution conditions, absence of sensitive information, and output integrity are established. The single root `.gitignore` does not exclude `outputs/` globally; it explicitly blocks certain local results whose provenance or redistribution rights remain unresolved, as well as unreviewed model binaries.
+Notebook results should be published with respect for data usage rights, information privacy, analytical integrity and reproducibility.
 
-Ignore rules apply to untracked files; they do not remove or protect files already tracked by Git. Check the tracked state and staged diff separately.
+Before adding new datasets or results to the repository, check:
+
+- Data sources and permissions for use and redistribution.
+- The absence of improperly disclosed personal or sensitive information.
+- The relevance and reproducibility of the results.
+
+The `.gitignore` file excludes certain local files and unreviewed binary models without excluding `outputs/` globally. Since its rules do not apply to files already tracked by Git, review changes before each commit and stage only the intended files using explicit paths.
 
 > [!CAUTION]
-> **Visible in Git does not mean approved for publication.**
+> The presence of a file in the repository does not establish permission to publish it.
 
-Before committing any new dataset or generated output, review its source and usage rights (including derived-data restrictions), accidental personal/sensitive information, reproducibility and relevance; approve the specific files before staging. Use explicit Git paths and keep historical local files protected by `.gitignore` outside commits. Published third-party data are governed by their own license terms, not the repository’s MIT/CC BY-NC licenses. See the dataset registers for [area 03](./03_statistics/README.md#dataset-provenance), [area 09](./09_recommender_systems/README.md#dataset-provenance), and [area 10](./10_big_data_distributed_processing/README.md#dataset-provenance) for known limitations. The three Area 10 inputs (flights.csv, airports.csv and crx_data.data) are tracked in the published snapshot; consult their documented source-specific terms, attribution and unresolved provenance limitations before reuse or further redistribution.
+Information about data sources and redistribution limitations is documented in the corresponding study areas.
 
 ---
 
@@ -193,13 +199,19 @@ Quando as condições de redistribuição não estiverem claras, obtenha a autor
 
 ---
 
-### Diretrizes Operacionais de Publicação
+### Diretrizes de Publicação
 
-Publique outputs reproduzíveis dos notebooks sempre que estiverem comprovados os direitos sobre os dados de origem, as condições de redistribuição dos dados derivados, a ausência de informações sensíveis e a integridade dos resultados. O único `.gitignore`, na raiz, não exclui `outputs/` globalmente; bloqueia explicitamente determinados resultados locais cuja proveniência ou direitos de redistribuição permanecem pendentes, além de modelos binários não revisados.
+A publicação de resultados dos notebooks deve respeitar os direitos de uso dos dados, preservar a privacidade das informações e garantir a integridade e a reprodutibilidade das análises.
 
-As regras de exclusão se aplicam a arquivos não rastreados; não removem nem protegem arquivos já rastreados pelo Git. Confira separadamente o estado de rastreamento e o diff em staging.
+Antes de incluir novos datasets ou resultados no repositório, verifique:
+
+- A origem dos dados e as permissões de uso e redistribuição.
+- A ausência de exposição indevida de informações pessoais ou sensíveis.
+- A relevância e a reprodutibilidade dos resultados.
+
+O arquivo `.gitignore` exclui determinados arquivos locais e modelos binários ainda não revisados, sem excluir globalmente o diretório `outputs/`. Como suas regras não se aplicam a arquivos já rastreados pelo Git, revise as alterações antes de cada commit e adicione apenas os arquivos destinados à publicação, utilizando caminhos explícitos.
 
 > [!CAUTION]
-> **Aparecer no Git não significa estar aprovado para publicação.**
+> A presença de um arquivo no repositório não comprova que sua publicação esteja autorizada.
 
-Antes de versionar qualquer novo dataset ou output gerado, verifique sua fonte e os direitos de uso (incluindo restrições sobre dados derivados), a presença indevida de informações pessoais ou sensíveis, a reprodutibilidade e a pertinência; aprove os arquivos específicos antes de adicioná-los ao staging. Use caminhos explícitos no Git e mantenha os arquivos históricos locais protegidos pelo `.gitignore` fora dos commits. Os dados publicados de terceiros seguem suas próprias licenças, não as licenças MIT/CC BY-NC do repositório. Consulte os registros de datasets das áreas [03](./03_statistics/README.pt-BR.md#dataset-provenance), [09](./09_recommender_systems/README.pt-BR.md#dataset-provenance) e [10](./10_big_data_distributed_processing/README.pt-BR.md#dataset-provenance) para conhecer as limitações identificadas. Os três arquivos de entrada da área 10 (flights.csv, airports.csv e crx_data.data) estão rastreados na cópia publicada; consulte os termos específicos das fontes, atribuições e limitações de proveniência ainda não resolvidas antes de reutilizar ou redistribuir.
+As informações sobre a origem dos dados e as limitações de redistribuição estão documentadas nas respectivas áreas de estudo.
