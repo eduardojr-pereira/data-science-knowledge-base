@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this repository in your work, please cite it using the following metadata."
+title: "Data Science Knowledge Base"
+type: software
+authors:
+  - family-names: Pereira
+    given-names: Eduardo Junior
+repository-code: "https://github.com/eduardojr-pereira/data-science-knowledge-base"
+abstract: "A structured collection of data science notebooks and technical references in Brazilian Portuguese, organized into 11 study areas."
+keywords:
+  - data science
+  - statistics
+  - machine learning
+  - Python
+  - Jupyter notebooks
+  - education

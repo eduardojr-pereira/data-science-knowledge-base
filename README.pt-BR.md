@@ -82,6 +82,8 @@ data-science-knowledge-base/
 ├── README.pt-BR.md
 ├── LICENSE.md
 ├── LICENSE-CODE.txt
+├── SECURITY.md
+├── CITATION.cff
 ├── 00_supplementary_resources/
 │   ├── open_library/
 │   ├── outputs/
