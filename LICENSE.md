@@ -1,6 +1,14 @@
+<a id="english"></a>
+
+<p align="center"><a href="#portugues">Ler em português</a></p>
+
+<div align="center">
+
 # License
 
-Licensing terms for original source code, educational content and third-party materials distributed in this repository.
+*Licensing terms for source code, educational content and third-party materials.*
+
+</div>
 
 ---
 
@@ -72,9 +80,33 @@ A curated selection of core and further reading to deepen the study materials. E
 
 ---
 
-### Licenciamento e Materiais de Terceiros
+<a id="portugues"></a>
+
+<p align="center"><a href="#english">Read in English</a></p>
+
+<div align="center">
+
+# Licença
+
+*Termos de licenciamento do código-fonte, conteúdo educacional e materiais de terceiros.*
+
+</div>
+
+---
+
+### Código-fonte — MIT
+
+O código-fonte original está licenciado sob a licença MIT. Consulte o [texto oficial em inglês](#mit).
+
+---
+
+### Conteúdo Educacional — CC BY-NC 4.0
 
 O conteúdo educacional original está licenciado sob a [Creative Commons Atribuição-NãoComercial 4.0 Internacional](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br), somente quando o autor possui os direitos necessários.
+
+---
+
+### Licenciamento e Materiais de Terceiros
 
 Estas licenças aplicam-se apenas aos materiais sobre os quais o autor possui os direitos necessários; o código dos notebooks e o texto educacional podem ter licenças diferentes. Consulte também a [licença local do código](./LICENSE-CODE.txt).
 
