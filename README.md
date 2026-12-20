@@ -1,38 +1,17 @@
 <a id="readme-top"></a>
+<a id="overview"></a>
 
 <p align="center"><a href="./README.pt-BR.md">Ler em português</a></p>
 
 <div align="center">
 
+<a href="./LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="./LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
+
 # Data Science Knowledge Base
 
-*Structured learning in data science, from foundational methods to specialized applications.*
+*A structured collection of notebooks and technical references in Brazilian Portuguese, organized into 11 study areas covering programming, statistics, data analysis, machine learning and specialized applications.*
 
 </div>
-
-<div align="center">
-
-[Overview](#overview) · [Study Areas](#study-areas) · [Directory Structure](#directory-structure)<br>
-[License](#license) · [Contact](#contact)
-
-</div>
-
----
-
-<a id="overview"></a>
-
-### Overview
-
-This repository brings together structured study materials for developing practical and analytical skills in data science, from Python programming, data preparation and statistical reasoning to databases, machine learning and specialized applications. Each study area combines Jupyter notebooks with complementary technical references, supporting independent learning, reproducible analysis and portfolio development.
-
-| Study Areas | Notebooks | Technical Guides |
-| :---: | :---: | :---: |
-| 11 | 139 | 140 |
-
-The collection includes 140 technical guides, a Student’s t table and one supplementary book (142 PDFs in total). All 11 areas have bilingual READMEs.
-
-> [!NOTE]
-> Notebooks and most study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
 ---
 
@@ -41,23 +20,18 @@ The collection includes 140 technical guides, a Student’s t table and one supp
 <a id="validation"></a>
 <a id="usage"></a>
 <a id="study-areas"></a>
-
-### Study Areas
-
-See the [local execution instructions](#local-execution) and [recorded validation limitations](#validation-limits).
-
-The collection is organized into 11 study areas, each with a dedicated bilingual README that introduces its topics and provides access to notebooks, technical guides and supporting resources.
-
-> [!TIP]
-> **Recommended Learning Path**
->
-> Start with supplementary resources and Python foundations, then explore data analysis, statistics and databases before progressing to machine learning and specialized areas. Open each area's README and follow its notebook sequence and technical guides. Consult the area-specific dependencies, installation instructions, exercises and validation notes.
-
 <a id="references"></a>
 <a id="related-repositories"></a>
 <a id="open-library"></a>
 
-A curated selection of core and further reading to deepen the study materials. Explore the references by study area. External links point to the referenced resources; hosted third-party materials remain subject to their source-specific terms; see the documented provenance and unresolved rights conditions where applicable.
+### Study Areas
+
+Each study area provides notebooks, technical guides and curated reading, supported by bilingual documentation.
+
+> [!TIP]
+> **Recommended Learning Path**
+>
+> Follow the study areas in numerical order, from foundational concepts to specialized applications.
 
 | # | Area | Focus | Notebooks | Open Library |
 |:---:|---|---|:---:|:---:|
@@ -76,9 +50,7 @@ A curated selection of core and further reading to deepen the study materials. E
 <a id="validation-limits"></a>
 
 > [!CAUTION]
-> Recorded execution histories and data availability vary by area. Publication does not guarantee that every notebook can be rerun from a public clone. The materials support learning and portfolio demonstration; production use requires independent validation.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+> Notebook reproducibility depends on data availability and the execution environment. These materials are intended for learning; production use requires independent validation.
 
 ---
 
@@ -86,20 +58,16 @@ A curated selection of core and further reading to deepen the study materials. E
 
 ### Directory Structure
 
-Each area contains its own bilingual documentation, notebooks and complementary PDF resources, with datasets, outputs and dependencies where applicable.
-
-To download all 11 areas, clone the full repository:
+Clone the complete repository:
 
 ```bash
 git clone https://github.com/eduardojr-pereira/data-science-knowledge-base.git
 cd data-science-knowledge-base
 ```
 
-For progressive downloads, follow the Sparse Checkout instructions in the [README of your chosen area](#study-areas) instead. If you already use Sparse Checkout and want all areas, run `git sparse-checkout disable` from the repository root; there is no need to clone again.
-
 <a id="local-execution"></a>
 
-**Local execution:** follow the README of your chosen area, create an isolated virtual environment, install the declared dependencies and select that environment’s kernel in JupyterLab. The notebook kernel name `python3` is generic; check `sys.executable` if unsure. Run from the area directory and leave optional labs disabled on the first run. Each study area has its own `requirements.txt`. Use the area-specific instructions, not a combined installation of all areas. Optional laboratories have separate prerequisites and explicit opt-in. Recorded validation versions do not guarantee installation on other platforms.
+For selective downloads and local execution, follow the instructions in each study area's README.
 
 <details>
 <summary><strong>Repository tree (selected directories)</strong></summary>
@@ -112,6 +80,7 @@ data-science-knowledge-base/
 ├── .gitignore
 ├── README.md
 ├── README.pt-BR.md
+├── LICENSE.md
 ├── LICENSE-CODE.txt
 ├── 00_supplementary_resources/
 │   ├── open_library/
@@ -159,60 +128,4 @@ data-science-knowledge-base/
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
 <a id="license"></a>
-
-### License
-
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](./LICENSE-CODE.txt).
-
-<table>
-<tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
-<td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
-</tr>
-<tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
-<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
-</tr>
-<tr>
-<td align="center" valign="middle">Third-party terms</td>
-<td valign="middle"><strong>External content</strong> | Datasets, images, trademarks and other assets; their respective terms apply.</td>
-</tr>
-</table>
-
-Publish reproducible notebook outputs whenever source-data rights, derived-data redistribution conditions, absence of sensitive information, and output integrity are established. The single root `.gitignore` does not exclude `outputs/` globally; it explicitly blocks certain local results whose provenance or redistribution rights remain unresolved, as well as unreviewed model binaries.
-
-Ignore rules apply to untracked files; they do not remove or protect files already tracked by Git. Check the tracked state and staged diff separately.
-
-> [!CAUTION]
-> **Visible in Git does not mean approved for publication.**
-
-Before committing any new dataset or generated output, review its source and usage rights (including derived-data restrictions), accidental personal/sensitive information, reproducibility and relevance; approve the specific files before staging. Use explicit Git paths and keep historical local files protected by `.gitignore` outside commits. Published third-party data are governed by their own license terms, not the repository’s MIT/CC BY-NC licenses. See the dataset registers for [area 03](./03_statistics/README.md#dataset-provenance), [area 09](./09_recommender_systems/README.md#dataset-provenance), and [area 10](./10_big_data_distributed_processing/README.md#dataset-provenance) for known limitations. The three Area 10 inputs (flights.csv, airports.csv and crx_data.data) are tracked in the published snapshot; consult their documented source-specific terms, attribution and unresolved provenance limitations before reuse or further redistribution.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->
