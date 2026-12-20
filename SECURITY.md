@@ -1,10 +1,10 @@
 <a id="english"></a>
 
-<p align="center"><a href="#portugues">Ler em português</a></p>
-
 <div align="center">
 
 # Security Policy
+
+<p align="center"><a href="#portugues">Ler em português</a></p>
 
 *How to report security concerns and help protect the integrity of this repository.*
 
@@ -54,11 +54,11 @@ Thank you for helping keep this repository safe and reliable.
 
 <a id="portugues"></a>
 
-<p align="center"><a href="#english">Read in English</a></p>
-
 <div align="center">
 
 # Política de Segurança
+
+<p align="center"><a href="#english">Read in English</a></p>
 
 *Como comunicar problemas de segurança e contribuir para a proteção e a integridade deste repositório.*
 

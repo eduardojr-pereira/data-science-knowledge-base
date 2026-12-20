@@ -1,13 +1,13 @@
 <a id="readme-top"></a>
 <a id="overview"></a>
 
-<p align="center"><a href="./README.pt-BR.md">Ler em português</a></p>
-
 <div align="center">
 
-<a href="./LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="./LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
-
 # Data Science Knowledge Base
+
+<p align="center"><a href="./README.pt-BR.md">Ler em português</a></p>
+
+<a href="./LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="./LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
 
 *A structured collection of notebooks and technical references in Brazilian Portuguese, organized into 11 study areas covering programming, statistics, data analysis, machine learning and specialized applications.*
 
