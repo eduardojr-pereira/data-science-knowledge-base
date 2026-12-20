@@ -1,28 +1,28 @@
-<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
-
-<div align="center">
-
-<a href="../LICENSE-CODE.txt"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
-
-# Supplementary Resources
-
-</div>
+<a id="readme-top"></a>
 
 <a id="overview"></a>
 
-## Overview
+<div align="center">
 
-This study area establishes the foundations for reproducible data science workflows, covering Python environment management, scientific documentation with Markdown, interactive notebook development with JupyterLab and ipywidgets, and efficient data analysis with Polars.
+# Supplementary Resources
 
-> [!NOTE]
-> Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
+<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
+
+<a id="license"></a>
+
+<a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
+
+*Foundations for reproducible data science workflows, covering Python environments, scientific documentation with Markdown, interactive notebooks and data analysis with Polars.*
+
+</div>
+
+---
 
 <a id="contents"></a>
 
-## Contents
+### Contents
 
-### Notebooks and Learning Materials
+#### Notebooks and Learning Materials
 
 | Notebook | Technical Guide |
 | --- | :---: |
@@ -40,14 +40,14 @@ This study area establishes the foundations for reproducible data science workfl
 > 4. Connect an ipywidgets control to a data analysis.
 > 5. Compare data transformations using Polars and pandas.
 
-### Datasets
+#### Datasets and Outputs
 
-No external input dataset is required. The notebooks generate their own synthetic examples for educational purposes.
+The notebooks use synthetic data generated for educational purposes, without requiring external datasets.
 
 <details>
 <summary><strong>Generated Outputs</strong></summary>
 
-Notebook 04 uses temporary CSV/Parquet files for intermediate demonstrations and exports the six final files in its **Exportação de resultados** section. Re-running this section stages and validates all six results before replacing the corresponding files. Start the notebook in the area directory; do not run concurrent writers. If file replacement fails, the export routine attempts to restore previously replaced files.
+Notebook 04 uses temporary CSV and Parquet files for demonstrations and generates the six files below in its **Exportação de resultados** section. Results are prepared and validated before existing files are replaced. Run the notebook from the study area directory and avoid concurrent writes. If replacement fails, the export routine attempts to restore the affected files.
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
@@ -60,18 +60,21 @@ Notebook 04 uses temporary CSV/Parquet files for intermediate demonstrations and
 
 </details>
 
+> [!NOTE]
+> Notebooks and technical guides are written in Brazilian Portuguese.
+
 <a id="open-library"></a>
 
-## Open Library
+#### Open Library
 
-### Core Reading
+##### Core Reading
 
 | Work | Author(s) | Year | Access |
 |---|---|:---:|---|
 | Pro Git (2nd ed.) | Scott Chacon & Ben Straub | 2014 | [Online](https://git-scm.com/book/en/v2.html) |
 | The Turing Way: A Handbook for Reproducible, Ethical and Collaborative Research | The Turing Way Community | — | [Online](https://book.the-turing-way.org/) |
 
-### Further Reading
+##### Further Reading
 
 | Work | Author(s) | Year | Access |
 |---|---|:---:|---|
@@ -79,41 +82,35 @@ Notebook 04 uses temporary CSV/Parquet files for intermediate demonstrations and
 
 **Open Library — third-party material.** Joakim Sundnes, *Introduction to Scientific Programming with Python* (Springer, 2020), [DOI](https://doi.org/10.1007/978-3-030-50356-7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Official PDF redistributed unchanged; original notices are preserved. The repository's general licenses do not supersede the book's license. The edition's licence does not establish rights in separately credited third-party material.
 
-<a id="technologies"></a>
-
-## Technologies
-
-> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/)
->
-> Programming and automation
-
-> [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`Markdown`](https://github.github.com/gfm/) · [`ipywidgets`](https://ipywidgets.readthedocs.io/) · [`ipykernel`](https://ipykernel.readthedocs.io/) · [`IPython`](https://ipython.readthedocs.io/)
->
-> Interactive notebooks and documentation
-
-> [`Polars`](https://docs.pola.rs/) · [`pandas`](https://pandas.pydata.org/docs/) · [`NumPy`](https://numpy.org/doc/stable/)
->
-> Data analysis and numerical computing
-
-> [`Matplotlib`](https://matplotlib.org/stable/)
->
-> Data visualization
-
-> [!NOTE]
-> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
-
-<details>
-<summary><strong>Additional References</strong></summary>
-
 - [Markdown Guide](https://www.markdownguide.org/) — community reference for Markdown syntax.
 
-</details>
+The repository's [licensing terms](../LICENSE.md) apply only to materials for which the author holds the necessary rights. Third-party materials remain subject to their own terms.
+
+---
+
+<a id="technologies"></a>
+
+### Technologies
+
+The following tools support the development, documentation and execution of the notebooks.
+
+| Category | Technologies |
+| --- | --- |
+| Programming | [Python](https://docs.python.org/3/) |
+| Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [IPython](https://ipython.readthedocs.io/), [ipykernel](https://ipykernel.readthedocs.io/), [ipywidgets](https://ipywidgets.readthedocs.io/) |
+| Scientific Documentation | [Markdown](https://github.github.com/gfm/) |
+| Data Analysis | [Polars](https://docs.pola.rs/), [pandas](https://pandas.pydata.org/docs/), [NumPy](https://numpy.org/doc/stable/) |
+| Data Visualization | [Matplotlib](https://matplotlib.org/stable/) |
+
+Python dependencies are listed in [`requirements.txt`](./requirements.txt).
+
+---
 
 <a id="installation"></a>
 
-## Setup and Installation
+### Setup and Installation
 
-Run the steps in order. If you already have a compatible Python environment dedicated to this knowledge base, activate it and skip creating `.venv`. Reuse the same environment across study areas when compatible. Follow the option in step 1 that matches your existing checkout.
+Follow the steps below to prepare the environment and run the notebooks. If you already have a compatible Python environment for this knowledge base, simply activate it. The same environment can be reused across study areas with compatible requirements.
 
 **1. Download only this area (Git 2.26 or later)**
 
@@ -185,11 +182,13 @@ Select the Python kernel associated with the active environment and verify `sys.
 
 `pyarrow` is not required for the current examples. Some conversions between Polars and pandas may require it.
 
+---
+
 <a id="validation"></a>
 
-## Testing and Validation
+### Testing and Validation
 
-### Historical validation results
+#### Historical validation results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -200,9 +199,9 @@ Select the Python kernel associated with the active environment and verify `sys.
 
 *Recorded validation: November 16, 2026 (previous revision). These historical results apply only to that revision.*
 
-### Subsequent execution evidence
+#### Subsequent execution evidence
 
-The four published notebooks contain recorded execution counts for all 57 code cells, with no stored error outputs. These records reflect a specific local environment and do not independently establish reproducibility or compatibility with other systems.
+The four published notebooks contain execution records for all 57 code cells, with no stored error outputs. These records reflect the environment used and do not guarantee the same results on other systems.
 
 <details>
 <summary><strong>Recorded Environment</strong></summary>
@@ -235,23 +234,3 @@ In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All
 
 > [!CAUTION]
 > These examples use **synthetic data**, not real-world sales observations. Widget rendering depends on frontend integration and should be rechecked in a different environment.
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-## Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->
