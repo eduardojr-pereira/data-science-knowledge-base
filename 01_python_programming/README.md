@@ -69,7 +69,7 @@ The eight-row imputation exercise is separate from the 40-row simulated sales CS
 | [05](./05_pandas.ipynb) | [Imputation exercise result](./outputs/resultado.xlsx) | XLSX |
 | [05](./05_pandas.ipynb) | [Simulated sales](./outputs/vendas_simuladas.csv) | CSV |
 
-The simulated sales CSV intentionally uses Windows-1252 (`cp1252`) encoding. Read it with `encoding="cp1252"`.
+The published CSV uses UTF-8. The pandas lesson uses a temporary Windows-1252 (`cp1252`) copy.
 
 </details>
 

@@ -66,7 +66,7 @@ O exercício de imputação de oito linhas é independente do CSV de vendas simu
 | [05](./05_pandas.ipynb) | [Resultado do exercício de imputação](./outputs/resultado.xlsx) | XLSX |
 | [05](./05_pandas.ipynb) | [Vendas simuladas](./outputs/vendas_simuladas.csv) | CSV |
 
-O CSV de vendas simuladas utiliza intencionalmente a codificação Windows-1252 (`cp1252`). Leia-o com `encoding="cp1252"`.
+O CSV publicado usa UTF-8. A aula de pandas usa uma cópia temporária em Windows-1252 (`cp1252`).
 
 </details>
 
