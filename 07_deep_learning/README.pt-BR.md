@@ -227,21 +227,10 @@ O destino deve ser externo à árvore do notebook e a qualquer repositório Git.
 ### Testes e Validação
 
 <a id="resultados-da-validação"></a>
+<a id="evidências-registradas-de-escopo-integral-12122026"></a>
+<a id="verificações-posteriores-no-ambiente-estável"></a>
 
-#### Evidências registradas de escopo integral (12/12/2026)
-
-| Verificação | Status | Resultado |
-| --- | :---: | --- |
-| Notebooks e células de código | **Aprovado** | 20/20 · 74/74 · kernel `kb-env` |
-| Laboratórios neurais | **Aprovado** | 17 notebooks com execução neural em CPU |
-| Artefatos | **Aprovado no escopo** | 9 hashes registrados; 8 arquivos verificados centralmente; Joblib apenas por hash local |
-| Histórico CNN | **Aprovado** | 12 épocas finitas após treino real; 100% no teste sintético delimitado |
-
-*Validação registrada em 12/12/2026. Os contadores de execução e resultados salvos foram conferidos com o código-fonte e as reexecuções locais; não comprovam, de forma independente, a invocação manual do kernel.*
-
-#### Verificações posteriores no ambiente estável
-
-Em 13/12/2026, foram realizados testes de regressão de 20 células em 17 notebooks e verificações do ambiente compartilhado descrito na seção de instalação. Não houve uma nova execução integral nem teste de instalação do zero.
+Consulte os [resultados, ambientes registrados e limites da validação](../VALIDATION.md#area-07-pt-br) desta disciplina. Os detalhes técnicos e os procedimentos de reprodução permanecem abaixo.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>

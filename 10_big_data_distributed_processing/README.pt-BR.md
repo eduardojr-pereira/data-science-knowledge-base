@@ -249,21 +249,10 @@ python -m jupyterlab
 
 ### Testes e Validação
 
-#### Resultados da Validação
+<a id="resultados-da-validação"></a>
+<a id="saídas-salvas-e-ambiente-de-execução"></a>
 
-| Verificação | Status | Resultado |
-| --- | :---: | --- |
-| Execução local dos notebooks | **Aprovado** | 16/16 · sem células pendentes ou erros registrados |
-| Laboratórios Spark locais (execução efetiva) | **Aprovado** | 9/9 · 06–10, 12, 13, 15–16 |
-| Verificação de exportações CSV | **Aprovado** | 3/3 · 12, 13, 16 |
-
-*Validação registrada em 13/12/2026: 16 kernels independentes acionados programaticamente, 63 células de código, 87 saídas salvas, nove laboratórios Spark e três CSVs reconciliados, sem erros registrados nas saídas. Os ajustes pontuais de formatação posteriores preservam a árvore sintática abstrata (AST) e as saídas salvas.*
-
-#### Saídas salvas e ambiente de execução
-
-O registro de execução de 13/12 informa 87 saídas salvas. Uma inspeção estática posterior da versão publicada encontrou 63 células de código com contadores de execução, 85 objetos de saída, nenhuma saída de erro armazenada e os nove marcadores de sucesso do Spark.
-
-**Reconciliação pendente:** a diferença de duas saídas deve ser conferida com os registros originais e a convenção de contagem. A inspeção estática não constitui nova execução, e a atualização posterior para `lbfgs` permanece uma verificação direcionada.
+Consulte os [resultados, ambientes registrados e limites da validação](../VALIDATION.md#area-10-pt-br) desta disciplina. Os detalhes técnicos e os procedimentos de reprodução permanecem abaixo.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>

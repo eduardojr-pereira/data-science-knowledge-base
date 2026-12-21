@@ -228,31 +228,9 @@ O `ping` do MongoDB não comprova eleição de replica set nem sharding; testar 
 
 ### Testes e Validação
 
-#### Resultados da Validação
+<a id="resultados-da-validação"></a>
 
-Os registros de validação distinguem quatro escopos:
-
-- **Exercícios locais:** 10 notebooks e 75 células de código executados no kernel `kb-env`, sem erros registrados e com os serviços externos desativados. Dos 10 arquivos CSV, oito foram preservados e dois foram atualizados conforme as correções de rollback e sharding.
-- **Laboratórios históricos:** testes registrados de PostgreSQL, MongoDB e Cassandra, com as limitações descritas na tabela abaixo.
-- **Laboratórios incrementais:** testes posteriores verificaram os mecanismos de proteção e recuperação revisados em serviços reais isolados de PostgreSQL, MongoDB e Cassandra.
-- **Infraestrutura:** em 14/12/2026, os testes passaram nas três imagens fixadas. Esses testes de infraestrutura não ampliam as evidências históricas de execução dos notebooks nem comprovam que as imagens estão livres de vulnerabilidades.
-
-Os notebooks publicados contêm registros de execução das 75 células de código, sem saídas de erro armazenadas. Esses registros, por si só, não comprovam a execução dos laboratórios opcionais.
-
-| Verificação | Status | Resultado |
-| --- | :---: | --- |
-| Execução dos notebooks principais (revisão atual) | **Aprovado** | 10/10 notebooks; 75 células de código; nenhum erro |
-| Exportações CSV principais (revisão atual) | **Aprovado** | 8 preservadas; 2 alterações previstas (rollback e sharding) |
-| PostgreSQL (05) (histórico) | **Aprovado** | Conexão, CHECK, SAVEPOINT, transferência e rollback; tabela temporária, sem COMMIT |
-| MongoDB (07–08) (histórico) | **Aprovado** | CRUD, agregação, índice composto e inspeção do plano de consulta |
-| Topologia MongoDB (09) (histórico) | **Aprovado** | Apenas inspeção; servidor standalone |
-| Cassandra (10) (histórico) | **Aprovado** | Laboratório em nó único: keyspace exclusivo, duas tabelas, inserções e consultas CQL |
-| PostgreSQL (incremental) | **Aprovado** | Destino isolado verificado, tabela temporária, rollback e duas execuções SQL; soma dos saldos preservada |
-| MongoDB (incremental) | **Aprovado** | Healthcheck positivo/negativo, compensação após escritas reais, agregação e criação de índice; sem alegação de desempenho |
-| Cassandra (incremental) | **Aprovado** | Nó único, consistência ONE, conteúdo e ordem de C1/C2, compensação após escrita real |
-| Ambientes descartáveis (incremental) | **Aprovado** | Três projetos isolados limpos; IDs e estados dos containers históricos preservados |
-
-*Validação histórica: 17/11/2026. Validação incremental: Python 3.14.4, Psycopg 3.3.10, PyMongo 4.20.3 e Cassandra Driver 3.30.1. Falhas injetadas no cliente após escritas reais não demonstram falhas físicas de rede.*
+Consulte os [resultados, ambientes registrados e limites da validação](../VALIDATION.md#area-04-pt-br) desta disciplina. Os detalhes técnicos e os procedimentos de reprodução permanecem abaixo.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>

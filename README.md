@@ -49,6 +49,8 @@ Each study area provides notebooks, technical guides and curated reading, suppor
 
 <a id="validation-limits"></a>
 
+See the [validation results and limitations](./VALIDATION.md#english) for all study areas.
+
 > [!CAUTION]
 > Notebook reproducibility depends on data availability and the execution environment. These materials are intended for learning; production use requires independent validation.
 
@@ -83,6 +85,7 @@ data-science-knowledge-base/
 ├── LICENSE.md
 ├── SECURITY.md
 ├── CONTRIBUTING.md
+├── VALIDATION.md
 ├── CITATION.cff
 ├── 00_supplementary_resources/
 │   ├── open_library/

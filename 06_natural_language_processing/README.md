@@ -167,32 +167,9 @@ The core requirements do not include torch, transformers or sentence-transformer
 ### Testing and Validation
 
 <a id="validation-results"></a>
+<a id="recorded-environment-and-r1r2-evidence"></a>
 
-#### Validation Results
-
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Notebook execution | **Passed** | 17/17 re-executed in an isolated local environment |
-| CSV output audit | **Passed** | 3/3 matched the previous baseline |
-
-*Validation recorded on November 16, 2026, for a previous revision. Results apply to that revision only.*
-
-#### Recorded Environment and R1/R2 Evidence
-
-**Environment check, December 12, 2026:** Python 3.14.4, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, NLTK 3.10.4, pandas 3.1.2, JupyterLab 4.6.7 and ipykernel 7.4.0; required imports, Snowball Stemmer and `pip check` passed. Optional spaCy/model and neural encoder were not provisioned.
-
-**R1/R2 validation, December 12, 2026:**
-
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Saved notebook code cells | **Passed** | 17 notebooks, 43 code cells with sequential counters, nonempty outputs and no error outputs |
-| Targeted functional tests | **Passed** | 18/18 groups in the local environment |
-| Independent stdout replay | **Passed** | 18/18 cells in six affected notebooks; saved stdout matched |
-| CSV round-trip and regression | **Passed** | 3/3 files reported byte-identical to the authenticated collection baseline and both local reproductions; no pre-collection hash available. |
-
-During R2, 11 notebooks were preserved byte-for-byte from R1. The targeted tests and stdout replay in R2 produced no standard error output (stderr). The three CSV files have an authenticated collection baseline, but no pre-collection hash. Optional models, real-world generalization and clean-environment installation were not validated.
-
-Static inspection confirms 43 sequential execution counters, nonempty saved outputs and no stored error outputs. These records do not independently establish manual kernel invocation or a new runtime test.
+See this study area's [validation results, recorded environments and limitations](../VALIDATION.md#area-06). Technical details and reproduction procedures remain below.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>

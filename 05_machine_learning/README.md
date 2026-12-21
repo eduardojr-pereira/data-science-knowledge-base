@@ -162,32 +162,15 @@ Select the kernel for the active environment and check `sys.executable` in the n
 
 ### Testing and Validation
 
-#### Validation Results — R2
+<a id="validation-results--r2"></a>
+<a id="validation-results"></a>
 
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Notebook execution | **Passed** | 17/17 notebooks, 60 code cells — combined R1/R2 execution evidence; 3 notebooks re-executed in R2, 14 retain R1 evidence; no recorded errors (scikit-learn 1.10.0). |
-| KNN CSV and K-Means PNG | **Passed** | Byte-identical to the historical artifacts |
-| DBSCAN PNG | **Passed** | Regenerated; noise has an explicit marker and legend |
-
-R2 updates the solver and regularization API for logistic regression, reports ARI denominators and expands exercise solutions. Only the three affected notebooks (03, 07 and 16) were rerun in the same environment, with no recorded errors or warnings. The other 14 retain R1 execution evidence. All ten supplementary test groups passed. The regenerated DBSCAN figure is pixel-identical to R1. These execution records and targeted tests do not establish external generalization.
-
-**Recorded environment:** Python 3.14.4 (notebook metadata); scikit-learn 1.10.0, pandas 3.1.2 and NumPy 2.5.5 (saved output from notebook 17). These versions do not constitute a complete lockfile. Reproduce the results in an isolated working copy and compare outputs before replacing published files.
-
-#### Validation Results
-
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Notebook execution | **Passed** | 17/17 executed by an isolated Jupyter kernel |
-| KNN comparison CSV | **Passed** | Numerically equivalent to the baseline |
-| Clustering figures | **Passed** | 2/2 PNGs byte-identical to the baseline |
-
-*Validation recorded on November 16, 2026, for an earlier revision. The R2 evidence is documented above; the regenerated DBSCAN figure differs from the historical artifact, even though it is pixel-identical to R1.*
+See this study area's [validation results, recorded environments and limitations](../VALIDATION.md#area-05). Technical details and reproduction procedures remain below.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-**Model selection.** The revised workflow selects logistic regression thresholds on validation data and compares hyperparameter searches on training folds before consulting the reserved test set. The historical artifact comparison above applies only to the earlier version.
+**Model selection.** The revised workflow selects logistic regression thresholds on validation data and compares hyperparameter searches on training folds before consulting the reserved test set. The [historical artifact comparison](../VALIDATION.md#area-05) applies only to the earlier version.
 
 **Cluster evaluation.** For DBSCAN, report ARI both for all observations and for the subset excluding noise, including the denominator and coverage. The all-observation calculation treats `-1` as a label. Silhouette without noise is defined only when there are at least two clusters and fewer clusters than retained observations. Synthetic reference labels support descriptive comparisons, not unsupervised tuning or generalization claims.
 

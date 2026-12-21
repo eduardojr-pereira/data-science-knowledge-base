@@ -157,22 +157,10 @@ The basic environment does not require OpenCV, TensorFlow or scikit-surprise. Ke
 
 ### Testing and Validation
 
-#### Validation Results
+<a id="validation-results"></a>
+<a id="recorded-notebook-execution"></a>
 
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Notebook execution | **Passed** | 6/6 re-executed in local JupyterLab |
-| Generated outputs | **Passed** | 10/10 audited (5 CSV, 5 Excel) |
-| Historical comparison | **Passed** | 9 analytically equivalent files; 1 intentional change in `resultado.xlsx` |
-| Saved output scan | **Passed** | No sensitive local paths identified in the recorded scan |
-
-*Validation recorded on November 16, 2026, for a previous revision. Results apply to that revision only.*
-
-#### Recorded Notebook Execution
-
-The six published notebooks contain execution records for 201 code cells and no stored error outputs. These records describe past runs, not a new validation of the current revision.
-
-Notebook metadata records Python 3.14.4, but this is not a minimum Python requirement or a guarantee of compatibility. Package versions are not fully pinned and may vary between installations.
+See this study area's [validation results, recorded environments and limitations](../VALIDATION.md#area-01). Technical details and reproduction procedures remain below.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>

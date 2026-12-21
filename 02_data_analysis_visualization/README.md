@@ -162,23 +162,10 @@ The requirements specify minimum versions (and an Altair upper bound), not a loc
 
 ### Testing and Validation
 
-#### Validation Results
+<a id="validation-results"></a>
+<a id="recorded-notebook-execution"></a>
 
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Notebook execution | **Passed** | 7/7 re-executed in JupyterLab (author-confirmed) |
-| CSV audit | **Passed** | 3/3 equivalent to the prior Git revision |
-| Image and HTML file checks | **Passed** | PNG signature and 6 nonempty final HTML files checked |
-| Saved output scan | **Passed** | No sensitive saved output detected in the recorded audit |
-| Browser interactivity | **Pending** | File validation does not establish visual or interactive behavior in a new environment |
-
-*Validation recorded on November 16, 2026, for a previous revision. Results apply to that revision only.*
-
-#### Recorded Notebook Execution
-
-The seven published notebooks contain execution records for all 95 code cells, with no stored error outputs. Saved export results document CSV, PNG and HTML checks. These records do not constitute a new validation; browser rendering, security and interactivity require separate verification.
-
-Notebook metadata records Python 3.14.4, but this is not a minimum Python requirement or a guarantee of compatibility. Consult the requirements and recorded validation evidence when reproducing the examples.
+See this study area's [validation results, recorded environments and limitations](../VALIDATION.md#area-02). Technical details and reproduction procedures remain below.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>

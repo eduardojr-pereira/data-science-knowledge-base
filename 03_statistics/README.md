@@ -212,26 +212,10 @@ Select the kernel for the active environment and check `sys.executable` in the n
 
 ### Testing and Validation
 
-#### Validation Results
+<a id="validation-results"></a>
+<a id="recorded-notebook-execution"></a>
 
-The results below refer to a previous revision. Re-run all ten notebooks to regenerate the outputs and verify the current execution and scientific checks separately.
-
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Notebook execution | **Passed** | 10/10 re-executed locally in JupyterLab |
-| CSV results | **Passed** | 23 equivalent to baseline; 1 intentional scientific correction |
-| PNG figures | **Passed** | 15/15 passed file checks |
-| Repository checks | **Passed** | `git diff --check`; no personal paths found in sanitization |
-
-*Validation recorded on November 16, 2026, for a previous revision. Results apply to that revision only.*
-
-#### Recorded Notebook Execution
-
-**Targeted review, December 13, 2026:** 19 selected cells from notebooks 01–02 and two capture cells ran without standard error output (stderr) or errors. Seven files were regenerated, and independent outputs, including PNAD results, were preserved. The final export cells were not rerun, and no complete notebook rerun took place.
-
-The published notebooks contain execution records for 111 of 113 code cells and no stored error outputs. The final export cells in notebooks 01 and 02 have no recorded execution counter. These records do not establish a new complete run or validate every current output.
-
-Notebook metadata records Python 3.14.4, but this is not a minimum Python requirement or a guarantee of compatibility. Minimum dependency versions do not define a fully pinned environment.
+See this study area's [validation results, recorded environments and limitations](../VALIDATION.md#area-03). Technical details and reproduction procedures remain below.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
