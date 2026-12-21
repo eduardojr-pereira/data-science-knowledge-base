@@ -67,7 +67,7 @@ cd data-science-knowledge-base
 
 <a id="local-execution"></a>
 
-Para downloads seletivos e execução local, siga as instruções do README de cada área de estudo.
+Consulte o [guia de instalação](./CONTRIBUTING.md#setup-pt-br) e as instruções específicas de cada disciplina.
 
 <details>
 <summary><strong>Árvore do repositório (diretórios selecionados)</strong></summary>
@@ -82,6 +82,7 @@ data-science-knowledge-base/
 ├── README.pt-BR.md
 ├── LICENSE.md
 ├── SECURITY.md
+├── CONTRIBUTING.md
 ├── CITATION.cff
 ├── 00_supplementary_resources/
 │   ├── open_library/

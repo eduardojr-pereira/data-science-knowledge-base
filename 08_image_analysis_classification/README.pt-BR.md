@@ -113,50 +113,13 @@ As figuras e os resultados numéricos estão incorporados aos notebooks. O noteb
 
 ### Instalação e Configuração
 
-Escolha a opção de download adequada à sua instalação. Um ambiente virtual compatível pode ser reutilizado entre disciplinas; nesse caso, basta ativá-lo, sem criar outro `.venv`.
-
-#### 1. Obtenha os arquivos da disciplina (Git 2.26 ou posterior)
-
-**Novo clone.** Com sparse checkout e partial clone, a cópia de trabalho contém os arquivos da raiz e desta disciplina, sem incluir as demais áreas. Com `--depth 1`, apenas o commit mais recente da branch clonada é incluído; as revisões anteriores podem ser consultadas no GitHub. Use uma versão atualizada do Git; 2.26 é a versão mínima para esses comandos, não uma recomendação de segurança.
+Siga as etapas 1 e 2 do [guia geral de instalação](../CONTRIBUTING.md#setup-pt-br), utilizando a pasta desta disciplina. Se estiver na raiz de uma cópia que já contém a disciplina, acesse-a com o comando abaixo. Depois, siga as instruções específicas de instalação e de configuração do kernel.
 
 ```bash
-git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
-cd data-science-knowledge-base
-git sparse-checkout set 08_image_analysis_classification
 cd 08_image_analysis_classification
 ```
 
-**Sparse checkout existente.** Na raiz do repositório, adicione esta disciplina sem remover as que já foram baixadas.
-
-```bash
-git sparse-checkout add 08_image_analysis_classification
-cd 08_image_analysis_classification
-```
-
-**Clone completo.** Abra `08_image_analysis_classification` na sua cópia local. Se estiver usando sparse checkout, consulte as referências a outras disciplinas no GitHub até adicioná-las à cópia local.
-
-#### 2. Prepare o ambiente virtual
-
-O ambiente de referência (R25) utiliza Linux x86_64 e Python 3.14.4. Confira a versão do Python antes de criar o ambiente e use um interpretador compatível. Instalações do zero no macOS e no Windows ainda não foram validadas. Os laboratórios opcionais têm requisitos próprios de plataforma e autorização.
-
-**Linux / macOS**
-
-```bash
-python3 --version
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-<details>
-<summary><strong>Alternativa no Windows PowerShell</strong></summary>
-
-```powershell
-py --version
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-Se o PowerShell bloquear a ativação, não altere a política global. Na pasta desta disciplina, use diretamente o Python do ambiente virtual para as etapas 3 e 4 dos exercícios principais:
+**Windows sem ativação:** Se a ativação do ambiente virtual estiver bloqueada, utilize estes comandos em vez dos comandos de instalação e abertura do JupyterLab nas etapas abaixo. Confira o kernel conforme indicado na etapa 2.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt ipykernel
@@ -164,11 +127,7 @@ Se o PowerShell bloquear a ativação, não altere a política global. Na pasta 
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
-Confira `sys.executable` no kernel selecionado. Esses comandos são uma alternativa de configuração, não uma validação de compatibilidade com o Windows nem uma autorização para executar laboratórios opcionais.
-
-</details>
-
-#### 3. Instale as dependências e verifique o ambiente
+#### 1. Instale as dependências e verifique o ambiente
 
 ```bash
 python -m pip install -r requirements.txt ipykernel
@@ -179,7 +138,7 @@ A versão mínima do JupyterLab corresponde à referência de segurança registr
 
 O JupyterLab está incluído nos requisitos e o ipykernel é instalado juntamente com eles. As dependências principais não têm versões fixadas; não se trata de uma especificação de dependências validada para várias plataformas. Registre as versões instaladas e confira a compatibilidade antes de executar os notebooks.
 
-#### 4. Inicie o JupyterLab e confira o kernel
+#### 2. Inicie o JupyterLab e confira o kernel
 
 Se precisar de um kernel com nome próprio, registre-o antes de iniciar o JupyterLab.
 
