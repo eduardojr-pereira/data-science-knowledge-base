@@ -1,37 +1,28 @@
 <a id="readme-top"></a>
 
-<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
+<a id="overview"></a>
 
 <div align="center">
 
 # Processamento de Linguagem Natural
 
-*Pré-processamento textual, representações linguísticas e aplicações de PLN.*
+<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
+
+<a id="license"></a>
+
+<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
+
+*Do processamento de textos e recuperação de informação aos modelos de linguagem, mecanismos de atenção, RAG e avaliação de métodos de PLN.*
 
 </div>
-
-<div align="center">
-
-[Visão Geral](#overview) · [Conteúdo](#contents) · [Biblioteca Aberta](#open-library) · [Tecnologias](#technologies)  
-[Instalação](#installation) · [Validação](#validation) · [Licença](#license) · [Contato](#contact)
-
-</div>
-
----
-
-<a id="overview"></a>
-
-### Visão Geral
-
-Explore o processamento de linguagem natural desde a limpeza, tokenização e análise linguística de textos até representações vetoriais, recuperação, sumarização e classificação de sentimentos. Os notebooks finais introduzem embeddings, atenção, geração de linguagem, RAG e memória conversacional por demonstrações didáticas locais; avalie pressupostos, métricas de ranking, privacidade e limites de segurança antes de extrapolar para aplicações reais.
-
-Os conceitos de linguagem neural são demonstrados localmente com representações por SVD, atenção em NumPy, amostragem de bigramas, recuperação LSA e seleção extrativa de evidências. A execução não utiliza Word2Vec, BERT, encoder de sentenças pré-treinado ou gerador neural. A lematização e a classificação morfossintática com spaCy e seu modelo em português são opcionais e não foram executadas no ambiente registrado.
 
 ---
 
 <a id="contents"></a>
 
 ### Conteúdo
+
+**Escopo dos exemplos locais.** Os notebooks ilustram representações baseadas em SVD, atenção com NumPy, amostragem de bigramas, recuperação com LSA e seleção extrativa de evidências. A execução registrada não utilizou Word2Vec, BERT, codificador de sentenças pré-treinado ou gerador neural. A lematização e a classificação morfossintática (POS) com spaCy e seu modelo em português são opcionais e não foram executadas no ambiente registrado.
 
 #### Notebooks e Materiais de Estudo
 
@@ -56,22 +47,22 @@ Os conceitos de linguagem neural são demonstrados localmente com representaçõ
 | [17 - Avaliação e Segurança em PLN](./17_avaliacao_seguranca_pln.ipynb) | [PDF](./reference_materials/17_avaliacao_seguranca_pln.pdf) |
 
 > [!TIP]
-> **Percurso de Aprendizagem Recomendado**
+> **Roteiro de estudo**
 >
-> 1. Configure o ambiente local e use os guias ao longo da sequência.
-> 2. Compare normalização, tokenização, stemming, lematização e reconhecimento de entidades; preserve negações relevantes.
-> 3. Construa representações bag-of-words e TF-IDF; compare escores de recuperação e sumários extrativos.
-> 4. Avalie referências de classificação de sentimentos e explore embeddings, atenção, geração e exemplos com recuperação sem exigir modelos neurais externos.
-> 5. Teste ranking, abstenção e limites de memória; documente privacidade, segurança e limitações dos pequenos corpora.
+> 1. Configure o ambiente local e explore limpeza, normalização, tokenização, stemming, lematização e reconhecimento de entidades nomeadas. Preserve negações relevantes.
+> 2. Construa representações textuais com Bag of Words e TF-IDF.
+> 3. Estude recuperação de informação, sumarização extrativa e análise de sentimentos; compare pontuações de recuperação e modelos de referência.
+> 4. Explore embeddings, atenção, geração de texto, geração aumentada por recuperação (RAG) e memória conversacional em exemplos locais que não dependem de modelos neurais externos.
+> 5. Avalie rankings, abstenção e limites de memória. Documente os pressupostos e as limitações de privacidade, segurança e dos pequenos corpora. Consulte os guias técnicos durante o estudo.
 
-#### Conjuntos de Dados
+#### Conjuntos de Dados e Resultados
 
-O [corpus demonstrativo](./datasets/corpus_demo.txt) é um pequeno arquivo de texto local para exemplos didáticos de PLN. Outros exemplos utilizam pequenos corpora nos próprios notebooks; não são conjuntos de avaliação representativos.
+O [corpus demonstrativo](./datasets/corpus_demo.txt) é um pequeno arquivo de texto local utilizado nos exemplos didáticos de PLN. Outros exemplos usam pequenos corpora definidos nos notebooks. Nenhum deles constitui um conjunto de avaliação representativo.
 
 <details>
-<summary><strong>Resultados Gerados</strong></summary>
+<summary><strong>Resultados gerados</strong></summary>
 
-Estes três CSVs são exportados pelos notebooks de representação textual, recuperação e sumarização por frequência. Consulte a [pasta de resultados](./outputs/).
+Os notebooks de representação textual, recuperação e sumarização por frequência exportam os três arquivos CSV abaixo. Consulte a [pasta de resultados](./outputs/).
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
@@ -79,84 +70,27 @@ Estes três CSVs são exportados pelos notebooks de representação textual, rec
 | [07](./07_similaridade_recuperacao.ipynb) | [`07_ranking_recuperacao.csv`](./outputs/07_ranking_recuperacao.csv) | CSV |
 | [08](./08_sumarizacao_frequencia_luhn.ipynb) | [`08_scores_sumarizacao.csv`](./outputs/08_scores_sumarizacao.csv) | CSV |
 
-O corpus local contém oito frases demonstrativas. Os três CSVs exportados usam exemplos independentes definidos nos notebooks: uma matriz de contagens de 3 por 6, três candidatos de recuperação com escores de cosseno e quatro escores de frequência de frases. Não são benchmarks do corpus completo.
+O corpus local contém oito frases demonstrativas. Os três arquivos CSV usam exemplos independentes definidos nos notebooks: uma matriz de contagem de termos de 3 por 6, três candidatos de recuperação com pontuações de similaridade de cosseno e quatro pontuações de frequência de frases. Não representam avaliações de desempenho do corpus completo.
 
 </details>
-
-<details>
-<summary><strong>Estrutura de Diretórios</strong></summary>
-
-```text
-06_natural_language_processing/
-├── 01_fundamentos_pln.ipynb
-├── 02_textos_regex.ipynb
-├── 03_tokenizacao_normalizacao.ipynb
-├── 04_stemming_lematizacao_pos.ipynb
-├── 05_reconhecimento_entidades.ipynb
-├── 06_bow_tfidf_ngramas.ipynb
-├── 07_similaridade_recuperacao.ipynb
-├── 08_sumarizacao_frequencia_luhn.ipynb
-├── 09_sumarizacao_grafos_avaliacao.ipynb
-├── 10_classificacao_sentimentos.ipynb
-├── 11_word_embeddings.ipynb
-├── 12_transformers_atencao_bert.ipynb
-├── 13_modelos_linguagem_geracao.ipynb
-├── 14_sentence_embeddings_busca.ipynb
-├── 15_rag.ipynb
-├── 16_chatbots_memoria_personalizacao.ipynb
-├── 17_avaliacao_seguranca_pln.ipynb
-├── README.md
-├── README.pt-BR.md
-├── requirements.txt
-├── datasets/
-│   └── corpus_demo.txt
-├── outputs/
-│   ├── 06_bag_of_words_exemplo.csv
-│   ├── 07_ranking_recuperacao.csv
-│   └── 08_scores_sumarizacao.csv
-└── reference_materials/
-    ├── 01_fundamentos_pln.pdf
-    ├── 02_textos_regex.pdf
-    ├── 03_tokenizacao_normalizacao.pdf
-    ├── 04_stemming_lematizacao_pos.pdf
-    ├── 05_reconhecimento_entidades.pdf
-    ├── 06_bow_tfidf_ngramas.pdf
-    ├── 07_similaridade_recuperacao.pdf
-    ├── 08_sumarizacao_frequencia_luhn.pdf
-    ├── 09_sumarizacao_grafos_avaliacao.pdf
-    ├── 10_classificacao_sentimentos.pdf
-    ├── 11_word_embeddings.pdf
-    ├── 12_transformers_atencao_bert.pdf
-    ├── 13_modelos_linguagem_geracao.pdf
-    ├── 14_sentence_embeddings_busca.pdf
-    ├── 15_rag.pdf
-    ├── 16_chatbots_memoria_personalizacao.pdf
-    └── 17_avaliacao_seguranca_pln.pdf
-```
-
-</details>
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
 
 <a id="open-library"></a>
 
-### Biblioteca Aberta
+#### Biblioteca Aberta
 
-#### Leituras Fundamentais
+##### Leituras Fundamentais
 
 | Obra | Autor(es) | Ano | Acesso |
 |---|---|:---:|---|
 | Speech and Language Processing (3rd ed., draft) | Dan Jurafsky & James H. Martin | 2026 | [Online](https://web.stanford.edu/~jurafsky/slp3/) |
 
-#### Leituras Complementares
+##### Leituras Complementares
 
 | Obra | Autor(es) | Ano | Acesso |
 |---|---|:---:|---|
 | LLM Course | Hugging Face | — | [Curso](https://huggingface.co/learn/llm-course/) |
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+<a id="rights"></a>
 
 ---
 
@@ -164,26 +98,17 @@ O corpus local contém oito frases demonstrativas. Os três CSVs exportados usam
 
 ### Tecnologias
 
-> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
->
-> Programação e desenvolvimento de notebooks
+| Categoria | Tecnologias |
+| --- | --- |
+| Programação | [Python](https://docs.python.org/3/), [documentação 3.14](https://docs.python.org/3.14/) |
+| Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
+| Computação Numérica | [NumPy](https://numpy.org/doc/stable/), [SciPy](https://docs.scipy.org/doc/scipy/) |
+| Análise de Dados | [pandas](https://pandas.pydata.org/docs/) |
+| Processamento de Linguagem Natural | [NLTK](https://www.nltk.org/) |
+| Aprendizado de Máquina | [scikit-learn](https://scikit-learn.org/stable/) |
+| Processamento Linguístico (opcional) | [spaCy](https://spacy.io/usage) |
 
-> [`NumPy`](https://numpy.org/doc/stable/) · [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`pandas`](https://pandas.pydata.org/docs/)
->
-> Computação numérica e análise de dados
-
-> [`NLTK`](https://www.nltk.org/) · [`scikit-learn`](https://scikit-learn.org/stable/)
->
-> Processamento de textos e aprendizado de máquina
-
-> [`spaCy`](https://spacy.io/usage)
->
-> Ferramentas linguísticas opcionais
-
-> [!NOTE]
-> Os pacotes principais de PLN têm versões fixadas em [`requirements.txt`](./requirements.txt). JupyterLab e ipykernel são instalados separadamente nas versões registradas na etapa 3 de [Instalação e Configuração](#installation). Python 3.14.4 é o ambiente registrado, não um mínimo comprovado; a compatibilidade com outros ambientes e a instalação limpa não foram validadas.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+As versões dos pacotes principais de PLN estão fixadas no arquivo [`requirements.txt`](./requirements.txt). JupyterLab e ipykernel são instalados separadamente nas versões registradas na etapa 3 de [Instalação e Configuração](#installation). Python 3.14.4 é a versão registrada, não um mínimo validado. A compatibilidade com outros ambientes e instalações do zero ainda não foi verificada.
 
 ---
 
@@ -191,11 +116,11 @@ O corpus local contém oito frases demonstrativas. Os três CSVs exportados usam
 
 ### Instalação e Configuração
 
-Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
+Escolha a opção de download adequada à sua instalação. Um ambiente virtual compatível pode ser reutilizado entre disciplinas; nesse caso, basta ativá-lo, sem criar outro `.venv`.
 
-**1. Baixe somente esta área (Git 2.26 ou posterior)**
+#### 1. Obtenha os arquivos da disciplina (Git 2.26 ou posterior)
 
-No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o um histórico raso (`--depth 1`, apenas o commit mais recente da branch clonada). Consulte referências históricas no GitHub; o mínimo de Git indicado é funcional, não uma recomendação de segurança:
+**Novo clone.** Com sparse checkout e partial clone, a cópia de trabalho contém os arquivos da raiz e desta disciplina, sem incluir as demais áreas. Com `--depth 1`, apenas o commit mais recente da branch clonada é incluído; as revisões anteriores podem ser consultadas no GitHub. Use uma versão atualizada do Git; 2.26 é a versão mínima para esses comandos, não uma recomendação de segurança.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -204,18 +129,20 @@ git sparse-checkout set 06_natural_language_processing
 cd 06_natural_language_processing
 ```
 
-Se já utiliza Sparse Checkout, execute a partir da raiz do repositório para adicionar esta área sem remover as anteriores:
+**Sparse checkout existente.** Na raiz do repositório, adicione esta disciplina sem remover as que já foram baixadas.
 
 ```bash
 git sparse-checkout add 06_natural_language_processing
 cd 06_natural_language_processing
 ```
 
-Se já clonou o repositório integralmente, basta acessar `06_natural_language_processing`. No Sparse Checkout, os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
+**Clone completo.** Abra `06_natural_language_processing` na sua cópia local. Se estiver usando sparse checkout, consulte as referências a outras disciplinas no GitHub até adicioná-las à cópia local.
 
-**2. Crie e ative o ambiente virtual — Linux/macOS**
+#### 2. Prepare o ambiente virtual
 
-O ambiente de referência registrado na revisão R25 é Linux x86_64 com Python 3.14.4. Windows e macOS são alternativas de instalação, não plataformas com instalação limpa validada. Confira a versão do interpretador antes de criar o ambiente; se necessário, selecione um interpretador instalado compatível com os requisitos da disciplina. Laboratórios opcionais têm condições próprias de plataforma e autorização.
+O ambiente de referência (R25) utiliza Linux x86_64 e Python 3.14.4. Confira a versão do Python antes de criar o ambiente e use um interpretador compatível. Instalações do zero no macOS e no Windows ainda não foram validadas. Os laboratórios opcionais têm requisitos próprios de plataforma e autorização.
+
+**Linux / macOS**
 
 ```bash
 python3 --version
@@ -232,7 +159,7 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Se a política do PowerShell impedir a ativação, não altere a política global. A partir da pasta da disciplina, use diretamente o interpretador do ambiente para as etapas 3 e 4 do núcleo (em vez dos comandos com `python` abaixo):
+Se o PowerShell bloquear a ativação, não altere a política global. Na pasta desta disciplina, use diretamente o Python do ambiente virtual para as etapas 3 e 4 dos exercícios principais:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt jupyterlab==4.6.7 ipykernel==7.4.0
@@ -240,34 +167,36 @@ Se a política do PowerShell impedir a ativação, não altere a política globa
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
-Confira `sys.executable` no kernel selecionado. Essa alternativa não autoriza laboratórios opcionais nem comprova compatibilidade em Windows.
+Confira `sys.executable` no kernel selecionado. Esses comandos são uma alternativa de configuração, não uma validação de compatibilidade com o Windows nem uma autorização para executar laboratórios opcionais.
 
 </details>
 
-**3. Instale as dependências e verifique o ambiente**
+#### 3. Instale as dependências e verifique o ambiente
 
 ```bash
 python -m pip install -r requirements.txt jupyterlab==4.6.7 ipykernel==7.4.0
 python -m pip check
 ```
 
-**4. Selecione o ambiente e inicie o JupyterLab**
+#### 4. Inicie o JupyterLab e confira o kernel
 
-```bash
-python -m jupyterlab
-```
-
-Selecione o kernel associado ao ambiente ativo e confira `sys.executable` no notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas. Se precisar de um kernel nomeado, execute o comando opcional abaixo antes de iniciar o JupyterLab:
+Se precisar de um kernel com nome próprio, registre-o antes de iniciar o JupyterLab.
 
 ```bash
 python -m ipykernel install --user --name ds-06 --display-name "Data Science 06"
 ```
 
+Inicie o JupyterLab na pasta da disciplina para preservar os caminhos relativos dos dados e dos resultados.
+
+```bash
+python -m jupyterlab
+```
+
+Selecione o kernel do ambiente ativo e confira `sys.executable` no notebook.
+
 spaCy e modelos linguísticos são opcionais e não fazem parte do fluxo principal.
 
 Os requisitos principais não incluem torch, transformers ou sentence-transformers; as demonstrações locais não exigem download de pesos de modelos neurais.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -277,18 +206,20 @@ Os requisitos principais não incluem torch, transformers ou sentence-transforme
 
 <a id="resultados-da-validação"></a>
 
-#### Resultados históricos da validação
+#### Resultados da Validação
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
 | Execução dos notebooks | **Aprovado** | 17/17 reexecutados em ambiente local isolado |
 | Auditoria dos resultados CSV | **Aprovado** | 3/3 equivalentes à referência anterior |
 
-*Validação registrada: 16/11/2026. Evidência histórica, não uma nova auditoria de execução.*
+*Validação registrada em 16/11/2026, em uma revisão anterior. Os resultados se aplicam somente àquela revisão.*
 
-**Preflight de 12/12/2026:** Python 3.14.4, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, NLTK 3.10.4, pandas 3.1.2, JupyterLab 4.6.7 e ipykernel 7.4.0; imports obrigatórios, Snowball Stemmer e `pip check` aprovados. spaCy/modelo e encoder neural não foram provisionados.
+#### Ambiente de Referência e Evidências R1/R2
 
-**Validação do candidato em 12/12/2026 (R1/R2):**
+**Verificação do ambiente em 12/12/2026:** Python 3.14.4, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, NLTK 3.10.4, pandas 3.1.2, JupyterLab 4.6.7 e ipykernel 7.4.0; imports obrigatórios, Snowball Stemmer e `pip check` aprovados. spaCy/modelo e encoder neural não foram provisionados.
+
+**Validação R1/R2 em 12/12/2026:**
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -297,22 +228,24 @@ Os requisitos principais não incluem torch, transformers ou sentence-transforme
 | Reprodução independente de stdout | **Aprovado** | 18/18 células em seis notebooks afetados; stdout salvo coincidente |
 | Releitura e regressão CSV | **Aprovado** | 3/3 arquivos relatados como idênticos byte a byte à referência autenticada da coleta e às duas reproduções locais; sem hash anterior à coleta. |
 
-Saídas salvas e contadores são evidências, não prova independente da invocação manual do kernel. Onze notebooks foram preservados byte a byte da R1 durante a R2. Os testes direcionados e a reprodução R2 não emitiram stderr. Os três CSVs têm referência autenticada da coleta, não hash anterior à coleta. Modelos opcionais, generalização em dados reais e instalação em ambiente limpo não foram validados.
+Durante a R2, 11 notebooks da R1 foram preservados byte a byte. Os testes pontuais e a reprodução de stdout na R2 não produziram mensagens na saída de erro (stderr). Os três arquivos CSV têm uma referência autenticada da coleta, mas não um hash anterior à coleta. Modelos opcionais, generalização em dados reais e instalações do zero não foram validados.
 
-A inspeção estática dos notebooks publicados confirma 43 contadores sequenciais nas células de código, saídas salvas não vazias e nenhum output de erro armazenado; isso não constitui novo teste de execução.
+A inspeção estática confirma 43 contadores sequenciais de execução, saídas salvas não vazias e nenhuma saída de erro armazenada. Esses registros não comprovam de forma independente a invocação manual do kernel nem constituem novo teste de execução.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
 A revisão abrange preservação da negação, avaliação ROUGE simplificada, validação cruzada em exemplo pequeno de sentimentos, indexação LSA independente da consulta, abstenção heurística em RAG, validação da amostragem de geração, limites de memória e pré-condições das métricas de ranking.
 
-O notebook 10 ilustra uma limitação da validação leave-one-out em um corpus balanceado muito pequeno (12 exemplos): o rótulo retido é sempre a classe minoritária no fold de treino, e tanto o baseline majoritário quanto TF-IDF/logística obtêm balanced accuracy zero. Outro corpus de 12 exemplos, desbalanceado, com dois folds estratificados, produz accuracy 0,667 e balanced accuracy 0,5 para ambos os modelos. Nenhum experimento comprova generalização; as duas previsões após ajustar todo o primeiro corpus são apenas ilustrativas.
+**Análise de sentimentos.** O notebook 10 ilustra uma limitação da validação cruzada leave-one-out em um corpus balanceado de apenas 12 exemplos: o rótulo reservado é sempre a classe minoritária na partição de treino. Tanto o modelo de referência da classe majoritária quanto TF-IDF com regressão logística obtêm acurácia balanceada zero. Outro corpus desbalanceado de 12 exemplos, com duas partições estratificadas, produz acurácia de 0,667 e acurácia balanceada de 0,5 para ambos os modelos. Nenhum dos experimentos comprova generalização; as duas previsões após o ajuste com todo o primeiro corpus são apenas ilustrativas.
 
-A aula de RAG é uma demonstração de recuperação extrativa: o limiar lexical de 0,15 é heurístico e não calibrado, e a regra de devolução é específica do exemplo. A evidência recuperada não comprova correção factual. O chatbot mantém estado limitado em memória por sessão; não valida persistência nem controles de privacidade. O exemplo de segurança usa rótulos de confiança atribuídos manualmente, não um detector de injeção de prompt.
+**Geração aumentada por recuperação.** A aula de RAG é uma demonstração de recuperação extrativa: o limiar lexical de 0,15 é heurístico e não calibrado, e a regra de devolução é específica do exemplo. A evidência recuperada não comprova correção factual.
 
-Uma consulta totalmente fora do vocabulário não oferece evidência lexical. O notebook 07 retorna ranking vazio quando todos os escores são zero, enquanto o notebook 14 exibe candidatos empatados em zero para ilustração. Escores zero e desempate determinístico não demonstram relevância. Precision@k divide por k e Recall@k pelo total de documentos relevantes, conforme as validações de entrada do exemplo.
+**Memória e segurança.** O chatbot mantém estado limitado em memória por sessão; não valida armazenamento persistente nem controles de privacidade. O exemplo de segurança usa rótulos de confiança atribuídos manualmente, não um detector de injeção de prompt.
 
-Os escores de NER usam correspondência exata de posição e tipo em um pequeno exemplo. As aulas de sumarização usam frequência, janela aproximada de Luhn, grafo semelhante ao TextRank e recall ROUGE-1 simplificado; sobreposição lexical não comprova fidelidade ou coerência do resumo.
+**Recuperação de informação.** Uma consulta totalmente fora do vocabulário não oferece evidência lexical. O notebook 07 retorna ranking vazio quando todos os escores são zero, enquanto o notebook 14 exibe candidatos empatados em zero para ilustração. Escores zero e desempate determinístico não demonstram relevância. Precision@k divide por k e Recall@k pelo total de documentos relevantes, conforme as validações de entrada do exemplo.
+
+**Reconhecimento de entidades nomeadas e sumarização.** As pontuações de NER usam correspondência exata de posição e tipo das entidades em um pequeno exemplo. As aulas de sumarização usam frequência, janela aproximada de Luhn, grafo semelhante ao TextRank e recall ROUGE-1 simplificado; sobreposição lexical não comprova fidelidade ou coerência do resumo.
 
 </details>
 
@@ -333,52 +266,3 @@ Reproduza a partir de uma cópia isolada da pasta da disciplina. As três célul
 
 > [!CAUTION]
 > Pequenos corpora didáticos não justificam alegações de desempenho em dados reais. Modelos neurais externos e pesos opcionais do spaCy não foram validados na execução local registrada.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="license"></a>
-
-### Licença
-
-Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes. Consulte também a [licença local do código](../LICENSE-CODE.txt).
-
-<table>
-<tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a></td>
-<td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
-</tr>
-<tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
-</tr>
-<tr>
-<td align="center" valign="middle">Termos de terceiros</td>
-<td valign="middle"><strong>Conteúdo externo</strong> | Conjuntos de dados, imagens, marcas e outros recursos; aplicam-se os respectivos termos.</td>
-</tr>
-</table>
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->
