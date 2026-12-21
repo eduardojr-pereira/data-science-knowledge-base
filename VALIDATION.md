@@ -14,17 +14,38 @@
 
 ### Validation Scope
 
-This document consolidates the recorded results for the 139 notebooks listed in the repository's study areas. It does not report a new joint execution of all notebooks. Dates, revisions, statuses and limitations refer to the original documented checks; references to a current revision within a record retain their original context.
+The 11 study areas cover 139 notebooks. The results come from runs on different dates and revisions. In each record, “current revision” refers to the version examined at the time.
 
-The records distinguish complete notebook runs, targeted checks, static inspection of saved outputs, artifact comparisons and optional laboratories. A passed check applies only to its stated scope. Pending, partial and unverified items retain their original status.
+<details>
+<summary><strong>Results by study area</strong></summary>
+
+- [00 — Supplementary Resources](#area-00)
+- [01 — Python Programming](#area-01)
+- [02 — Data Analysis & Visualization](#area-02)
+- [03 — Statistics](#area-03)
+- [04 — Relational & NoSQL Databases](#area-04)
+- [05 — Machine Learning](#area-05)
+- [06 — Natural Language Processing](#area-06)
+- [07 — Deep Learning](#area-07)
+- [08 — Image Analysis & Classification](#area-08)
+- [09 — Recommender Systems](#area-09)
+- [10 — Big Data & Distributed Processing](#area-10)
+
+</details>
+
+Each result applies to the check described. Inspecting saved outputs or testing selected cells covers only part of a full notebook run. The records identify which optional labs ran and which checks remain open.
+
+---
 
 ### Reference Environment
 
-Python 3.14.4 is recorded across the study areas. The environments, package versions and kernel evidence vary by revision and area; the records below and the linked study area documentation describe the relevant configurations. These records are not a unified dependency lock or evidence of successful clean or cross-platform installations.
+The study areas report using Python 3.14.4. Package versions and kernels vary across areas and revisions. Check the relevant record and study area README before reproducing a result. Fresh installations and other platforms require separate verification.
+
+---
 
 ### Reproduction and Interpretation
 
-Follow the [setup guide](./CONTRIBUTING.md#setup) and the area-specific instructions. Use an isolated copy, verify the active kernel and dependencies, and inspect the actual outputs and warnings against the documented results. Keep optional laboratories disabled unless their specific prerequisites and authorization are satisfied. Preserve published artifacts when rerunning exports.
+Follow the [setup guide](./CONTRIBUTING.md#setup) and the instructions for your study area. Work in an isolated copy to preserve published files. Check the kernel and dependencies, then compare outputs and warnings with the recorded run. Enable optional labs only when authorized and after meeting their prerequisites.
 
 > [!CAUTION]
 > Successful execution, saved outputs and matching hashes do not establish scientific validity, independent reproduction, security or production readiness.
@@ -101,6 +122,8 @@ The seven published notebooks contain execution records for all 95 code cells, w
 
 Notebook metadata records Python 3.14.4, but this is not a minimum Python requirement or a guarantee of compatibility. Consult the requirements and recorded validation evidence when reproducing the examples.
 
+**File check (`d12c6f4`).** Of the six final HTML exports, `altair_produtos.html` and `grafico_v2_cdn.html` load scripts from a CDN. The other four contain no external script tags. Browser rendering and interaction still require a separate check.
+
 [Technical details and reproduction procedures](./02_data_analysis_visualization/README.md#validation)
 
 ---
@@ -129,6 +152,8 @@ The results below refer to a previous revision. Re-run all ten notebooks to rege
 The published notebooks contain execution records for 111 of 113 code cells and no stored error outputs. The final export cells in notebooks 01 and 02 have no recorded execution counter. These records do not establish a new complete run or validate every current output.
 
 Notebook metadata records Python 3.14.4, but this is not a minimum Python requirement or a guarantee of compatibility. Minimum dependency versions do not define a fully pinned environment.
+
+**File check (`d12c6f4`).** All 27 rows in the normalized unemployment CSV match the archived copy after removing the byte order mark, trimming fields and converting delimiters. The candidate file contains 24 synthetic records. These checks establish consistency between repository files only. The historical source and redistribution questions remain open.
 
 [Technical details and reproduction procedures](./03_statistics/README.md#validation)
 
@@ -289,6 +314,8 @@ The November results remain historical. These tests do not establish performance
 
 *Validation recorded in November 2026, following the initial review on November 14. These results describe earlier executions, not a new execution audit.*
 
+**File check (`d12c6f4`).** All 41 code cells across 16 notebooks have saved execution counters. The dlib, CNN and ONNX flags are disabled. The stable environment checks covered CNN and ONNX only. The full run and dlib test belong to the earlier environment.
+
 [Technical details and reproduction procedures](./08_image_analysis_classification/README.md#validation)
 
 ---
@@ -311,6 +338,8 @@ The November results remain historical. These tests do not establish performance
 #### Published files and evaluation limits
 
 The December 12 validation applies to the corrected candidate revision. A subsequent static review of the published snapshot found 16 notebooks with 103 non-null execution counters, no stored error outputs and no recorded stderr streams. This does not constitute a new execution or authenticate the original validation receipt. Establish the identity of the candidate and published snapshot before attributing the earlier run to the current files.
+
+**File check (`d12c6f4`).** All 16 notebook files have identical Git blob IDs in `e964e87`, `789c68c` and `d12c6f4`. The 103 code cells have saved execution counters, with no saved errors or stderr streams. Linking these files to the December 12 run still requires the original candidate manifest.
 
 [Technical details and reproduction procedures](./09_recommender_systems/README.md#validation)
 
@@ -336,6 +365,8 @@ The December 13 execution record reports 87 saved outputs. A subsequent static i
 
 **Pending reconciliation:** the difference of two outputs must be checked against the original receipts and counting convention. The static inspection is not a new execution, and the later `lbfgs` update remains a targeted check.
 
+**File check (`d12c6f4`).** The 16 notebook files have identical Git blob IDs in `e964e87`, `789c68c` and `d12c6f4`. Summing the lengths of the code cells’ `outputs` arrays yields 85 objects in each revision. Nine are stderr streams. No object has type `error`. The historical count of 87 remains unresolved.
+
 [Technical details and reproduction procedures](./10_big_data_distributed_processing/README.md#validation)
 
 ---
@@ -356,17 +387,38 @@ The December 13 execution record reports 87 saved outputs. A subsequent static i
 
 ### Escopo da Validação
 
-Este documento reúne os resultados registrados para os 139 notebooks catalogados nas disciplinas do repositório. Não apresenta uma nova execução conjunta de todos os notebooks. As datas, revisões, situações e limitações correspondem às verificações originalmente documentadas; referências a uma revisão atual dentro de um registro mantêm seu contexto original.
+As 11 disciplinas reúnem 139 notebooks. Os resultados vieram de execuções em datas e revisões diferentes. Em cada registro, “revisão atual” indica a versão examinada na época.
 
-Os registros distinguem execuções completas, verificações direcionadas, inspeções estáticas dos resultados salvos, comparações de artefatos e laboratórios opcionais. Uma verificação aprovada se restringe ao escopo declarado. As pendências, verificações parciais e itens não verificados mantêm sua situação original.
+<details>
+<summary><strong>Resultados por disciplina</strong></summary>
+
+- [00 — Recursos Complementares](#area-00-pt-br)
+- [01 — Programação Python](#area-01-pt-br)
+- [02 — Análise e Visualização de Dados](#area-02-pt-br)
+- [03 — Estatística](#area-03-pt-br)
+- [04 — Bancos de Dados Relacionais e NoSQL](#area-04-pt-br)
+- [05 — Aprendizado de Máquina](#area-05-pt-br)
+- [06 — Processamento de Linguagem Natural](#area-06-pt-br)
+- [07 — Aprendizado Profundo](#area-07-pt-br)
+- [08 — Análise e Classificação de Imagens](#area-08-pt-br)
+- [09 — Sistemas de Recomendação](#area-09-pt-br)
+- [10 — Big Data e Processamento Distribuído](#area-10-pt-br)
+
+</details>
+
+Cada resultado vale para a verificação descrita. Uma inspeção das saídas salvas ou um teste de células selecionadas cobre apenas parte do que uma execução completa avalia. Os registros indicam quais laboratórios opcionais foram executados e quais verificações seguem pendentes.
+
+---
 
 ### Ambiente de Referência
 
-O Python 3.14.4 está registrado nas disciplinas. Os ambientes, as versões dos pacotes e as evidências de execução dos kernels variam conforme a revisão e a disciplina; os registros abaixo e os READMEs correspondentes descrevem as configurações relevantes. Esses registros não constituem uma especificação unificada de dependências nem demonstram instalações bem-sucedidas do zero ou em outras plataformas.
+As disciplinas registram o uso do Python 3.14.4. As versões dos pacotes e os kernels variam conforme a disciplina e a revisão. Antes de reproduzir um resultado, consulte o registro correspondente e o README da disciplina. A compatibilidade com uma instalação do zero ou em outra plataforma exige verificação própria.
+
+---
 
 ### Reprodução e Interpretação
 
-Siga o [guia de instalação](./CONTRIBUTING.md#setup-pt-br) e as instruções específicas da disciplina. Utilize uma cópia isolada, confira o kernel ativo e as dependências e compare os resultados obtidos e os avisos de execução com os registros documentados. Mantenha os laboratórios opcionais desativados, salvo quando seus requisitos específicos e a autorização forem atendidos. Preserve os artefatos publicados ao repetir exportações.
+Siga o [guia de instalação](./CONTRIBUTING.md#setup-pt-br) e as instruções da disciplina. Trabalhe em uma cópia isolada e preserve os arquivos publicados. Confira o kernel e as dependências. Compare os resultados e avisos com o registro da execução. Ative laboratórios opcionais apenas com autorização e após cumprir os pré-requisitos.
 
 > [!CAUTION]
 > A execução bem-sucedida, os resultados salvos e a correspondência de hashes não comprovam validade científica, reprodução independente, segurança ou prontidão para produção.
@@ -443,6 +495,8 @@ Os sete notebooks publicados contêm registros de execução das 95 células de 
 
 Os metadados dos notebooks registram Python 3.14.4, mas isso não estabelece uma versão mínima do Python nem garante compatibilidade. Consulte os requisitos e as evidências de validação registradas ao reproduzir os exemplos.
 
+**Conferência dos arquivos (`d12c6f4`).** Dos seis arquivos HTML finais, `altair_produtos.html` e `grafico_v2_cdn.html` carregam scripts de uma CDN. Os outros quatro não têm tags de script com origem externa. A renderização e a interação ainda precisam ser testadas no navegador.
+
 [Detalhes técnicos e procedimentos de reprodução](./02_data_analysis_visualization/README.pt-BR.md#validation)
 
 ---
@@ -471,6 +525,8 @@ Os resultados abaixo se referem a uma revisão anterior. Reexecute os dez notebo
 Os notebooks publicados contêm registros de execução em 111 das 113 células de código, sem saídas de erro armazenadas. As células finais de exportação dos notebooks 01 e 02 não têm contador de execução registrado. Esses registros não comprovam uma nova execução integral nem validam todos os resultados atuais.
 
 Os metadados dos notebooks registram Python 3.14.4, mas isso não estabelece uma versão mínima do Python nem garante compatibilidade. As versões mínimas das dependências não fixam todas as versões do ambiente.
+
+**Conferência dos arquivos (`d12c6f4`).** As 27 linhas do CSV de desocupação coincidem com a cópia arquivada após remover a marca de ordem de bytes, aparar espaços e converter os delimitadores. O arquivo de candidatos contém 24 registros sintéticos. A comparação confirma apenas a consistência entre os arquivos do repositório. Permanecem em aberto as questões de origem e redistribuição dos dados históricos.
 
 [Detalhes técnicos e procedimentos de reprodução](./03_statistics/README.pt-BR.md#validation)
 
@@ -631,6 +687,8 @@ Os resultados de novembro permanecem históricos. Esses testes não comprovam de
 
 *Validação registrada em novembro de 2026, após a revisão inicial de 14/11. Os resultados descrevem execuções anteriores, não uma nova auditoria de execução.*
 
+**Conferência dos arquivos (`d12c6f4`).** As 41 células de código dos 16 notebooks têm contadores de execução salvos. As opções de dlib, CNN e ONNX estão desativadas. No ambiente estável, os testes direcionados cobriram CNN e ONNX. A execução completa e o teste de dlib ocorreram no ambiente anterior.
+
 [Detalhes técnicos e procedimentos de reprodução](./08_image_analysis_classification/README.pt-BR.md#validation)
 
 ---
@@ -653,6 +711,8 @@ Os resultados de novembro permanecem históricos. Esses testes não comprovam de
 #### Arquivos publicados e limites da avaliação
 
 A validação de 12/12 refere-se à versão candidata com as correções. A inspeção estática posterior da versão publicada identificou 16 notebooks com 103 contadores de execução não nulos, nenhuma saída de erro armazenada e nenhum registro de stderr. Isso não representa nova execução nem autenticação do registro original de validação. Confirme a identidade entre a versão candidata e a publicada antes de atribuir a execução anterior aos arquivos atuais.
+
+**Conferência dos arquivos (`d12c6f4`).** Os 16 notebooks têm os mesmos identificadores de blob Git em `e964e87`, `789c68c` e `d12c6f4`. As 103 células de código têm contadores de execução, sem erros salvos ou registros de stderr. Para vincular esses arquivos à execução de 12 de dezembro, ainda é necessário o manifesto original da versão candidata.
 
 [Detalhes técnicos e procedimentos de reprodução](./09_recommender_systems/README.pt-BR.md#validation)
 
@@ -677,5 +737,7 @@ A validação de 12/12 refere-se à versão candidata com as correções. A insp
 O registro de execução de 13/12 informa 87 saídas salvas. Uma inspeção estática posterior da versão publicada encontrou 63 células de código com contadores de execução, 85 objetos de saída, nenhuma saída de erro armazenada e os nove marcadores de sucesso do Spark.
 
 **Reconciliação pendente:** a diferença de duas saídas deve ser conferida com os registros originais e a convenção de contagem. A inspeção estática não constitui nova execução, e a atualização posterior para `lbfgs` permanece uma verificação direcionada.
+
+**Conferência dos arquivos (`d12c6f4`).** Os 16 notebooks têm os mesmos identificadores de blob Git em `e964e87`, `789c68c` e `d12c6f4`. A soma dos tamanhos das listas `outputs` das células de código resulta em 85 objetos por revisão. Nove são fluxos de stderr. Nenhum objeto é do tipo `error`. A diferença em relação às 87 saídas históricas continua em aberto.
 
 [Detalhes técnicos e procedimentos de reprodução](./10_big_data_distributed_processing/README.pt-BR.md#validation)
