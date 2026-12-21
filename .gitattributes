@@ -1,2 +1,6 @@
-# Treat PDF documents as binary files.
+# Binary files
 *.pdf binary
+*.png binary
+*.xlsx binary
+*.parquet binary
+*.joblib binary
