@@ -248,20 +248,10 @@ Installed package versions may differ from those recorded in the December 12, 20
 
 ### Testing and Validation
 
-#### Validation Results
+<a id="validation-results"></a>
+<a id="published-files-and-evaluation-limits"></a>
 
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Independent Jupyter kernel execution | **Passed** | 16/16 notebooks · 103 code cells · 0 errors and 0 recorded stderr streams |
-| Regenerated files | **Passed** | 32/32; 17 identical to historical files; 15 differences reconciled within the scope of the corrections |
-| Manual JupyterLab UI execution | **Not verified** | Local programmatic execution; not equivalent to manual execution or a clean installation |
-| Scientific review | **Partial** | Targeted tests and local reproduction; full PDF review deferred |
-
-*Validation recorded on December 12, 2026 (Brazil time): Python 3.14.4, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, JupyterLab 4.6.7 and ipykernel 7.4.0. Results apply to the candidate revision, not the previously published version. Historical V4 records remain separately preserved.*
-
-#### Published files and evaluation limits
-
-The December 12 validation applies to the corrected candidate revision. A subsequent static review of the published snapshot found 16 notebooks with 103 non-null execution counters, no stored error outputs and no recorded stderr streams. This does not constitute a new execution or authenticate the original validation receipt. Establish the identity of the candidate and published snapshot before attributing the earlier run to the current files.
+See this study area's [validation results, recorded environments and limitations](../VALIDATION.md#area-09). Technical details and reproduction procedures remain below.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>

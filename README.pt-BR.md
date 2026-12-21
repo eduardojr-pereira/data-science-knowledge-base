@@ -49,6 +49,8 @@ Cada área de estudo reúne notebooks, guias técnicos e leituras selecionadas, 
 
 <a id="validation-limits"></a>
 
+Consulte os [resultados e limites das validações](./VALIDATION.md#portugues) de todas as disciplinas.
+
 > [!CAUTION]
 > A reprodutibilidade dos notebooks depende da disponibilidade dos dados e do ambiente de execução. Os materiais são destinados ao aprendizado; o uso em produção requer validação independente.
 
@@ -83,6 +85,7 @@ data-science-knowledge-base/
 ├── LICENSE.md
 ├── SECURITY.md
 ├── CONTRIBUTING.md
+├── VALIDATION.md
 ├── CITATION.cff
 ├── 00_supplementary_resources/
 │   ├── open_library/

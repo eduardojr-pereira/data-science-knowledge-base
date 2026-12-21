@@ -159,23 +159,10 @@ Os requisitos especificam versões mínimas e um limite superior para o Altair, 
 
 ### Testes e Validação
 
-#### Resultados da Validação
+<a id="resultados-da-validação"></a>
+<a id="registros-de-execução-dos-notebooks"></a>
 
-| Verificação | Status | Resultado |
-| --- | :---: | --- |
-| Execução dos notebooks | **Aprovado** | 7/7 reexecutados no JupyterLab (confirmado pelo autor) |
-| Auditoria dos CSVs | **Aprovado** | 3/3 equivalentes à revisão anterior do Git |
-| Verificação dos arquivos de imagem e HTML | **Aprovado** | Assinatura PNG e 6 HTMLs finais não vazios conferidos |
-| Inspeção das saídas armazenadas | **Aprovado** | Nenhuma saída sensível detectada na auditoria registrada |
-| Interatividade no navegador | **Pendente** | A validação dos arquivos não comprova o comportamento visual ou interativo em outro ambiente |
-
-*Validação registrada em 16/11/2026, em uma revisão anterior. Os resultados se aplicam somente àquela revisão.*
-
-#### Registros de Execução dos Notebooks
-
-Os sete notebooks publicados contêm registros de execução das 95 células de código, sem saídas de erro armazenadas. Os resultados de exportação salvos documentam verificações de CSV, PNG e HTML. Esses registros não constituem uma nova validação; renderização no navegador, segurança e interatividade exigem verificação separada.
-
-Os metadados dos notebooks registram Python 3.14.4, mas isso não estabelece uma versão mínima do Python nem garante compatibilidade. Consulte os requisitos e as evidências de validação registradas ao reproduzir os exemplos.
+Consulte os [resultados, ambientes registrados e limites da validação](../VALIDATION.md#area-02-pt-br) desta disciplina. Os detalhes técnicos e os procedimentos de reprodução permanecem abaixo.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>

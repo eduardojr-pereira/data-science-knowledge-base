@@ -230,21 +230,10 @@ The destination must be outside the notebook tree and any Git repository. Each e
 ### Testing and Validation
 
 <a id="validation-results"></a>
+<a id="recorded-full-scope-evidence-december-12-2026"></a>
+<a id="follow-up-checks-in-the-stable-environment"></a>
 
-#### Recorded full-scope evidence (December 12, 2026)
-
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Notebooks and code cells | **Passed** | 20/20 · 74/74 · `kb-env` kernel |
-| Neural laboratories | **Passed** | 17 notebooks with actual CPU neural execution |
-| Artifacts | **Passed within scope** | 9 hashes recorded; 8 files centrally verified; Joblib local hash only |
-| CNN training history | **Passed** | 12 finite epochs after actual training; 100% on the bounded synthetic test |
-
-*Validation recorded on December 12, 2026. Saved execution counters and outputs were checked against the source code and local reruns; they do not independently establish manual kernel invocation.*
-
-#### Follow-up checks in the stable environment
-
-On December 13, 2026, targeted regression tests covered 20 cells in 17 notebooks, along with checks of the shared environment described under Installation. This was not a new full execution or a clean-installation test.
+See this study area's [validation results, recorded environments and limitations](../VALIDATION.md#area-07). Technical details and reproduction procedures remain below.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>

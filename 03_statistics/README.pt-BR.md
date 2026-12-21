@@ -209,26 +209,10 @@ Selecione o kernel do ambiente ativo e confira `sys.executable` no notebook.
 
 ### Testes e Validação
 
-#### Resultados da Validação
+<a id="resultados-da-validação"></a>
+<a id="registros-de-execução-dos-notebooks"></a>
 
-Os resultados abaixo se referem a uma revisão anterior. Reexecute os dez notebooks para regenerar os resultados e confira separadamente a execução e as verificações científicas da revisão atual.
-
-| Verificação | Status | Resultado |
-| --- | :---: | --- |
-| Execução dos notebooks | **Aprovado** | 10/10 reexecutados localmente no JupyterLab |
-| Resultados CSV | **Aprovado** | 23 equivalentes à referência; 1 correção científica intencional |
-| Figuras PNG | **Aprovado** | 15/15 aprovadas na conferência de arquivos |
-| Verificações do repositório | **Aprovado** | `git diff --check`; nenhum caminho pessoal encontrado na sanitização |
-
-*Validação registrada em 16/11/2026, em uma revisão anterior. Os resultados se aplicam somente àquela revisão.*
-
-#### Registros de Execução dos Notebooks
-
-**Revisão pontual de 13/12/2026:** 19 células selecionadas dos notebooks 01–02 e duas células auxiliares foram executadas sem mensagens na saída de erro (stderr) nem erros. Sete arquivos foram regenerados, e os resultados independentes, incluindo os da PNAD, foram preservados. As células finais de exportação não foram reexecutadas e não houve nova execução integral dos notebooks.
-
-Os notebooks publicados contêm registros de execução em 111 das 113 células de código, sem saídas de erro armazenadas. As células finais de exportação dos notebooks 01 e 02 não têm contador de execução registrado. Esses registros não comprovam uma nova execução integral nem validam todos os resultados atuais.
-
-Os metadados dos notebooks registram Python 3.14.4, mas isso não estabelece uma versão mínima do Python nem garante compatibilidade. As versões mínimas das dependências não fixam todas as versões do ambiente.
+Consulte os [resultados, ambientes registrados e limites da validação](../VALIDATION.md#area-03-pt-br) desta disciplina. Os detalhes técnicos e os procedimentos de reprodução permanecem abaixo.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>

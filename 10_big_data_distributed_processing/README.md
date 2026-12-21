@@ -252,21 +252,10 @@ python -m jupyterlab
 
 ### Testing and Validation
 
-#### Validation Results
+<a id="validation-results"></a>
+<a id="saved-outputs-and-execution-environment"></a>
 
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Local notebook execution | **Passed** | 16/16 · no pending code cells or recorded errors |
-| Local Spark laboratories (actual execution) | **Passed** | 9/9 · 06–10, 12, 13, 15–16 |
-| CSV export checks | **Passed** | 3/3 · 12, 13, 16 |
-
-*Validation recorded on December 13, 2026: 16 independent programmatic kernels, 63 code cells, 87 saved outputs, nine Spark laboratories and three reconciled CSVs, with zero saved errors. Subsequent targeted formatting adjustments preserve the abstract syntax tree (AST) and saved outputs.*
-
-#### Saved outputs and execution environment
-
-The December 13 execution record reports 87 saved outputs. A subsequent static inspection of the published snapshot found 63 code cells with execution counters, 85 output objects, no stored error outputs and all nine saved Spark success markers.
-
-**Pending reconciliation:** the difference of two outputs must be checked against the original receipts and counting convention. The static inspection is not a new execution, and the later `lbfgs` update remains a targeted check.
+See this study area's [validation results, recorded environments and limitations](../VALIDATION.md#area-10). Technical details and reproduction procedures remain below.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>

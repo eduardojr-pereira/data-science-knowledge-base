@@ -231,31 +231,9 @@ A MongoDB `ping` proves neither replica-set election nor sharding; PostgreSQL is
 
 ### Testing and Validation
 
-#### Validation Results
+<a id="validation-results"></a>
 
-The validation record distinguishes four scopes:
-
-- **Local exercises:** 10 notebooks and 75 code cells ran in the `kb-env` kernel without recorded errors, with live services disabled. Eight of the 10 CSV files were preserved; two changed as intended (rollback and sharding).
-- **Historical labs:** recorded PostgreSQL, MongoDB and Cassandra tests, with the limitations in the table below.
-- **Incremental labs:** later tests checked the revised safeguards and recovery paths on isolated real PostgreSQL, MongoDB and Cassandra services.
-- **Infrastructure:** on December 14, 2026, tests passed for all three pinned images. These infrastructure-only tests did not extend the historical notebook execution claims or establish that the images were free of vulnerabilities.
-
-The published notebooks contain execution records for all 75 code cells and no stored error outputs. These records alone do not establish execution of the optional live branches.
-
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Core notebook execution (current revision) | **Passed** | 10/10 notebooks; 75 code cells; no errors |
-| Core CSV exports (current revision) | **Passed** | 8 preserved; 2 expected changes (rollback and sharding) |
-| PostgreSQL (05) (historical) | **Passed** | Connection, CHECK, SAVEPOINT, transfer and rollback; temporary table, no COMMIT |
-| MongoDB (07–08) (historical) | **Passed** | CRUD, aggregation, compound index and query-plan inspection |
-| MongoDB topology (09) (historical) | **Passed** | Inspection only; standalone server |
-| Cassandra (10) (historical) | **Passed** | Single-node lab: dedicated keyspace, two tables, inserts and CQL queries |
-| PostgreSQL (incremental) | **Passed** | Verified isolated target, temporary table, rollback and two SQL executions; total balance conserved |
-| MongoDB (incremental) | **Passed** | Positive/negative healthcheck, compensation after real writes, aggregation and index creation; no performance claim |
-| Cassandra (incremental) | **Passed** | Single-node consistency ONE, C1/C2 content and order, compensation after real write |
-| Disposable environments (incremental) | **Passed** | Three isolated projects cleaned up; historical container IDs and states preserved |
-
-*Historical validation: November 17, 2026. Incremental validation: Python 3.14.4, Psycopg 3.3.10, PyMongo 4.20.3 and Cassandra Driver 3.30.1. Client-injected failures after real writes do not demonstrate physical network failures.*
+See this study area's [validation results, recorded environments and limitations](../VALIDATION.md#area-04). Technical details and reproduction procedures remain below.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>

@@ -140,20 +140,10 @@ Select the kernel for your active environment and check `sys.executable` in note
 
 ### Testing and Validation
 
-#### Validation Results
+<a id="validation-results"></a>
+<a id="recorded-notebook-execution"></a>
 
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Notebook execution | **Passed** | 4/4 re-executed in local JupyterLab |
-| Interactive widgets | **Passed** | Notebook 03 tested in local JupyterLab |
-| Generated outputs | **Passed** | 6/6 files (5 CSV, 1 Parquet) |
-| Data integrity and consistency | **Passed** | Dimensions, schemas, CSV/Parquet equivalence and sales aggregation checks |
-
-*Validation recorded on November 16, 2026, for a previous revision. Results apply to that revision only.*
-
-#### Recorded Notebook Execution
-
-The four published notebooks contain execution records for all 57 code cells and no stored error outputs. These records describe past runs; they do not constitute a new validation or guarantee the same results on other systems.
+See this study area's [validation results, recorded environments and limitations](../VALIDATION.md#area-00). Technical details and reproduction procedures remain below.
 
 <details>
 <summary><strong>Recorded Environment</strong></summary>

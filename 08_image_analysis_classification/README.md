@@ -180,36 +180,10 @@ Enable the corresponding flag only for deliberate manual execution in a temporar
 ### Testing and Validation
 
 <a id="current-p36-focused-validation--december-12-2026"></a>
+<a id="p36-validation--december-1213-2026"></a>
+<a id="historical-validation--november-2026"></a>
 
-#### P36 validation — December 12–13, 2026
-
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Targeted functional and application controls | **Passed** | 20/20; seven diagnostic figures reviewed |
-| CNN optional laboratory | **Passed** | CPU, 3,826 parameters, two epochs, 60/20 synthetic split; test accuracy 1.0 vs majority baseline 0.5 |
-| ONNX optional laboratory | **Passed** | ONNX 1.23.2 / Runtime 1.32.0; CPU; maximum absolute error vs NumPy 0.0 |
-| dlib optional laboratory | **Passed** | dlib 20.0.1, locally built from official source for Python 3.14.4 (CPU); one candidate on the sample image, zero on the blank control; no ground truth; optional execution remains disabled |
-
-**Recorded environment and execution.** The results above apply to the earlier run in `~/kb-env` (Python 3.14.4, scikit-image 0.26.0, OpenCV 5.1.0, TensorFlow CPU 2.22.0-rc0 and Keras nightly). On December 13, 2026, all 16 notebooks (41 code cells) ran in separate local kernels without execution errors. The three optional laboratories also passed in separate copies with explicit authorization. Saved outputs correspond to the default runs, with optional execution disabled; optional results are documented separately.
-
-The November results remain historical. These tests do not establish performance on real images, biometric accuracy, pretrained-model validation or successful clean or cross-platform installation. The PDFs were not reviewed in this stage.
-
-**Local dlib build.** The dlib 20.0.1 wheel built locally from official source (CPU, no GUI) was verified by hash. Availability on other platforms has not been established. The core notebooks do not require this build, and there is no automatic installation.
-
-**Stable environment update.** The earlier full run used prerelease versions. On December 13, 2026, the official `~/kb-env` adopted TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Targeted CNN and ONNX execution tests passed in the updated environment (synthetic accuracy 1.0 and arithmetic error 0.0). All 159 other distribution versions were preserved and `pip check` passed. The full 16-notebook run and the optional dlib evidence predate this update; the saved outputs were retained, not presented as a new full run.
-
-**Saved execution records.** A subsequent static review found 41/41 saved execution counters across 16 notebooks, no stored error outputs and all three optional execution flags disabled. This inspection does not reproduce the optional tests or authenticate their original receipts.
-
-#### Historical Validation — November 2026
-
-| Verification | Status | Result |
-| --- | :---: | --- |
-| Main notebook execution | **Passed** | 16/16 · author local run, 14 Nov |
-| Core revalidation | **Passed** | 16/16 · isolated copies; 02 and 11 rerun locally |
-| Separate optional functional tests | **Passed** | 3/3 · dlib, TensorFlow, ONNX |
-| Integrated optional laboratories | **Passed** | 13, 14, 15 · saved local results |
-
-*Validation recorded in November 2026, following the initial review on November 14. These results describe earlier executions, not a new execution audit.*
+See this study area's [validation results, recorded environments and limitations](../VALIDATION.md#area-08). Technical details and reproduction procedures remain below.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>

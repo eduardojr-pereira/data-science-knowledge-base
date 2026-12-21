@@ -137,20 +137,10 @@ O `pyarrow` não é necessário para os exemplos atuais. Algumas conversões ent
 
 ### Testes e Validação
 
-#### Resultados da Validação
+<a id="resultados-da-validação"></a>
+<a id="registros-de-execução-dos-notebooks"></a>
 
-| Verificação | Status | Resultado |
-| --- | :---: | --- |
-| Execução dos notebooks | **Aprovado** | 4/4 reexecutados no JupyterLab local |
-| Widgets interativos | **Aprovado** | Notebook 03 testado no JupyterLab local |
-| Resultados gerados | **Aprovado** | 6/6 arquivos (5 CSV, 1 Parquet) |
-| Integridade e consistência dos dados | **Aprovado** | Dimensões, esquemas, equivalência CSV/Parquet e verificações das agregações de vendas |
-
-*Validação registrada em 16/11/2026, em uma revisão anterior. Os resultados se aplicam somente àquela revisão.*
-
-#### Registros de Execução dos Notebooks
-
-Os quatro notebooks publicados contêm registros de execução das 57 células de código, sem saídas de erro armazenadas. São registros de execuções anteriores, não uma nova validação nem garantia dos mesmos resultados em outros sistemas.
+Consulte os [resultados, ambientes registrados e limites da validação](../VALIDATION.md#area-00-pt-br) desta disciplina. Os detalhes técnicos e os procedimentos de reprodução permanecem abaixo.
 
 <details>
 <summary><strong>Ambiente de referência</strong></summary>

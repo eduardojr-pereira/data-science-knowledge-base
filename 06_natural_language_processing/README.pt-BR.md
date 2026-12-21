@@ -164,32 +164,9 @@ Os requisitos principais não incluem torch, transformers ou sentence-transforme
 ### Testes e Validação
 
 <a id="resultados-da-validação"></a>
+<a id="ambiente-de-referência-e-evidências-r1r2"></a>
 
-#### Resultados da Validação
-
-| Verificação | Status | Resultado |
-| --- | :---: | --- |
-| Execução dos notebooks | **Aprovado** | 17/17 reexecutados em ambiente local isolado |
-| Auditoria dos resultados CSV | **Aprovado** | 3/3 equivalentes à referência anterior |
-
-*Validação registrada em 16/11/2026, em uma revisão anterior. Os resultados se aplicam somente àquela revisão.*
-
-#### Ambiente de Referência e Evidências R1/R2
-
-**Verificação do ambiente em 12/12/2026:** Python 3.14.4, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, NLTK 3.10.4, pandas 3.1.2, JupyterLab 4.6.7 e ipykernel 7.4.0; imports obrigatórios, Snowball Stemmer e `pip check` aprovados. spaCy/modelo e encoder neural não foram provisionados.
-
-**Validação R1/R2 em 12/12/2026:**
-
-| Verificação | Status | Resultado |
-| --- | :---: | --- |
-| Células de código salvas | **Aprovado** | 17 notebooks, 43 células de código com contadores sequenciais, saídas não vazias e sem outputs de erro |
-| Testes funcionais direcionados | **Aprovado** | 18/18 grupos no ambiente local |
-| Reprodução independente de stdout | **Aprovado** | 18/18 células em seis notebooks afetados; stdout salvo coincidente |
-| Releitura e regressão CSV | **Aprovado** | 3/3 arquivos relatados como idênticos byte a byte à referência autenticada da coleta e às duas reproduções locais; sem hash anterior à coleta. |
-
-Durante a R2, 11 notebooks da R1 foram preservados byte a byte. Os testes pontuais e a reprodução de stdout na R2 não produziram mensagens na saída de erro (stderr). Os três arquivos CSV têm uma referência autenticada da coleta, mas não um hash anterior à coleta. Modelos opcionais, generalização em dados reais e instalações do zero não foram validados.
-
-A inspeção estática confirma 43 contadores sequenciais de execução, saídas salvas não vazias e nenhuma saída de erro armazenada. Esses registros não comprovam de forma independente a invocação manual do kernel nem constituem novo teste de execução.
+Consulte os [resultados, ambientes registrados e limites da validação](../VALIDATION.md#area-06-pt-br) desta disciplina. Os detalhes técnicos e os procedimentos de reprodução permanecem abaixo.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>

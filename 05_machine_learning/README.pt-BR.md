@@ -159,32 +159,15 @@ Selecione o kernel do ambiente ativo e confira `sys.executable` no notebook.
 
 ### Testes e Validação
 
-#### Resultados da Validação — R2
+<a id="resultados-da-validação--r2"></a>
+<a id="resultados-da-validação"></a>
 
-| Verificação | Status | Resultado |
-| --- | :---: | --- |
-| Execução dos notebooks | **Aprovado** | 17/17 notebooks, 60 células de código — evidências combinadas R1/R2; 3 notebooks reexecutados na R2, 14 preservam evidências R1; nenhum erro registrado (scikit-learn 1.10.0). |
-| CSV KNN e PNG K-Means | **Aprovado** | Idênticos byte a byte aos artefatos históricos |
-| PNG DBSCAN | **Aprovado** | Regenerado; ruído identificado por marcador e legenda |
-
-A R2 atualiza a API do solver e da regularização da regressão logística, explicita os denominadores do ARI e complementa as soluções dos exercícios. Apenas os três notebooks afetados (03, 07 e 16) foram reexecutados no mesmo ambiente, sem erros ou avisos registrados. Os outros 14 mantêm as evidências de execução da R1. Os dez grupos de testes complementares passaram. A figura regenerada do DBSCAN é idêntica em pixels à da R1. Esses registros e testes pontuais não comprovam generalização externa.
-
-**Ambiente de referência:** Python 3.14.4 (metadados dos notebooks); scikit-learn 1.10.0, pandas 3.1.2 e NumPy 2.5.5 (saída armazenada do notebook 17). Essas versões não constituem um lockfile completo. Reproduza os resultados em uma cópia de trabalho isolada e compare as saídas antes de substituir arquivos publicados.
-
-#### Resultados da Validação
-
-| Verificação | Status | Resultado |
-| --- | :---: | --- |
-| Execução dos notebooks | **Aprovado** | 17/17 executados por kernel Jupyter isolado |
-| CSV de comparação KNN | **Aprovado** | Numericamente equivalente à referência |
-| Figuras de agrupamento | **Aprovado** | 2/2 PNGs idênticos byte a byte à referência |
-
-*Validação registrada em 16/11/2026, em uma revisão anterior. As evidências da R2 estão documentadas acima; a figura regenerada do DBSCAN difere do arquivo histórico, embora seja idêntica em pixels à da R1.*
+Consulte os [resultados, ambientes registrados e limites da validação](../VALIDATION.md#area-05-pt-br) desta disciplina. Os detalhes técnicos e os procedimentos de reprodução permanecem abaixo.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-**Seleção de modelos.** O fluxo revisado seleciona os limiares da regressão logística nos dados de validação e compara buscas de hiperparâmetros nas partições de treino antes de consultar o teste reservado. A comparação histórica dos arquivos acima refere-se exclusivamente à versão anterior.
+**Seleção de modelos.** O fluxo revisado seleciona os limiares da regressão logística nos dados de validação e compara buscas de hiperparâmetros nas partições de treino antes de consultar o teste reservado. A [comparação histórica dos arquivos](../VALIDATION.md#area-05-pt-br) refere-se exclusivamente à versão anterior.
 
 **Avaliação de agrupamentos.** Para o DBSCAN, informe o ARI de todas as observações e, separadamente, do subconjunto sem ruído, incluindo denominador e cobertura. O cálculo com todas as observações trata `-1` como um rótulo. O coeficiente de silhueta sem ruído só é definido quando há pelo menos dois agrupamentos e menos agrupamentos que observações mantidas. Os rótulos sintéticos de referência permitem comparações descritivas, não ajuste não supervisionado nem alegações de generalização.
 

@@ -154,22 +154,10 @@ O ambiente básico não exige OpenCV, TensorFlow ou scikit-surprise. Mantenha as
 
 ### Testes e Validação
 
-#### Resultados da Validação
+<a id="resultados-da-validação"></a>
+<a id="registros-de-execução-dos-notebooks"></a>
 
-| Verificação | Status | Resultado |
-| --- | :---: | --- |
-| Execução dos notebooks | **Aprovado** | 6/6 reexecutados no JupyterLab local |
-| Resultados gerados | **Aprovado** | 10/10 auditados (5 CSV, 5 Excel) |
-| Comparação histórica | **Aprovado** | 9 arquivos analiticamente equivalentes; 1 mudança intencional em `resultado.xlsx` |
-| Inspeção das saídas armazenadas | **Aprovado** | Nenhum caminho local sensível identificado na inspeção registrada |
-
-*Validação registrada em 16/11/2026, em uma revisão anterior. Os resultados se aplicam somente àquela revisão.*
-
-#### Registros de Execução dos Notebooks
-
-Os seis notebooks publicados contêm registros de execução de 201 células de código, sem saídas de erro armazenadas. São registros de execuções anteriores, não uma nova validação da revisão atual.
-
-Os metadados dos notebooks registram Python 3.14.4, mas isso não estabelece uma versão mínima do Python nem garante compatibilidade. As versões dos pacotes não estão integralmente fixadas e podem variar entre instalações.
+Consulte os [resultados, ambientes registrados e limites da validação](../VALIDATION.md#area-01-pt-br) desta disciplina. Os detalhes técnicos e os procedimentos de reprodução permanecem abaixo.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>

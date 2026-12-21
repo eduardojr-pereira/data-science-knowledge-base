@@ -245,20 +245,10 @@ As versões instaladas podem diferir daquelas registradas na validação de 12/1
 
 ### Testes e Validação
 
-#### Resultados da Validação
+<a id="resultados-da-validação"></a>
+<a id="arquivos-publicados-e-limites-da-avaliação"></a>
 
-| Verificação | Status | Resultado |
-| --- | :---: | --- |
-| Execução em kernels Jupyter independentes | **Aprovado** | 16/16 notebooks · 103 células de código · 0 erros e 0 stderr registrados |
-| Arquivos gerados novamente | **Aprovado** | 32/32; 17 idênticos aos históricos; 15 diferenças reconciliadas no escopo das correções |
-| Execução manual pela interface JupyterLab | **Não verificado** | Execução programática local; não equivale à execução manual ou à instalação limpa |
-| Revisão científica | **Parcial** | Testes direcionados e reprodução local; revisão integral dos PDFs reservada |
-
-*Validação registrada em 12/12/2026 (horário do Brasil): Python 3.14.4, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, JupyterLab 4.6.7 e ipykernel 7.4.0. Os resultados se aplicam à revisão candidata, não à versão anteriormente publicada. Os registros históricos V4 permanecem preservados separadamente.*
-
-#### Arquivos publicados e limites da avaliação
-
-A validação de 12/12 refere-se à versão candidata com as correções. A inspeção estática posterior da versão publicada identificou 16 notebooks com 103 contadores de execução não nulos, nenhuma saída de erro armazenada e nenhum registro de stderr. Isso não representa nova execução nem autenticação do registro original de validação. Confirme a identidade entre a versão candidata e a publicada antes de atribuir a execução anterior aos arquivos atuais.
+Consulte os [resultados, ambientes registrados e limites da validação](../VALIDATION.md#area-09-pt-br) desta disciplina. Os detalhes técnicos e os procedimentos de reprodução permanecem abaixo.
 
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
