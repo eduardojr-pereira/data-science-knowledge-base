@@ -1,38 +1,29 @@
 <a id="readme-top"></a>
 
-<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
+<a id="overview"></a>
 
 <div align="center">
 
 # Deep Learning
 
-*A progressive, reproducible course in neural-network foundations, model evaluation, CNNs, RNNs and attention.*
+<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
+
+<a id="license"></a>
+
+<a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
+
+*From neural network fundamentals and optimization to convolutional and recurrent architectures, attention mechanisms and model evaluation.*
 
 </div>
-
-<div align="center">
-
-[Overview](#overview) · [Contents](#contents) · [Open Library](#open-library) · [Technologies](#technologies)  
-[Installation](#installation) · [Validation](#validation) · [License](#license) · [Contact](#contact)
-
-</div>
-
----
-
-<a id="overview"></a>
-
-### Overview
-
-Study neural networks from tensor operations, optimization and backpropagation to multilayer, convolutional, recurrent and attention-based architectures. Compare baselines, regularization, model persistence and temporal evaluation; the core exercises and optional TensorFlow/Keras laboratories distinguish mathematical demonstrations from actual training and from pretrained-model inference.
-
-> [!NOTE]
-> Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
 ---
 
 <a id="contents"></a>
 
 ### Contents
+
+> [!NOTE]
+> Notebooks and technical guides are written in Brazilian Portuguese.
 
 #### Notebooks and Learning Materials
 
@@ -60,24 +51,24 @@ Study neural networks from tensor operations, optimization and backpropagation t
 | [20 - Attention Mechanisms and Transformers](./20_atencao_transformers.ipynb) | [PDF](./reference_materials/20_atencao_transformers.pdf) |
 
 > [!TIP]
-> **Recommended Learning Path**
+> **Suggested study sequence**
 >
-> 1. Configure the core environment; use the guides while progressing from tensors to backpropagation.
-> 2. Compare a simple baseline with neural architectures; control preprocessing, data splits and random seeds.
-> 3. Vary initialization, regularization and callbacks; inspect validation curves before interpreting the test set.
-> 4. Study convolution, augmentation, recurrent networks and attention; preserve temporal ordering in forecasting.
-> 5. Use the same Python environment and explicitly authorize optional TensorFlow/Keras laboratories; distinguish trained models from demonstrations with random weights.
+> 1. Set up the environment and study neural network fundamentals, tensors, the perceptron and backpropagation. Consult the technical guides throughout.
+> 2. Compare simple baselines with multilayer networks; explore optimization while controlling preprocessing, data splits and random seeds.
+> 3. Study initialization, hyperparameters, regularization, callbacks and model persistence. Inspect validation curves before interpreting the test set.
+> 4. Explore convolution, data augmentation and interpretability.
+> 5. Study recurrent networks, time series, attention and Transformers, preserving temporal order in forecasts. Use the same Python environment for optional TensorFlow/Keras laboratories, authorize them explicitly and distinguish trained models from demonstrations with random weights.
 
-#### Datasets
+#### Datasets and Outputs
 
-No mandatory external dataset is included. The notebooks use synthetic examples or datasets distributed with scikit-learn; optional neural labs should not download external model weights without explicit setup.
+The notebooks use synthetic data and datasets supplied by scikit-learn. No external dataset is required. Optional neural laboratories should not download external model weights without explicit setup.
 
-The experiments use synthetic data and bundled scikit-learn datasets. Architecture construction, shape checks and forward passes are not equivalent to end-to-end training. The MobileNetV2 transfer-learning procedure is documentary; no pretrained weights were downloaded or used in that experiment.
+**Scope of the experiments.** Building a network, checking tensor shapes and running forward passes do not demonstrate end-to-end training. The MobileNetV2 transfer-learning procedure is documented only; no pretrained weights were downloaded or used.
 
 <details>
-<summary><strong>Generated Outputs</strong></summary>
+<summary><strong>Generated outputs</strong></summary>
 
-Nine versioned artifacts: eight core artifacts and the optional CNN training history from notebook 14. Never load an untrusted serialized model.
+The eight core artifacts and the optional CNN training history from notebook 14 make up the nine versioned files below. Never load an untrusted serialized model.
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
@@ -91,95 +82,28 @@ Nine versioned artifacts: eight core artifacts and the optional CNN training his
 | [17](./17_interpretabilidade_visao.ipynb) | [`17_mapa_saliencia_numerica.png`](./outputs/17_mapa_saliencia_numerica.png) | PNG |
 | [19](./19_sequencias_series_sentimentos.ipynb) | [`19_previsoes_series_temporais.csv`](./outputs/19_previsoes_series_temporais.csv) | CSV |
 
-The CSVs for notebooks 07, 09 and 11 report scikit-learn MLP exercises, not Keras training histories. In notebook 10, mean_test_score and std_test_score refer to validation folds within training data (GridSearchCV terminology), not the reserved holdout. The experiments use distinct tasks and metrics and should not be ranked together.
+The CSVs from notebooks 07, 09 and 11 contain results from scikit-learn MLP exercises, not Keras training histories. In notebook 10, `mean_test_score` and `std_test_score` refer to validation folds within the training set (GridSearchCV terminology), not the reserved test set. The experiments involve different tasks and metrics and should not be ranked together.
 
 </details>
-
-<details>
-<summary><strong>Directory Structure</strong></summary>
-
-```text
-07_deep_learning/
-├── 01_fundamentos_deep_learning.ipynb
-├── 02_tensores_tensorflow_keras.ipynb
-├── 03_preparacao_para_redes.ipynb
-├── 04_neuronio_perceptron.ipynb
-├── 05_perdas_gradientes_otimizacao.ipynb
-├── 06_backpropagation_mlp_xor.ipynb
-├── 07_keras_sequential.ipynb
-├── 08_keras_functional.ipynb
-├── 09_avaliacao_baselines.ipynb
-├── 10_hiperparametros_inicializacao.ipynb
-├── 11_regularizacao_callbacks.ipynb
-├── 12_persistencia_reproducibilidade.ipynb
-├── 13_convolucao_cnn_matematica.ipynb
-├── 14_cnn_na_pratica.ipynb
-├── 15_augmentation_robustez.ipynb
-├── 16_arquiteturas_transfer_learning.ipynb
-├── 17_interpretabilidade_visao.ipynb
-├── 18_rnn_lstm_gru.ipynb
-├── 19_sequencias_series_sentimentos.ipynb
-├── 20_atencao_transformers.ipynb
-├── README.md
-├── README.pt-BR.md
-├── requirements.txt
-├── outputs/
-│   ├── 07_metricas_sequential.csv
-│   ├── 09_metricas_baselines.csv
-│   ├── 10_resultados_grid_search.csv
-│   ├── 11_regularizacao_resultado.csv
-│   ├── 12_pipeline_logistic_regression.joblib
-│   ├── 12_pipeline_metadata.json
-│   ├── 14_historico_treinamento_cnn.csv
-│   ├── 17_mapa_saliencia_numerica.png
-│   └── 19_previsoes_series_temporais.csv
-└── reference_materials/
-    ├── 01_fundamentos_deep_learning.pdf
-    ├── 02_tensores_tensorflow_keras.pdf
-    ├── 03_preparacao_para_redes.pdf
-    ├── 04_neuronio_perceptron.pdf
-    ├── 05_perdas_gradientes_otimizacao.pdf
-    ├── 06_backpropagation_mlp_xor.pdf
-    ├── 07_keras_sequential.pdf
-    ├── 08_keras_functional.pdf
-    ├── 09_avaliacao_baselines.pdf
-    ├── 10_hiperparametros_inicializacao.pdf
-    ├── 11_regularizacao_callbacks.pdf
-    ├── 12_persistencia_reproducibilidade.pdf
-    ├── 13_convolucao_cnn_matematica.pdf
-    ├── 14_cnn_na_pratica.pdf
-    ├── 15_augmentation_robustez.pdf
-    ├── 16_arquiteturas_transfer_learning.pdf
-    ├── 17_interpretabilidade_visao.pdf
-    ├── 18_rnn_lstm_gru.pdf
-    ├── 19_sequencias_series_sentimentos.pdf
-    └── 20_atencao_transformers.pdf
-```
-
-</details>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
 
 <a id="open-library"></a>
 
-### Open Library
+#### Open Library
 
-#### Core Reading
+##### Core Reading
 
 | Work | Author(s) | Year | Access |
 |---|---|:---:|---|
 | Understanding Deep Learning | Simon J. D. Prince | 2023 | [Online](https://udlbook.github.io/udlbook/) |
 | Dive into Deep Learning (2nd ed., online; version 2026.12.02 consulted on December 14, 2026) | Alexander J. Smola | 2026 | [Online](https://d2l.ai/) |
 
-#### Further Reading
+##### Further Reading
 
 | Work | Author(s) | Year | Access |
 |---|---|:---:|---|
 | Deep Learning | Goodfellow, Bengio & Courville | 2016 | [Online](https://www.deeplearningbook.org/) |
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+<a id="rights"></a>
 
 ---
 
@@ -187,34 +111,23 @@ The CSVs for notebooks 07, 09 and 11 report scikit-learn MLP exercises, not Kera
 
 ### Technologies
 
-> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
->
-> Programming and notebook development
-
-> [`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/) · [`Matplotlib`](https://matplotlib.org/stable/)
->
-> Numerical computing and visualization
-
-> [`scikit-learn`](https://scikit-learn.org/stable/) · [`joblib`](https://joblib.readthedocs.io/)
->
-> Machine learning and persistence
-
-> [`TensorFlow`](https://www.tensorflow.org/guide) · [`Keras`](https://keras.io/guides/)
->
-> Optional neural laboratories
+| Category | Technologies |
+| --- | --- |
+| Programming | [Python](https://docs.python.org/3/), [3.14 documentation](https://docs.python.org/3.14/) |
+| Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
+| Numerical Computing | [NumPy](https://numpy.org/doc/stable/) |
+| Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
+| Data Visualization | [Matplotlib](https://matplotlib.org/stable/) |
+| Machine Learning | [scikit-learn](https://scikit-learn.org/stable/) |
+| Model Persistence | [joblib](https://joblib.readthedocs.io/) |
+| Deep Learning (optional) | [TensorFlow](https://www.tensorflow.org/guide), [Keras](https://keras.io/guides/) |
 
 > [!NOTE]
-> Core Python dependencies are pinned in [`requirements.txt`](./requirements.txt); JupyterLab is installed separately. TensorFlow CPU and Keras are optional, with the tested shared-runtime versions documented under [Setup and Installation](#installation).
+> Core Python dependency versions are pinned in [`requirements.txt`](./requirements.txt). JupyterLab is installed separately. TensorFlow CPU and Keras are optional; the versions tested in the shared environment are documented under [Setup and Installation](#installation).
 
-<details>
-<summary><strong>Additional References</strong></summary>
+#### Additional references
 
-- [Deep Learning Book](https://www.deeplearningbook.org/)
 - [Keras serialization and saving guide](https://keras.io/guides/serialization_and_saving/)
-
-</details>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -222,11 +135,11 @@ The CSVs for notebooks 07, 09 and 11 report scikit-learn MLP exercises, not Kera
 
 ### Setup and Installation
 
-Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
+Choose the download option that fits your local setup. A compatible virtual environment can be reused across study areas; activate it instead of creating a new `.venv`.
 
-**1. Download only this area (Git 2.26 or later)**
+#### 1. Get the study files (Git 2.26 or later)
 
-On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and a shallow history (`--depth 1`, only the latest commit of the cloned branch). Consult historical references on GitHub; the stated Git minimum is functional, not a security recommendation:
+**New clone.** Sparse checkout and partial clone keep this study area and the root files in your working tree without checking out the other areas. With `--depth 1`, only the latest commit of the cloned branch is included; earlier revisions are available on GitHub. Use an up-to-date Git release; 2.26 is the minimum version for these commands, not a security recommendation.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -235,18 +148,20 @@ git sparse-checkout set 07_deep_learning
 cd 07_deep_learning
 ```
 
-If you already use Sparse Checkout, run the following from the repository root to add this area without removing previous ones:
+**Existing sparse checkout.** Add this area from the repository root without removing areas already downloaded.
 
 ```bash
 git sparse-checkout add 07_deep_learning
 cd 07_deep_learning
 ```
 
-If you already cloned the full repository, simply open `07_deep_learning`. With Sparse Checkout, other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
+**Full clone.** Open `07_deep_learning` in your existing copy. If you use sparse checkout, browse cross-references on GitHub until you add those areas locally.
 
-**2. Create and activate a virtual environment — Linux/macOS**
+#### 2. Prepare the virtual environment
 
-The reference environment recorded in revision R25 is Linux x86_64 with Python 3.14.4. Windows and macOS are setup alternatives, not platforms with validated clean installations. Check the interpreter version before creating the environment; select an installed interpreter compatible with the area requirements if needed. Optional labs have separate platform and authorization conditions.
+The reference environment (R25) uses Linux x86_64 and Python 3.14.4. Check your Python version before creating the environment and use a compatible interpreter. Fresh installations on macOS and Windows have not been validated. Optional labs have their own platform and authorization requirements.
+
+**Linux / macOS**
 
 ```bash
 python3 --version
@@ -263,7 +178,7 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell policy blocks activation, do not change the global policy. From the area directory, use the environment interpreter directly for core steps 3 and 4 (instead of the `python` commands below):
+If PowerShell blocks activation, leave its global policy unchanged. From this directory, use the virtual environment's Python directly for the main exercises in steps 3 and 4:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt "jupyterlab==4.6.7"
@@ -271,30 +186,34 @@ If PowerShell policy blocks activation, do not change the global policy. From th
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
-Check `sys.executable` in the selected kernel. This alternative does not authorize optional labs or establish Windows compatibility.
+Check `sys.executable` in the selected kernel. These commands are an alternative setup, not a validation of Windows compatibility or authorization to run optional labs.
 
 </details>
 
-**3. Install dependencies and verify the environment**
+#### 3. Install dependencies and verify the environment
 
 ```bash
 python -m pip install --only-binary=:all: -r requirements.txt "jupyterlab==4.6.7"
 python -m pip check
 ```
 
-**4. Select the environment and start JupyterLab**
+#### 4. Start JupyterLab and verify the kernel
 
-```bash
-python -m jupyterlab
-```
-
-Select the kernel associated with the active environment and verify `sys.executable` in the notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent. If you need a named kernel, run the optional command below before starting JupyterLab:
+If you need a named kernel, register it before starting JupyterLab.
 
 ```bash
 python -m ipykernel install --user --name ds-07 --display-name "Data Science 07"
 ```
 
-Optional additional installation (candidate command; run only after checking compatible wheels and the authenticated installation plan in an isolated environment). Stop if binary-only resolution fails. A successful `pip check` alone does not establish runtime compatibility.
+Start JupyterLab in the study area directory to preserve relative paths to data and outputs.
+
+```bash
+python -m jupyterlab
+```
+
+Select the kernel for the active environment and check `sys.executable` in the notebook.
+
+The following optional installation command is a candidate: use it only after checking compatible wheels and the authenticated installation plan in an isolated environment. Stop if binary-only resolution fails. A successful `pip check` does not by itself establish runtime compatibility.
 
 ```bash
 python -m pip install --only-binary=:all: "tensorflow-cpu==2.22.0" "keras==3.16.0"
@@ -304,9 +223,13 @@ python -m pip check
 <details>
 <summary><strong>Unified environment and optional neural laboratories</strong></summary>
 
-**Validated environment:** `kb-env`, Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Core exercises and neural laboratories use the same kernel. Earlier saved outputs were produced with prerelease dependencies. On December 13, 2026, targeted regression of 20 cells in 17 notebooks passed in an isolated environment with the stable versions; the subsequent official update passed dependency checks and targeted shared-runtime tests. No new full A07 execution, clean installation or other-platform validation is claimed. `requirements.txt` pins direct dependencies, not a full transitive lock. Check conflicts before installing into an existing environment; do not indiscriminately upgrade or downgrade packages.
+**Reference environment:** `kb-env`, Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Core exercises and optional neural laboratories use the same kernel. Earlier saved outputs were produced with prerelease dependencies.
 
-Choose core-only, neural-only or neural plus isolated export before launching a new server. Stop the previous server and clear old authorization flags in a dedicated shell in the discipline directory. The commands below are for Bash/Linux.
+On December 13, 2026, targeted regression tests of 20 cells across 17 notebooks passed in an isolated environment using stable versions. The subsequent official update passed dependency checks and targeted tests of the shared environment. No new full execution of this study area, clean installation or validation on other platforms is claimed.
+
+The `requirements.txt` file pins direct dependencies, not every transitive dependency. Check conflicts before installing packages into an existing environment and avoid indiscriminate upgrades or downgrades.
+
+Choose core exercises only, neural execution, or neural execution with isolated export before starting a new server. Close the previous server and clear the existing authorization variables in a dedicated terminal in the study area directory. The following commands use Bash on Linux.
 
 ```bash
 unset KBA_A07_NEURAL KBA_A07_EXPORT KBA_A07_NOTEBOOK_ROOT KBA_A07_EXPORT_DIR
@@ -341,8 +264,6 @@ The destination must be outside the notebook tree and any Git repository. Each e
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="validation"></a>
@@ -360,25 +281,33 @@ The destination must be outside the notebook tree and any Git repository. Each e
 | Artifacts | **Passed within scope** | 9 hashes recorded; 8 files centrally verified; Joblib local hash only |
 | CNN training history | **Passed** | 12 finite epochs after actual training; 100% on the bounded synthetic test |
 
-*Recorded validation: December 12, 2026. Saved counters and outputs reconciled with sources and local replay; not independent proof of manual kernel invocation.*
+*Validation recorded on December 12, 2026. Saved execution counters and outputs were checked against the source code and local reruns; they do not independently establish manual kernel invocation.*
 
-Stable-runtime follow-up (December 13, 2026): targeted regression of 20 cells across 17 notebooks and shared-runtime checks, as described under Installation. This was not a new full execution or clean-installation test.
+#### Follow-up checks in the stable environment
+
+On December 13, 2026, targeted regression tests covered 20 cells in 17 notebooks, along with checks of the shared environment described under Installation. This was not a new full execution or a clean-installation test.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-All 74 code sources and cell IDs were preserved in the manual stage. Three MLP convergence problems were resolved; iteration limits/actual counts were 1,500/179, 1,600/1,299 and 800/421. The regressor scales its target using training data only; all three experiments disable internal early stopping and preserve the external test set. The CNN uses 96/24/40 synthetic training/validation/test images; the linear baseline is a different experiment. Keras and Joblib persistence were demonstrated only with models created in the session; no historical binary was deserialized. CNN output contains five memory-allocation warnings, without execution errors. Internal Keras/NumPy deprecation warnings from earlier replay remain a version-combination limitation. Historical page locations for chapters 06–20 were not confirmed. Clean installation, external generalization and actual pretrained transfer learning were not evaluated. PDFs were not remediated in this stage.
+**Notebook preservation.** All 74 code-cell sources and IDs were preserved in the manual stage.
 
-The recorded CNN experiment uses 160 synthetic 12×12 grayscale images with horizontal or vertical bars and noise, not MNIST, Fashion-MNIST or CIFAR. The CSV contains training and validation history only; the separate 40-image test accuracy is recorded in notebook stdout. No real-image generalization or direct comparison against the separate linear experiment is established.
+**MLP convergence and evaluation.** Three convergence issues were resolved; the iteration limits and actual iteration counts were 1,500/179, 1,600/1,299 and 800/421. The regressor scales its target using training data only. All three experiments disable internal early stopping and retain the external test set.
 
-Notebook 19 evaluates one-step-ahead forecasts with observed preceding values, on 46 chronological test targets. The published CSV yields MAE about 0.18873 (Ridge) and 0.18949 (last-value baseline); these nearly equal results do not demonstrate a meaningful improvement or recursive long-horizon forecasting.
+**Model persistence.** Keras and Joblib persistence was demonstrated only with models created in the session. No historical binary was deserialized.
+
+**Warnings and limitations.** The CNN output contains five memory-allocation warnings but no execution errors. Keras/NumPy deprecation warnings from earlier reruns remain a limitation of the version combination. Historical page locations for chapters 06–20 were not confirmed, and the PDFs were not revised in this stage. Clean installation, external generalization and actual transfer learning with pretrained weights were not evaluated.
+
+**CNN training and evaluation.** The recorded experiment uses 160 synthetic 12×12 grayscale images with horizontal or vertical bars and noise, not MNIST, Fashion-MNIST or CIFAR. The training, validation and test sets contain 96, 24 and 40 images, respectively. The CSV records training and validation history only; accuracy on the separate 40-image test set is recorded in the notebook's standard output. The experiment does not establish generalization to real images or a direct comparison with the separate linear baseline.
+
+**Time series forecasting.** Notebook 19 evaluates one-step-ahead forecasts using observed preceding values, with 46 chronological test targets. The published CSV yields an MAE of approximately 0.18873 for Ridge and 0.18949 for the last-value baseline. These nearly equal results do not demonstrate a meaningful improvement or recursive long-horizon forecasting.
 
 </details>
 
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the environment with `python -m pip check`. Use its kernel, choose the execution mode as described in [installation](#installation) and authorize labs or isolated export only when needed; restart and run each notebook, inspect metrics, warnings, tables, plots and hashes. Do not require binary equality of potentially nondeterministic models or training histories.
+Check the environment with `python -m pip check`. Select its kernel and the execution mode described under [installation](#installation), authorizing optional laboratories or isolated export only when necessary. Restart the kernel before running each notebook and examine the metrics, warnings, tables, plots and hashes. Models and training histories may be nondeterministic, so do not require byte-for-byte equality.
 
 </details>
 
@@ -388,52 +317,3 @@ Check the environment with `python -m pip check`. Use its kernel, choose the exe
 **Historical serialization traceability (notebook 12):** the historical export-cell output records Python 3.14.4, scikit-learn 1.9.1 and NumPy 2.5.4. The Joblib version is not established. The [published artifact](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/3f902438354cd571712bb69d91ce527e496ff5e6/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib) is 1,409 bytes, Git blob `a554cb241754c2e11eccfe1fa913cf3a7b277b6a`. The scikit-learn version is also present in the binary bytes. This is a historical record, not a reproduced environment or dependency lock; it does not establish binary identity with a new execution. The historical model was not deserialized in this review.
 
 Current published pair (baseline 789c68c): the 1,418-byte Joblib artifact has Git blob d10ca32c08384771407651b5a85040bc1620b58c and SHA-256 2a17e3bdddf825a54edb936a4604b0625ba9ed01dc936d35321de444cca024fe, matching the published JSON manifest. The manifest records Python 3.14.4, scikit-learn 1.10.0, NumPy 2.5.5 and Joblib 1.6.0. This is distinct from the historical artifact above. Byte integrity does not establish safe deserialization or independent reproduction.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="license"></a>
-
-### License
-
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](../LICENSE-CODE.txt).
-
-<table>
-<tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
-<td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
-</tr>
-<tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
-<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
-</tr>
-<tr>
-<td align="center" valign="middle">Third-party terms</td>
-<td valign="middle"><strong>External content</strong> | Datasets, images, trademarks and other assets; their respective terms apply.</td>
-</tr>
-</table>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

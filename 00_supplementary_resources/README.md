@@ -12,7 +12,7 @@
 
 <a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
 
-*Foundations for reproducible data science workflows, covering Python environments, scientific documentation with Markdown, interactive notebooks and data analysis with Polars.*
+*Essential tools for reproducible data science workflows, covering Python environments, Markdown, interactive notebooks and data analysis with Polars.*
 
 </div>
 
@@ -21,6 +21,9 @@
 <a id="contents"></a>
 
 ### Contents
+
+> [!NOTE]
+> Notebooks and technical guides are written in Brazilian Portuguese.
 
 #### Notebooks and Learning Materials
 
@@ -32,22 +35,21 @@
 | [04 - Polars and Data Analysis](./04_polars_e_analise_de_dados.ipynb) | [PDF](./reference_materials/polars_e_analise_de_dados.pdf) |
 
 > [!TIP]
-> **Recommended Learning Path**
+> **Suggested study sequence**
 >
-> 1. Configure the Python environment and verify the active interpreter and kernel.
-> 2. Study the notebooks in sequence, consulting the Technical Guides alongside the examples.
-> 3. Document a notebook using Markdown.
-> 4. Connect an ipywidgets control to a data analysis.
-> 5. Compare data transformations using Polars and pandas.
+> 1. Set up Python and JupyterLab, then check the interpreter and kernel.
+> 2. Work through the notebooks in order, using the technical guides as references.
+> 3. Document a notebook with Markdown and connect an ipywidgets control to a data analysis.
+> 4. Compare data transformations in Polars and pandas.
 
 #### Datasets and Outputs
 
-The notebooks use synthetic data generated for educational purposes, without requiring external datasets.
+All examples use synthetic data created for learning. No external datasets are needed.
 
 <details>
-<summary><strong>Generated Outputs</strong></summary>
+<summary><strong>Generated outputs</strong></summary>
 
-Notebook 04 uses temporary CSV and Parquet files for demonstrations and generates the six files below in its **Exportação de resultados** section. Results are prepared and validated before existing files are replaced. Run the notebook from the study area directory and avoid concurrent writes. If replacement fails, the export routine attempts to restore the affected files.
+Notebook 04 demonstrates CSV and Parquet operations using temporary files and exports the six files below in **Exportação de resultados**. The export routine validates the new results before replacing existing files and attempts to restore affected files if replacement fails. Run the notebook from this study area directory and avoid simultaneous writes.
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
@@ -59,9 +61,6 @@ Notebook 04 uses temporary CSV and Parquet files for demonstrations and generate
 | [04](./04_polars_e_analise_de_dados.ipynb) | [Example sales data](./outputs/polars_vendas_exemplo.parquet) | Parquet |
 
 </details>
-
-> [!NOTE]
-> Notebooks and technical guides are written in Brazilian Portuguese.
 
 <a id="open-library"></a>
 
@@ -80,19 +79,17 @@ Notebook 04 uses temporary CSV and Parquet files for demonstrations and generate
 |---|---|:---:|---|
 | Introduction to Scientific Programming with Python | Joakim Sundnes | 2020 | [PDF](./open_library/sundnes_2020_introduction_to_scientific_programming_with_python.pdf) · [Source](https://link.springer.com/book/10.1007/978-3-030-50356-7) |
 
-**Open Library — third-party material.** Joakim Sundnes, *Introduction to Scientific Programming with Python* (Springer, 2020), [DOI](https://doi.org/10.1007/978-3-030-50356-7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Official PDF redistributed unchanged; original notices are preserved. The repository's general licenses do not supersede the book's license. The edition's licence does not establish rights in separately credited third-party material.
+<a id="rights"></a>
+
+**Attribution.** Joakim Sundnes, *Introduction to Scientific Programming with Python* (Springer, 2020), [DOI](https://doi.org/10.1007/978-3-030-50356-7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The official PDF is shared unchanged, with its original notices intact. The book retains its own license, which does not establish permission to reuse separately credited third-party material.
 
 - [Markdown Guide](https://www.markdownguide.org/) — community reference for Markdown syntax.
-
-The repository's [licensing terms](../LICENSE.md) apply only to materials for which the author holds the necessary rights. Third-party materials remain subject to their own terms.
 
 ---
 
 <a id="technologies"></a>
 
 ### Technologies
-
-The following tools support the development, documentation and execution of the notebooks.
 
 | Category | Technologies |
 | --- | --- |
@@ -110,11 +107,11 @@ Python dependencies are listed in [`requirements.txt`](./requirements.txt).
 
 ### Setup and Installation
 
-Follow the steps below to prepare the environment and run the notebooks. If you already have a compatible Python environment for this knowledge base, simply activate it. The same environment can be reused across study areas with compatible requirements.
+Choose the download option that fits your local setup. A compatible virtual environment can be reused across study areas; activate it instead of creating a new `.venv`.
 
-**1. Download only this area (Git 2.26 or later)**
+#### 1. Get the study files (Git 2.26 or later)
 
-On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and a shallow history (`--depth 1`, only the latest commit of the cloned branch). Consult historical references on GitHub; the stated Git minimum is functional, not a security recommendation:
+**New clone.** Sparse checkout and partial clone keep this study area and the root files in your working tree without checking out the other areas. With `--depth 1`, only the latest commit of the cloned branch is included; earlier revisions are available on GitHub. Use an up-to-date Git release; 2.26 is the minimum version for these commands, not a security recommendation.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -123,18 +120,20 @@ git sparse-checkout set 00_supplementary_resources
 cd 00_supplementary_resources
 ```
 
-If you already use Sparse Checkout, run the following from the repository root to add this area without removing previous ones:
+**Existing sparse checkout.** Add this area from the repository root without removing areas already downloaded.
 
 ```bash
 git sparse-checkout add 00_supplementary_resources
 cd 00_supplementary_resources
 ```
 
-If you already cloned the full repository, simply open `00_supplementary_resources`. With Sparse Checkout, other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
+**Full clone.** Open `00_supplementary_resources` in your existing copy. If you use sparse checkout, browse cross-references on GitHub until you add those areas locally.
 
-**2. Create and activate a virtual environment — Linux/macOS**
+#### 2. Prepare the virtual environment
 
-The reference environment recorded in revision R25 is Linux x86_64 with Python 3.14.4. Windows and macOS are setup alternatives, not platforms with validated clean installations. Check the interpreter version before creating the environment; select an installed interpreter compatible with the area requirements if needed. Optional labs have separate platform and authorization conditions.
+The reference environment (R25) uses Linux x86_64 and Python 3.14.4. Check your Python version before creating the environment and use a compatible interpreter. Fresh installations on macOS and Windows have not been validated. Optional labs have their own platform and authorization requirements.
+
+**Linux / macOS**
 
 ```bash
 python3 --version
@@ -151,7 +150,7 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell policy blocks activation, do not change the global policy. From the area directory, use the environment interpreter directly for core steps 3 and 4 (instead of the `python` commands below):
+If PowerShell blocks activation, leave its global policy unchanged. From this directory, use the virtual environment's Python directly for the main exercises in steps 3 and 4:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -159,26 +158,28 @@ If PowerShell policy blocks activation, do not change the global policy. From th
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
-Check `sys.executable` in the selected kernel. This alternative does not authorize optional labs or establish Windows compatibility.
+Check `sys.executable` in the selected kernel. These commands are an alternative setup, not a validation of Windows compatibility or authorization to run optional labs.
 
 </details>
 
-**3. Install dependencies and verify the environment**
+#### 3. Install dependencies and verify the environment
 
 ```bash
 python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Dependency versions may differ between installations. Consult the recorded environment when investigating compatibility issues.
+Dependency versions can vary between installations. If compatibility issues arise, consult the recorded environment under Testing and Validation.
 
-**4. Select the environment and start JupyterLab**
+#### 4. Start JupyterLab and verify the kernel
+
+Start JupyterLab from this study area directory so relative paths to data and outputs work correctly.
 
 ```bash
 python -m jupyterlab
 ```
 
-Select the Python kernel associated with the active environment and verify `sys.executable` in Notebook 01. Register a named kernel with `ipykernel` only if needed. Start JupyterLab in the area directory to keep relative data and output paths consistent.
+Select the kernel for your active environment and check `sys.executable` in notebook 01. Register a named kernel with `ipykernel` only if needed.
 
 `pyarrow` is not required for the current examples. Some conversions between Polars and pandas may require it.
 
@@ -188,34 +189,34 @@ Select the Python kernel associated with the active environment and verify `sys.
 
 ### Testing and Validation
 
-#### Historical validation results
+#### Validation Results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Notebook execution | **Passed** | 4/4 re-executed and approved in local JupyterLab |
+| Notebook execution | **Passed** | 4/4 re-executed in local JupyterLab |
 | Interactive widgets | **Passed** | Notebook 03 tested in local JupyterLab |
 | Generated outputs | **Passed** | 6/6 files (5 CSV, 1 Parquet) |
 | Data integrity and consistency | **Passed** | Dimensions, schemas, CSV/Parquet equivalence and sales aggregation checks |
 
-*Recorded validation: November 16, 2026 (previous revision). These historical results apply only to that revision.*
+*Validation recorded on November 16, 2026, for a previous revision. Results apply to that revision only.*
 
-#### Subsequent execution evidence
+#### Recorded Notebook Execution
 
-The four published notebooks contain execution records for all 57 code cells, with no stored error outputs. These records reflect the environment used and do not guarantee the same results on other systems.
+The four published notebooks contain execution records for all 57 code cells and no stored error outputs. These records describe past runs; they do not constitute a new validation or guarantee the same results on other systems.
 
 <details>
 <summary><strong>Recorded Environment</strong></summary>
 
 Python 3.14.4 · JupyterLab 4.6.7 · ipykernel 7.4.0 · ipywidgets 8.1.9 · NumPy 2.5.5 · pandas 3.1.2 · Polars 2.2.0.
 
-These are recorded versions, not strict installation requirements or a complete dependency inventory.
+These versions document the recorded environment; they are not exact installation requirements or a complete dependency list.
 
 </details>
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The previous validation reconciled the **630.00 illustrative net revenue** across the source sales table and the regional, monthly and category/month summaries. Notebook 04 stages and checks equality and schemas of each table before publishing the results, and compares the total units by product. The expected results for the illustrative dataset include eight sales records, 24 units sold and a total net revenue of 630.00.
+The previous validation confirmed that net revenue matched across the source sales table and the regional, monthly and category/month summaries. Notebook 04 prepares the tables, checks their schemas and equality before exporting, and compares total units by product. The expected results are **eight sales records, 24 units sold and net revenue of 630.00**.
 
 </details>
 
@@ -233,4 +234,4 @@ In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All
 </details>
 
 > [!CAUTION]
-> These examples use **synthetic data**, not real-world sales observations. Widget rendering depends on frontend integration and should be rechecked in a different environment.
+> The sales figures are illustrative, not real-world observations. Recheck widget rendering when using a different frontend or environment.

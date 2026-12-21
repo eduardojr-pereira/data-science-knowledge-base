@@ -1,38 +1,29 @@
 <a id="readme-top"></a>
 
-<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
-
-<div align="center">
-
-# Big Data and Distributed Processing
-
-*A hands-on learning path from MapReduce and data engineering to Spark, streaming and reproducible machine learning.*
-
-</div>
-
-<div align="center">
-
-[Overview](#overview) · [Contents](#contents) · [Open Library](#open-library) · [Technologies](#technologies)  
-[Installation](#installation) · [Validation](#validation) · [License](#license) · [Contact](#contact)
-
-</div>
-
----
-
 <a id="overview"></a>
 
-### Overview
+<div align="center">
 
-Study distributed-data concepts, Hadoop/HDFS and MapReduce simulations, then work with Spark architecture, RDDs, DataFrames, SQL, partitioning, ETL, machine-learning pipelines and streaming concepts. The core notebooks run locally; optional Spark laboratories execute actual APIs on a single machine. Flight and credit examples emphasize data quality, temporal evaluation and governance rather than production-scale performance.
+# Big Data & Distributed Processing
 
-> [!NOTE]
-> Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
+<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
+
+<a id="license"></a>
+
+<a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
+
+*From Big Data architectures and MapReduce to Apache Spark, data engineering, machine learning pipelines and stream processing.*
+
+</div>
 
 ---
 
 <a id="contents"></a>
 
 ### Contents
+
+> [!NOTE]
+> Notebooks and technical guides are written in Brazilian Portuguese.
 
 #### Notebooks and Learning Materials
 
@@ -56,19 +47,19 @@ Study distributed-data concepts, Hadoop/HDFS and MapReduce simulations, then wor
 | [16 - Integrative Case Study](./16_estudo_integrador.ipynb) | [PDF](./reference_materials/16_estudo_integrador.pdf) |
 
 > [!TIP]
-> **Recommended Learning Path**
+> **Suggested study sequence**
 >
-> 1. Verify the three input files and their hashes; configure the core environment and consult the guides.
-> 2. Compare local MapReduce simulations, RDDs and DataFrames; explain partitioning, shuffle and skew.
-> 3. Reproduce ETL and joins with explicit schemas and compare Spark and pandas invariants.
-> 4. Preserve temporal train/test separation in the flight experiments; interpret the weak baseline and credit-data governance limits.
-> 5. Activate the optional Spark environment deliberately; verify real subprocess markers and distinguish local results from multi-node cluster behavior.
+> 1. Study Big Data architectures, Hadoop, HDFS and MapReduce. Verify the three input files and their hashes, set up the core environment and consult the technical guides throughout.
+> 2. Explore Apache Spark, RDDs, DataFrames and SQL; distinguish local MapReduce simulations from actual Spark API execution.
+> 3. Study partitioning, shuffle, skew, ETL and data quality. Reproduce joins with explicit schemas and compare Spark and pandas invariants.
+> 4. Explore machine learning pipelines and temporal evaluation; preserve training/test separation in the flight experiments, interpret the limited baseline and review credit-data governance.
+> 5. Study Structured Streaming and the integrative example. Enable optional local Spark laboratories explicitly, check real subprocess success markers and distinguish local results from multi-node cluster behavior.
 
 <a id="dataset-provenance"></a>
 
-#### Datasets
+#### Datasets and Outputs
 
-The three input files below are tracked in the published snapshot. Their recorded provenance and source-specific license conditions remain applicable.
+The three input files below are included in the published snapshot. Their recorded provenance and source-specific usage conditions remain applicable.
 
 | Dataset | Notebooks | Rows × columns | Source and license |
 |---|---|---|---|
@@ -83,7 +74,7 @@ The three input files below are tracked in the published snapshot. Their recorde
 - **Airports:** the historical package published July 22, 2014 declares CC0 and identifies [OpenFlights](https://openflights.org/data.php) as the source downloaded June 27, 2014. Full comparison of `airports.rda` with the CSV on November 24, 2026: 1,397 rows, seven columns, 9,779 values, four decimal-rounding differences below 1e-10 and no substantive differences. The CSV represents the historical database; to preserve upstream terms, redistribution adopts ODbL/DbCL (currently declared by OpenFlights). The complete intermediate chain of custody is unknown. Historical data, not a current airport directory.
 - **Credit:** J. R. Quinlan, [Credit Approval, UCI](https://doi.org/10.24432/C5FS30), CC BY 4.0. The renamed local file was validated for schema, 690 records and 16 fields; full upstream byte identity was not demonstrated in this remediation. The exercise is educational and does not support real credit decisions. The source licence requires attribution and indication of changes where applicable; the review does not establish new redistribution clearance for the local copy.
 
-The credit notebook profiles the structural contract of the local 690-row snapshot, including missing-value markers and historical labels; it does not infer the semantic meaning of anonymized/coded attributes or train an operational credit-decision model. Keep provenance gaps and source-specific terms visible, and require explicit review for new redistribution.
+The credit notebook examines the structure of the local 690-row snapshot, including missing-value markers and historical labels. It does not interpret anonymized or coded attributes or train a model for operational credit decisions. Preserve the documented provenance gaps and source-specific terms, and require explicit review before any new redistribution.
 
 | File | SHA-256 of local copy |
 |---|---|
@@ -91,14 +82,14 @@ The credit notebook profiles the structural contract of the local 690-row snapsh
 | `airports.csv` | `5eaf5da8a3a8417a0c8261599ea05813c28eb72976accfa23eec4fc4f192fe8c` |
 | `crx_data.data` | `fff49bc186cbddb3ace7371d40d9fbbb3af4f126019c13ff3f562249b1454f4d` |
 
-**Do not infer a license from a matching filename, schema, row count, or possible upstream project.** The repository's [MIT code license](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit) and [CC BY-NC 4.0 content license](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0) do not automatically apply to third-party datasets.
+**Do not infer a license from a matching filename, schema, row count, or possible upstream project.** The repository's [MIT code license](../LICENSE.md#mit) and [CC BY-NC 4.0 content license](../LICENSE.md#cc-by-nc-4-0) do not automatically apply to third-party datasets.
 
 </details>
 
 <details>
-<summary><strong>Generated Outputs</strong></summary>
+<summary><strong>Generated outputs</strong></summary>
 
-Three published CSV summaries use source records matched to the CC0-licensed `pnwflights14` dataset.
+The three published CSV summaries use records matched to the CC0-licensed `pnwflights14` source.
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
@@ -106,13 +97,13 @@ Three published CSV summaries use source records matched to the CC0-licensed `pn
 | [13](./13_ml_classificacao.ipynb) | [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | CSV |
 | [16](./16_estudo_integrador.ipynb) | [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | CSV |
 
-The logistic-regression model has **balanced accuracy 0.500**, **ROC AUC approximately 0.552**, and **average precision approximately 0.174** (test prevalence approximately 0.159). These weak predictive results are retained as a transparent teaching example, **not** a production-ready classifier. The carrier summary accounts for all 10,000 local flight records. See [data provenance](#dataset-provenance) for the fixed upstream commit.
+The logistic regression achieves **balanced accuracy of 0.500**, **ROC AUC of approximately 0.552** and **average precision of approximately 0.174** (test prevalence approximately 0.159). These limited predictive results are retained as an educational example, not a production-ready classifier. The carrier summary covers all 10,000 local flight records. See [data provenance](#dataset-provenance) for the fixed upstream commit.
 
-The temporal experiment conditions on flights with observed arrival delay, valid dates and features: 9,925 of 10,000 rows (75 excluded). Training uses 7,538 records through September 30, 2014; testing uses 2,387 records from October 1, 2014. The target is arr_delay > 15 minutes; only carrier, origin and distance are predictors, with preprocessing fitted on training data. This does not evaluate cancellations or establish external validity.
+**Temporal evaluation.** The experiment includes flights with observed arrival delays, valid dates and valid features: 9,925 of 10,000 records (75 excluded). Training uses 7,538 records through September 30, 2014; testing uses 2,387 records from October 1, 2014. The target is `arr_delay > 15` minutes; the only predictors are `carrier`, `origin` and `distance`, with preprocessing fitted on the training data. This experiment does not evaluate cancellations or establish external validity.
 
-**Reviewed Output Integrity**
+**Integrity of Reviewed Results**
 
-The three published CSVs were reproduced locally and reconciled in the recorded validation; they are not inputs. Review Git tracking and ignore rules before any new release:
+The three published CSVs were reproduced locally and reconciled in the recorded validation. They are derived results, not inputs. Review Git tracking and ignore rules before any new release:
 
 | Published derived output | Records | SHA-256 |
 |---|---:|---|
@@ -120,86 +111,49 @@ The three published CSVs were reproduced locally and reconciled in the recorded 
 | [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
 | [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | 11 carriers; 10,000 flights | `df5250feb324f5330970808c00cf44db579787349f91f062debbdd66884e632b` |
 
-Notebooks 12 and 13 export identical summaries of the same temporal experiment, not independent validations. Both the logistic regression and the training-majority baseline classify all 2,387 test records as non-delayed at the evaluated decision rule (379 observed delays; positive-class recall 0). The slight ROC AUC and average-precision gains concern score ranking, not improved classification at that rule.
+**Classification results.** Notebooks 12 and 13 export identical summaries of the same temporal experiment, not independent validations. At the evaluated decision rule, both logistic regression and the training-majority baseline classify all 2,387 test records as non-delayed (379 observed delays; positive-class recall 0). The slight gains in ROC AUC and average precision reflect score ranking, not improved classification at that decision rule.
 
-The carrier summary is a descriptive aggregation of all 10,000 local records across 11 carrier codes. Counts and mean distances were independently reconciled against the published input in the recorded static review; this does not establish sampling representativeness or model performance.
+**Carrier summary.** This descriptive aggregation covers all 10,000 local records across 11 carrier codes. Counts and mean distances were independently reconciled against the published input during the recorded static review. These checks do not establish sample representativeness or model performance.
 
 </details>
+
+<a id="rights"></a>
+
+##### Dataset Usage and Publication Review
+
+**Data licenses:** `flights.csv`: CC0 1.0, source Chester Ismay; `crx_data.data`: Credit Approval by J. R. Quinlan (1987), UCI, CC BY 4.0, renamed local file; upstream byte identity not demonstrated; `airports.csv`: data © OpenFlights, via Hadley Wickham’s nycflights13 0.1, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) for the database and [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/) for contents. Retain attribution and applicable share-alike terms for derivative databases; produced works must carry required attribution. See the sources and full license texts linked in [Provenance](#dataset-provenance). The repository’s author-owned licenses do not replace these terms.
 
 <details>
-<summary><strong>Directory Structure</strong></summary>
+<summary><strong>Publication Review Checklist</strong></summary>
 
-```text
-10_big_data_distributed_processing/
-├── 01_fundamentos_big_data.ipynb
-├── 02_hdfs_hadoop.ipynb
-├── 03_mapreduce_fundamentos.ipynb
-├── 04_mapreduce_voos.ipynb
-├── 05_tfidf_mapreduce.ipynb
-├── 06_spark_arquitetura.ipynb
-├── 07_spark_rdd.ipynb
-├── 08_dataframes_esquemas.ipynb
-├── 09_spark_sql_joins.ipynb
-├── 10_particionamento_shuffle.ipynb
-├── 11_etl_qualidade.ipynb
-├── 12_ml_features_pipelines.ipynb
-├── 13_ml_classificacao.ipynb
-├── 14_dados_credito_governanca.ipynb
-├── 15_spark_streaming_conceitos.ipynb
-├── 16_estudo_integrador.ipynb
-├── README.md
-├── README.pt-BR.md
-├── requirements.txt
-├── datasets/
-│   ├── airports.csv
-│   ├── crx_data.data
-│   └── flights.csv
-├── outputs/
-│   ├── 12_avaliacao_temporal.csv
-│   ├── 13_metricas_classificacao_temporal.csv
-│   └── 16_resumo_distancia_por_companhia.csv
-└── reference_materials/
-    ├── 01_fundamentos_big_data.pdf
-    ├── 02_hdfs_hadoop.pdf
-    ├── 03_mapreduce_fundamentos.pdf
-    ├── 04_mapreduce_voos.pdf
-    ├── 05_tfidf_mapreduce.pdf
-    ├── 06_spark_arquitetura.pdf
-    ├── 07_spark_rdd.pdf
-    ├── 08_dataframes_esquemas.pdf
-    ├── 09_spark_sql_joins.pdf
-    ├── 10_particionamento_shuffle.pdf
-    ├── 11_etl_qualidade.pdf
-    ├── 12_ml_features_pipelines.pdf
-    ├── 13_ml_classificacao.pdf
-    ├── 14_dados_credito_governanca.pdf
-    ├── 15_spark_streaming_conceitos.pdf
-    └── 16_estudo_integrador.pdf
-```
+Before any local dataset or derivative is approved for a public commit, document and verify:
+
+- **Provenance:** original publisher, exact download URL, acquisition date, version, and chain of custody.
+- **Integrity:** schema, record counts, hashes or record-level comparison where feasible, and all local transformations.
+- **Rights:** dataset-specific license/terms, attribution requirements, redistribution and commercial-use restrictions, and rights to transformed copies.
+- **Privacy and suitability:** personal or location-related fields, especially street addresses, plus any necessary redaction or exclusion.
+- **Reproducibility:** exact filenames, expected columns, preprocessing steps, environment, and a test with the intended public inputs.
+- **Approval:** an explicit publication decision and corresponding updates to this register and `.gitignore` (if publication is authorized).
+
+**Historical record of November 24, 2026:** prior publication decision retained as history. The December 13 remediation does not authorize a new commit or redistribution; rights and Git status require release review. Current Git tracking does not establish redistribution rights or authorize new commits or releases.
 
 </details>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
 
 <a id="open-library"></a>
 
-### Open Library
+#### Open Library
 
-#### Core Reading
+##### Core Reading
 
 | Work | Author(s) | Year | Access |
 |---|---|:---:|---|
 | Mining of Massive Datasets (3rd ed.) | Leskovec, Rajaraman & Ullman | 2020 | [Resources](https://ai.stanford.edu/~jure/teaching.html) |
 
-#### Further Reading
+##### Further Reading
 
 | Work | Author(s) | Year | Access |
 |---|---|:---:|---|
 | CS246: Mining Massive Data Sets | Stanford University | — | [Course](https://web.stanford.edu/class/cs246/) |
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -207,28 +161,21 @@ The carrier summary is a descriptive aggregation of all 10,000 local records acr
 
 ### Technologies
 
-> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
->
-> Programming and notebook development
-
-> [`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/) · [`SciPy`](https://docs.scipy.org/doc/scipy/) · [`scikit-learn`](https://scikit-learn.org/stable/) · [`SQLite`](https://www.sqlite.org/docs.html)
->
-> Data processing and modeling
-
-> [`Apache Hadoop`](https://hadoop.apache.org/docs/)
->
-> Distributed computing concepts
-
-> [`Apache Spark`](https://spark.apache.org/docs/latest/) · [`PySpark`](https://spark.apache.org/docs/latest/api/python/) · [Spark 4.1.4](https://spark.apache.org/docs/4.1.4/) · [PySpark 4.1.4](https://spark.apache.org/docs/4.1.4/api/python/getting_started/index.html)
->
-> Optional local Spark laboratories
+| Category | Technologies |
+| --- | --- |
+| Programming | [Python](https://docs.python.org/3/), [3.14 documentation](https://docs.python.org/3.14/) |
+| Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
+| Numerical Computing | [NumPy](https://numpy.org/doc/stable/), [SciPy](https://docs.scipy.org/doc/scipy/) |
+| Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
+| Database Management | [SQLite](https://www.sqlite.org/docs.html) |
+| Machine Learning | [scikit-learn](https://scikit-learn.org/stable/) |
+| Distributed Computing Concepts | [Apache Hadoop](https://hadoop.apache.org/docs/) |
+| Distributed Data Processing (optional) | [Apache Spark](https://spark.apache.org/docs/latest/), [PySpark](https://spark.apache.org/docs/latest/api/python/), [Spark 4.1.4](https://spark.apache.org/docs/4.1.4/), [PySpark 4.1.4](https://spark.apache.org/docs/4.1.4/api/python/getting_started/index.html) |
 
 > [!NOTE]
-> Python dependencies are listed in [`requirements.txt`](./requirements.txt). Additional tools and installation requirements are described in [Setup and Installation](#installation).
+> Python dependencies are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for additional tools and requirements.
 
 PySpark 4.1.4 and Java 17 were used for optional local Spark laboratories; Hadoop/HDFS examples are conceptual rather than a real cluster deployment.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -236,11 +183,11 @@ PySpark 4.1.4 and Java 17 were used for optional local Spark laboratories; Hadoo
 
 ### Setup and Installation
 
-Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
+Choose the download option that fits your local setup. A compatible virtual environment can be reused across study areas; activate it instead of creating a new `.venv`.
 
-**1. Download only this area (Git 2.26 or later)**
+#### 1. Get the study files (Git 2.26 or later)
 
-On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and a shallow history (`--depth 1`, only the latest commit of the cloned branch). Consult historical references on GitHub; the stated Git minimum is functional, not a security recommendation:
+**New clone.** Sparse checkout and partial clone keep this study area and the root files in your working tree without checking out the other areas. With `--depth 1`, only the latest commit of the cloned branch is included; earlier revisions are available on GitHub. Use an up-to-date Git release; 2.26 is the minimum version for these commands, not a security recommendation.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -249,18 +196,20 @@ git sparse-checkout set 10_big_data_distributed_processing
 cd 10_big_data_distributed_processing
 ```
 
-If you already use Sparse Checkout, run the following from the repository root to add this area without removing previous ones:
+**Existing sparse checkout.** Add this area from the repository root without removing areas already downloaded.
 
 ```bash
 git sparse-checkout add 10_big_data_distributed_processing
 cd 10_big_data_distributed_processing
 ```
 
-If you already cloned the full repository, simply open `10_big_data_distributed_processing`. With Sparse Checkout, other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
+**Full clone.** Open `10_big_data_distributed_processing` in your existing copy. If you use sparse checkout, browse cross-references on GitHub until you add those areas locally.
 
-**2. Create and activate a virtual environment — Linux/macOS**
+#### 2. Prepare the virtual environment
 
-The reference environment recorded in revision R25 is Linux x86_64 with Python 3.14.4. Windows and macOS are setup alternatives, not platforms with validated clean installations. Check the interpreter version before creating the environment; select an installed interpreter compatible with the area requirements if needed. Optional labs have separate platform and authorization conditions.
+The reference environment (R25) uses Linux x86_64 and Python 3.14.4. Check your Python version before creating the environment and use a compatible interpreter. Fresh installations on macOS and Windows have not been validated. Optional labs have their own platform and authorization requirements.
+
+**Linux / macOS**
 
 ```bash
 python3 --version
@@ -277,7 +226,7 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell policy blocks activation, do not change the global policy. From the area directory, use the environment interpreter directly for core steps 3 and 4 (instead of the `python` commands below):
+If PowerShell blocks activation, leave its global policy unchanged. From this directory, use the virtual environment's Python directly for the main exercises in steps 3 and 4:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -285,28 +234,32 @@ If PowerShell policy blocks activation, do not change the global policy. From th
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
-Check `sys.executable` in the selected kernel. This alternative does not authorize optional labs or establish Windows compatibility.
+Check `sys.executable` in the selected kernel. These commands are an alternative setup, not a validation of Windows compatibility or authorization to run optional labs.
 
 </details>
 
-**3. Install dependencies and verify the environment**
+#### 3. Install dependencies and verify the environment
 
 ```bash
 python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-**4. Select the environment and start JupyterLab**
+#### 4. Start JupyterLab and verify the kernel
+
+If you need a named kernel, register it before starting JupyterLab.
+
+```bash
+python -m ipykernel install --user --name ds-10 --display-name "Data Science 10"
+```
+
+Start JupyterLab in the study area directory to preserve relative paths to data and outputs.
 
 ```bash
 python -m jupyterlab
 ```
 
-Select the kernel associated with the active environment and verify `sys.executable` in the notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent. If you need a named kernel, run the optional command below before starting JupyterLab:
-
-```bash
-python -m ipykernel install --user --name ds-10 --display-name "Data Science 10"
-```
+Select the kernel for the active environment and check `sys.executable` in the notebook.
 
 Optional additional installation (only for the corresponding labs; check platform compatibility):
 
@@ -315,14 +268,14 @@ python -m pip install "pyspark==4.1.4" "py4j==0.10.9.9"
 python -m pip check
 ```
 
-The single requirements.txt installs the core; optional Spark versions are recorded in comments and in the command above. Spark execution requires compatible Java.
+The single `requirements.txt` file installs the core dependencies. The optional Spark versions are recorded in its comments and in the command above. Spark execution requires a compatible Java installation.
 
-**Before running the notebooks**, check the three files in `datasets/` and their hashes in [Provenance](#dataset-provenance). The published snapshot includes the three audited input copies; verify their hashes and preserve the applicable release-review requirements.
+**Before running the notebooks,** check the three files in `datasets/` and their hashes under [Provenance](#dataset-provenance). The published snapshot includes the three audited input copies. Verify their hashes and preserve the applicable release-review requirements.
 
 <details>
 <summary><strong>Optional real Spark laboratories</strong></summary>
 
-**Optional real Spark labs (Linux):** use the same trusted environment selected in the kernel (Python 3.14.4, Java 17, PySpark 4.1.4 and Py4J 0.10.9.9 in the recorded run).
+**Recorded local Spark environment (Linux):** use the same trusted environment selected in the kernel. The recorded run used Python 3.14.4, Java 17, PySpark 4.1.4 and Py4J 0.10.9.9.
 
 ```bash
 java -version
@@ -333,7 +286,7 @@ export SPARK_LOCAL_IP=127.0.0.1
 python -m jupyterlab
 ```
 
-Select the kernel from that same environment. Run trusted notebooks only. Check the `SPARK_LAB_OK_NN` output marker; opt-in alone does not establish success. Labs run locally (`local[2]`). Start a new JupyterLab server after setting the opt-in variables. To return to the core mode, stop the dedicated server and launch a new one from a shell without `RUN_SPARK_LABS`, `SPARK_LAB_PYTHON` and `SPARK_LOCAL_IP`. Changing another shell does not modify an existing server environment.
+Select the kernel from that same environment and run only trusted notebooks. Check for the `SPARK_LAB_OK_NN` output marker: explicitly enabling the laboratories is not evidence of successful execution. The laboratories run locally (`local[2]`). Start a new JupyterLab server after setting the authorization variables. To return to core exercises, stop the dedicated server and start another from a shell without `RUN_SPARK_LABS`, `SPARK_LAB_PYTHON` and `SPARK_LOCAL_IP`. Changes in another shell do not affect the environment of an already running server.
 
 ```bash
 unset RUN_SPARK_LABS SPARK_LAB_PYTHON SPARK_LOCAL_IP
@@ -342,36 +295,42 @@ python -m jupyterlab
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="validation"></a>
 
 ### Testing and Validation
 
-#### Validation results
+#### Validation Results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
 | Local notebook execution | **Passed** | 16/16 · no pending code cells or recorded errors |
-| Real local Spark laboratories | **Passed** | 9/9 · 06–10, 12, 13, 15–16 |
+| Local Spark laboratories (actual execution) | **Passed** | 9/9 · 06–10, 12, 13, 15–16 |
 | CSV export checks | **Passed** | 3/3 · 12, 13, 16 |
 
-*Recorded local validation: December 13, 2026. 16 independent programmatic kernels, 63 code cells, 87 saved outputs, nine Spark labs and three reconciled CSVs; zero saved errors. Subsequent focal formatting preserves AST and outputs.*
+*Validation recorded on December 13, 2026: 16 independent programmatic kernels, 63 code cells, 87 saved outputs, nine Spark laboratories and three reconciled CSVs, with zero saved errors. Subsequent targeted formatting adjustments preserve the abstract syntax tree (AST) and saved outputs.*
 
-The December 13 execution record reports 87 saved outputs. A subsequent static inspection of the published snapshot found 63 code cells with execution counters, 85 output objects, no stored error outputs and all nine stored Spark success markers. Reconcile the output-count difference against the original receipts and counting convention. This inspection is not a new execution; the later lbfgs update remains a targeted check.
+#### Saved outputs and execution environment
+
+The December 13 execution record reports 87 saved outputs. A subsequent static inspection of the published snapshot found 63 code cells with execution counters, 85 output objects, no stored error outputs and all nine saved Spark success markers.
+
+**Pending reconciliation:** the difference of two outputs must be checked against the original receipts and counting convention. The static inspection is not a new execution, and the later `lbfgs` update remains a targeted check.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-Recorded environment: Python 3.14.4, JupyterLab 4.6.7, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 and Py4J 0.10.9.9. No clean installation or manual kernel invocation was demonstrated. Historical JVM/Hadoop/BLAS and unencrypted kernel TCP transport warnings were retained. A subsequent targeted compatibility check replaced the deprecated liblinear solver with lbfgs, keeping the temporal split and features unchanged. All 2,387 test classifications were unchanged; probabilities and ranking metrics differed slightly. The two classification CSVs and notebook previews were updated from the targeted computation; export cells and the full notebooks were not rerun. No cluster scalability, multi-node failure tolerance, persistent streaming recovery or predictive generalization is inferred. Exercises and extensions were reviewed editorially, not each run independently.
+**Recorded environment.** Python 3.14.4, JupyterLab 4.6.7, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 and Py4J 0.10.9.9. A clean installation and manual kernel invocation were not demonstrated. Historical JVM/Hadoop/BLAS warnings and the warning about unencrypted kernel TCP transport were retained.
 
-The local Spark checks are bounded API and invariant demonstrations. Notebook 08 checks the full 10,000-row schema example and a fixture; notebook 09 compares joins on the first 300 flight rows and a fixture. Spark ML examples in notebooks 12 and 13 use separate synthetic data, not the temporal flight classifier. `local[2]` does not establish multi-node scalability or fault tolerance.
+**Targeted solver update.** A later compatibility check replaced the deprecated `liblinear` solver with `lbfgs`, retaining the temporal split and features. All 2,387 test classifications were unchanged, while probabilities and ranking metrics differed slightly. The two classification CSVs and notebook previews were updated from the targeted computation; neither the export cells nor the full notebooks were rerun.
 
-The optional Structured Streaming example reads four synthetic JSON events, checks three window/event aggregates, uses an availableNow trigger, complete mode, an in-memory sink and a temporary checkpoint. It does not validate late arrivals across batches, persistent recovery or end-to-end exactly-once guarantees.
+**Scope and limitations.** These records do not establish cluster scalability, multi-node fault tolerance, persistent streaming recovery or predictive generalization. Exercises and extensions were reviewed editorially, not run independently.
 
-When using a fresh environment, choose the correct kernel and run **Restart Kernel → Run All Cells**. The optional Spark labs produce an explicit `SPARK_LAB_OK_NN` marker only after the real subprocess succeeds.
+**Local Spark experiments.** These checks demonstrate API behavior and selected invariants. Notebook 08 checks the schema example for all 10,000 rows and an illustrative test fixture. Notebook 09 compares joins using the first 300 flight rows and a fixture. The Spark ML examples in notebooks 12 and 13 use separate synthetic data, not the temporal flight classifier. `local[2]` does not establish scalability or fault tolerance across multiple nodes.
+
+**Structured Streaming.** The optional example reads four synthetic JSON events and checks three aggregates by window/event using an `availableNow` trigger, `complete` mode, an in-memory sink and a temporary checkpoint. It does not validate late arrivals across batches, persistent recovery or end-to-end exactly-once guarantees.
+
+In a fresh environment, select the appropriate kernel and use **Restart Kernel → Run All Cells**. The optional Spark laboratories emit `SPARK_LAB_OK_NN` only after the actual subprocess succeeds.
 
 #### Data Integrity and Git Protection
 
@@ -400,72 +359,3 @@ Check the active environment with `python -m pip check`. Reproduce in an isolate
 
 > [!CAUTION]
 > Local Spark execution does not certify multi-node fault tolerance, production streaming or predictive generalization. The credit dataset is educational and must not be used for real credit decisions.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="license"></a>
-
-### License
-
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](../LICENSE-CODE.txt).
-
-<table>
-<tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
-<td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
-</tr>
-<tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
-<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
-</tr>
-<tr>
-<td align="center" valign="middle">Third-party terms</td>
-<td valign="middle"><strong>External content</strong> | Datasets, images, trademarks and other assets; their respective terms apply.</td>
-</tr>
-</table>
-
-**Data licenses:** `flights.csv`: CC0 1.0, source Chester Ismay; `crx_data.data`: Credit Approval by J. R. Quinlan (1987), UCI, CC BY 4.0, renamed local file; upstream byte identity not demonstrated; `airports.csv`: data © OpenFlights, via Hadley Wickham’s nycflights13 0.1, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) for the database and [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/) for contents. Retain attribution and applicable share-alike terms for derivative databases; produced works must carry required attribution. See the sources and full license texts linked in [Provenance](#dataset-provenance). The repository’s author-owned licenses do not replace these terms.
-
-
-
-<details>
-<summary><strong>Publication Review Checklist</strong></summary>
-
-Before any local dataset or derivative is approved for a public commit, document and verify:
-
-- **Provenance:** original publisher, exact download URL, acquisition date, version, and chain of custody.
-- **Integrity:** schema, record counts, hashes or record-level comparison where feasible, and all local transformations.
-- **Rights:** dataset-specific license/terms, attribution requirements, redistribution and commercial-use restrictions, and rights to transformed copies.
-- **Privacy and suitability:** personal or location-related fields, especially street addresses, plus any necessary redaction or exclusion.
-- **Reproducibility:** exact filenames, expected columns, preprocessing steps, environment, and a test with the intended public inputs.
-- **Approval:** an explicit publication decision and corresponding updates to this register and `.gitignore` (if publication is authorized).
-
-**Historical record of November 24, 2026:** prior publication decision retained as history. The December 13 remediation does not authorize a new commit or redistribution; rights and Git status require release review. Current Git tracking does not establish redistribution rights or authorize new commits or releases.
-
-</details>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

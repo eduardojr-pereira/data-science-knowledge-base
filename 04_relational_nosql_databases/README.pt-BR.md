@@ -1,29 +1,20 @@
 <a id="readme-top"></a>
 
-<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
-
-<div align="center">
-
-# Bancos de Dados Relacionais e Não Relacionais
-
-*Modelagem relacional, SQL, NoSQL e laboratórios opcionais com bancos reais.*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview) · [Conteúdo](#contents) · [Biblioteca Aberta](#open-library) · [Tecnologias](#technologies)  
-[Instalação](#installation) · [Validação](#validation) · [Licença](#license) · [Contato](#contact)
-
-</div>
-
----
-
 <a id="overview"></a>
 
-### Visão Geral
+<div align="center">
 
-Estude modelagem relacional, normalização, consultas SQL e transações antes de comparar modelos NoSQL, operações documentais no MongoDB, conceitos de replicação e sharding e modelagem Cassandra com CQL. Os exercícios principais executam localmente; laboratórios opcionais separados conectam-se a serviços isolados para demonstrar operações específicas, não comportamento distribuído em escala de produção.
+# Bancos de Dados Relacionais e NoSQL
+
+<p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
+
+<a id="license"></a>
+
+<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
+
+*Modelagem relacional, consultas e transações SQL, bancos documentais e modelos de dados distribuídos com MongoDB e Cassandra.*
+
+</div>
 
 ---
 
@@ -47,15 +38,15 @@ Estude modelagem relacional, normalização, consultas SQL e transações antes 
 | [10 - Cassandra: Modelagem de Dados e CQL](./10_cassandra_modelagem_cql.ipynb) | [PDF](./reference_materials/10_cassandra_modelagem_cql.pdf) |
 
 > [!TIP]
-> **Percurso de Aprendizagem Recomendado**
+> **Roteiro de estudo**
 >
-> 1. Configure o ambiente principal; mantenha os laboratórios externos desativados na primeira execução.
-> 2. Estude modelos relacionais e normalização, execute consultas SQL locais e confira os resultados.
-> 3. Explore rollback de transações e compare escolhas de modelagem relacional e NoSQL pelos exercícios locais.
-> 4. Compare consultas documentais, agregação, índices, chaves de partição e CQL nos exemplos fornecidos.
-> 5. Consulte guias; execute laboratórios opcionais apenas em serviços isolados e verificados, conforme as instruções de instalação.
+> 1. Configure o ambiente principal e estude modelagem relacional e normalização. Mantenha os laboratórios externos desativados.
+> 2. Execute consultas SQL locais, explore a otimização e confira os resultados.
+> 3. Estude transações e rollback, comparando decisões de modelagem relacional e NoSQL.
+> 4. Pratique consultas documentais, operações CRUD, agregações e índices.
+> 5. Compare os conceitos de replicação e sharding, chaves de partição e modelagem de dados no Cassandra com CQL. Consulte os guias técnicos durante o estudo. Os laboratórios opcionais continuam sujeitos às condições da seção Instalação e Configuração.
 
-#### Conjuntos de Dados
+#### Conjuntos de Dados e Resultados
 
 Os exercícios locais utilizam dois arquivos de entrada ilustrativos.
 
@@ -65,11 +56,11 @@ Os exercícios locais utilizam dois arquivos de entrada ilustrativos.
 | [Usuários sintéticos](./datasets/usuarios_sinteticos.json) | 6 | Exercícios de modelagem documental |
 
 <details>
-<summary><strong>Resultados Gerados</strong></summary>
+<summary><strong>Resultados gerados</strong></summary>
 
-Os dez CSVs são resultados locais do núcleo; não são evidências dos laboratórios com serviços externos. Consulte a [pasta de resultados](./outputs/).
+Os dez arquivos CSV contêm resultados dos exercícios locais, não evidências dos laboratórios com serviços externos. Consulte a [pasta de resultados](./outputs/).
 
-O CSV de rollback registra as verificações locais do SQLite (72 registros antes e depois, estado integral preservado e transferência inválida rejeitada). Os CSVs de sharding e Cassandra descrevem escolhas ilustrativas de chaves e partições lógicas, não medições de uma implantação distribuída.
+O CSV de rollback registra as verificações do SQLite: 72 registros antes e depois, estado integral preservado e transferência inválida rejeitada. Os exemplos de sharding e Cassandra ilustram escolhas de chaves e partições lógicas, não medições de uma implantação distribuída.
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
@@ -86,83 +77,23 @@ O CSV de rollback registra as verificações locais do SQLite (72 registros ante
 
 </details>
 
-<details>
-<summary><strong>Estrutura de Diretórios</strong></summary>
-
-```text
-04_relational_nosql_databases/
-├── 01_fundamentos_bancos_dados.ipynb
-├── 02_modelagem_relacional_normalizacao.ipynb
-├── 03_sql_fundamentos_consultas.ipynb
-├── 04_sql_avancado_otimizacao.ipynb
-├── 05_transacoes_postgresql.ipynb
-├── 06_nosql_sistemas_distribuidos.ipynb
-├── 07_mongodb_fundamentos_crud.ipynb
-├── 08_mongodb_agregacoes_indices.ipynb
-├── 09_mongodb_replicacao_sharding.ipynb
-├── 10_cassandra_modelagem_cql.ipynb
-├── README.md
-├── README.pt-BR.md
-├── requirements.txt
-├── datasets/
-│   ├── leituras_sensores.csv
-│   └── usuarios_sinteticos.json
-├── infra/
-│   ├── .env.example
-│   ├── compose.yaml
-│   └── lab_guard.py
-├── outputs/
-│   ├── 01_comparacao_modelos.csv
-│   ├── 02_sensores_comodos.csv
-│   ├── 03_temperatura_media_por_sensor.csv
-│   ├── 04_ultima_leitura_por_sensor.csv
-│   ├── 05_validacao_rollback.csv
-│   ├── 06_comparacao_familias_nosql.csv
-│   ├── 07_usuarios_sinteticos_resumo.csv
-│   ├── 08_interesses_contagem_local.csv
-│   ├── 09_avaliacao_chaves_sharding.csv
-│   └── 10_particoes_logicas_exemplo.csv
-├── reference_materials/
-│   ├── 01_fundamentos_bancos_dados.pdf
-│   ├── 02_modelagem_relacional_normalizacao.pdf
-│   ├── 03_sql_fundamentos_consultas.pdf
-│   ├── 04_sql_avancado_otimizacao.pdf
-│   ├── 05_transacoes_postgresql.pdf
-│   ├── 06_nosql_sistemas_distribuidos.pdf
-│   ├── 07_mongodb_fundamentos_crud.pdf
-│   ├── 08_mongodb_agregacoes_indices.pdf
-│   ├── 09_mongodb_replicacao_sharding.pdf
-│   └── 10_cassandra_modelagem_cql.pdf
-└── sql/
-    ├── 01_schema_sqlite.sql
-    ├── 02_analises.sql
-    ├── 03_postgres.sql
-    └── 04_cassandra.cql
-```
-
-</details>
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
 <a id="open-library"></a>
 
-### Biblioteca Aberta
+#### Biblioteca Aberta
 
-#### Leituras Fundamentais
+##### Leituras Fundamentais
 
 | Obra | Autor(es) | Ano | Acesso |
 |---|---|:---:|---|
 | Database Design (2ª ed.) | Adrienne Watt & Nelson Eng | 2014 | [Online](https://opentextbc.ca/dbdesign01/) |
 
-#### Leituras Complementares
+##### Leituras Complementares
 
 | Obra | Autor(es) | Ano | Acesso |
 |---|---|:---:|---|
 | PostgreSQL for Beginners | Luzanov, Rogov & Levshin | 2018 | [Online](https://postgrespro.com/media/2018/02/26/introbook_en_v4.pdf) |
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+<a id="rights"></a>
 
 ---
 
@@ -170,29 +101,23 @@ O CSV de rollback registra as verificações locais do SQLite (72 registros ante
 
 ### Tecnologias
 
-> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/) · [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
->
-> Programação e desenvolvimento de notebooks
+| Categoria | Tecnologias |
+| --- | --- |
+| Programação | [Python](https://docs.python.org/3/), [documentação 3.14](https://docs.python.org/3.14/) |
+| Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
+| Análise de Dados | [pandas](https://pandas.pydata.org/docs/) |
+| Visualização de Dados | [Matplotlib](https://matplotlib.org/stable/) |
+| Banco de Dados Local | [SQLite](https://www.sqlite.org/docs.html) |
+| Banco de Dados Relacional (laboratório opcional) | [PostgreSQL](https://www.postgresql.org/docs/) |
+| Banco de Dados Documental (laboratório opcional) | [MongoDB](https://www.mongodb.com/docs/) |
+| Banco de Dados de Colunas Largas (laboratório opcional) | [Apache Cassandra](https://cassandra.apache.org/doc/latest/) |
+| Infraestrutura de Laboratórios (opcional) | [Docker Compose](https://docs.docker.com/compose/) |
 
-> [`SQLite`](https://www.sqlite.org/docs.html) · [`pandas`](https://pandas.pydata.org/docs/) · [`Matplotlib`](https://matplotlib.org/stable/)
->
-> Bancos locais, análise tabular e suporte declarado à visualização
+As dependências dos exercícios principais, incluindo o suporte declarado de visualização com Matplotlib, estão listadas no arquivo [`requirements.txt`](./requirements.txt). Os drivers opcionais estão documentados como comentários e são instalados separadamente para o laboratório escolhido, somente quando autorizado. Consulte [Instalação e Configuração](#installation) para conhecer as restrições dos serviços externos.
 
-> [`PostgreSQL`](https://www.postgresql.org/docs/) · [`MongoDB`](https://www.mongodb.com/docs/) · [`Apache Cassandra`](https://cassandra.apache.org/doc/latest/) · [`Docker Compose`](https://docs.docker.com/compose/)
->
-> Laboratórios opcionais com bancos externos
-
-> [!NOTE]
-> As dependências Python do núcleo estão declaradas em [`requirements.txt`](./requirements.txt). Os drivers opcionais estão documentados como comentários e são instalados separadamente apenas para o laboratório escolhido. Os serviços externos continuam opcionais. Consulte [Instalação e Configuração](#installation).
-
-<details>
-<summary><strong>Referências Complementares</strong></summary>
+#### Referências Complementares
 
 - [Documentação de sqlite3 no Python](https://docs.python.org/3/library/sqlite3.html) · [Referência Python 3.14](https://docs.python.org/3.14/library/sqlite3.html)
-
-</details>
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -200,13 +125,14 @@ O CSV de rollback registra as verificações locais do SQLite (72 registros ante
 
 ### Instalação e Configuração
 
-> Laboratórios reais opcionais: desativados por padrão; use exclusivamente projeto descartável dedicado. As instruções de ambiente virtual para Windows aplicam-se ao núcleo, não ao procedimento dos laboratórios reais.
+> [!CAUTION]
+> Os laboratórios com bancos de dados reais ficam desativados por padrão. Use apenas um projeto descartável dedicado. As instruções de ambiente virtual para Windows aplicam-se ao núcleo, não ao procedimento dos laboratórios reais.
 
-Execute as etapas na ordem. Se já possui um ambiente Python compatível, ative-o e pule a criação de `.venv`. Escolha a opção da etapa 1 conforme o clone existente.
+Escolha a opção de download adequada à sua instalação. Um ambiente virtual compatível pode ser reutilizado entre disciplinas; nesse caso, basta ativá-lo, sem criar outro `.venv`.
 
-**1. Baixe somente esta área (Git 2.26 ou posterior)**
+#### 1. Obtenha os arquivos da disciplina (Git 2.26 ou posterior)
 
-No primeiro acesso, use Sparse Checkout e Partial Clone para baixar o conteúdo desta disciplina, mantendo os arquivos da raiz e o um histórico raso (`--depth 1`, apenas o commit mais recente da branch clonada). Consulte referências históricas no GitHub; o mínimo de Git indicado é funcional, não uma recomendação de segurança:
+**Novo clone.** Com sparse checkout e partial clone, a cópia de trabalho contém os arquivos da raiz e desta disciplina, sem incluir as demais áreas. Com `--depth 1`, apenas o commit mais recente da branch clonada é incluído; as revisões anteriores podem ser consultadas no GitHub. Use uma versão atualizada do Git; 2.26 é a versão mínima para esses comandos, não uma recomendação de segurança.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -215,18 +141,20 @@ git sparse-checkout set 04_relational_nosql_databases
 cd 04_relational_nosql_databases
 ```
 
-Se já utiliza Sparse Checkout, execute a partir da raiz do repositório para adicionar esta área sem remover as anteriores:
+**Sparse checkout existente.** Na raiz do repositório, adicione esta disciplina sem remover as que já foram baixadas.
 
 ```bash
 git sparse-checkout add 04_relational_nosql_databases
 cd 04_relational_nosql_databases
 ```
 
-Se já clonou o repositório integralmente, basta acessar `04_relational_nosql_databases`. No Sparse Checkout, os arquivos de outras disciplinas não são disponibilizados localmente até que sejam adicionadas; consulte as referências cruzadas no GitHub quando necessário. Não repita o `git clone`.
+**Clone completo.** Abra `04_relational_nosql_databases` na sua cópia local. Se estiver usando sparse checkout, consulte as referências a outras disciplinas no GitHub até adicioná-las à cópia local.
 
-**2. Crie e ative o ambiente virtual — Linux/macOS**
+#### 2. Prepare o ambiente virtual
 
-O ambiente de referência registrado na revisão R25 é Linux x86_64 com Python 3.14.4. Windows e macOS são alternativas de instalação, não plataformas com instalação limpa validada. Confira a versão do interpretador antes de criar o ambiente; se necessário, selecione um interpretador instalado compatível com os requisitos da disciplina. Laboratórios opcionais têm condições próprias de plataforma e autorização.
+O ambiente de referência (R25) utiliza Linux x86_64 e Python 3.14.4. Confira a versão do Python antes de criar o ambiente e use um interpretador compatível. Instalações do zero no macOS e no Windows ainda não foram validadas. Os laboratórios opcionais têm requisitos próprios de plataforma e autorização.
+
+**Linux / macOS**
 
 ```bash
 python3 --version
@@ -243,7 +171,7 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Se a política do PowerShell impedir a ativação, não altere a política global. A partir da pasta da disciplina, use diretamente o interpretador do ambiente para as etapas 3 e 4 do núcleo (em vez dos comandos com `python` abaixo):
+Se o PowerShell bloquear a ativação, não altere a política global. Na pasta desta disciplina, use diretamente o Python do ambiente virtual para as etapas 3 e 4 dos exercícios principais:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -251,32 +179,49 @@ Se a política do PowerShell impedir a ativação, não altere a política globa
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
-Confira `sys.executable` no kernel selecionado. Essa alternativa não autoriza laboratórios opcionais nem comprova compatibilidade em Windows.
+Confira `sys.executable` no kernel selecionado. Esses comandos são uma alternativa de configuração, não uma validação de compatibilidade com o Windows nem uma autorização para executar laboratórios opcionais.
 
 </details>
 
-**3. Instale as dependências e verifique o ambiente**
+#### 3. Instale as dependências e verifique o ambiente
 
 ```bash
 python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-O piso de JupyterLab corresponde à referência de segurança registrada; não garante segurança integral nem instalação limpa em todas as plataformas.
+A versão mínima do JupyterLab segue a referência de segurança registrada, sem garantir segurança ou instalação bem-sucedida em todas as plataformas.
 
-**4. Selecione o ambiente e inicie o JupyterLab**
+#### 4. Inicie o JupyterLab e confira o kernel
 
-```bash
-python -m jupyterlab
-```
-
-Selecione o kernel associado ao ambiente ativo e confira `sys.executable` no notebook. Inicie o JupyterLab na pasta da área para manter os caminhos relativos dos dados e saídas. Se precisar de um kernel nomeado, execute o comando opcional abaixo antes de iniciar o JupyterLab:
+Se precisar de um kernel com nome próprio, registre-o antes de iniciar o JupyterLab.
 
 ```bash
 python -m ipykernel install --user --name ds-04 --display-name "Data Science 04"
 ```
 
-Instalação adicional opcional: execute somente o comando do driver do laboratório selecionado após verificar a compatibilidade da plataforma e a revisão de segurança pendente dos laboratórios:
+Inicie o JupyterLab na pasta da disciplina para preservar os caminhos relativos dos dados e dos resultados.
+
+```bash
+python -m jupyterlab
+```
+
+Selecione o kernel do ambiente ativo e confira `sys.executable` no notebook.
+
+> [!CAUTION]
+> Nunca use bancos compartilhados ou de produção. Os laboratórios a seguir exigem isolamento verificado e confirmação explícita.
+
+<details>
+<summary><strong>Laboratórios opcionais com bancos reais</strong></summary>
+
+Por padrão, os notebooks executam exemplos locais sem serviços externos. Os laboratórios opcionais exigem Docker Engine local acessível em `/var/run/docker.sock`, Docker Compose e permissão para inspecionar esse daemon. Não contorne a guarda de isolamento em plataformas incompatíveis. MongoDB e Cassandra neste Compose não configuram autenticação; o vínculo a loopback não protege contra outros processos locais. Utilize somente ambiente descartável confiável.
+
+> [!CAUTION]
+> O Compose agora fixa PostgreSQL 16.16, MongoDB 7.0.50 e Cassandra 5.0.9 por digests imutáveis dos índices multiplataforma. Em 14/12/2026, os três passaram nos testes locais Linux/AMD64 de identidade da imagem, saúde, conectividade TCP, CRUD com dados fictícios e limpeza, com verificações de isolamento por transporte administrativo do Docker. Nenhum ramo real dos notebooks foi executado nesta rodada. A guarda Python nativa sem privilégios permaneceu bloqueada pelas permissões do socket Docker; as camadas das imagens não passaram por análise de vulnerabilidades. Mantenha os laboratórios reais desativados até resolver essas condições de segurança e acesso e a guarda nativa conseguir verificar o isolamento. Não execute o JupyterLab como root nem contorne a guarda. Os comandos abaixo documentam o procedimento, não uma autorização para executá-lo.
+
+**Drivers opcionais**
+
+Somente após resolver as condições de segurança e acesso nativo descritas acima e verificar a compatibilidade da plataforma, instale apenas o driver do laboratório selecionado.
 
 ```bash
 python -m pip install "psycopg[binary]>=3.2,<4"  # PostgreSQL
@@ -290,22 +235,11 @@ python -m pip install "pymongo>=4.6,<5"  # MongoDB
 python -m pip install "cassandra-driver>=3.29,<4"  # Cassandra
 ```
 
-Depois de instalar o driver selecionado:
+Após instalar o driver, confira o ambiente:
 
 ```bash
 python -m pip check
 ```
-
-> [!CAUTION]
-> Laboratórios reais opcionais: desativados por padrão; use exclusivamente projeto descartável dedicado.
-
-<details>
-<summary><strong>Laboratórios opcionais com bancos reais</strong></summary>
-
-Por padrão, os notebooks executam exemplos locais sem serviços externos. Os laboratórios opcionais exigem Docker Engine local acessível em `/var/run/docker.sock`, Docker Compose e permissão para inspecionar esse daemon. Não contorne a guarda de isolamento em plataformas incompatíveis. MongoDB e Cassandra neste Compose não configuram autenticação; o vínculo a loopback não protege contra outros processos locais. Utilize somente ambiente descartável confiável.
-
-> [!CAUTION]
-> O Compose agora fixa PostgreSQL 16.16, MongoDB 7.0.50 e Cassandra 5.0.9 por digests imutáveis dos índices multiplataforma. Em 14/12/2026, os três passaram nos testes locais Linux/AMD64 de identidade da imagem, saúde, conectividade TCP, CRUD com dados fictícios e limpeza, com verificações de isolamento por transporte administrativo do Docker. Nenhum ramo real dos notebooks foi executado nesta rodada. A guarda Python nativa sem privilégios permaneceu bloqueada pelas permissões do socket Docker; as camadas das imagens não passaram por análise de vulnerabilidades. Mantenha os laboratórios reais desativados até resolver essas condições de segurança e acesso e a guarda nativa conseguir verificar o isolamento. Não execute o JupyterLab como root nem contorne a guarda. Os comandos abaixo documentam o procedimento, não uma autorização para executá-lo.
 
 Somente após resolver as condições restantes de segurança e acesso nativo, em **ambiente isolado de estudos e previamente verificado** (nunca bases compartilhadas ou de produção), utilize o driver selecionado já instalado e inicie **um serviço de cada vez**, a partir de `04_relational_nosql_databases/`:
 
@@ -337,21 +271,22 @@ O `ping` do MongoDB não comprova eleição de replica set nem sharding; testar 
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="validation"></a>
 
 ### Testes e Validação
 
-#### Resultados da validação
+#### Resultados da Validação
 
-Revisão local: 10 notebooks e 75 células de código executados no kernel `kb-env`, sem erros registrados. Das 10 exportações CSV, oito foram preservadas e duas foram atualizadas conforme as correções de rollback e sharding. A execução local manteve os serviços externos desativados. Uma validação incremental posterior verificou as novas guardas e os mecanismos de recuperação em serviços reais isolados de PostgreSQL, MongoDB e Cassandra. Os testes exclusivos de infraestrutura de 14/12/2026 passaram nas três imagens fixadas; não ampliam as alegações históricas de execução dos notebooks nem comprovam imagens livres de vulnerabilidades.
+Os registros de validação distinguem quatro escopos:
 
-Os notebooks publicados contêm contadores de execução nas 75 células de código e nenhuma saída de erro armazenada. Esta é uma evidência estática e não comprova independentemente a execução dos ramos reais opcionais.
+- **Exercícios locais:** 10 notebooks e 75 células de código executados no kernel `kb-env`, sem erros registrados e com os serviços externos desativados. Dos 10 arquivos CSV, oito foram preservados e dois foram atualizados conforme as correções de rollback e sharding.
+- **Laboratórios históricos:** testes registrados de PostgreSQL, MongoDB e Cassandra, com as limitações descritas na tabela abaixo.
+- **Laboratórios incrementais:** testes posteriores verificaram os mecanismos de proteção e recuperação revisados em serviços reais isolados de PostgreSQL, MongoDB e Cassandra.
+- **Infraestrutura:** em 14/12/2026, os testes passaram nas três imagens fixadas. Esses testes de infraestrutura não ampliam as evidências históricas de execução dos notebooks nem comprovam que as imagens estão livres de vulnerabilidades.
 
-Os resultados históricos e incrementais são distinguidos abaixo:
+Os notebooks publicados contêm registros de execução das 75 células de código, sem saídas de erro armazenadas. Esses registros, por si só, não comprovam a execução dos laboratórios opcionais.
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
@@ -371,7 +306,13 @@ Os resultados históricos e incrementais são distinguidos abaixo:
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A revisão editorial anterior corrigiu e validou dez Guias Técnicos. O notebook PostgreSQL usa tabela temporária e desfaz alterações por rollback; o script SQL independente é um exemplo persistente separado. Os notebooks MongoDB 07–08 criam coleções persistentes exclusivas de laboratório; o notebook 09 apenas inspeciona o servidor. O Cassandra cria um keyspace persistente exclusivo. Após criação confirmada seguida de falha, o código tenta limpar somente aquele objeto. Criação ambígua ou falha de limpeza exige inspeção manual; objetos bem-sucedidos permanecem para inspeção.
+A revisão editorial anterior corrigiu e validou dez guias técnicos.
+
+- **PostgreSQL:** o notebook usa uma tabela temporária e desfaz as alterações por rollback. O script SQL independente é um exemplo persistente separado.
+- **MongoDB:** os notebooks 07–08 criam coleções persistentes com nomes exclusivos para os laboratórios; o notebook 09 apenas inspeciona o servidor.
+- **Cassandra:** o laboratório cria um keyspace persistente exclusivo.
+
+Quando uma criação confirmada é seguida de falha, o código tenta remover apenas o objeto recém-criado. Criações ambíguas ou falhas de limpeza exigem inspeção manual. Os objetos criados com sucesso permanecem disponíveis para inspeção.
 
 </details>
 
@@ -397,53 +338,3 @@ Em uma cópia de trabalho isolada, selecione o kernel correto e utilize **Restar
 
 > [!CAUTION]
 > Testes isolados realizados pelo autor não comprovam reprodução independente, desempenho em produção ou tolerância a falhas distribuída. O MongoDB era standalone (sem eleição de replica set ou sharding real); o Cassandra operou em nó único (sem replicação ou resiliência distribuída demonstrada). Nunca execute laboratórios reais em bases compartilhadas ou de produção.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="license"></a>
-
-### Licença
-
-Estas licenças se aplicam apenas aos materiais sobre os quais o autor possui os direitos necessários; o código e o texto educacional de um mesmo notebook podem ter licenças diferentes. Consulte também a [licença local do código](../LICENSE-CODE.txt).
-
-<table>
-<tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a></td>
-<td valign="middle"><strong>Código-fonte</strong> | Scripts e código original dos notebooks.</td>
-</tr>
-<tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a></td>
-<td valign="middle"><strong>Conteúdo educacional</strong> | Textos originais, READMEs e guias.</td>
-</tr>
-<tr>
-<td align="center" valign="middle">Termos de terceiros</td>
-<td valign="middle"><strong>Conteúdo externo</strong> | Conjuntos de dados, imagens, marcas e outros recursos; aplicam-se os respectivos termos.</td>
-</tr>
-</table>
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->
-

@@ -1,38 +1,29 @@
 <a id="readme-top"></a>
 
-<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
+<a id="overview"></a>
 
 <div align="center">
 
 # Python Programming
 
-*From Python fundamentals to data analysis and object-oriented programming.*
+<p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
+
+<a id="license"></a>
+
+<a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
+
+*From Python fundamentals to object-oriented programming, numerical computing, data visualization and practical data analysis.*
 
 </div>
-
-<div align="center">
-
-[Overview](#overview) · [Contents](#contents) · [Open Library](#open-library) · [Technologies](#technologies)  
-[Installation](#installation) · [Validation](#validation) · [License](#license) · [Contact](#contact)
-
-</div>
-
----
-
-<a id="overview"></a>
-
-### Overview
-
-This study area develops Python programming skills for data science, progressing from basic syntax, collections and control flow to reusable functions, vectorized NumPy operations, Matplotlib charts, pandas data preparation and object-oriented design. The examples connect programming concepts to practical tasks such as reading CSV and Excel files, transforming tables and handling missing values.
-
-> [!NOTE]
-> Notebooks and study PDFs are written in Brazilian Portuguese. This README provides navigation and documentation in English.
 
 ---
 
 <a id="contents"></a>
 
 ### Contents
+
+> [!NOTE]
+> Notebooks and technical guides are written in Brazilian Portuguese.
 
 #### Notebooks and Learning Materials
 
@@ -46,22 +37,24 @@ This study area develops Python programming skills for data science, progressing
 | [06 - Classes and Objects](./06_classes_e_objetos.ipynb) | [PDF](./reference_materials/07_orientacao_a_objetos.pdf) |
 
 > [!TIP]
-> **Recommended Learning Path**
+> **Suggested study sequence**
 >
-> 1. Configure the environment and select the correct kernel.
-> 2. Study the fundamentals, collections and functions; test functions with boundary cases.
-> 3. Explore NumPy axes and vectorization, and compare the resulting Matplotlib plots.
-> 4. Practice pandas merges and CSV/Excel processing, checking the generated outputs.
-> 5. Implement classes and test their invariants; use the Technical Guides to review each topic.
+> 1. Set up Python and select the appropriate kernel.
+> 2. Explore syntax, collections and control flow, and test reusable functions with boundary cases.
+> 3. Practice vectorized operations along NumPy axes and compare the resulting Matplotlib plots.
+> 4. Read, merge and reshape CSV and Excel data with pandas, handle missing values and check the generated results.
+> 5. Develop classes and check that their objects satisfy the rules you define. Use the technical guides to review each topic.
 
-#### Datasets
+#### Datasets and Outputs
 
-No external input dataset is required. Notebook 05 creates its own illustrative data for file-reading and transformation exercises.
+No external datasets are needed. Notebook 05 generates illustrative data for reading and transforming files.
 
 <details>
-<summary><strong>Generated Outputs</strong></summary>
+<summary><strong>Generated outputs</strong></summary>
 
-Notebook 05 creates intermediate CSV/Excel files in a temporary directory, validates them and exports the ten final demonstration files in **Exportação de resultados**. Re-running the export validates a staged batch before replacing these files; use an isolated working copy. If promotion fails, the export routine attempts to restore the previous output directory. The eight-row imputation exercise is independent of the 40-row simulated sales CSV. Notebook 04 displays its Matplotlib figures inline rather than exporting separate images.
+Notebook 05 creates and validates temporary CSV and Excel files, then exports the ten demonstration files below in **Exportação de resultados**. When you rerun the export, the routine validates the new files before replacing the existing results and attempts to restore the previous output directory if replacement fails. Use an isolated working copy.
+
+The eight-row imputation exercise is separate from the 40-row simulated sales CSV. Notebook 04 displays Matplotlib plots inline without exporting separate image files.
 
 | Notebook | File | Format |
 | :---: | --- | :---: |
@@ -80,68 +73,27 @@ The simulated sales CSV intentionally uses Windows-1252 (`cp1252`) encoding. Rea
 
 </details>
 
-<details>
-<summary><strong>Directory Structure</strong></summary>
-
-```text
-01_python_programming/
-├── 01_fundamentos_python.ipynb
-├── 02_listas_tuplas_e_lacos.ipynb
-├── 03_dicionarios_e_funcoes.ipynb
-├── 04_numpy_e_matplotlib.ipynb
-├── 05_pandas.ipynb
-├── 06_classes_e_objetos.ipynb
-├── README.md
-├── README.pt-BR.md
-├── requirements.txt
-├── outputs/
-│   ├── cidades_ponto_virgula.csv
-│   ├── matriz_numerica.csv
-│   ├── matriz_transformada.csv
-│   ├── movimentacoes_financeiras.xlsx
-│   ├── movimentacoes_tratadas.xlsx
-│   ├── planilha_multiplas_abas.xlsx
-│   ├── produtos_estoque.csv
-│   ├── receitas_despesas.xlsx
-│   ├── resultado.xlsx
-│   └── vendas_simuladas.csv
-└── reference_materials/
-    ├── 01_fundamentos_python.pdf
-    ├── 02_colecoes_e_lacos.pdf
-    ├── 03_dicionarios_e_funcoes.pdf
-    ├── 04_numpy.pdf
-    ├── 05_matplotlib.pdf
-    ├── 06_pandas.pdf
-    └── 07_orientacao_a_objetos.pdf
-```
-
-</details>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
 <a id="open-library"></a>
 
-### Open Library
+#### Open Library
 
-#### Core Reading
+##### Core Reading
 
 | Work | Author(s) | Year | Access |
 |---|---|:---:|---|
 | Think Python (3rd ed.) | Allen B. Downey | 2024 | [Online](https://allendowney.github.io/ThinkPython/) |
 | Introduction to Scientific Programming with Python | Joakim Sundnes | 2020 | [PDF](../00_supplementary_resources/open_library/sundnes_2020_introduction_to_scientific_programming_with_python.pdf) · [Source](https://link.springer.com/book/10.1007/978-3-030-50356-7) |
 
-For a sparse checkout containing only this area, use the online source or add `00_supplementary_resources` from the repository root to access the local PDF.
+If you downloaded only this study area, use the online source or add `00_supplementary_resources` from the repository root to access the local PDF.
 
-#### Further Reading
+##### Further Reading
 
 | Work | Author(s) | Year | Access |
 |---|---|:---:|---|
 | Python Notes for Professionals | GoalKicker / Stack Overflow contributors | — | [Online](https://goalkicker.com/PythonBook/) |
 | Annotated Algorithms in Python | Massimo Di Pierro | — | [Resources](https://github.com/mdipierro/nlib) |
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+<a id="rights"></a>
 
 ---
 
@@ -149,30 +101,16 @@ For a sparse checkout containing only this area, use the online source or add `0
 
 ### Technologies
 
-> [`Python`](https://docs.python.org/3/) · [Python 3.14](https://docs.python.org/3.14/)
->
-> Programming and automation
+| Category | Technologies |
+| --- | --- |
+| Programming | [Python](https://docs.python.org/3/), [3.14 documentation](https://docs.python.org/3.14/) |
+| Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
+| Numerical Computing | [NumPy](https://numpy.org/doc/stable/) |
+| Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
+| Data Visualization | [Matplotlib](https://matplotlib.org/stable/) |
+| Spreadsheet Processing | [openpyxl](https://openpyxl.readthedocs.io/) |
 
-> [`JupyterLab`](https://jupyterlab.readthedocs.io/en/stable/) · [`ipykernel`](https://ipykernel.readthedocs.io/)
->
-> Notebook development
-
-> [`NumPy`](https://numpy.org/doc/stable/) · [`pandas`](https://pandas.pydata.org/docs/)
->
-> Data analysis and numerical computing
-
-> [`Matplotlib`](https://matplotlib.org/stable/)
->
-> Data visualization
-
-> [`openpyxl`](https://openpyxl.readthedocs.io/)
->
-> Spreadsheet input and output
-
-> [!NOTE]
-> Direct notebook dependencies are listed in [`requirements.txt`](./requirements.txt). JupyterLab is included in the requirements. Additional tools and installation requirements are described in [Setup and Installation](#installation).
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+Direct dependencies, including JupyterLab, are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for additional tools.
 
 ---
 
@@ -180,11 +118,11 @@ For a sparse checkout containing only this area, use the online source or add `0
 
 ### Setup and Installation
 
-Run the steps in order. If you already have a compatible Python environment, activate it and skip creating `.venv`. Follow the option in step 1 that matches your existing checkout.
+Choose the download option that fits your local setup. A compatible virtual environment can be reused across study areas; activate it instead of creating a new `.venv`.
 
-**1. Download only this area (Git 2.26 or later)**
+#### 1. Get the study files (Git 2.26 or later)
 
-On your first visit, use Sparse Checkout and Partial Clone to download this area's contents, retaining the root files and a shallow history (`--depth 1`, only the latest commit of the cloned branch). Consult historical references on GitHub; the stated Git minimum is functional, not a security recommendation:
+**New clone.** Sparse checkout and partial clone keep this study area and the root files in your working tree without checking out the other areas. With `--depth 1`, only the latest commit of the cloned branch is included; earlier revisions are available on GitHub. Use an up-to-date Git release; 2.26 is the minimum version for these commands, not a security recommendation.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
@@ -193,18 +131,20 @@ git sparse-checkout set 01_python_programming
 cd 01_python_programming
 ```
 
-If you already use Sparse Checkout, run the following from the repository root to add this area without removing previous ones:
+**Existing sparse checkout.** Add this area from the repository root without removing areas already downloaded.
 
 ```bash
 git sparse-checkout add 01_python_programming
 cd 01_python_programming
 ```
 
-If you already cloned the full repository, simply open `01_python_programming`. With Sparse Checkout, other areas' files are not available locally until added; consult cross-references on GitHub when needed. Do not repeat `git clone`.
+**Full clone.** Open `01_python_programming` in your existing copy. If you use sparse checkout, browse cross-references on GitHub until you add those areas locally.
 
-**2. Create and activate a virtual environment — Linux/macOS**
+#### 2. Prepare the virtual environment
 
-The reference environment recorded in revision R25 is Linux x86_64 with Python 3.14.4. Windows and macOS are setup alternatives, not platforms with validated clean installations. Check the interpreter version before creating the environment; select an installed interpreter compatible with the area requirements if needed. Optional labs have separate platform and authorization conditions.
+The reference environment (R25) uses Linux x86_64 and Python 3.14.4. Check your Python version before creating the environment and use a compatible interpreter. Fresh installations on macOS and Windows have not been validated. Optional labs have their own platform and authorization requirements.
+
+**Linux / macOS**
 
 ```bash
 python3 --version
@@ -221,7 +161,7 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell policy blocks activation, do not change the global policy. From the area directory, use the environment interpreter directly for core steps 3 and 4 (instead of the `python` commands below):
+If PowerShell blocks activation, leave its global policy unchanged. From this directory, use the virtual environment's Python directly for the main exercises in steps 3 and 4:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -229,34 +169,36 @@ If PowerShell policy blocks activation, do not change the global policy. From th
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
-Check `sys.executable` in the selected kernel. This alternative does not authorize optional labs or establish Windows compatibility.
+Check `sys.executable` in the selected kernel. These commands are an alternative setup, not a validation of Windows compatibility or authorization to run optional labs.
 
 </details>
 
-**3. Install dependencies and verify the environment**
+#### 3. Install dependencies and verify the environment
 
 ```bash
 python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-The JupyterLab minimum reflects the recorded security baseline; it does not guarantee comprehensive security or clean installation on every platform.
+The minimum JupyterLab version reflects the recorded security baseline, not a guarantee of security or successful installation on every platform.
 
-**4. Select the environment and start JupyterLab**
+#### 4. Start JupyterLab and verify the kernel
 
-```bash
-python -m jupyterlab
-```
-
-Select the kernel associated with the active environment and verify `sys.executable` in the notebook. Start JupyterLab in the area directory to keep relative data and output paths consistent. If you need a named kernel, run the optional command below before starting JupyterLab:
+If you need a named kernel, register it before starting JupyterLab.
 
 ```bash
 python -m ipykernel install --user --name ds-01 --display-name "Data Science 01"
 ```
 
-The basic environment does not require OpenCV, TensorFlow or scikit-surprise. Keep the dependencies of other study areas in separate environments when they conflict.
+Start JupyterLab in the study area directory to preserve relative paths to data and outputs.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+```bash
+python -m jupyterlab
+```
+
+Select the kernel for the active environment and check `sys.executable` in the notebook.
+
+The basic environment does not require OpenCV, TensorFlow or scikit-surprise. Keep the dependencies of other study areas in separate environments when they conflict.
 
 ---
 
@@ -264,7 +206,7 @@ The basic environment does not require OpenCV, TensorFlow or scikit-surprise. Ke
 
 ### Testing and Validation
 
-#### Historical validation results
+#### Validation Results
 
 | Verification | Status | Result |
 | --- | :---: | --- |
@@ -273,16 +215,22 @@ The basic environment does not require OpenCV, TensorFlow or scikit-surprise. Ke
 | Historical comparison | **Passed** | 9 analytically equivalent files; 1 intentional change in `resultado.xlsx` |
 | Saved output scan | **Passed** | No sensitive local paths identified in the recorded scan |
 
-*Recorded validation: November 16, 2026. Historical evidence for the earlier version, not validation of the revised notebooks.*
+*Validation recorded on November 16, 2026, for a previous revision. Results apply to that revision only.*
 
-The published notebooks contain execution records for all six notebooks (201 code cells), with no stored error outputs. These records do not constitute an independent rerun of the current revision.
+#### Recorded Notebook Execution
 
-The published notebook metadata records Python 3.14.4. Package versions are not fully pinned; installations may resolve different versions. This metadata is not a minimum Python requirement or a guarantee of compatibility.
+The six published notebooks contain execution records for 201 code cells and no stored error outputs. These records describe past runs, not a new validation of the current revision.
+
+Notebook metadata records Python 3.14.4, but this is not a minimum Python requirement or a guarantee of compatibility. Package versions are not fully pinned and may vary between installations.
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The prior audit checked file structure, calculations and consistency against the previously versioned results. In `resultado.xlsx`, imputed product quantities are integers and a Boolean indicator distinguishes imputed values from observations. In the eight-row imputation exercise, the two missing quantities are filled with the rounded observed mean (25 units each). Revenue remains unchanged and is not recalculated from the imputed quantities. This exercise is separate from the 40-row simulated sales CSV, whose revenue arithmetic is checked independently. Notebook 05 also checks matrix dimensions and transformations, sales revenue arithmetic, Excel sheet names, the illustrative transaction balance (2,340) and the two imputed quantities.
+The previous audit checked file structure, calculations and consistency with earlier versions of the results.
+
+In the eight-row imputation exercise (`resultado.xlsx`), the two missing product quantities are filled with the rounded mean of observed quantities: 25 units each. Quantities are stored as integers, and a Boolean indicator identifies the imputed values. Original revenue remains unchanged; it is not recalculated using imputed quantities.
+
+The separate 40-row simulated sales CSV has its own revenue checks. Notebook 05 also checks matrix dimensions and transformations, Excel sheet names, the illustrative transaction balance (2,340) and the two imputed quantities.
 
 </details>
 
@@ -300,53 +248,4 @@ In an isolated working copy, select the correct kernel in JupyterLab and choose 
 </details>
 
 > [!CAUTION]
-> The examples and exports are illustrative, not real financial or sales records. Results may depend on package versions and the selected frontend.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="license"></a>
-
-### License
-
-These licenses apply only where the author holds the necessary rights; notebook code and educational prose may have different licenses. See also the [local code license](../LICENSE-CODE.txt).
-
-<table>
-<tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a></td>
-<td valign="middle"><strong>Source code</strong> | Scripts and original notebook code.</td>
-</tr>
-<tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a></td>
-<td valign="middle"><strong>Educational content</strong> | Original explanations, READMEs and guides.</td>
-</tr>
-<tr>
-<td align="center" valign="middle">Third-party terms</td>
-<td valign="middle"><strong>External content</strong> | Datasets, images, trademarks and other assets; their respective terms apply.</td>
-</tr>
-</table>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->
+> The examples and exports are illustrative, not actual financial or sales records. Results may depend on package versions and the selected frontend.
