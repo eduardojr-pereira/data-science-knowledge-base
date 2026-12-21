@@ -1,5 +1,6 @@
 <a id="readme-top"></a>
 <a id="overview"></a>
+<a id="license"></a>
 
 <div align="center">
 
@@ -16,9 +17,6 @@
 ---
 
 <a id="contents"></a>
-<a id="setup"></a>
-<a id="validation"></a>
-<a id="usage"></a>
 <a id="study-areas"></a>
 <a id="references"></a>
 <a id="related-repositories"></a>
@@ -48,6 +46,7 @@ Each study area provides notebooks, technical guides and curated reading, suppor
 | 10 | [Big Data & Distributed Processing](./10_big_data_distributed_processing/README.md) | MapReduce, Hadoop, Spark and data-engineering workflows. | 16 | [Reading](./10_big_data_distributed_processing/README.md#open-library) |
 
 <a id="validation-limits"></a>
+<a id="validation"></a>
 
 See the [validation results and limitations](./VALIDATION.md#english) for all study areas.
 
@@ -68,6 +67,8 @@ cd data-science-knowledge-base
 ```
 
 <a id="local-execution"></a>
+<a id="usage"></a>
+<a id="setup"></a>
 
 Consult the [setup guide](./CONTRIBUTING.md#setup) and the instructions specific to each study area.
 
@@ -132,5 +133,3 @@ data-science-knowledge-base/
 ```
 
 </details>
-
-<a id="license"></a>

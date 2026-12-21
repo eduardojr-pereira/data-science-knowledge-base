@@ -20,7 +20,7 @@ Contributions to documentation, code and reproducibility are welcome. Respect th
 
 ### Development Environment
 
-Use isolated virtual environments and consult each study area’s dependencies. Requirements are not necessarily a lockfile. The recorded JupyterLab minimum version does not guarantee security or compatibility.
+Use a virtual environment and check the requirements for your study area. Each area has its own `requirements.txt`. The repository root has none. Package versions may vary, and the minimum JupyterLab version alone cannot guarantee security or compatibility.
 
 ---
 
@@ -28,7 +28,7 @@ Use isolated virtual environments and consult each study area’s dependencies. 
 
 ### Setup and Installation
 
-Follow steps 1 and 2 to obtain the files and prepare the environment. Choose only one download option. The commands use study area 00 as an example; replace its directory name with the exact name of your selected study area. If you are already in that directory, skip the directory change. A compatible virtual environment can be reused across study areas; activate it instead of creating a new `.venv`.
+Already in your study area's directory? Skip to step 2. Otherwise, choose one option below. Replace `00_supplementary_resources` with the folder listed for your [study area](./README.md#study-areas).
 
 #### 1. Get the study files (Git 2.26 or later)
 
@@ -62,7 +62,7 @@ cd 00_supplementary_resources
 
 The reference environment (R25) uses Linux x86_64 and Python 3.14.4. Check your Python version before creating the environment and use a compatible interpreter. Fresh installations on macOS and Windows have not been validated. Optional labs have their own platform and authorization requirements.
 
-After preparing the environment, follow the installation and kernel instructions in your study area's README. Steps 3 and 4 below illustrate the basic workflow; do not repeat them if you follow the area-specific instructions. Areas 06, 07 and 08 require their own installation commands, including when using Python directly on Windows.
+If you already have a compatible virtual environment, activate it and skip the creation commands. Otherwise, create one in the study area directory using the instructions for your system.
 
 **Linux / macOS**
 
@@ -81,7 +81,7 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks activation, leave its global policy unchanged. For the main exercises, use the virtual environment's Python directly instead of the commands that require activation. The example below applies to the default installation; use the specific alternatives in areas 06, 07 and 08:
+If PowerShell blocks activation, keep the global policy unchanged. For areas 06, 07 and 08, use the Windows commands in the area's README. For the other areas, the following commands cover steps 3 and 4 for the core exercises.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -95,12 +95,14 @@ If you need to register a named kernel, use the same virtual environment interpr
 
 #### 3. Install dependencies and verify the environment
 
+Run these commands in the study area directory. Areas [06](./06_natural_language_processing/README.md#installation), [07](./07_deep_learning/README.md#installation), [08](./08_image_analysis_classification/README.md#installation) have their own instructions. If you followed your area’s README, skip steps 3 and 4.
+
 ```bash
 python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Dependency versions can vary between installations. If compatibility issues arise, consult the recorded environment under Testing and Validation.
+If you encounter a compatibility issue, compare your package versions with the [recorded validation environments](./VALIDATION.md#english) and the README for your study area.
 
 #### 4. Start JupyterLab and verify the kernel
 
@@ -177,7 +179,7 @@ Contribuições à documentação, ao código e à reprodutibilidade são bem-vi
 
 ### Ambiente de Desenvolvimento
 
-Use ambientes virtuais isolados e consulte as dependências de cada disciplina. Os requisitos não constituem necessariamente um lockfile. A versão mínima registrada do JupyterLab não garante segurança ou compatibilidade.
+Use um ambiente virtual e confira as dependências da disciplina escolhida. Cada disciplina tem seu próprio `requirements.txt`. Esse arquivo não existe na raiz do repositório. As versões dos pacotes podem variar, e a versão mínima do JupyterLab, por si só, não garante segurança ou compatibilidade.
 
 ---
 
@@ -185,7 +187,7 @@ Use ambientes virtuais isolados e consulte as dependências de cada disciplina. 
 
 ### Instalação e Configuração
 
-Siga as etapas 1 e 2 para obter os arquivos e preparar o ambiente. Escolha apenas uma opção de download. Os comandos utilizam a disciplina 00 como exemplo; substitua o nome de sua pasta pelo nome exato da disciplina escolhida. Se já estiver nessa pasta, não execute novamente o comando de mudança de diretório. Um ambiente virtual compatível pode ser reutilizado entre disciplinas; nesse caso, basta ativá-lo, sem criar outro `.venv`.
+Já está na pasta da disciplina? Vá direto para a etapa 2. Caso contrário, escolha uma das opções abaixo. Substitua `00_supplementary_resources` pelo nome da pasta da [disciplina escolhida](./README.pt-BR.md#study-areas).
 
 #### 1. Obtenha os arquivos da disciplina (Git 2.26 ou posterior)
 
@@ -219,7 +221,7 @@ cd 00_supplementary_resources
 
 O ambiente de referência (R25) utiliza Linux x86_64 e Python 3.14.4. Confira a versão do Python antes de criar o ambiente e use um interpretador compatível. Instalações do zero no macOS e no Windows ainda não foram validadas. Os laboratórios opcionais têm requisitos próprios de plataforma e autorização.
 
-Após preparar o ambiente, siga as instruções de instalação e de configuração do kernel no README da disciplina escolhida. As etapas 3 e 4 abaixo exemplificam o fluxo básico; não as repita se estiver seguindo as instruções da disciplina. As áreas 06, 07 e 08 exigem seus próprios comandos de instalação, inclusive ao utilizar diretamente o Python no Windows.
+Se já tiver um ambiente virtual compatível, basta ativá-lo. Caso contrário, crie um na pasta da disciplina seguindo as instruções do seu sistema.
 
 **Linux / macOS**
 
@@ -238,7 +240,7 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Se o PowerShell bloquear a ativação, não altere a política global. Para os exercícios principais, use diretamente o Python do ambiente virtual em vez dos comandos que exigem ativação. O exemplo abaixo se aplica à instalação padrão; utilize as alternativas específicas das áreas 06, 07 e 08:
+Se o PowerShell bloquear a ativação, mantenha a política global. Nas disciplinas 06, 07 e 08, use os comandos para Windows do README correspondente. Nas demais, os comandos abaixo cobrem as etapas 3 e 4 dos exercícios principais.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -252,12 +254,14 @@ Se precisar registrar um kernel com nome próprio, use o mesmo interpretador do 
 
 #### 3. Instale as dependências e verifique o ambiente
 
+Execute os comandos na pasta da disciplina. As disciplinas [06](./06_natural_language_processing/README.pt-BR.md#installation), [07](./07_deep_learning/README.pt-BR.md#installation), [08](./08_image_analysis_classification/README.pt-BR.md#installation) têm instruções próprias. Se já seguiu o README da sua disciplina, pule as etapas 3 e 4.
+
 ```bash
 python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-As versões das dependências podem variar entre instalações. Se houver problemas de compatibilidade, consulte o ambiente de referência na seção Testes e Validação.
+Se houver problemas de compatibilidade, compare as versões dos pacotes com os [ambientes registrados na validação](./VALIDATION.md#portugues) e consulte o README da disciplina.
 
 #### 4. Inicie o JupyterLab e confira o kernel
 
