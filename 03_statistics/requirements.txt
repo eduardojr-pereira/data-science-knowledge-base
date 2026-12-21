@@ -1,10 +1,17 @@
-# Required packages
-# Install in a dedicated environment to avoid global upgrades.
+# Notebook environment
 ipykernel>=6
 jupyterlab>=4.6.7
-matplotlib>=3.10
+
+# Data processing
 numpy>=1.24
 pandas>=2.0
-Pillow>=9
+
+# Scientific computing
 scipy>=1.11
 statsmodels>=0.14
+
+# Visualization
+matplotlib>=3.10
+
+# Image processing
+pillow>=9

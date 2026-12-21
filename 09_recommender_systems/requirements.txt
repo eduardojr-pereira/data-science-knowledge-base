@@ -1,14 +1,23 @@
-# Required packages
 # Version ranges reflect tests with Python 3.14.
+
+# Notebook environment
 ipykernel>=7.4,<8
 jupyterlab>=4.6.7,<5
-matplotlib>=3.9,<4
 nbformat>=5,<6
+
+# Data processing
 numpy>=2.0,<3
 pandas>=2.2,<4
-scikit-learn>=1.7,<2
+
+# Scientific computing
 scipy>=1.15,<2
 
-# Optional packages
+# Visualization
+matplotlib>=3.9,<4
+
+# Machine learning
+scikit-learn>=1.7,<2
+
+# Optional dependencies
 # Check Python 3.14 compatibility first. All 16 notebooks run without this package.
 # scikit-surprise

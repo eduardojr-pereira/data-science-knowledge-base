@@ -1,8 +1,11 @@
-# Required packages
-# The basic examples exclude OpenCV, TensorFlow and scikit-surprise.
+# Notebook environment
 ipykernel
 jupyterlab>=4.6.7
-matplotlib
+
+# Data processing
 numpy
 openpyxl
 pandas
+
+# Visualization
+matplotlib

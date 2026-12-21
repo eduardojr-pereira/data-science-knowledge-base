@@ -1,11 +1,21 @@
-# Required packages
-# Core imports were tested with Python 3.14.4. No automatic corpus downloads are required.
-nltk==3.10.4
+# Core versions were tested with Python 3.14.4.
+
+# Install JupyterLab and ipykernel separately as described in the README.
+
+# Data processing
 numpy==2.5.5
 pandas==3.1.2
-scikit-learn==1.10.0
+
+# Scientific computing
 scipy==1.18.1
 
-# Optional packages
+# Machine learning
+scikit-learn==1.10.0
+
+# Natural language processing
+nltk==3.10.4
+
+# Optional dependencies
 # Install the compatible pt_core_news_sm model separately for spaCy examples.
 # spacy
+# Notebook 14 checks for sentence-transformers without running an encoder.

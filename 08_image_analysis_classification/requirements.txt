@@ -1,14 +1,25 @@
-# Required packages
-# Use an isolated environment. Core versions are unpinned for cross-platform use.
+# Install ipykernel alongside these packages as described in the README.
+
+# Notebook environment
 jupyterlab>=4.6.7
-matplotlib
+
+# Data processing
 numpy
-opencv-contrib-python
-scikit-image
-scikit-learn
+
+# Scientific computing
 scipy
 
-# Optional packages
+# Visualization
+matplotlib
+
+# Image processing
+opencv-contrib-python
+scikit-image
+
+# Machine learning
+scikit-learn
+
+# Optional dependencies
 # Labs 13–15 use separate tools. Tested CPU runtime on Linux x86_64 with Python 3.14.4 used protobuf==7.37.0 and wrapt==2.5.2.
 # dlib
 # keras==3.16.0

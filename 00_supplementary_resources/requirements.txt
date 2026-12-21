@@ -1,10 +1,13 @@
-# Required packages
-# The current examples do not require PyArrow.
+# Notebook environment
 ipykernel
 ipython
 ipywidgets
 jupyterlab>=4.6.7
-matplotlib
+
+# Data processing
 numpy
 pandas
 polars
+
+# Visualization
+matplotlib

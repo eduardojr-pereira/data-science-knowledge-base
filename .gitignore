@@ -52,9 +52,18 @@ service-account*.json
 /07_deep_learning/outputs/*.joblib
 !/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib
 
-# Ignore generated Plotly files while retaining the explicit figure exception.
+# Ignore generated Plotly figures.
 /02_data_analysis_visualization/outputs/iframe_figures/figure_*.html
+
+# Preserve historical figures referenced by saved notebook outputs.
+!/02_data_analysis_visualization/outputs/iframe_figures/figure_2.html
+!/02_data_analysis_visualization/outputs/iframe_figures/figure_3.html
+!/02_data_analysis_visualization/outputs/iframe_figures/figure_5.html
+!/02_data_analysis_visualization/outputs/iframe_figures/figure_6.html
+!/02_data_analysis_visualization/outputs/iframe_figures/figure_7.html
+!/02_data_analysis_visualization/outputs/iframe_figures/figure_8.html
 !/02_data_analysis_visualization/outputs/iframe_figures/figure_13.html
+!/02_data_analysis_visualization/outputs/iframe_figures/figure_17.html
 
 # Keep outputs with unresolved reuse rights local.
 /09_recommender_systems/outputs/16_ranking_livros_amostra.csv

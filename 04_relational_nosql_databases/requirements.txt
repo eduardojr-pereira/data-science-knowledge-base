@@ -1,10 +1,14 @@
-# Required packages
+# Notebook environment
 ipykernel>=6,<8
 jupyterlab>=4.6.7,<5
-matplotlib>=3.8,<4
+
+# Data processing
 pandas>=2,<4
 
-# Optional packages
+# Visualization
+matplotlib>=3.8,<4
+
+# Optional dependencies
 # Install only the drivers for the databases you use.
 # cassandra-driver>=3.29,<4
 # psycopg[binary]>=3.2,<4
