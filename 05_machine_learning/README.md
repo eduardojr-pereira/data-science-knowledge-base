@@ -123,62 +123,13 @@ Python dependencies are listed in [`requirements.txt`](./requirements.txt). See 
 
 ### Setup and Installation
 
-Choose the download option that fits your local setup. A compatible virtual environment can be reused across study areas; activate it instead of creating a new `.venv`.
-
-#### 1. Get the study files (Git 2.26 or later)
-
-**New clone.** Sparse checkout and partial clone keep this study area and the root files in your working tree without checking out the other areas. With `--depth 1`, only the latest commit of the cloned branch is included; earlier revisions are available on GitHub. Use an up-to-date Git release; 2.26 is the minimum version for these commands, not a security recommendation.
+Follow steps 1 and 2 of the [general setup guide](../CONTRIBUTING.md#setup), using this study area's directory. If you are at the root of a copy that already contains this area, enter it with the command below. Then follow the area-specific installation and kernel instructions.
 
 ```bash
-git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-knowledge-base.git
-cd data-science-knowledge-base
-git sparse-checkout set 05_machine_learning
 cd 05_machine_learning
 ```
 
-**Existing sparse checkout.** Add this area from the repository root without removing areas already downloaded.
-
-```bash
-git sparse-checkout add 05_machine_learning
-cd 05_machine_learning
-```
-
-**Full clone.** Open `05_machine_learning` in your existing copy. If you use sparse checkout, browse cross-references on GitHub until you add those areas locally.
-
-#### 2. Prepare the virtual environment
-
-The reference environment (R25) uses Linux x86_64 and Python 3.14.4. Check your Python version before creating the environment and use a compatible interpreter. Fresh installations on macOS and Windows have not been validated. Optional labs have their own platform and authorization requirements.
-
-**Linux / macOS**
-
-```bash
-python3 --version
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-<details>
-<summary><strong>Windows PowerShell alternative</strong></summary>
-
-```powershell
-py --version
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-If PowerShell blocks activation, leave its global policy unchanged. From this directory, use the virtual environment's Python directly for the main exercises in steps 3 and 4:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m jupyterlab
-```
-
-Check `sys.executable` in the selected kernel. These commands are an alternative setup, not a validation of Windows compatibility or authorization to run optional labs.
-
-</details>
-
-#### 3. Install dependencies and verify the environment
+#### 1. Install dependencies and verify the environment
 
 ```bash
 python -m pip install -r requirements.txt
@@ -189,7 +140,7 @@ The JupyterLab requirement (4.6.7 or later, below 5) reflects the recorded secur
 
 The requirements specify version ranges, not a fully pinned environment or compatibility with every combination. R2 records scikit-learn 1.10.0. Consult the recorded environment and revalidate when package versions change.
 
-#### 4. Start JupyterLab and verify the kernel
+#### 2. Start JupyterLab and verify the kernel
 
 If you need a named kernel, register it before starting JupyterLab.
 

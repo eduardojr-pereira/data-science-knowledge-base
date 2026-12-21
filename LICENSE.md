@@ -99,25 +99,6 @@ Where redistribution rights remain unclear, obtain appropriate permission or est
 
 ---
 
-### Publication Guidelines
-
-Notebook results should be published with respect for data usage rights, information privacy, analytical integrity and reproducibility.
-
-Before adding new datasets or results to the repository, check:
-
-- Data sources and permissions for use and redistribution.
-- The absence of improperly disclosed personal or sensitive information.
-- The relevance and reproducibility of the results.
-
-The `.gitignore` file excludes certain local files and unreviewed binary models without excluding `outputs/` globally. Since its rules do not apply to files already tracked by Git, review changes before each commit and stage only the intended files using explicit paths.
-
-> [!CAUTION]
-> The presence of a file in the repository does not establish permission to publish it.
-
-Information about data sources and redistribution limitations is documented in the corresponding study areas.
-
----
-
 <a id="portugues"></a>
 
 <div align="center">
@@ -196,22 +177,3 @@ Antes de compartilhar dados de terceiros ou resultados gerados, verifique as con
 > O acesso público a um recurso não significa necessariamente que sua redistribuição seja autorizada.
 
 Quando as condições de redistribuição não estiverem claras, obtenha a autorização necessária ou confirme outro fundamento jurídico válido antes de compartilhar o material.
-
----
-
-### Diretrizes de Publicação
-
-A publicação de resultados dos notebooks deve respeitar os direitos de uso dos dados, preservar a privacidade das informações e garantir a integridade e a reprodutibilidade das análises.
-
-Antes de incluir novos datasets ou resultados no repositório, verifique:
-
-- A origem dos dados e as permissões de uso e redistribuição.
-- A ausência de exposição indevida de informações pessoais ou sensíveis.
-- A relevância e a reprodutibilidade dos resultados.
-
-O arquivo `.gitignore` exclui determinados arquivos locais e modelos binários ainda não revisados, sem excluir globalmente o diretório `outputs/`. Como suas regras não se aplicam a arquivos já rastreados pelo Git, revise as alterações antes de cada commit e adicione apenas os arquivos destinados à publicação, utilizando caminhos explícitos.
-
-> [!CAUTION]
-> A presença de um arquivo no repositório não comprova que sua publicação esteja autorizada.
-
-As informações sobre a origem dos dados e as limitações de redistribuição estão documentadas nas respectivas áreas de estudo.
