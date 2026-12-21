@@ -1,14 +1,10 @@
-# Requisitos diretos — 00 Recursos Complementares
-# Instale somente no ambiente destinado à Knowledge Base.
-# JupyterLab: piso de segurança registrado na P35; validar a versão efetiva.
-jupyterlab>=4.6.7
+# Required packages
+# The current examples do not require PyArrow.
 ipykernel
 ipython
 ipywidgets
-numpy
+jupyterlab>=4.6.7
 matplotlib
-polars
+numpy
 pandas
-# Base anterior registrada: Polars 2.1.0 e pandas 3.1.1.
-# Compatibilidade e versões efetivas: validar na execução local.
-# PyArrow não é necessário para os exemplos atuais.
+polars

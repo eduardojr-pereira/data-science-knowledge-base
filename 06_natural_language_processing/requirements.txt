@@ -1,8 +1,11 @@
-# Core A06, validated imports in Python 3.14.4 / kb-env on 2026-12-12.
-numpy==2.5.5
-scipy==1.18.1
-scikit-learn==1.10.0
+# Required packages
+# Core imports were tested with Python 3.14.4. No automatic corpus downloads are required.
 nltk==3.10.4
+numpy==2.5.5
 pandas==3.1.2
-# Optional spaCy and pt_core_news_sm: obtain compatible authorized artifacts separately.
-# No neural models or automatic corpus downloads required.
+scikit-learn==1.10.0
+scipy==1.18.1
+
+# Optional packages
+# Install the compatible pt_core_news_sm model separately for spaCy examples.
+# spacy

@@ -1,8 +1,8 @@
-# Dependências diretas dos exemplos dos notebooks 04 e 05.
-# Não incluir OpenCV, TensorFlow ou scikit-surprise no ambiente básico desta área.
-numpy
-pandas
-matplotlib
-openpyxl
-jupyterlab>=4.6.7
+# Required packages
+# The basic examples exclude OpenCV, TensorFlow and scikit-surprise.
 ipykernel
+jupyterlab>=4.6.7
+matplotlib
+numpy
+openpyxl
+pandas

@@ -1,9 +1,10 @@
-# Pacotes necessários aos notebooks (sem upgrade global do ambiente)
-jupyterlab>=4.6.7
+# Required packages
+# Install in a dedicated environment to avoid global upgrades.
 ipykernel>=6
+jupyterlab>=4.6.7
+matplotlib>=3.10
 numpy>=1.24
 pandas>=2.0
-matplotlib>=3.10
+Pillow>=9
 scipy>=1.11
 statsmodels>=0.14
-Pillow>=9

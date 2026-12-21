@@ -1,8 +1,9 @@
+# Required packages
+ipykernel>=6,<8
+jupyterlab>=4.6.7,<5
+matplotlib>=3.7,<4
 numpy>=1.26,<3
 pandas>=2.0,<4
-scipy>=1.11,<2
-matplotlib>=3.7,<4
-scikit-learn>=1.5,<2
 Pillow>=10,<14
-jupyterlab>=4.6.7,<5
-ipykernel>=6,<8
+scikit-learn>=1.5,<2
+scipy>=1.11,<2
