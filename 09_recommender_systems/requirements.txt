@@ -1,12 +1,14 @@
-# Área 09 — dependências básicas dos notebooks, sem Surprise/Colab
-# Restrições de versão alinhadas ao ambiente Python 3.14 registrado nos testes.
+# Required packages
+# Version ranges reflect tests with Python 3.14.
+ipykernel>=7.4,<8
+jupyterlab>=4.6.7,<5
+matplotlib>=3.9,<4
+nbformat>=5,<6
 numpy>=2.0,<3
 pandas>=2.2,<4
-scipy>=1.15,<2
 scikit-learn>=1.7,<2
-matplotlib>=3.9,<4
-jupyterlab>=4.6.7,<5
-ipykernel>=7.4,<8
-nbformat>=5,<6
-# Opcional e dependente de compatibilidade com Python 3.14:
-# scikit-surprise (não necessário para executar os 16 notebooks)
+scipy>=1.15,<2
+
+# Optional packages
+# Check Python 3.14 compatibility first. All 16 notebooks run without this package.
+# scikit-surprise

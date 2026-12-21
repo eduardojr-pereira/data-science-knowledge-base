@@ -1,15 +1,14 @@
-# Núcleo A07 — versões verificadas no kb-env (Python 3.14.4).
+# Required packages
+# Core packages were tested with Python 3.14.4.
+ipykernel==7.4.0
+joblib==1.6.0
+matplotlib==3.11.2
 numpy==2.5.5
 pandas==3.1.2
-matplotlib==3.11.2
-scikit-learn==1.10.0
-joblib==1.6.0
-ipykernel==7.4.0
 pillow==13.0.0
-# Laboratórios opcionais; versões estáveis verificadas em CPU no kb-env.
-# Não instalar automaticamente; consultar o plano de instalação autenticado.
-# Optional: tensorflow-cpu==2.22.0
-# Optional: keras==3.16.0
+scikit-learn==1.10.0
 
-# Tested shared runtime (Linux x86_64 / Python 3.14.4; not a transitive lock):
-# protobuf==7.37.0; wrapt==2.5.2
+# Optional packages
+# Tested CPU runtime on Linux x86_64 with Python 3.14.4 used protobuf==7.37.0 and wrapt==2.5.2.
+# keras==3.16.0
+# tensorflow-cpu==2.22.0
