@@ -10,7 +10,10 @@
 
 <a id="license"></a>
 
-<a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
+<p align="center">
+<a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>
+<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
+</p>
 
 *From Big Data architectures and MapReduce to Apache Spark, data engineering, machine learning pipelines and stream processing.*
 
@@ -299,3 +302,11 @@ Check the active environment with `python -m pip check`. Reproduce in an isolate
 
 > [!CAUTION]
 > Local Spark execution does not certify multi-node fault tolerance, production streaming or predictive generalization. The credit dataset is educational and must not be used for real credit decisions.
+
+---
+
+### Contributions and Security
+
+Contributions are welcome. Please consult the [Contribution Guidelines](../CONTRIBUTING.md#english) before submitting issues or pull requests.
+
+To report security vulnerabilities, please follow the [Security Policy](../SECURITY.md#english).

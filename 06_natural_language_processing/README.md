@@ -10,7 +10,10 @@
 
 <a id="license"></a>
 
-<a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
+<p align="center">
+<a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>
+<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
+</p>
 
 *From text processing and information retrieval to language models, attention mechanisms, retrieval-augmented generation and NLP evaluation.*
 
@@ -205,3 +208,11 @@ Reproduce from an isolated copy of the area directory. The three CSV export cell
 
 > [!CAUTION]
 > Small educational corpora do not justify real-world performance claims. External neural models and optional spaCy model weights were not validated in the recorded local run.
+
+---
+
+### Contributions and Security
+
+Contributions are welcome. Please consult the [Contribution Guidelines](../CONTRIBUTING.md#english) before submitting issues or pull requests.
+
+To report security vulnerabilities, please follow the [Security Policy](../SECURITY.md#english).

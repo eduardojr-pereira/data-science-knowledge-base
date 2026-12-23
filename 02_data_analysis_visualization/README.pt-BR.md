@@ -10,7 +10,10 @@
 
 <a id="license"></a>
 
-<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
+<p align="center">
+<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>
+<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
+</p>
 
 *Análise exploratória, preparação de dados com ETL, análise comparativa, séries temporais e visualização estática e interativa.*
 
@@ -186,3 +189,11 @@ Em uma cópia de trabalho isolada, selecione o kernel correto no JupyterLab e es
 
 > [!CAUTION]
 > Os conjuntos de dados são sintéticos. Verifique novamente a renderização no navegador e o comportamento interativo ao mudar de ambiente.
+
+---
+
+### Contribuições e Segurança
+
+Contribuições são bem-vindas. Consulte as [Diretrizes de Contribuição](../CONTRIBUTING.md#portugues) antes de abrir issues ou pull requests.
+
+Para reportar vulnerabilidades de segurança, siga a [Política de Segurança](../SECURITY.md#portugues).

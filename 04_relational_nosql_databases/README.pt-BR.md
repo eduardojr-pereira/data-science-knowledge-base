@@ -10,7 +10,10 @@
 
 <a id="license"></a>
 
-<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
+<p align="center">
+<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>
+<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
+</p>
 
 *Modelagem relacional, consultas e transações SQL, bancos documentais e modelos de dados distribuídos com MongoDB e Cassandra.*
 
@@ -267,3 +270,11 @@ Em uma cópia de trabalho isolada, selecione o kernel correto e utilize **Restar
 
 > [!CAUTION]
 > Testes isolados realizados pelo autor não comprovam reprodução independente, desempenho em produção ou tolerância a falhas distribuída. O MongoDB era standalone (sem eleição de replica set ou sharding real); o Cassandra operou em nó único (sem replicação ou resiliência distribuída demonstrada). Nunca execute laboratórios reais em bases compartilhadas ou de produção.
+
+---
+
+### Contribuições e Segurança
+
+Contribuições são bem-vindas. Consulte as [Diretrizes de Contribuição](../CONTRIBUTING.md#portugues) antes de abrir issues ou pull requests.
+
+Para reportar vulnerabilidades de segurança, siga a [Política de Segurança](../SECURITY.md#portugues).

@@ -6,6 +6,11 @@
 
 <p align="center"><a href="#portugues">Ler em português</a></p>
 
+<p align="center">
+<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/issues"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/contributions/issues_open.svg" alt="Issues — Open"></a>
+<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/pulls"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/contributions/prs_welcome.svg" alt="PRs — Welcome"></a>
+</p>
+
 *How to contribute to this repository while maintaining technical quality, reproducibility and academic integrity.*
 
 </div>
@@ -164,6 +169,11 @@ Information about data sources and redistribution limitations is documented in t
 # Diretrizes de Contribuição
 
 <p align="center"><a href="#english">Read in English</a></p>
+
+<p align="center">
+<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/issues"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/contributions/issues_open.svg" alt="Issues — Open"></a>
+<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/pulls"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/contributions/prs_welcome.svg" alt="PRs — Welcome"></a>
+</p>
 
 *Como contribuir para este repositório preservando a qualidade técnica, a reprodutibilidade e a integridade acadêmica.*
 

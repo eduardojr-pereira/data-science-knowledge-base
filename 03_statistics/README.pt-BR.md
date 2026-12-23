@@ -10,7 +10,10 @@
 
 <a id="license"></a>
 
-<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
+<p align="center">
+<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>
+<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
+</p>
 
 *Da estatística descritiva e probabilidade à inferência estatística, métodos bayesianos e modelagem estatística avançada.*
 
@@ -244,3 +247,11 @@ Em uma cópia de trabalho isolada, inicie o JupyterLab em `03_statistics/`, sele
 
 > [!CAUTION]
 > Os registros de candidatos são fictícios; a proveniência e os direitos da base histórica continuam sem comprovação. As taxas do IBGE se referem ao 2º trimestre de 2020, não ao presente. Compare modelos apenas para a mesma resposta, as mesmas observações e verossimilhanças comparáveis. Consulte as condições de uso dos dados acima.
+
+---
+
+### Contribuições e Segurança
+
+Contribuições são bem-vindas. Consulte as [Diretrizes de Contribuição](../CONTRIBUTING.md#portugues) antes de abrir issues ou pull requests.
+
+Para reportar vulnerabilidades de segurança, siga a [Política de Segurança](../SECURITY.md#portugues).
