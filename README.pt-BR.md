@@ -136,3 +136,11 @@ data-science-knowledge-base/
 ```
 
 </details>
+
+---
+
+### Contribuições e Segurança
+
+Contribuições são bem-vindas. Consulte as [Diretrizes de Contribuição](./CONTRIBUTING.md#portugues) antes de abrir issues ou pull requests.
+
+Para reportar vulnerabilidades de segurança, siga a [Política de Segurança](./SECURITY.md#portugues).
