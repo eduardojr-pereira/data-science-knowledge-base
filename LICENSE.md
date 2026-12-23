@@ -27,6 +27,8 @@ Source code and educational materials are covered by different licenses, as outl
 | Original educational content | [CC BY-NC 4.0](#cc-by-nc-4-0) |
 | Third-party materials | Respective license terms |
 
+Within notebooks, original source code is licensed under MIT, while original explanatory text and other original educational content are licensed under CC BY-NC 4.0.
+
 These licenses apply only to materials the author has the right to license.
 
 ---
@@ -69,7 +71,10 @@ Original explanations, study guides and educational documentation may be shared 
 
 Please give appropriate credit, include a link to the license and indicate any changes you make. Do not impose additional restrictions that prevent others from exercising the rights granted by the license.
 
-For the full terms, see the [Creative Commons Attribution-NonCommercial 4.0 International License](https://creativecommons.org/licenses/by-nc/4.0/).
+Consult the official Creative Commons Attribution-NonCommercial 4.0 International license:
+
+- [License summary](https://creativecommons.org/licenses/by-nc/4.0/)
+- [Full legal text](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en)
 
 ---
 
@@ -79,7 +84,7 @@ For the full terms, see the [Creative Commons Attribution-NonCommercial 4.0 Inte
 
 Some materials in this repository come from external sources, including datasets, publications, images and trademarks. They remain subject to their own licensing terms and are not covered by the repository's licenses.
 
-Information about dataset sources, attribution and known limitations is available in the corresponding study areas.
+The documentation for each study area identifies dataset sources, licensing conditions, attribution requirements and known provenance limitations.
 
 | Study area | Documentation |
 |---|---|
@@ -87,13 +92,11 @@ Information about dataset sources, attribution and known limitations is availabl
 | 09 — Recommender Systems | [Dataset provenance](./09_recommender_systems/README.md#dataset-provenance) |
 | 10 — Big Data and Distributed Processing | [Dataset provenance](./10_big_data_distributed_processing/README.md#dataset-provenance) |
 
-The provenance and redistribution conditions of `flights.csv`, `airports.csv` and `crx_data.data` have not yet been fully resolved.
+Consult the corresponding documentation before reusing or redistributing datasets. Documented provenance limitations and unresolved redistribution rights remain applicable.
 
 ---
 
 ### Redistribution
-
-You are welcome to share original materials under their applicable licenses.
 
 Before sharing third-party data or generated outputs, check the original terms, attribution requirements, restrictions on derived data and the presence of personal or sensitive information.
 
@@ -131,7 +134,9 @@ O código-fonte e o conteúdo educacional seguem licenças distintas, conforme i
 |---|---|
 | Código-fonte original | [MIT](#mit-pt-br) |
 | Conteúdo educacional original | [CC BY-NC 4.0](#cc-by-nc-4-0-pt-br) |
-| Materiais de terceiros | Respectivos termos de licença |
+| Materiais de terceiros | Respectivos termos de licenciamento |
+
+Nos notebooks, o código-fonte original segue a licença MIT, enquanto os textos explicativos e demais conteúdos educacionais originais seguem a CC BY-NC 4.0.
 
 Essas licenças se aplicam apenas aos materiais que o autor tem direito de licenciar.
 
@@ -155,7 +160,10 @@ As explicações, os guias de estudo e a documentação educacional de autoria p
 
 Ao reutilizar esses materiais, atribua os devidos créditos, inclua um link para a licença e indique as alterações realizadas. Não imponha restrições adicionais que impeçam outras pessoas de exercer os direitos concedidos pela licença.
 
-Consulte os termos completos da [Creative Commons Atribuição-NãoComercial 4.0 Internacional](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br).
+Consulte a licença oficial Creative Commons Atribuição-NãoComercial 4.0 Internacional:
+
+- [Resumo da licença](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br)
+- [Texto legal integral](https://creativecommons.org/licenses/by-nc/4.0/legalcode.pt)
 
 ---
 
@@ -163,23 +171,21 @@ Consulte os termos completos da [Creative Commons Atribuição-NãoComercial 4.0
 
 ### Materiais de Terceiros
 
-Parte do acervo reúne materiais de fontes externas, como datasets, publicações, imagens e marcas. Esses recursos permanecem sujeitos às suas próprias condições de licenciamento e não estão abrangidos pelas licenças do repositório.
+Parte do acervo reúne materiais de fontes externas, como conjuntos de dados, publicações, imagens e marcas. Esses recursos permanecem sujeitos às suas próprias condições de licenciamento e não estão abrangidos pelas licenças do repositório.
 
-As informações sobre as fontes dos datasets, os créditos e as limitações conhecidas estão disponíveis nas respectivas áreas de estudo.
+A documentação de cada área de estudo apresenta as fontes dos conjuntos de dados, as condições de licenciamento, os requisitos de atribuição e as limitações de proveniência conhecidas.
 
 | Área de estudo | Documentação |
 |---|---|
-| 03 — Estatística | [Proveniência dos datasets](./03_statistics/README.pt-BR.md#dataset-provenance) |
-| 09 — Sistemas de Recomendação | [Proveniência dos datasets](./09_recommender_systems/README.pt-BR.md#dataset-provenance) |
-| 10 — Big Data e Processamento Distribuído | [Proveniência dos datasets](./10_big_data_distributed_processing/README.pt-BR.md#dataset-provenance) |
+| 03 — Estatística | [Proveniência dos dados](./03_statistics/README.pt-BR.md#dataset-provenance) |
+| 09 — Sistemas de Recomendação | [Proveniência dos dados](./09_recommender_systems/README.pt-BR.md#dataset-provenance) |
+| 10 — Big Data e Processamento Distribuído | [Proveniência dos dados](./10_big_data_distributed_processing/README.pt-BR.md#dataset-provenance) |
 
-A origem e as condições de redistribuição dos arquivos `flights.csv`, `airports.csv` e `crx_data.data` ainda não foram plenamente esclarecidas.
+Consulte a documentação correspondente antes de reutilizar ou redistribuir conjuntos de dados. As limitações de proveniência documentadas e as pendências relativas aos direitos de redistribuição permanecem aplicáveis.
 
 ---
 
 ### Redistribuição
-
-Os materiais originais podem ser compartilhados de acordo com suas respectivas licenças.
 
 Antes de compartilhar dados de terceiros ou resultados gerados, verifique as condições de uso das fontes, os requisitos de atribuição, as restrições sobre dados derivados e a presença de informações pessoais ou sensíveis.
 
