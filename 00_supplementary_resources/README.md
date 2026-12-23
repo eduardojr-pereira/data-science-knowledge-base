@@ -10,7 +10,10 @@
 
 <a id="license"></a>
 
-<a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
+<p align="center">
+<a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>
+<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
+</p>
 
 *Essential tools for reproducible data science workflows, covering Python environments, Markdown, interactive notebooks and data analysis with Polars.*
 
@@ -176,3 +179,11 @@ In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All
 
 > [!CAUTION]
 > The sales figures are illustrative, not real-world observations. Recheck widget rendering when using a different frontend or environment.
+
+---
+
+### Contributions and Security
+
+Contributions are welcome. Please consult the [Contribution Guidelines](../CONTRIBUTING.md#english) before submitting issues or pull requests.
+
+To report security vulnerabilities, please follow the [Security Policy](../SECURITY.md#english).

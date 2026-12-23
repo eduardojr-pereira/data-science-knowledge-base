@@ -6,6 +6,12 @@
 
 <p align="center"><a href="#portugues">Ler em português</a></p>
 
+<p align="center">
+<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/code-scanning"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/codeql_enabled.svg" alt="CodeQL — Enabled"></a>
+<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/dependabot"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/dependabot_enabled.svg" alt="Dependabot — Enabled"></a>
+<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/private_reporting_enabled.svg" alt="Private Reporting — Enabled"></a>
+</p>
+
 *How to report security concerns and help protect the integrity of this repository.*
 
 </div>
@@ -59,6 +65,12 @@ Thank you for helping keep this repository safe and reliable.
 # Política de Segurança
 
 <p align="center"><a href="#english">Read in English</a></p>
+
+<p align="center">
+<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/code-scanning"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/codeql_enabled.svg" alt="CodeQL — Enabled"></a>
+<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/dependabot"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/dependabot_enabled.svg" alt="Dependabot — Enabled"></a>
+<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/private_reporting_enabled.svg" alt="Private Reporting — Enabled"></a>
+</p>
 
 *Como comunicar problemas de segurança e contribuir para a proteção e a integridade deste repositório.*
 

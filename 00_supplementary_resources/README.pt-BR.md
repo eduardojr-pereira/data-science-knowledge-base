@@ -10,7 +10,10 @@
 
 <a id="license"></a>
 
-<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
+<p align="center">
+<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>
+<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
+</p>
 
 *Ferramentas essenciais para análises de dados reprodutíveis, abrangendo ambientes Python, Markdown, notebooks interativos e análise de dados com Polars.*
 
@@ -173,3 +176,11 @@ No JupyterLab, selecione o kernel correto e escolha **Restart Kernel → Run All
 
 > [!CAUTION]
 > Os valores de vendas são ilustrativos, não observações reais. Verifique novamente a exibição dos widgets ao usar outra interface ou outro ambiente.
+
+---
+
+### Contribuições e Segurança
+
+Contribuições são bem-vindas. Consulte as [Diretrizes de Contribuição](../CONTRIBUTING.md#portugues) antes de abrir issues ou pull requests.
+
+Para reportar vulnerabilidades de segurança, siga a [Política de Segurança](../SECURITY.md#portugues).
