@@ -23,15 +23,12 @@ Contributions to documentation, code and reproducibility are welcome. Respect th
 
 ---
 
-### Development Environment
-
-Use a virtual environment and check the requirements for your study area. Each area has its own `requirements.txt`. The repository root has none. Package versions may vary, and the minimum JupyterLab version alone cannot guarantee security or compatibility.
-
----
-
+<a id="development-environment"></a>
 <a id="setup"></a>
 
 ### Setup and Installation
+
+Use a virtual environment and check the requirements for your study area. Each area has its own `requirements.txt`. The repository root has none. Package versions may vary, and the minimum JupyterLab version alone cannot guarantee security or compatibility.
 
 Already in your study area's directory? Skip to step 2. Otherwise, choose one option below. Replace `00_supplementary_resources` with the folder listed for your [study area](./README.md#study-areas).
 
@@ -65,7 +62,7 @@ cd 00_supplementary_resources
 
 #### 2. Prepare the virtual environment
 
-The reference environment (R25) uses Linux x86_64 and Python 3.14.4. Check your Python version before creating the environment and use a compatible interpreter. Fresh installations on macOS and Windows have not been validated. Optional labs have their own platform and authorization requirements.
+The reference environment uses Linux x86_64 and Python 3.14.4. Check your Python version before creating the environment and use a compatible interpreter. Fresh installations on macOS and Windows have not been validated. Optional labs have their own platform and authorization requirements.
 
 If you already have a compatible virtual environment, activate it and skip the creation commands. Otherwise, create one in the study area directory using the instructions for your system.
 
@@ -123,11 +120,52 @@ Select the kernel for your active environment and check `sys.executable` in the 
 
 ### Contribution Workflow
 
-Create a dedicated branch for the proposed change, keep modifications within its scope and review the diff before recording descriptive commits.
+Before proposing a change, review existing [issues](https://github.com/eduardojr-pereira/data-science-knowledge-base/issues) and [pull requests](https://github.com/eduardojr-pereira/data-science-knowledge-base/pulls) to avoid duplication. To report vulnerabilities, follow the [Security Policy](./SECURITY.md#english).
 
-Open a pull request describing the contribution’s objectives, changes made, checks performed and any limitations.
+#### Issues
 
-To report vulnerabilities, consult the [security policy](./SECURITY.md#english).
+Use descriptive titles and provide enough information to understand, assess and, where applicable, reproduce the issue.
+
+Recommended structure:
+
+| Field | Content |
+|---|---|
+| Context | Background and materials involved. |
+| Description | Problem or proposed improvement. |
+| Expected behavior | Expected behavior or outcome. |
+| Additional information | Relevant environment details, evidence and references, where applicable. |
+
+#### Pull Requests
+
+Create a dedicated branch, keep changes within the proposed scope and review the diff before committing. Stage only the intended files using explicit paths and use descriptive commit messages.
+
+Recommended structure:
+
+| Field | Content |
+|---|---|
+| Summary | Purpose and motivation of the contribution. |
+| Changes | Main changes introduced. |
+| Validation | Checks performed, results and any limitations. |
+
+Link the pull request to the corresponding issue when applicable.
+
+#### GitHub CLI
+
+Contributions can also be submitted from the terminal using the [GitHub CLI](https://cli.github.com/).
+
+To open an issue:
+
+```bash
+gh issue create --title "Title" --body "Description"
+```
+
+To open a pull request from a published branch:
+
+```bash
+gh pr create --base main --title "Title" --body "Description"
+```
+
+Follow the recommended structures above when writing the respective descriptions.
 
 ---
 
@@ -139,7 +177,7 @@ Preserve academic references, attribution, data sources and methodological limit
 
 Distinguish verified results from historical results, conceptual examples and procedures not yet executed.
 
-Avoid unnecessary duplication and changes unrelated to the contribution’s objective.
+Avoid unnecessary duplication of academic content and documentation.
 
 ---
 
@@ -153,7 +191,7 @@ Before adding new datasets or results to the repository, check:
 - The absence of improperly disclosed personal or sensitive information.
 - The relevance and reproducibility of the results.
 
-The `.gitignore` file excludes certain local files and unreviewed binary models without excluding `outputs/` globally. Since its rules do not apply to files already tracked by Git, review changes before each commit and stage only the intended files using explicit paths.
+The `.gitignore` file excludes certain local files and unreviewed binary models without excluding `outputs/` globally. Its rules do not apply to files already tracked by Git; tracked materials must also be reviewed for publication.
 
 > [!CAUTION]
 > The presence of a file in the repository does not establish permission to publish it.
@@ -187,15 +225,12 @@ Contribuições à documentação, ao código e à reprodutibilidade são bem-vi
 
 ---
 
-### Ambiente de Desenvolvimento
-
-Use um ambiente virtual e confira as dependências da disciplina escolhida. Cada disciplina tem seu próprio `requirements.txt`. Esse arquivo não existe na raiz do repositório. As versões dos pacotes podem variar, e a versão mínima do JupyterLab, por si só, não garante segurança ou compatibilidade.
-
----
-
+<a id="ambiente-de-desenvolvimento"></a>
 <a id="setup-pt-br"></a>
 
 ### Instalação e Configuração
+
+Use um ambiente virtual e confira as dependências da disciplina escolhida. Cada disciplina tem seu próprio `requirements.txt`. Esse arquivo não existe na raiz do repositório. As versões dos pacotes podem variar, e a versão mínima do JupyterLab, por si só, não garante segurança ou compatibilidade.
 
 Já está na pasta da disciplina? Vá direto para a etapa 2. Caso contrário, escolha uma das opções abaixo. Substitua `00_supplementary_resources` pelo nome da pasta da [disciplina escolhida](./README.pt-BR.md#study-areas).
 
@@ -229,7 +264,7 @@ cd 00_supplementary_resources
 
 #### 2. Prepare o ambiente virtual
 
-O ambiente de referência (R25) utiliza Linux x86_64 e Python 3.14.4. Confira a versão do Python antes de criar o ambiente e use um interpretador compatível. Instalações do zero no macOS e no Windows ainda não foram validadas. Os laboratórios opcionais têm requisitos próprios de plataforma e autorização.
+O ambiente de referência utiliza Linux x86_64 e Python 3.14.4. Confira a versão do Python antes de criar o ambiente e use um interpretador compatível. Instalações do zero no macOS e no Windows ainda não foram validadas. Os laboratórios opcionais têm requisitos próprios de plataforma e autorização.
 
 Se já tiver um ambiente virtual compatível, basta ativá-lo. Caso contrário, crie um na pasta da disciplina seguindo as instruções do seu sistema.
 
@@ -287,11 +322,52 @@ Selecione o kernel do ambiente ativo e confira `sys.executable` no notebook. Use
 
 ### Fluxo de Contribuição
 
-Crie uma branch dedicada à alteração proposta, mantenha as modificações restritas ao seu escopo e revise as diferenças antes de registrar commits descritivos.
+Antes de propor uma alteração, consulte as [issues](https://github.com/eduardojr-pereira/data-science-knowledge-base/issues) e os [pull requests](https://github.com/eduardojr-pereira/data-science-knowledge-base/pulls) existentes para evitar duplicações. Para comunicar vulnerabilidades, siga a [Política de Segurança](./SECURITY.md#portugues).
 
-Abra um pull request informando os objetivos da contribuição, as alterações realizadas, as verificações executadas e eventuais limitações.
+#### Issues
 
-Para comunicar vulnerabilidades, consulte a [política de segurança](./SECURITY.md#portugues).
+Utilize títulos objetivos e forneça informações suficientes para compreender, avaliar e, quando aplicável, reproduzir o problema.
+
+Estrutura recomendada:
+
+| Campo | Conteúdo |
+|---|---|
+| Context | Contexto e materiais envolvidos. |
+| Description | Descrição do problema ou da melhoria proposta. |
+| Expected behavior | Comportamento ou resultado esperado. |
+| Additional information | Ambiente, evidências e referências relevantes, quando aplicável. |
+
+#### Pull Requests
+
+Crie uma branch dedicada, mantenha as alterações restritas ao escopo proposto e revise as diferenças antes de registrar commits. Adicione apenas os arquivos pretendidos, utilizando caminhos explícitos, e empregue mensagens de commit descritivas.
+
+Estrutura recomendada:
+
+| Campo | Conteúdo |
+|---|---|
+| Summary | Objetivo e motivação da contribuição. |
+| Changes | Principais alterações realizadas. |
+| Validation | Verificações executadas, resultados e eventuais limitações. |
+
+Quando aplicável, vincule o pull request à issue correspondente.
+
+#### GitHub CLI
+
+As contribuições também podem ser realizadas pelo terminal, utilizando o [GitHub CLI](https://cli.github.com/).
+
+Para abrir uma issue:
+
+```bash
+gh issue create --title "Title" --body "Description"
+```
+
+Para abrir um pull request a partir de uma branch publicada:
+
+```bash
+gh pr create --base main --title "Title" --body "Description"
+```
+
+Utilize as estruturas recomendadas acima no corpo das respectivas contribuições.
 
 ---
 
@@ -303,7 +379,7 @@ Preserve as referências acadêmicas, as atribuições, as fontes de dados e as 
 
 Diferencie resultados efetivamente verificados de resultados históricos, exemplos conceituais e procedimentos ainda não executados.
 
-Evite duplicações desnecessárias e alterações que não estejam relacionadas ao objetivo da contribuição.
+Evite duplicações desnecessárias de conteúdo acadêmico e documentação.
 
 ---
 
@@ -317,7 +393,7 @@ Antes de incluir novos datasets ou resultados no repositório, verifique:
 - A ausência de exposição indevida de informações pessoais ou sensíveis.
 - A relevância e a reprodutibilidade dos resultados.
 
-O arquivo `.gitignore` exclui determinados arquivos locais e modelos binários ainda não revisados, sem excluir globalmente o diretório `outputs/`. Como suas regras não se aplicam a arquivos já rastreados pelo Git, revise as alterações antes de cada commit e adicione apenas os arquivos destinados à publicação, utilizando caminhos explícitos.
+O arquivo `.gitignore` exclui determinados arquivos locais e modelos binários ainda não revisados, sem excluir globalmente o diretório `outputs/`. Suas regras não se aplicam a arquivos já rastreados pelo Git, que também devem ser avaliados antes da publicação.
 
 > [!CAUTION]
 > A presença de um arquivo no repositório não comprova que sua publicação esteja autorizada.
