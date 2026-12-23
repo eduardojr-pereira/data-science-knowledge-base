@@ -20,41 +20,54 @@
 
 ### Scope
 
-This policy covers the notebooks, educational materials, datasets, source code and software dependencies associated with this repository.
+This policy covers security risks in the repository’s notebooks, educational materials, datasets, source code and software dependencies.
 
-Security concerns affecting these materials are welcome. Issues involving third-party software should also be reported to the original maintainer, where appropriate.
-
-Ordinary bugs and academic or analytical corrections are not considered security vulnerabilities.
+For bugs or academic corrections with no security impact, follow the [Contribution Guidelines](./CONTRIBUTING.md#english). If you suspect a security risk, use the private channel below.
 
 ---
 
-### Reporting a Vulnerability
+### Safe Usage
 
-If you discover a security vulnerability, please report it through GitHub's [private vulnerability reporting](https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new) feature.
+- Review notebook cells before running them, especially shell commands, downloads and file operations.
+- Check the source of datasets and models before loading them. Run unfamiliar code in an isolated environment without access to credentials or personal files.
+- Check cells, saved outputs and metadata for secrets or personal data before sharing a notebook.
 
-To help understand and investigate the issue, include the following whenever possible:
+---
 
-- The affected file, component, version or commit.
-- A description of the issue and its potential impact.
-- Steps to reproduce the issue in a safe environment.
-- Relevant evidence, with sensitive information removed, and a CWE classification if known.
+<a id="reporting-a-vulnerability"></a>
+
+### Reporting Vulnerabilities
+
+[Report a vulnerability privately on GitHub](https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new). Include the following details when available.
+
+| Field | What to include |
+|---|---|
+| Affected component | File, notebook cell, dependency, version or commit. |
+| Description | What you observed and under which conditions. |
+| Impact | Data, systems or users that could be affected. |
+| Reproduction | Steps to reproduce the issue safely in an authorized environment. |
+| Evidence | Redacted logs or screenshots and the CWE identifier, if known. |
 
 > [!CAUTION]
-> Do not share vulnerability details, credentials or sensitive information in public issues, discussions or pull requests.
+> Keep vulnerability details out of public issues, discussions and pull requests. Remove credentials and sensitive data even from private reports.
+
+---
+
+### Vulnerability Management
+
+Reports and dependency alerts are reviewed as time permits. We assess severity, whether the affected functionality is used and how exposed it is.
+
+When selecting updates, we consider compatibility and the reproducibility of results. If a fix is unavailable, we track the issue and assess temporary measures, such as avoiding the affected functionality.
+
+There is no guaranteed response time or bug bounty program.
 
 ---
 
 ### Responsible Disclosure
 
-When investigating a vulnerability, respect the privacy of others, avoid disrupting services and test only within authorized environments.
+Test only in authorized environments. Respect privacy, avoid disrupting services and share only what is needed to demonstrate the issue.
 
-Share only the information needed to demonstrate the issue and coordinate any public disclosure through the private report.
-
-Reports are reviewed as availability permits, taking into account the severity of the issue and the available solutions.
-
-There is no guaranteed response time or bug bounty program.
-
-Thank you for helping keep this repository safe and reliable.
+Coordinate public disclosure through the private report. If the issue involves third-party software, notify its maintainers privately when appropriate.
 
 ---
 
@@ -80,38 +93,49 @@ Thank you for helping keep this repository safe and reliable.
 
 ### Escopo
 
-Esta política abrange os notebooks, materiais educacionais, datasets, código-fonte e dependências de software associados a este repositório.
+Esta política abrange riscos de segurança nos notebooks, materiais educacionais, conjuntos de dados, código-fonte e dependências de software do repositório.
 
-Relatos de problemas de segurança que afetem esses materiais são bem-vindos. Quando envolverem softwares de terceiros, informe também o mantenedor original, quando apropriado.
+Para relatar bugs ou propor correções acadêmicas sem impacto na segurança, siga as [Diretrizes de Contribuição](./CONTRIBUTING.md#portugues). Em caso de suspeita de risco à segurança, use o canal privado abaixo.
 
-Bugs comuns e correções acadêmicas ou analíticas não são considerados vulnerabilidades de segurança.
+---
+
+### Uso Seguro
+
+- Revise as células antes de executá-las, especialmente comandos de terminal, downloads e operações com arquivos.
+- Verifique a origem dos conjuntos de dados e modelos antes de carregá-los. Execute código desconhecido em um ambiente isolado, sem acesso a credenciais ou arquivos pessoais.
+- Antes de compartilhar um notebook, confira se as células, as saídas salvas e os metadados contêm credenciais ou dados pessoais. Remova essas informações.
 
 ---
 
 ### Relato de Vulnerabilidades
 
-Caso identifique uma vulnerabilidade de segurança, utilize o recurso de [relato privado de vulnerabilidades](https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new) do GitHub.
+[Comunique a vulnerabilidade em privado pelo GitHub](https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new). Inclua as informações abaixo quando disponíveis.
 
-Para facilitar a compreensão e a investigação do problema, inclua, sempre que possível:
-
-- O arquivo, componente, versão ou commit afetado.
-- Uma descrição do problema e de seu possível impacto.
-- Etapas para reproduzir o problema em um ambiente seguro.
-- Evidências relevantes, sem informações sensíveis, e a classificação CWE, caso seja conhecida.
+| Campo | O que incluir |
+|---|---|
+| Componente afetado | Arquivo, célula do notebook, dependência, versão ou commit. |
+| Descrição | O que você observou e em quais condições. |
+| Impacto | Dados, sistemas ou usuários que podem ser afetados. |
+| Reprodução | Etapas para reproduzir o problema com segurança em um ambiente autorizado. |
+| Evidências | Logs ou capturas de tela sem dados sensíveis e o identificador CWE, se conhecido. |
 
 > [!CAUTION]
-> Não compartilhe detalhes de vulnerabilidades, credenciais ou informações sensíveis em issues, discussões ou pull requests públicos.
+> Não divulgue detalhes de vulnerabilidades em issues, discussões ou pull requests públicos. Remova credenciais e dados sensíveis até mesmo dos relatos privados.
+
+---
+
+### Gestão de Vulnerabilidades
+
+Analisamos relatos e alertas de dependências conforme a disponibilidade. Avaliamos a gravidade do problema, o uso da funcionalidade afetada e seu grau de exposição.
+
+Ao selecionar atualizações, consideramos a compatibilidade e a reprodutibilidade dos resultados. Enquanto não houver correção, acompanhamos o problema e avaliamos medidas temporárias, como evitar o uso da funcionalidade afetada.
+
+Não há prazo garantido de resposta nem programa de recompensa por vulnerabilidades.
 
 ---
 
 ### Divulgação Responsável
 
-Ao investigar uma vulnerabilidade, respeite a privacidade de outras pessoas, evite interromper serviços e realize testes apenas em ambientes autorizados.
+Realize testes apenas em ambientes autorizados. Respeite a privacidade de outras pessoas, evite interromper serviços e compartilhe apenas o necessário para demonstrar o problema.
 
-Compartilhe somente as informações necessárias para demonstrar o problema e combine qualquer divulgação pública por meio do relato privado.
-
-Os relatos são analisados conforme a disponibilidade, considerando a gravidade do problema e as soluções disponíveis.
-
-Não há prazo garantido de resposta nem programa de recompensa por vulnerabilidades.
-
-Obrigado por contribuir para a segurança e a confiabilidade deste repositório.
+Combine a divulgação pública pelo canal privado do relato. Se o problema envolver software de terceiros, avise também os respectivos mantenedores em privado, quando apropriado.
