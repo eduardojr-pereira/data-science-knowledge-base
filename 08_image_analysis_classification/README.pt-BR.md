@@ -8,13 +8,6 @@
 
 <p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
-<a id="license"></a>
-
-<p align="center">
-<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>
-<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
-</p>
-
 *Dos fundamentos da visão computacional e do processamento digital de imagens à extração de características, detecção de objetos, classificação visual e avaliação de modelos.*
 
 </div>
@@ -323,6 +316,16 @@ Confira o ambiente ativo com `python -m pip check`. Selecione o kernel do seu am
 
 > [!CAUTION]
 > Nenhum laboratório comprova acurácia de identificação biométrica, equidade ou robustez em imagens reais. Mantenha os laboratórios opcionais desativados por padrão e diferencie laboratório ignorado de execução bem-sucedida.
+
+---
+
+<a id="license"></a>
+
+### Licenciamento
+
+O código-fonte original é licenciado sob a [Licença MIT](../LICENSE.md#mit-pt-br), e o conteúdo educacional original sob a [CC BY-NC 4.0](../LICENSE.md#cc-by-nc-4-0-pt-br).
+
+Os materiais de terceiros permanecem sujeitos aos respectivos termos de licenciamento. Consulte a [Licença](../LICENSE.md#portugues) para mais detalhes.
 
 ---
 

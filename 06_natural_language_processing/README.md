@@ -8,13 +8,6 @@
 
 <p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
-<a id="license"></a>
-
-<p align="center">
-<a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>
-<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
-</p>
-
 *From text processing and information retrieval to language models, attention mechanisms, retrieval-augmented generation and NLP evaluation.*
 
 </div>
@@ -208,6 +201,16 @@ Reproduce from an isolated copy of the area directory. The three CSV export cell
 
 > [!CAUTION]
 > Small educational corpora do not justify real-world performance claims. External neural models and optional spaCy model weights were not validated in the recorded local run.
+
+---
+
+<a id="license"></a>
+
+### Licensing
+
+The original source code is licensed under the [MIT License](../LICENSE.md#mit), and the original educational content under [CC BY-NC 4.0](../LICENSE.md#cc-by-nc-4-0).
+
+Third-party materials remain subject to their respective licensing terms. See the [License](../LICENSE.md#english) for details.
 
 ---
 

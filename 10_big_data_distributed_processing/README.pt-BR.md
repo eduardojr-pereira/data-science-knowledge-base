@@ -8,13 +8,6 @@
 
 <p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
-<a id="license"></a>
-
-<p align="center">
-<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>
-<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
-</p>
-
 *Das arquiteturas de Big Data e do MapReduce ao Apache Spark, engenharia de dados, pipelines de aprendizado de máquina e processamento de fluxos de dados.*
 
 </div>
@@ -299,6 +292,16 @@ Confira o ambiente ativo com `python -m pip check`. Reproduza em uma cópia isol
 
 > [!CAUTION]
 > A execução local do Spark não certifica tolerância a falhas multinó, streaming em produção ou generalização preditiva. O conjunto de crédito é didático e não deve ser utilizado para decisões reais de crédito.
+
+---
+
+<a id="license"></a>
+
+### Licenciamento
+
+O código-fonte original é licenciado sob a [Licença MIT](../LICENSE.md#mit-pt-br), e o conteúdo educacional original sob a [CC BY-NC 4.0](../LICENSE.md#cc-by-nc-4-0-pt-br).
+
+Os materiais de terceiros permanecem sujeitos aos respectivos termos de licenciamento. Consulte a [Licença](../LICENSE.md#portugues) para mais detalhes.
 
 ---
 

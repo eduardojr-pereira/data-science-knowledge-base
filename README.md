@@ -1,17 +1,11 @@
 <a id="readme-top"></a>
 <a id="overview"></a>
-<a id="license"></a>
 
 <div align="center">
 
 # Data Science Knowledge Base
 
 <p align="center"><a href="./README.pt-BR.md">Ler em português</a></p>
-
-<p align="center">
-  <a href="./LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>
-  <a href="./LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
-</p>
 
 *A structured collection of notebooks and technical references in Brazilian Portuguese, organized into 11 study areas covering programming, statistics, data analysis, machine learning and specialized applications.*
 
@@ -136,6 +130,16 @@ data-science-knowledge-base/
 ```
 
 </details>
+
+---
+
+<a id="license"></a>
+
+### Licensing
+
+The original source code is licensed under the [MIT License](./LICENSE.md#mit), and the original educational content under [CC BY-NC 4.0](./LICENSE.md#cc-by-nc-4-0).
+
+Third-party materials remain subject to their respective licensing terms. See the [License](./LICENSE.md#english) for details.
 
 ---
 

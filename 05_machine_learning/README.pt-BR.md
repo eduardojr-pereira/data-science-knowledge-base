@@ -8,13 +8,6 @@
 
 <p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
-<a id="license"></a>
-
-<p align="center">
-<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>
-<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
-</p>
-
 *Aprendizado supervisionado e não supervisionado, da preparação dos dados e do planejamento experimental à avaliação e interpretabilidade dos modelos.*
 
 </div>
@@ -195,6 +188,16 @@ Em uma cópia de trabalho isolada, no JupyterLab, selecione o kernel correto e u
 
 > [!CAUTION]
 > Experimentos didáticos e sementes fixas não comprovam generalização para populações reais. Evite vazamento de dados e interprete resultados no contexto do conjunto de dados, protocolo experimental e métrica.
+
+---
+
+<a id="license"></a>
+
+### Licenciamento
+
+O código-fonte original é licenciado sob a [Licença MIT](../LICENSE.md#mit-pt-br), e o conteúdo educacional original sob a [CC BY-NC 4.0](../LICENSE.md#cc-by-nc-4-0-pt-br).
+
+Os materiais de terceiros permanecem sujeitos aos respectivos termos de licenciamento. Consulte a [Licença](../LICENSE.md#portugues) para mais detalhes.
 
 ---
 

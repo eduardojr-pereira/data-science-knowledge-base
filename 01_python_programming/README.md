@@ -8,13 +8,6 @@
 
 <p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
-<a id="license"></a>
-
-<p align="center">
-<a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>
-<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
-</p>
-
 *From Python fundamentals to object-oriented programming, numerical computing, data visualization and practical data analysis.*
 
 </div>
@@ -191,6 +184,16 @@ In an isolated working copy, select the correct kernel in JupyterLab and choose 
 
 > [!CAUTION]
 > The examples and exports are illustrative, not actual financial or sales records. Results may depend on package versions and the selected frontend.
+
+---
+
+<a id="license"></a>
+
+### Licensing
+
+The original source code is licensed under the [MIT License](../LICENSE.md#mit), and the original educational content under [CC BY-NC 4.0](../LICENSE.md#cc-by-nc-4-0).
+
+Third-party materials remain subject to their respective licensing terms. See the [License](../LICENSE.md#english) for details.
 
 ---
 

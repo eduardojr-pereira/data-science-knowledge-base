@@ -6,6 +6,11 @@
 
 <p align="center"><a href="#portugues">Ler em português</a></p>
 
+<p align="center">
+<a href="#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>
+<a href="#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
+</p>
+
 *How the materials in this repository may be used, adapted and shared.*
 
 </div>
@@ -106,6 +111,11 @@ Where redistribution rights remain unclear, obtain appropriate permission or est
 # Licença
 
 <p align="center"><a href="#english">Read in English</a></p>
+
+<p align="center">
+<a href="#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>
+<a href="#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
+</p>
 
 *Condições de uso, adaptação e compartilhamento dos materiais deste repositório.*
 

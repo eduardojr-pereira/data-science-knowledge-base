@@ -8,13 +8,6 @@
 
 <p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
-<a id="license"></a>
-
-<p align="center">
-<a href="../LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT License"></a>
-<a href="../LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0 License"></a>
-</p>
-
 *Supervised and unsupervised learning, from data preparation and experimental design to model evaluation and interpretability.*
 
 </div>
@@ -198,6 +191,16 @@ In an isolated working copy, use JupyterLab to choose the appropriate kernel and
 
 > [!CAUTION]
 > Educational experiments and fixed seeds do not establish real-world generalization. Avoid leakage and interpret results in the context of the dataset, experimental protocol and metric.
+
+---
+
+<a id="license"></a>
+
+### Licensing
+
+The original source code is licensed under the [MIT License](../LICENSE.md#mit), and the original educational content under [CC BY-NC 4.0](../LICENSE.md#cc-by-nc-4-0).
+
+Third-party materials remain subject to their respective licensing terms. See the [License](../LICENSE.md#english) for details.
 
 ---
 
