@@ -8,13 +8,6 @@
 
 <p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
-<a id="license"></a>
-
-<p align="center">
-<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>
-<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
-</p>
-
 *Dos fundamentos e da otimização de redes neurais às arquiteturas convolucionais e recorrentes, mecanismos de atenção e avaliação de modelos.*
 
 </div>
@@ -265,6 +258,16 @@ Confira o ambiente com `python -m pip check`. Selecione o kernel e o modo de exe
 **Rastreabilidade histórica da serialização (notebook 12):** a saída histórica da célula de exportação registra Python 3.14.4, scikit-learn 1.9.1 e NumPy 2.5.4. A versão do Joblib não está estabelecida. O [artefato publicado](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/3f902438354cd571712bb69d91ce527e496ff5e6/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib) tem 1.409 bytes e blob Git `a554cb241754c2e11eccfe1fa913cf3a7b277b6a`. A versão do scikit-learn também consta nos bytes do binário. Trata-se de registro histórico, não de ambiente reproduzido ou lock de dependências; não comprova identidade binária com uma nova execução. Nenhuma desserialização do modelo histórico foi realizada nesta revisão.
 
 Par atualmente publicado (baseline 789c68c): o artefato Joblib de 1.418 bytes tem blob Git d10ca32c08384771407651b5a85040bc1620b58c e SHA-256 2a17e3bdddf825a54edb936a4604b0625ba9ed01dc936d35321de444cca024fe, coincidente com o manifesto JSON publicado. O manifesto registra Python 3.14.4, scikit-learn 1.10.0, NumPy 2.5.5 e Joblib 1.6.0. Trata-se de artefato distinto do histórico acima. Integridade dos bytes não comprova desserialização segura nem reprodução independente.
+
+---
+
+<a id="license"></a>
+
+### Licenciamento
+
+O código-fonte original é licenciado sob a [Licença MIT](../LICENSE.md#mit-pt-br), e o conteúdo educacional original sob a [CC BY-NC 4.0](../LICENSE.md#cc-by-nc-4-0-pt-br).
+
+Os materiais de terceiros permanecem sujeitos aos respectivos termos de licenciamento. Consulte a [Licença](../LICENSE.md#portugues) para mais detalhes.
 
 ---
 

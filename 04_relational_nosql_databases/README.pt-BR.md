@@ -8,13 +8,6 @@
 
 <p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
-<a id="license"></a>
-
-<p align="center">
-<a href="../LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>
-<a href="../LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
-</p>
-
 *Modelagem relacional, consultas e transações SQL, bancos documentais e modelos de dados distribuídos com MongoDB e Cassandra.*
 
 </div>
@@ -270,6 +263,16 @@ Em uma cópia de trabalho isolada, selecione o kernel correto e utilize **Restar
 
 > [!CAUTION]
 > Testes isolados realizados pelo autor não comprovam reprodução independente, desempenho em produção ou tolerância a falhas distribuída. O MongoDB era standalone (sem eleição de replica set ou sharding real); o Cassandra operou em nó único (sem replicação ou resiliência distribuída demonstrada). Nunca execute laboratórios reais em bases compartilhadas ou de produção.
+
+---
+
+<a id="license"></a>
+
+### Licenciamento
+
+O código-fonte original é licenciado sob a [Licença MIT](../LICENSE.md#mit-pt-br), e o conteúdo educacional original sob a [CC BY-NC 4.0](../LICENSE.md#cc-by-nc-4-0-pt-br).
+
+Os materiais de terceiros permanecem sujeitos aos respectivos termos de licenciamento. Consulte a [Licença](../LICENSE.md#portugues) para mais detalhes.
 
 ---
 

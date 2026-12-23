@@ -1,17 +1,11 @@
 <a id="readme-top"></a>
 <a id="overview"></a>
-<a id="license"></a>
 
 <div align="center">
 
 # Base de Conhecimento em Ciência de Dados
 
 <p align="center"><a href="./README.md">Read in English</a></p>
-
-<p align="center">
-  <a href="./LICENSE.md#mit-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="Licença MIT"></a>
-  <a href="./LICENSE.md#cc-by-nc-4-0-pt-br"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="Licença CC BY-NC 4.0"></a>
-</p>
 
 *Acervo estruturado de notebooks e referências técnicas, organizado em 11 áreas de estudo que abrangem programação, estatística, análise de dados, aprendizado de máquina e aplicações especializadas.*
 
@@ -136,6 +130,16 @@ data-science-knowledge-base/
 ```
 
 </details>
+
+---
+
+<a id="license"></a>
+
+### Licenciamento
+
+O código-fonte original é licenciado sob a [Licença MIT](./LICENSE.md#mit-pt-br), e o conteúdo educacional original sob a [CC BY-NC 4.0](./LICENSE.md#cc-by-nc-4-0-pt-br).
+
+Os materiais de terceiros permanecem sujeitos aos respectivos termos de licenciamento. Consulte a [Licença](./LICENSE.md#portugues) para mais detalhes.
 
 ---
 
