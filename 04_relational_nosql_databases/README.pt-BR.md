@@ -79,15 +79,15 @@ O CSV de rollback registra as verificações do SQLite: 72 registros antes e dep
 
 ##### Leituras Fundamentais
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Database Design (2ª ed.) | Adrienne Watt & Nelson Eng | 2014 | [Online](https://opentextbc.ca/dbdesign01/) |
+| Referência | Acesso |
+| --- | :---: |
+| Adrienne Watt & Nelson Eng (2014). *Database Design* (2ª ed.). | [Online](https://opentextbc.ca/dbdesign01/) |
 
 ##### Leituras Complementares
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| PostgreSQL for Beginners | Luzanov, Rogov & Levshin | 2018 | [Online](https://postgrespro.com/media/2018/02/26/introbook_en_v4.pdf) |
+| Referência | Acesso |
+| --- | :---: |
+| Luzanov, Rogov & Levshin (2018). *PostgreSQL for Beginners*. | [Online](https://postgrespro.com/media/2018/02/26/introbook_en_v4.pdf) |
 
 <a id="rights"></a>
 

@@ -70,7 +70,7 @@ The two published files record 610 active users and 9,724 rated movies (18 catal
 <summary><strong>Provenance and integrity</strong></summary>
 
 | Published file | Rows | Columns | SHA-256 of published bytes |
-|---|---:|---|---|
+| --- | ---: | --- | --- |
 | [`movies.csv`](./datasets/movies.csv) | 9,742 | `movieId`, `title`, `genres` | `5a5f32dd9bb3797b8e728a1b98958789d2b13f294a69fdfbc5727f8a9611aa07` |
 | [`ratings.csv`](./datasets/ratings.csv) | 100,836 | `userId`, `movieId`, `rating`, `timestamp` | `aa289ca83157595d0df6aea1be6a4ded676ddc4385472e8313a8ed9805352646` |
 
@@ -131,7 +131,7 @@ These independent teaching examples contain 12 interactions: nine explicit ratin
 **Reviewed synthetic outputs (SHA-256 of the publication candidates):**
 
 | Output | Rows | SHA-256 |
-|---|---:|---|
+| --- | ---: | --- |
 | [`16_ranking_livros_sintetico.csv`](./outputs/16_ranking_livros_sintetico.csv) | 5 fictional books | `ba8e2513cf5152e798d9be0545ae5993d45989324255cad862c9a61783c8c043` |
 | [`16_resumo_feedback_livros_sintetico.csv`](./outputs/16_resumo_feedback_livros_sintetico.csv) | 1 aggregate record (12 interactions) | `15600176828031a28080ca67d31a307b168fc458eab6baa3e6896dff4de55193` |
 
@@ -167,16 +167,16 @@ Treat published derived rankings, predictions and summaries in `outputs/` as pot
 
 ##### Core Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| Recommendation Systems | Google for Developers | — | [Course](https://developers.google.com/machine-learning/recommendation) |
-| Dive into Deep Learning — recommender systems chapters (1st ed.) | Zhang et al. | 2023 | [Online](https://en-v2.d2l.ai/chapter_recommender-systems/index.html) |
+| Reference | Access |
+| --- | :---: |
+| Google for Developers (n.d.). *Recommendation Systems*. | [Course](https://developers.google.com/machine-learning/recommendation) |
+| Zhang et al. (2023). *Dive into Deep Learning — recommender systems chapters* (1st ed.). | [Online](https://en-v2.d2l.ai/chapter_recommender-systems/index.html) |
 
 ##### Further Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| Recommenders — examples and best practices | Recommenders contributors | — | [Resources](https://recommenders-team.github.io/recommenders/intro.html) |
+| Reference | Access |
+| --- | :---: |
+| Recommenders contributors (n.d.). *Recommenders — examples and best practices*. | [Resources](https://recommenders-team.github.io/recommenders/intro.html) |
 
 ---
 

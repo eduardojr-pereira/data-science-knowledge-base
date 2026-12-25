@@ -83,15 +83,15 @@ The K-means and DBSCAN figures use separate synthetic visualization examples (18
 
 ##### Core Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| An Introduction to Statistical Learning with Applications in Python | James et al. | 2023 | [Online](https://www.statlearning.com/) |
+| Reference | Access |
+| --- | :---: |
+| James et al. (2023). *An Introduction to Statistical Learning with Applications in Python*. | [Online](https://www.statlearning.com/) |
 
 ##### Further Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| Think Bayes (2nd ed.) | Allen B. Downey | 2021 | [Online](https://allendowney.github.io/ThinkBayes2/) |
+| Reference | Access |
+| --- | :---: |
+| Allen B. Downey (2021). *Think Bayes* (2nd ed.). | [Online](https://allendowney.github.io/ThinkBayes2/) |
 
 <a id="rights"></a>
 

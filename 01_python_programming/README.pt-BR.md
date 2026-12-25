@@ -72,19 +72,19 @@ O CSV publicado usa UTF-8. A aula de pandas usa uma cópia temporária em Window
 
 ##### Leituras Fundamentais
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Think Python (3ª ed.) | Allen B. Downey | 2024 | [Online](https://allendowney.github.io/ThinkPython/) |
-| Introduction to Scientific Programming with Python | Joakim Sundnes | 2020 | [PDF](../00_supplementary_resources/open_library/sundnes_2020_introduction_to_scientific_programming_with_python.pdf) · [Fonte](https://link.springer.com/book/10.1007/978-3-030-50356-7) |
+| Referência | Acesso |
+| --- | :---: |
+| Allen B. Downey (2024). *Think Python* (3ª ed.). | [Online](https://allendowney.github.io/ThinkPython/) |
+| Joakim Sundnes (2020). *Introduction to Scientific Programming with Python*. | [PDF](../00_supplementary_resources/open_library/sundnes_2020_introduction_to_scientific_programming_with_python.pdf) · [Fonte](https://link.springer.com/book/10.1007/978-3-030-50356-7) |
 
 Se você baixou apenas esta disciplina, consulte a fonte online ou adicione `00_supplementary_resources` a partir da raiz do repositório para acessar o PDF local.
 
 ##### Leituras Complementares
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Python Notes for Professionals | GoalKicker / Stack Overflow contributors | — | [Online](https://goalkicker.com/PythonBook/) |
-| Annotated Algorithms in Python | Massimo Di Pierro | — | [Recursos](https://github.com/mdipierro/nlib) |
+| Referência | Acesso |
+| --- | :---: |
+| GoalKicker / Stack Overflow contributors (s.d.). *Python Notes for Professionals*. | [Online](https://goalkicker.com/PythonBook/) |
+| Massimo Di Pierro (s.d.). *Annotated Algorithms in Python*. | [Recursos](https://github.com/mdipierro/nlib) |
 
 <a id="rights"></a>
 

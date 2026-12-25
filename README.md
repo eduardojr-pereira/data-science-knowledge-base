@@ -11,6 +11,8 @@
 
 </div>
 
+<p align="center"><a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/wiki/Home"><strong>Explore the Wiki</strong></a></p>
+
 ---
 
 <a id="contents"></a>
@@ -28,19 +30,19 @@ Each study area provides notebooks, technical guides and curated reading, suppor
 >
 > Follow the study areas in numerical order, from foundational concepts to specialized applications.
 
-| # | Area | Focus | Notebooks | Open Library |
-|:---:|---|---|:---:|:---:|
-| 00 | [Supplementary Resources](./00_supplementary_resources/README.md) | Development environments and scientific documentation. | 2 | [Reading](./00_supplementary_resources/README.md#open-library) |
-| 01 | [Python Programming](./01_python_programming/README.md) | Python foundations, collections, NumPy, pandas and OOP. | 6 | [Reading](./01_python_programming/README.md#open-library) |
-| 02 | [Data Analysis & Visualization](./02_data_analysis_visualization/README.md) | Exploratory analysis, ETL, time series and visualization. | 7 | [Reading](./02_data_analysis_visualization/README.md#open-library) |
-| 03 | [Statistics](./03_statistics/README.md) | Probability, inference, hypothesis testing and statistical models. | 10 | [Reading](./03_statistics/README.md#open-library) |
-| 04 | [Relational & NoSQL Databases](./04_relational_nosql_databases/README.md) | SQL, data modeling and optional database laboratories. | 10 | [Reading](./04_relational_nosql_databases/README.md#open-library) |
-| 05 | [Machine Learning](./05_machine_learning/README.md) | Classical machine learning, evaluation and interpretability. | 17 | [Reading](./05_machine_learning/README.md#open-library) |
-| 06 | [Natural Language Processing](./06_natural_language_processing/README.md) | Text processing, classification, information retrieval and NLP concepts. | 17 | [Reading](./06_natural_language_processing/README.md#open-library) |
-| 07 | [Deep Learning](./07_deep_learning/README.md) | Neural networks, training, regularization and attention architectures. | 20 | [Reading](./07_deep_learning/README.md#open-library) |
-| 08 | [Image Analysis & Classification](./08_image_analysis_classification/README.md) | Image processing, feature extraction, detection and classification. | 16 | [Reading](./08_image_analysis_classification/README.md#open-library) |
-| 09 | [Recommender Systems](./09_recommender_systems/README.md) | Collaborative filtering, recommendation ranking and evaluation. | 16 | [Reading](./09_recommender_systems/README.md#open-library) |
-| 10 | [Big Data & Distributed Processing](./10_big_data_distributed_processing/README.md) | MapReduce, Hadoop, Spark and data-engineering workflows. | 16 | [Reading](./10_big_data_distributed_processing/README.md#open-library) |
+| Study Area | Open Library |
+| --- | :---: |
+| **[00 — Supplementary Resources](./00_supplementary_resources/README.md)**<br>Development environments and scientific documentation. | [Reading](./00_supplementary_resources/README.md#open-library) |
+| **[01 — Python Programming](./01_python_programming/README.md)**<br>Python foundations, collections, NumPy, pandas and OOP. | [Reading](./01_python_programming/README.md#open-library) |
+| **[02 — Data Analysis & Visualization](./02_data_analysis_visualization/README.md)**<br>Exploratory analysis, ETL, time series and visualization. | [Reading](./02_data_analysis_visualization/README.md#open-library) |
+| **[03 — Statistics](./03_statistics/README.md)**<br>Probability, inference, hypothesis testing and statistical models. | [Reading](./03_statistics/README.md#open-library) |
+| **[04 — Relational & NoSQL Databases](./04_relational_nosql_databases/README.md)**<br>SQL, data modeling and optional database laboratories. | [Reading](./04_relational_nosql_databases/README.md#open-library) |
+| **[05 — Machine Learning](./05_machine_learning/README.md)**<br>Classical machine learning, evaluation and interpretability. | [Reading](./05_machine_learning/README.md#open-library) |
+| **[06 — Natural Language Processing](./06_natural_language_processing/README.md)**<br>Text processing, classification, information retrieval and NLP concepts. | [Reading](./06_natural_language_processing/README.md#open-library) |
+| **[07 — Deep Learning](./07_deep_learning/README.md)**<br>Neural networks, training, regularization and attention architectures. | [Reading](./07_deep_learning/README.md#open-library) |
+| **[08 — Image Analysis & Classification](./08_image_analysis_classification/README.md)**<br>Image processing, feature extraction, detection and classification. | [Reading](./08_image_analysis_classification/README.md#open-library) |
+| **[09 — Recommender Systems](./09_recommender_systems/README.md)**<br>Collaborative filtering, recommendation ranking and evaluation. | [Reading](./09_recommender_systems/README.md#open-library) |
+| **[10 — Big Data & Distributed Processing](./10_big_data_distributed_processing/README.md)**<br>MapReduce, Hadoop, Spark and data-engineering workflows. | [Reading](./10_big_data_distributed_processing/README.md#open-library) |
 
 <a id="validation-limits"></a>
 <a id="validation"></a>

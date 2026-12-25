@@ -88,16 +88,16 @@ The CSVs from notebooks 07, 09 and 11 contain results from scikit-learn MLP exer
 
 ##### Core Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| Understanding Deep Learning | Simon J. D. Prince | 2023 | [Online](https://udlbook.github.io/udlbook/) |
-| Dive into Deep Learning (2nd ed., online; version 2026.12.02 consulted on December 14, 2026) | Alexander J. Smola | 2026 | [Online](https://d2l.ai/) |
+| Reference | Access |
+| --- | :---: |
+| Simon J. D. Prince (2023). *Understanding Deep Learning*. | [Online](https://udlbook.github.io/udlbook/) |
+| Alexander J. Smola (2026). *Dive into Deep Learning* (2nd ed., online; version 2026.12.02 consulted on December 14, 2026). | [Online](https://d2l.ai/) |
 
 ##### Further Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| Deep Learning | Goodfellow, Bengio & Courville | 2016 | [Online](https://www.deeplearningbook.org/) |
+| Reference | Access |
+| --- | :---: |
+| Goodfellow, Bengio & Courville (2016). *Deep Learning*. | [Online](https://www.deeplearningbook.org/) |
 
 <a id="rights"></a>
 

@@ -67,7 +67,7 @@ Os dois arquivos publicados registram 610 usuários ativos e 9.724 filmes avalia
 <summary><strong>Proveniência e integridade</strong></summary>
 
 | Arquivo publicado | Linhas | Colunas | SHA-256 dos bytes publicados |
-|---|---:|---|---|
+| --- | ---: | --- | --- |
 | [`movies.csv`](./datasets/movies.csv) | 9.742 | `movieId`, `title`, `genres` | `5a5f32dd9bb3797b8e728a1b98958789d2b13f294a69fdfbc5727f8a9611aa07` |
 | [`ratings.csv`](./datasets/ratings.csv) | 100.836 | `userId`, `movieId`, `rating`, `timestamp` | `aa289ca83157595d0df6aea1be6a4ded676ddc4385472e8313a8ed9805352646` |
 
@@ -128,7 +128,7 @@ Esses exemplos didáticos independentes contêm 12 interações: nove avaliaçõ
 **Arquivos sintéticos revisados (SHA-256):**
 
 | Arquivo | Registros | SHA-256 |
-|---|---:|---|
+| --- | ---: | --- |
 | [`16_ranking_livros_sintetico.csv`](./outputs/16_ranking_livros_sintetico.csv) | 5 livros fictícios | `ba8e2513cf5152e798d9be0545ae5993d45989324255cad862c9a61783c8c043` |
 | [`16_resumo_feedback_livros_sintetico.csv`](./outputs/16_resumo_feedback_livros_sintetico.csv) | 1 resumo (12 interações) | `15600176828031a28080ca67d31a307b168fc458eab6baa3e6896dff4de55193` |
 
@@ -164,16 +164,16 @@ Rankings, predições e resumos derivados publicados em `outputs/` também podem
 
 ##### Leituras Fundamentais
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Recommendation Systems | Google for Developers | — | [Curso](https://developers.google.com/machine-learning/recommendation) |
-| Dive into Deep Learning — recommender systems chapters (1ª ed.) | Zhang et al. | 2023 | [Online](https://en-v2.d2l.ai/chapter_recommender-systems/index.html) |
+| Referência | Acesso |
+| --- | :---: |
+| Google for Developers (s.d.). *Recommendation Systems*. | [Curso](https://developers.google.com/machine-learning/recommendation) |
+| Zhang et al. (2023). *Dive into Deep Learning — recommender systems chapters* (1ª ed.). | [Online](https://en-v2.d2l.ai/chapter_recommender-systems/index.html) |
 
 ##### Leituras Complementares
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Recommenders — examples and best practices | Recommenders contributors | — | [Recursos](https://recommenders-team.github.io/recommenders/intro.html) |
+| Referência | Acesso |
+| --- | :---: |
+| Recommenders contributors (s.d.). *Recommenders — examples and best practices*. | [Recursos](https://recommenders-team.github.io/recommenders/intro.html) |
 
 ---
 

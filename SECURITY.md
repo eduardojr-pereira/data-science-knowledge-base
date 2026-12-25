@@ -41,7 +41,7 @@ For bugs or academic corrections with no security impact, follow the [Contributi
 [Report a vulnerability privately on GitHub](https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new). Include the following details when available.
 
 | Field | What to include |
-|---|---|
+| --- | --- |
 | Affected component | File, notebook cell, dependency, version or commit. |
 | Description | What you observed and under which conditions. |
 | Impact | Data, systems or users that could be affected. |
@@ -112,7 +112,7 @@ Para relatar bugs ou propor correções acadêmicas sem impacto na segurança, s
 [Comunique a vulnerabilidade em privado pelo GitHub](https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new). Inclua as informações abaixo quando disponíveis.
 
 | Campo | O que incluir |
-|---|---|
+| --- | --- |
 | Componente afetado | Arquivo, célula do notebook, dependência, versão ou commit. |
 | Descrição | O que você observou e em quais condições. |
 | Impacto | Dados, sistemas ou usuários que podem ser afetados. |

@@ -79,15 +79,15 @@ The local corpus contains eight demonstration sentences. The three CSV files use
 
 ##### Core Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| Speech and Language Processing (3rd ed., draft) | Dan Jurafsky & James H. Martin | 2026 | [Online](https://web.stanford.edu/~jurafsky/slp3/) |
+| Reference | Access |
+| --- | :---: |
+| Dan Jurafsky & James H. Martin (2026). *Speech and Language Processing* (3rd ed., draft). | [Online](https://web.stanford.edu/~jurafsky/slp3/) |
 
 ##### Further Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| LLM Course | Hugging Face | — | [Course](https://huggingface.co/learn/llm-course/) |
+| Reference | Access |
+| --- | :---: |
+| Hugging Face (n.d.). *LLM Course*. | [Course](https://huggingface.co/learn/llm-course/) |
 
 <a id="rights"></a>
 

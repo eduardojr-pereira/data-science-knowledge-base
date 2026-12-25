@@ -85,16 +85,16 @@ Os CSVs dos notebooks 07, 09 e 11 registram resultados dos exercícios de MLP co
 
 ##### Leituras Fundamentais
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Understanding Deep Learning | Simon J. D. Prince | 2023 | [Online](https://udlbook.github.io/udlbook/) |
-| Dive into Deep Learning (2ª ed., online; versão 2026.12.02 consultada em 14/12/2026) | Alexander J. Smola | 2026 | [Online](https://d2l.ai/) |
+| Referência | Acesso |
+| --- | :---: |
+| Simon J. D. Prince (2023). *Understanding Deep Learning*. | [Online](https://udlbook.github.io/udlbook/) |
+| Alexander J. Smola (2026). *Dive into Deep Learning* (2ª ed., online; versão 2026.12.02 consultada em 14/12/2026). | [Online](https://d2l.ai/) |
 
 ##### Leituras Complementares
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Deep Learning | Goodfellow, Bengio & Courville | 2016 | [Online](https://www.deeplearningbook.org/) |
+| Referência | Acesso |
+| --- | :---: |
+| Goodfellow, Bengio & Courville (2016). *Deep Learning*. | [Online](https://www.deeplearningbook.org/) |
 
 <a id="rights"></a>
 

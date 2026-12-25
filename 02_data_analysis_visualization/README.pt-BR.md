@@ -86,10 +86,10 @@ Os notebooks exportam os dez arquivos abaixo. Os arquivos auxiliares de iframe d
 
 ##### Leituras Fundamentais
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Python for Data Analysis (3ª ed.) | Wes McKinney | 2022 | [Online](https://wesmckinney.com/book/) |
-| Fundamentals of Data Visualization | Claus O. Wilke | 2019 | [Online](https://clauswilke.com/dataviz/) |
+| Referência | Acesso |
+| --- | :---: |
+| Wes McKinney (2022). *Python for Data Analysis* (3ª ed.). | [Online](https://wesmckinney.com/book/) |
+| Claus O. Wilke (2019). *Fundamentals of Data Visualization*. | [Online](https://clauswilke.com/dataviz/) |
 
 <a id="rights"></a>
 

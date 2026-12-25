@@ -129,7 +129,7 @@ Use descriptive titles and provide enough information to understand, assess and,
 Recommended structure:
 
 | Field | Content |
-|---|---|
+| --- | --- |
 | Context | Background and materials involved. |
 | Description | Problem or proposed improvement. |
 | Expected behavior | Expected behavior or outcome. |
@@ -142,7 +142,7 @@ Create a dedicated branch, keep changes within the proposed scope and review the
 Recommended structure:
 
 | Field | Content |
-|---|---|
+| --- | --- |
 | Summary | Purpose and motivation of the contribution. |
 | Changes | Main changes introduced. |
 | Validation | Checks performed, results and any limitations. |
@@ -331,7 +331,7 @@ Utilize títulos objetivos e forneça informações suficientes para compreender
 Estrutura recomendada:
 
 | Campo | Conteúdo |
-|---|---|
+| --- | --- |
 | Context | Contexto e materiais envolvidos. |
 | Description | Descrição do problema ou da melhoria proposta. |
 | Expected behavior | Comportamento ou resultado esperado. |
@@ -344,7 +344,7 @@ Crie uma branch dedicada, mantenha as alterações restritas ao escopo proposto 
 Estrutura recomendada:
 
 | Campo | Conteúdo |
-|---|---|
+| --- | --- |
 | Summary | Objetivo e motivação da contribuição. |
 | Changes | Principais alterações realizadas. |
 | Validation | Verificações executadas, resultados e eventuais limitações. |

@@ -55,7 +55,7 @@
 Os três arquivos de entrada abaixo integram a versão publicada. A proveniência registrada e as condições de uso específicas das fontes permanecem aplicáveis.
 
 | Dataset | Notebooks | Registros × colunas | Fonte e licença |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | [`flights.csv`](./datasets/flights.csv) | 01, 04, 08–13, 16 | 10.000 × 16 | Chester Ismay, [pnwflights14, commit 0a122d9](https://github.com/ismayc/pnwflights14/tree/0a122d90c17075aad22ecedfade7d581310e0fcc); [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [`airports.csv`](./datasets/airports.csv) | 09 | 1.397 × 7 | OpenFlights, via Hadley Wickham, [nycflights13 0.1](https://cran.r-project.org/src/contrib/Archive/nycflights13/nycflights13_0.1.tar.gz); [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) e [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/) |
 | [`crx_data.data`](./datasets/crx_data.data) | 14 | 690 × 16 | Quinlan, J. R. (1987), [Credit Approval, UCI](https://doi.org/10.24432/C5FS30); [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -70,7 +70,7 @@ Os três arquivos de entrada abaixo integram a versão publicada. A proveniênci
 O notebook de crédito examina a estrutura da cópia local de 690 registros, incluindo marcadores de valores ausentes e rótulos históricos. Não interpreta o significado dos atributos anonimizados ou codificados nem treina um modelo para decisões operacionais de crédito. Preserve as lacunas de proveniência e os termos específicos das fontes; qualquer nova redistribuição exige revisão explícita.
 
 | Arquivo | SHA-256 da cópia local |
-|---|---|
+| --- | --- |
 | `flights.csv` | `1c627a069e38eff38094abd6a5251820e37af77396048531f1664f5112b53f38` |
 | `airports.csv` | `5eaf5da8a3a8417a0c8261599ea05813c28eb72976accfa23eec4fc4f192fe8c` |
 | `crx_data.data` | `fff49bc186cbddb3ace7371d40d9fbbb3af4f126019c13ff3f562249b1454f4d` |
@@ -99,7 +99,7 @@ A regressão logística apresenta **acurácia balanceada de 0,500**, **ROC AUC d
 Os três CSVs publicados foram reproduzidos localmente e reconciliados na validação registrada. São resultados derivados, não arquivos de entrada. Confira o rastreamento e as regras de exclusão do Git antes de qualquer nova publicação:
 
 | Resultado derivado publicado | Registros | SHA-256 |
-|---|---:|---|
+| --- | ---: | --- |
 | [`12_avaliacao_temporal.csv`](./outputs/12_avaliacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
 | [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
 | [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | 11 companhias; 10.000 voos | `df5250feb324f5330970808c00cf44db579787349f91f062debbdd66884e632b` |
@@ -138,15 +138,15 @@ Antes de aprovar o commit público de qualquer dataset local ou derivado, docume
 
 ##### Leituras Fundamentais
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Mining of Massive Datasets (3ª ed.) | Leskovec, Rajaraman & Ullman | 2020 | [Recursos](https://ai.stanford.edu/~jure/teaching.html) |
+| Referência | Acesso |
+| --- | :---: |
+| Leskovec, Rajaraman & Ullman (2020). *Mining of Massive Datasets* (3ª ed.). | [Recursos](https://ai.stanford.edu/~jure/teaching.html) |
 
 ##### Leituras Complementares
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| CS246: Mining Massive Data Sets | Stanford University | — | [Curso](https://web.stanford.edu/class/cs246/) |
+| Referência | Acesso |
+| --- | :---: |
+| Stanford University (s.d.). *CS246: Mining Massive Data Sets*. | [Curso](https://web.stanford.edu/class/cs246/) |
 
 ---
 

@@ -89,10 +89,10 @@ The notebooks export the ten files below. The auxiliary Plotly iframe files in `
 
 ##### Core Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| Python for Data Analysis (3rd ed.) | Wes McKinney | 2022 | [Online](https://wesmckinney.com/book/) |
-| Fundamentals of Data Visualization | Claus O. Wilke | 2019 | [Online](https://clauswilke.com/dataviz/) |
+| Reference | Access |
+| --- | :---: |
+| Wes McKinney (2022). *Python for Data Analysis* (3rd ed.). | [Online](https://wesmckinney.com/book/) |
+| Claus O. Wilke (2019). *Fundamentals of Data Visualization*. | [Online](https://clauswilke.com/dataviz/) |
 
 <a id="rights"></a>
 

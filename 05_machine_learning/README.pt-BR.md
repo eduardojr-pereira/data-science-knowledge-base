@@ -80,15 +80,15 @@ As figuras de K-means e DBSCAN usam exemplos sintéticos de visualização indep
 
 ##### Leituras Fundamentais
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| An Introduction to Statistical Learning with Applications in Python | James et al. | 2023 | [Online](https://www.statlearning.com/) |
+| Referência | Acesso |
+| --- | :---: |
+| James et al. (2023). *An Introduction to Statistical Learning with Applications in Python*. | [Online](https://www.statlearning.com/) |
 
 ##### Leituras Complementares
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Think Bayes (2ª ed.) | Allen B. Downey | 2021 | [Online](https://allendowney.github.io/ThinkBayes2/) |
+| Referência | Acesso |
+| --- | :---: |
+| Allen B. Downey (2021). *Think Bayes* (2ª ed.). | [Online](https://allendowney.github.io/ThinkBayes2/) |
 
 <a id="rights"></a>
 
