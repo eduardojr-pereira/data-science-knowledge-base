@@ -1,17 +1,19 @@
+# Academic dependencies for Python 3.14.4.
+# Versions are centralized in ../constraints.txt.
+
 # Notebook environment
-ipykernel>=6
-jupyterlab>=4.6.7
+-r ../requirements.txt
 
 # Data processing
-numpy>=1.24
-pandas>=2.0
+numpy
+pandas
 
 # Scientific computing
-scipy>=1.11
-statsmodels>=0.14
+scipy
+statsmodels
 
 # Visualization
-matplotlib>=3.10
+matplotlib
 
 # Image processing
-pillow>=9
+pillow

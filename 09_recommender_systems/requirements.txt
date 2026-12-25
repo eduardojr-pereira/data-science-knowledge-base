@@ -1,22 +1,18 @@
-# Version ranges reflect tests with Python 3.14.
+# Academic dependencies for Python 3.14.4.
+# Versions are centralized in ../constraints.txt.
 
 # Notebook environment
-ipykernel>=7.4,<8
-jupyterlab>=4.6.7,<5
-nbformat>=5,<6
+-r ../requirements.txt
 
 # Data processing
-numpy>=2.0,<3
-pandas>=2.2,<4
+numpy
+pandas
 
 # Scientific computing
-scipy>=1.15,<2
-
-# Visualization
-matplotlib>=3.9,<4
+scipy
 
 # Machine learning
-scikit-learn>=1.7,<2
+scikit-learn
 
 # Optional dependencies
 # Check Python 3.14 compatibility first. All 16 notebooks run without this package.

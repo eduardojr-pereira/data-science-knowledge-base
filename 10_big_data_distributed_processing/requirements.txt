@@ -1,25 +1,17 @@
-# Core versions were tested with Python 3.14.4.
+# Academic dependencies for Python 3.14.4.
+# Versions are centralized in ../constraints.txt.
 
 # Notebook environment
-ipykernel==7.4.0
-jupyterlab==4.6.7
-nbclient==0.11.0
-nbformat==5.11.1
+-r ../requirements.txt
 
 # Data processing
-numpy==2.5.5
-pandas==3.1.2
-
-# Scientific computing
-scipy==1.18.1
-
-# Visualization
-matplotlib==3.11.2
+numpy
+pandas
 
 # Machine learning
-scikit-learn==1.10.0
+scikit-learn
 
 # Optional dependencies
 # The Spark labs require Java 17.
-# py4j==0.10.9.9
-# pyspark==4.1.4
+# py4j
+# pyspark

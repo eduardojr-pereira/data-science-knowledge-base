@@ -28,7 +28,7 @@ Contributions to documentation, code and reproducibility are welcome. Respect th
 
 ### Setup and Installation
 
-Use a virtual environment and check the requirements for your study area. Each area has its own `requirements.txt`. The repository root has none. Package versions may vary, and the minimum JupyterLab version alone cannot guarantee security or compatibility.
+Use a virtual environment. The root `requirements.txt` installs the common environment; each study area includes it and declares its own dependencies. Reference versions are centralized in `constraints.txt`. Install from the complete repository, preserving its directory structure. The reference constraints are specific to Python 3.14.4 on Linux x86_64 and do not guarantee compatibility on other platforms.
 
 Already in your study area's directory? Skip to step 2. Otherwise, choose one option below. Replace `00_supplementary_resources` with the folder listed for your [study area](./README.md#study-areas).
 
@@ -230,7 +230,7 @@ Contribuições à documentação, ao código e à reprodutibilidade são bem-vi
 
 ### Instalação e Configuração
 
-Use um ambiente virtual e confira as dependências da disciplina escolhida. Cada disciplina tem seu próprio `requirements.txt`. Esse arquivo não existe na raiz do repositório. As versões dos pacotes podem variar, e a versão mínima do JupyterLab, por si só, não garante segurança ou compatibilidade.
+Use um ambiente virtual. O `requirements.txt` da raiz instala o ambiente comum; cada disciplina o inclui e declara suas dependências próprias. As versões de referência estão centralizadas em `constraints.txt`. Instale a partir do repositório completo, preservando sua estrutura de diretórios. As restrições de referência são específicas do Python 3.14.4 em Linux x86_64 e não garantem compatibilidade em outras plataformas.
 
 Já está na pasta da disciplina? Vá direto para a etapa 2. Caso contrário, escolha uma das opções abaixo. Substitua `00_supplementary_resources` pelo nome da pasta da [disciplina escolhida](./README.pt-BR.md#study-areas).
 

@@ -1,15 +1,14 @@
+# Academic dependencies for Python 3.14.4.
+# Versions are centralized in ../constraints.txt.
+
 # Notebook environment
-ipykernel>=6,<8
-jupyterlab>=4.6.7,<5
+-r ../requirements.txt
 
 # Data processing
-pandas>=2,<4
-
-# Visualization
-matplotlib>=3.8,<4
+pandas
 
 # Optional dependencies
 # Install only the drivers for the databases you use.
-# cassandra-driver>=3.29,<4
-# psycopg[binary]>=3.2,<4
-# pymongo>=4.6,<5
+# cassandra-driver
+# psycopg[binary]
+# pymongo
