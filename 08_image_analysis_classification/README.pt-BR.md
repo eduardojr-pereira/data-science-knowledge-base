@@ -70,15 +70,15 @@ As figuras e os resultados numéricos estão incorporados aos notebooks. O noteb
 
 ##### Leituras Fundamentais
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Computer Vision: Algorithms and Applications (2ª ed.) | Richard Szeliski | 2022 | [Online](https://szeliski.org/Book/) |
+| Referência | Acesso |
+| --- | :---: |
+| Richard Szeliski (2022). *Computer Vision: Algorithms and Applications* (2ª ed.). | [Online](https://szeliski.org/Book/) |
 
 ##### Leituras Complementares
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Programming Computer Vision with Python | Jan Erik Solem | 2012 | [Referência](https://www.oreilly.com/library/view/programming-computer-vision/9781449341916/) |
+| Referência | Acesso |
+| --- | :---: |
+| Jan Erik Solem (2012). *Programming Computer Vision with Python*. | [Referência](https://www.oreilly.com/library/view/programming-computer-vision/9781449341916/) |
 
 <a id="rights"></a>
 
@@ -225,7 +225,7 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 Os três laboratórios passaram em modo padrão e ativo, em ambiente isolado de CPU com as dependências comuns (18 células executadas).
 
 | Notebook | Novo experimento integrado | Resultado observado e alcance científico |
-|---|---|---|
+| --- | --- | --- |
 | [13 — dlib](./13_hog_dlib_detectores.ipynb) | Detector facial HOG | dlib **20.0.1**; uma face candidata na imagem demonstrativa; nenhuma detecção na imagem de controle vazia. **Sem anotações de referência (ground truth) ou medida de acurácia de reconhecimento facial**. |
 | [14 — CNN](./14_cnn_transfer_learning_visual.ipynb) | CNN pequena treinada do zero | TensorFlow **2.22.0**; **2 épocas**, 60 amostras sintéticas de treino e 20 de teste; acurácia 1,0 no teste sintético. **Sem pesos pré-treinados, avaliação em imagens reais ou validação de aprendizado por transferência**. |
 | [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | Grafo computacional ONNX que realiza operações aritméticas sobre um tensor de imagem | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; diferença numérica máxima em relação ao NumPy **0,0**. **Não é um classificador de imagens**. |

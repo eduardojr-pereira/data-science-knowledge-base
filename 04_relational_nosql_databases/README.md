@@ -82,15 +82,15 @@ The rollback CSV records the SQLite checks: 72 rows before and after, complete s
 
 ##### Core Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| Database Design (2nd ed.) | Adrienne Watt & Nelson Eng | 2014 | [Online](https://opentextbc.ca/dbdesign01/) |
+| Reference | Access |
+| --- | :---: |
+| Adrienne Watt & Nelson Eng (2014). *Database Design* (2nd ed.). | [Online](https://opentextbc.ca/dbdesign01/) |
 
 ##### Further Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| PostgreSQL for Beginners | Luzanov, Rogov & Levshin | 2018 | [Online](https://postgrespro.com/media/2018/02/26/introbook_en_v4.pdf) |
+| Reference | Access |
+| --- | :---: |
+| Luzanov, Rogov & Levshin (2018). *PostgreSQL for Beginners*. | [Online](https://postgrespro.com/media/2018/02/26/introbook_en_v4.pdf) |
 
 <a id="rights"></a>
 

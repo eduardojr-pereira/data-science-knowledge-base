@@ -73,15 +73,15 @@ Figures and numerical results are embedded in the notebooks. Notebook 02 disting
 
 ##### Core Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| Computer Vision: Algorithms and Applications (2nd ed.) | Richard Szeliski | 2022 | [Online](https://szeliski.org/Book/) |
+| Reference | Access |
+| --- | :---: |
+| Richard Szeliski (2022). *Computer Vision: Algorithms and Applications* (2nd ed.). | [Online](https://szeliski.org/Book/) |
 
 ##### Further Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| Programming Computer Vision with Python | Jan Erik Solem | 2012 | [Reference](https://www.oreilly.com/library/view/programming-computer-vision/9781449341916/) |
+| Reference | Access |
+| --- | :---: |
+| Jan Erik Solem (2012). *Programming Computer Vision with Python*. | [Reference](https://www.oreilly.com/library/view/programming-computer-vision/9781449341916/) |
 
 <a id="rights"></a>
 
@@ -228,7 +228,7 @@ See this study area's [validation results, recorded environments and limitations
 All three laboratories passed in default and active modes in an isolated CPU environment containing the common dependencies (18 executed cells).
 
 | Notebook | New integrated experiment | Observed result and scientific scope |
-|---|---|---|
+| --- | --- | --- |
 | [13 — dlib](./13_hog_dlib_detectores.ipynb) | HOG frontal-face detector | dlib **20.0.1**; one candidate on the sample image; zero on an empty control. **No ground truth or face-recognition accuracy**. |
 | [14 — CNN](./14_cnn_transfer_learning_visual.ipynb) | Small CNN trained from scratch | TensorFlow **2.22.0**; **2 epochs**, 60 training and 20 test synthetic samples; 1.0 synthetic test accuracy. **No pretrained weights, real-image benchmark, or validated transfer learning**. |
 | [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | ONNX computational graph performing arithmetic on an image tensor | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; maximum numerical difference from NumPy **0.0**. **Not an image-classification model**. |

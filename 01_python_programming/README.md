@@ -75,19 +75,19 @@ The published CSV uses UTF-8. The pandas lesson uses a temporary Windows-1252 (`
 
 ##### Core Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| Think Python (3rd ed.) | Allen B. Downey | 2024 | [Online](https://allendowney.github.io/ThinkPython/) |
-| Introduction to Scientific Programming with Python | Joakim Sundnes | 2020 | [PDF](../00_supplementary_resources/open_library/sundnes_2020_introduction_to_scientific_programming_with_python.pdf) · [Source](https://link.springer.com/book/10.1007/978-3-030-50356-7) |
+| Reference | Access |
+| --- | :---: |
+| Allen B. Downey (2024). *Think Python* (3rd ed.). | [Online](https://allendowney.github.io/ThinkPython/) |
+| Joakim Sundnes (2020). *Introduction to Scientific Programming with Python*. | [PDF](../00_supplementary_resources/open_library/sundnes_2020_introduction_to_scientific_programming_with_python.pdf) · [Source](https://link.springer.com/book/10.1007/978-3-030-50356-7) |
 
 If you downloaded only this study area, use the online source or add `00_supplementary_resources` from the repository root to access the local PDF.
 
 ##### Further Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| Python Notes for Professionals | GoalKicker / Stack Overflow contributors | — | [Online](https://goalkicker.com/PythonBook/) |
-| Annotated Algorithms in Python | Massimo Di Pierro | — | [Resources](https://github.com/mdipierro/nlib) |
+| Reference | Access |
+| --- | :---: |
+| GoalKicker / Stack Overflow contributors (n.d.). *Python Notes for Professionals*. | [Online](https://goalkicker.com/PythonBook/) |
+| Massimo Di Pierro (n.d.). *Annotated Algorithms in Python*. | [Resources](https://github.com/mdipierro/nlib) |
 
 <a id="rights"></a>
 

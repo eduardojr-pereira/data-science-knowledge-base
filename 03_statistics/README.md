@@ -52,7 +52,7 @@
 The `datasets/` directory contains two CSV files used by the notebooks and one historical CSV kept as a reference for provenance. Where evidence is missing, this documentation **does not establish ownership, source integrity or permission to redistribute**.
 
 | Tracked file | Observations | Notebook uses | Source evidence and limitations |
-|---|---:|---|---|
+| --- | ---: | --- | --- |
 | [`candidatos_sinteticos.csv`](./datasets/candidatos_sinteticos.csv) | 24 fictional records | 01 and 02 | Independent synthetic teaching fixture, built with deterministic arithmetic rules without historical records. Does not represent real people or populations. |
 | [`tx_desocupacao_estados_br_original.csv`](./datasets/tx_desocupacao_estados_br_original.csv) | 27 Brazilian federation units | Historical archive; not read by the current notebook 02 | Selected state-level rates match those explicitly reported for 2020 Q2 in [IBGE's PNAD Contínua report](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28700-desemprego-avanca-em-11-estados-no-2-trimestre-amapa-e-para-tem-queda). Full comparison against the official table, chain of custody and redistribution permission remain unverified in this audit. |
 | [`tx_desocupacao_estados_br.csv`](./datasets/tx_desocupacao_estados_br.csv) | 27 federation units | 02 | Normalized copy of the preceding file: UTF-8 BOM removed, surrounding whitespace trimmed, and delimiter changed from semicolon to comma; historical rates remain unchanged. |
@@ -72,7 +72,7 @@ The unemployment summary describes the distribution of rates across 27 federatio
 Run the notebooks from `03_statistics/` and keep all files in `datasets/` unchanged. Examples write generated results to `outputs/`; do not overwrite input CSVs. The hashes below identify the **local archive snapshot checked for this documentation**; they are not official-source checksums.
 
 | Local input | SHA-256 of archived bytes |
-|---|---|
+| --- | --- |
 | `candidatos_sinteticos.csv` | `c6e249a3d335de0cd93e4721d1b96c689dc390917491432e1b4d28c266ae3c61` |
 | `tx_desocupacao_estados_br_original.csv` | `1bbbec63b2b759efa1ce770dfafe4bdb672df71becbbba95027f77d72c665d59` |
 | `tx_desocupacao_estados_br.csv` | `420d3f7f077f74dab0470fdc6f9d2b4d67f1e0152bb018781bab9d6c6eb692d0` |
@@ -136,16 +136,16 @@ The notebook export sections generate 24 CSV tables and 15 PNG figures. The hist
 
 ##### Core Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| OpenIntro Statistics (4th ed.) | Diez, Çetinkaya-Rundel & Barr | 2019 | [Online](https://www.openintro.org/book/os/) |
-| Think Stats (3rd ed.) | Allen B. Downey | 2025 | [Online](https://allendowney.github.io/ThinkStats/) |
+| Reference | Access |
+| --- | :---: |
+| Diez, Çetinkaya-Rundel & Barr (2019). *OpenIntro Statistics* (4th ed.). | [Online](https://www.openintro.org/book/os/) |
+| Allen B. Downey (2025). *Think Stats* (3rd ed.). | [Online](https://allendowney.github.io/ThinkStats/) |
 
 ##### Further Reading
 
-| Work | Author(s) | Year | Access |
-|---|---|:---:|---|
-| Think Bayes (2nd ed.) | Allen B. Downey | 2021 | [Online](https://allendowney.github.io/ThinkBayes2/) |
+| Reference | Access |
+| --- | :---: |
+| Allen B. Downey (2021). *Think Bayes* (2nd ed.). | [Online](https://allendowney.github.io/ThinkBayes2/) |
 
 ---
 

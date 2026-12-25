@@ -42,16 +42,16 @@ Todos os exemplos usam dados sintéticos criados para fins didáticos. Não é n
 
 ##### Leituras Fundamentais
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Pro Git (2ª ed.) | Scott Chacon & Ben Straub | 2014 | [Online](https://git-scm.com/book/en/v2.html) |
-| The Turing Way: A Handbook for Reproducible, Ethical and Collaborative Research | The Turing Way Community | — | [Online](https://book.the-turing-way.org/) |
+| Referência | Acesso |
+| --- | :---: |
+| Scott Chacon & Ben Straub (2014). *Pro Git* (2ª ed.). | [Online](https://git-scm.com/book/en/v2.html) |
+| The Turing Way Community (s.d.). *The Turing Way: A Handbook for Reproducible, Ethical and Collaborative Research*. | [Online](https://book.the-turing-way.org/) |
 
 ##### Leituras Complementares
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Introduction to Scientific Programming with Python | Joakim Sundnes | 2020 | [PDF](./open_library/sundnes_2020_introduction_to_scientific_programming_with_python.pdf) · [Fonte](https://link.springer.com/book/10.1007/978-3-030-50356-7) |
+| Referência | Acesso |
+| --- | :---: |
+| Joakim Sundnes (2020). *Introduction to Scientific Programming with Python*. | [PDF](./open_library/sundnes_2020_introduction_to_scientific_programming_with_python.pdf) · [Fonte](https://link.springer.com/book/10.1007/978-3-030-50356-7) |
 
 <a id="rights"></a>
 

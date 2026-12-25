@@ -76,15 +76,15 @@ O corpus local contém oito frases demonstrativas. Os três arquivos CSV usam ex
 
 ##### Leituras Fundamentais
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Speech and Language Processing (3rd ed., draft) | Dan Jurafsky & James H. Martin | 2026 | [Online](https://web.stanford.edu/~jurafsky/slp3/) |
+| Referência | Acesso |
+| --- | :---: |
+| Dan Jurafsky & James H. Martin (2026). *Speech and Language Processing* (3rd ed., draft). | [Online](https://web.stanford.edu/~jurafsky/slp3/) |
 
 ##### Leituras Complementares
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| LLM Course | Hugging Face | — | [Curso](https://huggingface.co/learn/llm-course/) |
+| Referência | Acesso |
+| --- | :---: |
+| Hugging Face (s.d.). *LLM Course*. | [Curso](https://huggingface.co/learn/llm-course/) |
 
 <a id="rights"></a>
 

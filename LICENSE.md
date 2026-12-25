@@ -22,7 +22,7 @@
 Source code and educational materials are covered by different licenses, as outlined below.
 
 | Material | License |
-|---|---|
+| --- | --- |
 | Original source code | [MIT](#mit) |
 | Original educational content | [CC BY-NC 4.0](#cc-by-nc-4-0) |
 | Third-party materials | Respective license terms |
@@ -87,7 +87,7 @@ Some materials in this repository come from external sources, including datasets
 The documentation for each study area identifies dataset sources, licensing conditions, attribution requirements and known provenance limitations.
 
 | Study area | Documentation |
-|---|---|
+| --- | --- |
 | 03 — Statistics | [Dataset provenance](./03_statistics/README.md#dataset-provenance) |
 | 09 — Recommender Systems | [Dataset provenance](./09_recommender_systems/README.md#dataset-provenance) |
 | 10 — Big Data and Distributed Processing | [Dataset provenance](./10_big_data_distributed_processing/README.md#dataset-provenance) |
@@ -131,7 +131,7 @@ Where redistribution rights remain unclear, obtain appropriate permission or est
 O código-fonte e o conteúdo educacional seguem licenças distintas, conforme indicado abaixo.
 
 | Material | Licença |
-|---|---|
+| --- | --- |
 | Código-fonte original | [MIT](#mit-pt-br) |
 | Conteúdo educacional original | [CC BY-NC 4.0](#cc-by-nc-4-0-pt-br) |
 | Materiais de terceiros | Respectivos termos de licenciamento |
@@ -176,7 +176,7 @@ Parte do acervo reúne materiais de fontes externas, como conjuntos de dados, pu
 A documentação de cada área de estudo apresenta as fontes dos conjuntos de dados, as condições de licenciamento, os requisitos de atribuição e as limitações de proveniência conhecidas.
 
 | Área de estudo | Documentação |
-|---|---|
+| --- | --- |
 | 03 — Estatística | [Proveniência dos dados](./03_statistics/README.pt-BR.md#dataset-provenance) |
 | 09 — Sistemas de Recomendação | [Proveniência dos dados](./09_recommender_systems/README.pt-BR.md#dataset-provenance) |
 | 10 — Big Data e Processamento Distribuído | [Proveniência dos dados](./10_big_data_distributed_processing/README.pt-BR.md#dataset-provenance) |

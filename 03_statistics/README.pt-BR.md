@@ -49,7 +49,7 @@
 A pasta `datasets/` contém dois arquivos CSV utilizados pelos notebooks e um CSV histórico preservado como referência de proveniência. Quando faltam evidências, esta documentação **não comprova titularidade dos direitos, integridade em relação à fonte ou autorização para redistribuição**.
 
 | Arquivo versionado | Registros | Notebooks | Evidências de origem e limitações |
-|---|---:|---|---|
+| --- | ---: | --- | --- |
 | [`candidatos_sinteticos.csv`](./datasets/candidatos_sinteticos.csv) | 24 registros fictícios | 01 e 02 | Base sintética independente, construída por regras aritméticas determinísticas, sem dados históricos. Não representa pessoas ou populações reais. |
 | [`tx_desocupacao_estados_br_original.csv`](./datasets/tx_desocupacao_estados_br_original.csv) | 27 unidades da Federação | Arquivo histórico; não lido pelo notebook 02 atual | Taxas estaduais selecionadas coincidem com as explicitamente informadas para o **2º trimestre de 2020** na notícia da [PNAD Contínua do IBGE](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28700-desemprego-avanca-em-11-estados-no-2-trimestre-amapa-e-para-tem-queda). A comparação integral com a tabela oficial, a cadeia de custódia e a autorização de redistribuição permanecem sem verificação nesta auditoria. |
 | [`tx_desocupacao_estados_br.csv`](./datasets/tx_desocupacao_estados_br.csv) | 27 unidades da Federação | 02 | Cópia normalizada do arquivo anterior: removidos BOM UTF-8 e espaços excedentes, separador alterado de ponto e vírgula para vírgula; taxas históricas preservadas. |
@@ -69,7 +69,7 @@ O resumo de desocupação descreve a distribuição das taxas entre 27 unidades 
 Execute os notebooks a partir de `03_statistics/` e preserve os CSVs em `datasets/`. Os exemplos escrevem os resultados gerados em `outputs/`; não sobrescreva os dados de entrada. Os hashes abaixo identificam a **cópia arquivada local conferida nesta documentação**, não são hashes oficiais das fontes.
 
 | Arquivo de entrada local | SHA-256 dos bytes arquivados |
-|---|---|
+| --- | --- |
 | `candidatos_sinteticos.csv` | `c6e249a3d335de0cd93e4721d1b96c689dc390917491432e1b4d28c266ae3c61` |
 | `tx_desocupacao_estados_br_original.csv` | `1bbbec63b2b759efa1ce770dfafe4bdb672df71becbbba95027f77d72c665d59` |
 | `tx_desocupacao_estados_br.csv` | `420d3f7f077f74dab0470fdc6f9d2b4d67f1e0152bb018781bab9d6c6eb692d0` |
@@ -133,16 +133,16 @@ As seções de exportação dos notebooks geram 24 tabelas CSV e 15 figuras PNG.
 
 ##### Leituras Fundamentais
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| OpenIntro Statistics (4ª ed.) | Diez, Çetinkaya-Rundel & Barr | 2019 | [Online](https://www.openintro.org/book/os/) |
-| Think Stats (3ª ed.) | Allen B. Downey | 2025 | [Online](https://allendowney.github.io/ThinkStats/) |
+| Referência | Acesso |
+| --- | :---: |
+| Diez, Çetinkaya-Rundel & Barr (2019). *OpenIntro Statistics* (4ª ed.). | [Online](https://www.openintro.org/book/os/) |
+| Allen B. Downey (2025). *Think Stats* (3ª ed.). | [Online](https://allendowney.github.io/ThinkStats/) |
 
 ##### Leituras Complementares
 
-| Obra | Autor(es) | Ano | Acesso |
-|---|---|:---:|---|
-| Think Bayes (2ª ed.) | Allen B. Downey | 2021 | [Online](https://allendowney.github.io/ThinkBayes2/) |
+| Referência | Acesso |
+| --- | :---: |
+| Allen B. Downey (2021). *Think Bayes* (2ª ed.). | [Online](https://allendowney.github.io/ThinkBayes2/) |
 
 ---
 
