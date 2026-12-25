@@ -1,23 +1,24 @@
-# Core versions were tested with Python 3.14.4.
+# Academic dependencies for Python 3.14.4.
+# Versions are centralized in ../constraints.txt.
 
 # Notebook environment
-ipykernel==7.4.0
+-r ../requirements.txt
 
 # Data processing
-numpy==2.5.5
-pandas==3.1.2
+numpy
+pandas
 
 # Visualization
-matplotlib==3.11.2
+matplotlib
 
 # Image processing
-pillow==13.0.0
+pillow
 
 # Machine learning
-joblib==1.6.0
-scikit-learn==1.10.0
+joblib
+scikit-learn
 
 # Optional dependencies
-# Tested CPU runtime on Linux x86_64 with Python 3.14.4 used protobuf==7.37.0 and wrapt==2.5.2.
-# keras==3.16.0
-# tensorflow-cpu==2.22.0
+# Tested CPU runtime on Linux x86_64 with Python 3.14.4 used the centrally constrained protobuf and wrapt versions.
+# keras
+# tensorflow-cpu

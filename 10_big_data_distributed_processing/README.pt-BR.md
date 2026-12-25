@@ -23,7 +23,7 @@
 | Notebook | Guia Técnico |
 | --- | :---: |
 | [01 - Fundamentos de Big Data e Arquiteturas](./01_fundamentos_big_data.ipynb) | [PDF](./reference_materials/01_fundamentos_big_data.pdf) |
-| [02 - Hadoop, HDFS e Localidade](./02_hdfs_hadoop.ipynb) | [PDF](./reference_materials/02_hdfs_hadoop.pdf) |
+| [02 - Hadoop, HDFS e Localidade dos Dados](./02_hdfs_hadoop.ipynb) | [PDF](./reference_materials/02_hdfs_hadoop.pdf) |
 | [03 - MapReduce: Map, Shuffle e Reduce](./03_mapreduce_fundamentos.ipynb) | [PDF](./reference_materials/03_mapreduce_fundamentos.pdf) |
 | [04 - MapReduce Aplicado a Voos](./04_mapreduce_voos.ipynb) | [PDF](./reference_materials/04_mapreduce_voos.pdf) |
 | [05 - TF-IDF e MapReduce](./05_tfidf_mapreduce.ipynb) | [PDF](./reference_materials/05_tfidf_mapreduce.pdf) |
@@ -31,7 +31,7 @@
 | [07 - Spark RDD](./07_spark_rdd.ipynb) | [PDF](./reference_materials/07_spark_rdd.pdf) |
 | [08 - DataFrames e Esquemas Explícitos](./08_dataframes_esquemas.ipynb) | [PDF](./reference_materials/08_dataframes_esquemas.pdf) |
 | [09 - Spark SQL e Joins](./09_spark_sql_joins.ipynb) | [PDF](./reference_materials/09_spark_sql_joins.pdf) |
-| [10 - Particionamento, Shuffle e Assimetria de Carga](./10_particionamento_shuffle.ipynb) | [PDF](./reference_materials/10_particionamento_shuffle.pdf) |
+| [10 - Particionamento, Shuffle e Desequilíbrio de Carga (skew)](./10_particionamento_shuffle.ipynb) | [PDF](./reference_materials/10_particionamento_shuffle.pdf) |
 | [11 - ETL e Qualidade dos Dados](./11_etl_qualidade.ipynb) | [PDF](./reference_materials/11_etl_qualidade.pdf) |
 | [12 - Features e Pipelines de Aprendizado de Máquina](./12_ml_features_pipelines.ipynb) | [PDF](./reference_materials/12_ml_features_pipelines.pdf) |
 | [13 - Classificação e Avaliação](./13_ml_classificacao.ipynb) | [PDF](./reference_materials/13_ml_classificacao.pdf) |
@@ -63,9 +63,9 @@ Os três arquivos de entrada abaixo integram a versão publicada. A proveniênci
 <details>
 <summary><strong>Proveniência e integridade</strong></summary>
 
-- **Voos:** a auditoria de 19/11/2026 confirmou os 10.000 registros, incluindo multiplicidades, nos 162.049 registros da fonte fixa. O [`DESCRIPTION` do commit](https://github.com/ismayc/pnwflights14/blob/0a122d90c17075aad22ecedfade7d581310e0fcc/DESCRIPTION) declara CC0 conforme o registro da auditoria; o método original de seleção da amostra é desconhecido. O hash da cópia apresentada em 24/11 coincide com o auditado.
+- **Voos:** a auditoria de 19/11/2026 confirmou os 10.000 registros, incluindo multiplicidades, nos 162.049 registros da versão identificada da fonte. O [`DESCRIPTION` do commit](https://github.com/ismayc/pnwflights14/blob/0a122d90c17075aad22ecedfade7d581310e0fcc/DESCRIPTION) declara CC0 conforme o registro da auditoria; o método original de seleção da amostra é desconhecido. O hash da cópia apresentada em 24/11 coincide com o auditado.
 - **Aeroportos:** o pacote histórico publicado em 22/07/2014 declara CC0 e identifica [OpenFlights](https://openflights.org/data.php) como fonte coletada em 27/06/2014. Comparação integral do objeto `airports.rda` com o CSV em 24/11/2026: 1.397 linhas, sete colunas, 9.779 valores, quatro diferenças de arredondamento decimal inferiores a 1e-10 e nenhuma divergência substantiva. O CSV é uma representação da base histórica; para preservar os termos da fonte, a redistribuição adota ODbL/DbCL (licenças declaradas atualmente pelo OpenFlights). Não se conhece toda a cadeia de custódia intermediária. Dados históricos, não um cadastro aeroportuário atual.
-- **Crédito:** J. R. Quinlan, [Credit Approval, UCI](https://doi.org/10.24432/C5FS30), CC BY 4.0. O arquivo local renomeado foi validado quanto ao esquema, 690 registros e 16 campos; identidade binária integral upstream não demonstrada nesta remediação. O exercício tem finalidade didática e não fundamenta decisões reais. A licença da fonte exige atribuição e indicação de alterações, quando aplicável; a revisão não comprova nova autorização para redistribuir a cópia local.
+- **Crédito:** J. R. Quinlan, [Credit Approval, UCI](https://doi.org/10.24432/C5FS30), CC BY 4.0. O arquivo local renomeado foi validado quanto ao esquema, 690 registros e 16 campos; a identidade binária com o arquivo original da fonte não foi demonstrada. O exercício tem finalidade didática e não fundamenta decisões reais. A licença da fonte exige atribuição e indicação de alterações, quando aplicável; a revisão não comprova nova autorização para redistribuir a cópia local.
 
 O notebook de crédito examina a estrutura da cópia local de 690 registros, incluindo marcadores de valores ausentes e rótulos históricos. Não interpreta o significado dos atributos anonimizados ou codificados nem treina um modelo para decisões operacionais de crédito. Preserve as lacunas de proveniência e os termos específicos das fontes; qualquer nova redistribuição exige revisão explícita.
 
@@ -158,15 +158,16 @@ Antes de aprovar o commit público de qualquer dataset local ou derivado, docume
 | --- | --- |
 | Programação | [Python](https://docs.python.org/3/), [documentação 3.14](https://docs.python.org/3.14/) |
 | Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
-| Computação Numérica | [NumPy](https://numpy.org/doc/stable/), [SciPy](https://docs.scipy.org/doc/scipy/) |
+| Computação Numérica | [NumPy](https://numpy.org/doc/stable/) |
 | Análise de Dados | [pandas](https://pandas.pydata.org/docs/) |
 | Gerenciamento de Bancos de Dados | [SQLite](https://www.sqlite.org/docs.html) |
 | Aprendizado de Máquina | [scikit-learn](https://scikit-learn.org/stable/) |
 | Conceitos de Computação Distribuída | [Apache Hadoop](https://hadoop.apache.org/docs/) |
 | Processamento Distribuído de Dados (opcional) | [Apache Spark](https://spark.apache.org/docs/latest/), [PySpark](https://spark.apache.org/docs/latest/api/python/), [Spark 4.1.4](https://spark.apache.org/docs/4.1.4/), [PySpark 4.1.4](https://spark.apache.org/docs/4.1.4/api/python/getting_started/index.html) |
+| Componentes opcionais do Spark | [Java](https://openjdk.org/), [Py4J](https://www.py4j.org/) |
 
 > [!NOTE]
-> As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Consulte [Instalação e Configuração](#installation) para conferir as demais ferramentas e os requisitos.
+> As dependências da disciplina estão em [`requirements.txt`](./requirements.txt), que inclui o ambiente comum da raiz. As versões de referência estão em [`constraints.txt`](../constraints.txt). SciPy está disponível como dependência transitiva do scikit-learn, não como dependência declarada diretamente pela disciplina.
 
 PySpark 4.1.4 e Java 17 foram utilizados em laboratórios Spark locais opcionais; os exemplos Hadoop/HDFS são conceituais, não implantação real de cluster.
 
@@ -191,7 +192,7 @@ python -m pip check
 
 #### 2. Inicie o JupyterLab e confira o kernel
 
-Se precisar de um kernel com nome próprio, registre-o antes de iniciar o JupyterLab.
+Se precisar de um kernel identificado por um nome específico, registre-o antes de iniciar o JupyterLab.
 
 ```bash
 python -m ipykernel install --user --name ds-10 --display-name "Data Science 10"
@@ -208,16 +209,16 @@ Selecione o kernel do ambiente ativo e confira `sys.executable` no notebook.
 Instalação adicional opcional (somente para os laboratórios correspondentes; verifique a compatibilidade da plataforma):
 
 ```bash
-python -m pip install "pyspark==4.1.4" "py4j==0.10.9.9"
+python -m pip install -c ../constraints.txt "pyspark" "py4j"
 python -m pip check
 ```
 
-O arquivo `requirements.txt` reúne as dependências principais. As versões opcionais do Spark estão registradas nos comentários do arquivo e no comando acima. A execução do Spark exige uma instalação compatível do Java.
+As versões de referência estão centralizadas em `../constraints.txt`. Use um ambiente isolado e verifique a compatibilidade antes de executar os notebooks. Java 17 é necessário para os laboratórios Spark.
 
 **Antes de executar os notebooks,** confira os três arquivos em `datasets/` e os respectivos hashes na seção [Proveniência](#dataset-provenance). A versão publicada contém os três arquivos de entrada auditados. Verifique os hashes e preserve os requisitos de revisão aplicáveis a novas publicações.
 
 <details>
-<summary><strong>Laboratórios Spark reais opcionais</strong></summary>
+<summary><strong>Laboratórios opcionais com execução local do Spark</strong></summary>
 
 **Ambiente registrado dos laboratórios Spark locais (Linux):** utilize o mesmo ambiente confiável selecionado no kernel. A execução registrada utilizou Python 3.14.4, Java 17, PySpark 4.1.4 e Py4J 0.10.9.9.
 
@@ -253,21 +254,21 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-**Ambiente registrado.** Python 3.14.4, JupyterLab 4.6.7, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 e Py4J 0.10.9.9. Não foram demonstradas instalação do zero nem invocação manual do kernel. Os avisos históricos de JVM/Hadoop/BLAS e de transporte TCP não criptografado do kernel foram preservados.
+**Ambiente homologado.** Linux x86_64, Python 3.14.4, JupyterLab 4.7.0, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 e Py4J 0.10.9.9. A instalação isolada e os 16 notebooks em modo padrão foram validados, assim como nove laboratórios Spark ativos.
 
-**Atualização pontual do solver.** Uma verificação posterior de compatibilidade substituiu o solver descontinuado `liblinear` por `lbfgs`, preservando a divisão temporal e os atributos. As 2.387 classificações de teste permaneceram iguais; as probabilidades e métricas de ordenação diferiram ligeiramente. Os dois CSVs de classificação e as prévias dos notebooks foram atualizados com os resultados do cálculo direcionado. As células de exportação e os notebooks completos não foram reexecutados.
+**Classificação temporal.** A regressão logística com `lbfgs` utilizou a divisão temporal e os atributos documentados. A validação reproduziu os três CSVs. Os dois arquivos de classificação descrevem o mesmo experimento.
 
-**Escopo e limitações.** Os registros não demonstram escalabilidade de clusters, tolerância a falhas em múltiplos nós, recuperação persistente em streaming ou generalização preditiva. Exercícios e extensões foram revisados editorialmente, não executados individualmente.
+**Escopo e limitações.** Exercícios e extensões foram revisados editorialmente, não executados individualmente.
 
-**Experimentos locais com Spark.** Os controles demonstram o comportamento das APIs e verificam propriedades específicas. O notebook 08 confere o exemplo de esquema com as 10.000 linhas e um conjunto de teste ilustrativo. O notebook 09 compara junções nas primeiras 300 linhas dos voos e em outro exemplo de teste. Os exemplos Spark ML dos notebooks 12 e 13 utilizam dados sintéticos separados, não o classificador temporal de voos. A execução `local[2]` não demonstra escalabilidade ou tolerância a falhas em múltiplos nós.
+**Experimentos locais com Spark.** Os controles demonstram o comportamento das APIs e verificam propriedades específicas. O notebook 08 confere a aplicação do esquema explícito aos 10.000 registros e um conjunto de teste ilustrativo. O notebook 09 compara junções nas primeiras 300 linhas dos voos e em outro exemplo de teste. Os exemplos Spark ML dos notebooks 12 e 13 utilizam dados sintéticos separados, não o classificador temporal de voos. A execução `local[2]` não demonstra escalabilidade ou tolerância a falhas em múltiplos nós.
 
-**Structured Streaming.** O exemplo opcional lê quatro eventos JSON sintéticos e verifica três agregações por janela/evento, com o gatilho `availableNow`, modo `complete`, destino em memória e checkpoint temporário. Não valida chegadas atrasadas entre lotes, recuperação persistente ou garantias de processamento exatamente uma vez de ponta a ponta.
+**Structured Streaming.** O exemplo opcional lê quatro eventos JSON sintéticos e verifica três agregações por janela/evento, com o gatilho `availableNow`, modo `complete`, destino de saída em memória e checkpoint temporário. Não valida eventos recebidos com atraso entre lotes, recuperação persistente ou garantias de processamento exatamente uma vez de ponta a ponta.
 
 Em um ambiente novo, selecione o kernel apropriado e utilize **Restart Kernel → Run All Cells**. Os laboratórios Spark opcionais emitem o marcador `SPARK_LAB_OK_NN` apenas após a conclusão bem-sucedida do subprocesso.
 
 #### Integridade dos Dados e Proteção no Git
 
-O estado do [`.gitignore` da raiz](../.gitignore) e do rastreamento Git deve ser conferido antes de publicação. Os três datasets necessários estão rastreados na cópia publicada. Confira os hashes na raiz da área:
+O estado do [`.gitignore` da raiz](../.gitignore) e do rastreamento Git deve ser conferido antes de publicação. Os três datasets necessários estão rastreados na cópia publicada. Confira os hashes na pasta da disciplina:
 
 ```bash
 sha256sum datasets/flights.csv datasets/airports.csv datasets/crx_data.data
@@ -286,7 +287,7 @@ Compare com a tabela de proveniência; não use `git add -f` para contornar outr
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Confira o ambiente ativo com `python -m pip check`. Reproduza em uma cópia isolada da disciplina, preservando caminhos relativos e nomes dos arquivos. Selecione o kernel apropriado e reinicie-o antes de executar todas as células; siga as instruções de instalação dos laboratórios opcionais. As células de exportação podem substituir CSVs individuais; confira os novos resultados em relação aos hashes e métricas registrados antes de considerar qualquer publicação. A substituição individual não constitui transação dos três arquivos. Documente diferenças.
+Confira o ambiente ativo com `python -m pip check`. Reproduza em uma cópia isolada da disciplina, preservando caminhos relativos e nomes dos arquivos. Selecione o kernel apropriado e reinicie-o antes de executar todas as células; siga as instruções de instalação dos laboratórios opcionais. As células de exportação podem substituir CSVs individuais; confira os novos resultados em relação aos hashes e métricas registrados antes de considerar qualquer publicação. A substituição individual dos arquivos não garante uma atualização atômica do conjunto de três CSVs. Documente diferenças.
 
 </details>
 

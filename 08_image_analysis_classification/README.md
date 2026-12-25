@@ -97,14 +97,14 @@ Figures and numerical results are embedded in the notebooks. Notebook 02 disting
 | Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
 | Numerical Computing | [NumPy](https://numpy.org/doc/stable/), [SciPy](https://docs.scipy.org/doc/scipy/) |
 | Data Visualization | [Matplotlib](https://matplotlib.org/stable/) |
-| Image Processing | [scikit-image](https://scikit-image.org/docs/stable/), [OpenCV 4.x](https://docs.opencv.org/4.x/), [OpenCV 5.x](https://docs.opencv.org/5.x/) |
+| Image Processing | [scikit-image](https://scikit-image.org/docs/stable/), [OpenCV 4.13.0](https://docs.opencv.org/4.13.0/), [OpenCV 5.x](https://docs.opencv.org/5.x/) |
 | Machine Learning | [scikit-learn](https://scikit-learn.org/stable/) |
 | Object Detection (optional) | [dlib](https://dlib.net/) |
-| Deep Learning (optional) | [TensorFlow](https://www.tensorflow.org/guide), [Keras](https://keras.io/guides/) |
-| Model Inference (optional) | [ONNX Runtime](https://onnxruntime.ai/docs/) |
+| Deep Learning (optional) | [TensorFlow CPU](https://www.tensorflow.org/guide) 2.22.0, [Keras](https://keras.io/guides/) 3.16.0 |
+| Model Inference (optional) | [ONNX](https://onnx.ai/), [ONNX Runtime](https://onnxruntime.ai/docs/) |
 
 > [!NOTE]
-> Python dependencies are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for additional tools and requirements.
+> Study-area dependencies are listed in [`requirements.txt`](./requirements.txt), which includes the common root environment. Reference versions are centralized in [`constraints.txt`](../constraints.txt).
 
 ---
 
@@ -121,7 +121,7 @@ cd 08_image_analysis_classification
 **Windows without activation:** If virtual environment activation is blocked, use these commands instead of the installation and JupyterLab launch commands in the steps below. Verify the kernel as described in step 2.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt ipykernel
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
@@ -129,13 +129,11 @@ cd 08_image_analysis_classification
 #### 1. Install dependencies and verify the environment
 
 ```bash
-python -m pip install -r requirements.txt ipykernel
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-The minimum JupyterLab version reflects the recorded security baseline, not a guarantee of security or successful installation on every platform.
-
-JupyterLab is included in the requirements, and ipykernel is installed alongside them. The core dependencies are not pinned; this is not a validated cross-platform dependency lock. Record the installed versions and check compatibility before running the notebooks.
+Reference versions, including JupyterLab, are centralized in `../constraints.txt`. They do not guarantee security or compatibility on every platform. Use an isolated environment and check compatibility before running the notebooks.
 
 #### 2. Start JupyterLab and verify the kernel
 
@@ -157,6 +155,37 @@ Notebook 10 reads `haarcascade_frontalface_default.xml` from the installed OpenC
 
 #### Optional Laboratories
 
+During validation on December 24, 2026 (Linux x86_64, Python 3.14.4), dlib 20.0.1 was built locally from the official PyPI source distribution with CUDA and FFmpeg disabled. Verify the source SHA-256 before building: `7cb2a09467de032332c743bc967007f016598c66c9c9ebc54a5b66d3d9e46d54`. The resulting local wheel had SHA-256 `23955267d7d37b94981a38633a4570ac7bdb5a1ec1c7fe200f52490e84d31e53`; new builds may produce different hashes. Do not use unverified third-party wheels.
+
+To reproduce the CPU build, run from the study area directory with Python 3.14.4, GCC/G++ 15.2.0 and an activated academic environment. The temporary build environment is independent. The commands below reconstruct the validated procedure; they are not a new execution.
+
+```bash
+BUILD=$(mktemp -d)
+python -m venv "$BUILD/venv"
+"$BUILD/venv/bin/python" -m pip install cmake==4.5.1 setuptools==84.2.1 wheel==0.48.0 packaging==26.4
+"$BUILD/venv/bin/python" -m pip download --no-deps --no-binary=:all: --no-build-isolation --index-url https://pypi.org/simple -d "$BUILD" dlib==20.0.1
+printf '%s  %s\n' '7cb2a09467de032332c743bc967007f016598c66c9c9ebc54a5b66d3d9e46d54' "$BUILD/dlib-20.0.1.tar.gz" | sha256sum -c -
+tar -xzf "$BUILD/dlib-20.0.1.tar.gz" -C "$BUILD"
+mkdir -p "$BUILD/wheels"
+(
+  cd "$BUILD/dlib-20.0.1"
+  export PATH="$BUILD/venv/bin:$PATH"
+  "$BUILD/venv/bin/python" setup.py bdist_wheel --dist-dir "$BUILD/wheels" --no DLIB_USE_CUDA --no DLIB_USE_FFMPEG
+)
+sha256sum "$BUILD"/wheels/*.whl
+python -m pip install -c ../constraints.txt "$BUILD"/wheels/*.whl
+python -m pip check
+python -c 'import dlib; assert not dlib.DLIB_USE_CUDA; print(dlib.__version__)'
+```
+
+```bash
+python -m pip install -c ../constraints.txt --only-binary=:all: tensorflow-cpu keras
+# ONNX
+python -m pip install -c ../constraints.txt --only-binary=:all: onnx onnxruntime
+python -m pip check
+```
+
+
 Select the kernel of your isolated virtual environment (for example, `.venv`). OpenCV and scikit-image are required in the notebooks that import them. The optional laboratories in notebooks 13–15 are disabled by default; install only the compatible packages needed for the selected laboratory. No packages are installed automatically.
 
 | Notebook | Technology | Execution flag |
@@ -165,7 +194,7 @@ Select the kernel of your isolated virtual environment (for example, `.venv`). O
 | 14 | TensorFlow/Keras | `EXECUTAR_CNN` |
 | 15 | ONNX and ONNX Runtime | `EXECUTAR_ONNX` |
 
-Check Python and platform compatibility. Use only authorized, compatible packages or locally verified artifacts. The historical environments and versions in the [recorded procedures](#optional-validation) are not installation requirements or guarantees. Do not run archived activation commands. If a dependency is unavailable, leave the laboratory disabled and record it as unexecuted.
+Check compatibility with your Python version and platform. Use only authorized, compatible packages or locally verified artifacts. The [validation records](#optional-validation) describe the tested environment and do not guarantee compatibility with other configurations. If a dependency is unavailable, leave the laboratory disabled and record it as unexecuted.
 
 Enable the corresponding flag only for deliberate manual execution in a temporary copy, after checking the active virtual-environment interpreter. Do not change the published notebooks, publish enabled flags or replace the original default results with optional-run outputs. A skipped laboratory is not a successful run. Verify other platforms and environment configurations separately.
 
@@ -194,126 +223,31 @@ See this study area's [validation results, recorded environments and limitations
 
 **Evaluation and fairness.** The bootstrap examples illustrate how resampling by person preserves within-person dependence in the grouped example, unlike independent resampling of observations. Small samples and synthetic labels cannot support demographic fairness conclusions or a general coverage guarantee.
 
-**Integrated optional laboratories.** Notebooks 13–15 include executable optional laboratories. The historical runs invoked their respective isolated environments from the main Python kernel. Their recorded results follow:
+#### Integrated optional laboratories — December 2026
+
+All three laboratories passed in default and active modes in an isolated CPU environment containing the common dependencies (18 executed cells).
 
 | Notebook | New integrated experiment | Observed result and scientific scope |
 |---|---|---|
-| [13 — dlib](./13_hog_dlib_detectores.ipynb) | HOG frontal-face detector in `~/dlib-env` | dlib **20.0.1**; one candidate on the sample image; zero on an empty control. **No ground truth or face-recognition accuracy**. |
-| [14 — CNN](./14_cnn_transfer_learning_visual.ipynb) | Small CNN trained from scratch in `~/deep-learning-env` | TensorFlow **2.22.0-rc0**; **2 epochs**, 60 training and 20 test synthetic samples; 1.0 synthetic test accuracy. **No pretrained weights, real-image benchmark, or validated transfer learning**. |
-| [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | ONNX arithmetic image-tensor graph evaluated in `~/onnx-env` | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; maximum numerical difference from NumPy **0.0**. **Not an image-classification model**. |
+| [13 — dlib](./13_hog_dlib_detectores.ipynb) | HOG frontal-face detector | dlib **20.0.1**; one candidate on the sample image; zero on an empty control. **No ground truth or face-recognition accuracy**. |
+| [14 — CNN](./14_cnn_transfer_learning_visual.ipynb) | Small CNN trained from scratch | TensorFlow **2.22.0**; **2 epochs**, 60 training and 20 test synthetic samples; 1.0 synthetic test accuracy. **No pretrained weights, real-image benchmark, or validated transfer learning**. |
+| [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | ONNX computational graph performing arithmetic on an image tensor | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; maximum numerical difference from NumPy **0.0**. **Not an image-classification model**. |
 
-The environments above describe historical runs. An unavailable optional environment must not be counted as a successful laboratory run. The notebooks retain outputs from default runs; optional results are documented separately. No external datasets, mandatory exported artifacts, model-weight downloads or new `outputs/` files are required. These demonstrations do not establish production accuracy, robustness, fairness or biometric identification.
+An unavailable optional environment must not be counted as a successful laboratory run. The notebooks retain outputs from default runs; optional results are documented separately. No external datasets, mandatory exported artifacts, model-weight downloads or new `outputs/` files are required. These demonstrations do not establish production accuracy, robustness, fairness or biometric identification.
 
 **CNN training and ONNX inference.** The optional CNN trains from scratch on 80 synthetic RGB images with horizontal or vertical stripes: 60 training images, 20 test images, two epochs and no separate validation split. The recorded 100% accuracy applies only to this example. The ONNX exercise checks tensor layout and arithmetic agreement with NumPy, not visual classification or pretrained inference.
 
-**Historical note.** The separate basic functional tests below were recorded on November 14, before the three optional laboratories were integrated into the notebooks. They remain documented for reproducibility.
 
 </details>
 
 <a id="optional-validation"></a>
 
-<details>
-<summary><strong>Historical optional laboratory checks (archival procedures)</strong></summary>
-
-##### Reproducible verification of optional laboratories — November 14, 2026
-
-The author executed the following **three separate basic functional tests** after reviewing the core notebooks. They verify basic installation and inference in isolated Python environments, not model training, prediction accuracy or performance on real-world images. The tests ran outside the notebooks without modifying their executable cells.
-
-| Notebook | Isolated environment | Observed evidence | Scope |
-|---|---|---|---|
-| 13 — dlib | `~/dlib-env` · dlib 20.0.1 | `fhog_object_detector`, zero detections on a blank 128×128 RGB image | Detector initialization and execution; **not** face-detection accuracy |
-| 14 — TensorFlow/Keras | `~/deep-learning-env` · Python 3.14.4 · TensorFlow 2.22.0-rc0 · CPU | A four-layer CNN was built (3,826 parameters) and returned shape `(1, 2)` with probabilities `[0.17734568, 0.82265437]` | Synthetic forward pass of an **untrained** network |
-| 15 — ONNX Runtime | `~/onnx-env` · `CPUExecutionProvider` | Input `[[1., 2., 3.]]` → output `[[3., 5., 7.]]`, matching NumPy | ONNX graph loading and CPU inference; **not** image-model inference |
-
-These were separate tests: the standard `jupyter-env` was used for the main notebook cells; TensorFlow was checked using the registered `Python 3.14 — Deep Learning` kernel. The optional dependencies do **not** need to be installed together or added to `requirements.txt`.
-
-**A. TensorFlow/Keras — notebook 14 (run in `deep-learning-env`):**
-
-```bash
-source "$HOME/deep-learning-env/bin/activate"
-python -c 'import tensorflow as tf; print(tf.__version__, tf.config.list_physical_devices())'
-```
-
-In a new temporary notebook cell using the Deep Learning kernel, or in a Python session within that environment:
-
-```python
-import tensorflow as tf
-import numpy as np
-
-model = tf.keras.Sequential([
-    tf.keras.Input(shape=(32, 32, 3)),
-    tf.keras.layers.Conv2D(8, 3, activation="relu"),
-    tf.keras.layers.MaxPooling2D(),
-    tf.keras.layers.Flatten(),
-    tf.keras.layers.Dense(2, activation="softmax"),
-])
-model.summary()
-y = model(tf.random.uniform((1, 32, 32, 3)), training=False).numpy()
-assert y.shape == (1, 2)
-assert np.isfinite(y).all()
-assert np.allclose(y.sum(axis=1), 1, atol=1e-5)
-print("Output shape:", y.shape, "Probabilities:", y)
-```
-
-A `ModuleNotFoundError` for `skimage` when running the **full** notebook in `deep-learning-env` means that environment does not contain the standard image-processing dependencies; it does not invalidate this separate TensorFlow check. Do not use `Run All` with the wrong kernel.
-
-**B. ONNX Runtime — notebook 15 (run in `onnx-env`):**
-
-```bash
-source "$HOME/onnx-env/bin/activate"
-python -m pip check
-```
-
-```python
-import numpy as np
-import onnx
-import onnxruntime as ort
-from onnx import TensorProto, helper
-
-x = helper.make_tensor_value_info("X", TensorProto.FLOAT, [1, 3])
-y = helper.make_tensor_value_info("Y", TensorProto.FLOAT, [1, 3])
-a = helper.make_tensor("two", TensorProto.FLOAT, [1], [2.0])
-b = helper.make_tensor("one", TensorProto.FLOAT, [1], [1.0])
-graph = helper.make_graph([
-    helper.make_node("Mul", ["X", "two"], ["tmp"]),
-    helper.make_node("Add", ["tmp", "one"], ["Y"]),
-], "onnx_smoke_test", [x], [y], initializer=[a, b])
-model = helper.make_model(graph, opset_imports=[helper.make_operatorsetid("", 13)])
-model.ir_version = 9
-onnx.checker.check_model(model)
-session = ort.InferenceSession(model.SerializeToString(), providers=["CPUExecutionProvider"])
-data = np.array([[1., 2., 3.]], dtype=np.float32)
-output = session.run(None, {"X": data})[0]
-assert output.shape == (1, 3) and np.allclose(output, data * 2 + 1)
-print("Providers:", session.get_providers(), "Output:", output)
-```
-
-**C. dlib — notebook 13 (run in `dlib-env`):**
-
-```bash
-source "$HOME/dlib-env/bin/activate"
-python -m pip check
-```
-
-```python
-import dlib
-import numpy as np
-
-detector = dlib.get_frontal_face_detector()
-blank_image = np.zeros((128, 128, 3), dtype=np.uint8)
-faces = detector(blank_image, 0)
-assert len(faces) == 0
-print("dlib:", dlib.__version__, "Detector:", type(detector).__name__, "Faces:", len(faces))
-```
-
-**Interpretation:** the author confirmed all 16 principal notebooks ran locally in JupyterLab on November 14, 2026, and subsequently confirmed these three independent smoke tests. This is not an independent reproduction or a benchmark. To recheck the main notebooks, select their standard Python kernel, then **Restart Kernel → Run All Cells**, inspecting outputs, plots, dependencies, and warnings.
-
-</details>
+See the [validation records](../VALIDATION.md#area-08). Use an isolated specialized environment containing the common dependencies and keep laboratories disabled by default.
 
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the active environment with `python -m pip check`. Select the kernel of your own virtual environment in JupyterLab and restart it before running all cells. For optional labs, follow current setup instructions and consult the [recorded validation](#optional-validation); do not run historical commands. Inspect actual outputs and document differences.
+Check the active environment with `python -m pip check`. In JupyterLab, select the kernel for your virtual environment and restart it before running all cells. For optional labs, follow the setup instructions and compare your results with the [validation records](#optional-validation). Document any differences.
 
 </details>
 

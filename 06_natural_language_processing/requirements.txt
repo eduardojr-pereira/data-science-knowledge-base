@@ -1,21 +1,22 @@
-# Core versions were tested with Python 3.14.4.
+# Academic dependencies for Python 3.14.4.
+# Versions are centralized in ../constraints.txt.
 
-# Install JupyterLab and ipykernel separately as described in the README.
+# Notebook environment
+-r ../requirements.txt
 
 # Data processing
-numpy==2.5.5
-pandas==3.1.2
-
-# Scientific computing
-scipy==1.18.1
+numpy
+pandas
 
 # Machine learning
-scikit-learn==1.10.0
+scikit-learn
 
 # Natural language processing
-nltk==3.10.4
+nltk
 
 # Optional dependencies
 # Install the compatible pt_core_news_sm model separately for spaCy examples.
 # spacy
 # Notebook 14 checks for sentence-transformers without running an encoder.
+# sentence-transformers
+# Use the official CPU PyTorch wheel and the compatible spaCy model.

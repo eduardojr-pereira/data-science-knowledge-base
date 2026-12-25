@@ -190,12 +190,11 @@ Treat published derived rankings, predictions and summaries in `outputs/` as pot
 | Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
 | Numerical Computing | [NumPy](https://numpy.org/doc/stable/), [SciPy](https://docs.scipy.org/doc/scipy/) |
 | Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
-| Data Visualization | [Matplotlib](https://matplotlib.org/stable/) |
 | Machine Learning | [scikit-learn](https://scikit-learn.org/stable/) |
 | Recommender Systems (optional) | [Surprise](https://surprise.readthedocs.io/) |
 
 > [!NOTE]
-> Python dependencies are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for additional tools and requirements.
+> Study-area dependencies are listed in [`requirements.txt`](./requirements.txt), which includes the common root environment. Reference versions are centralized in [`constraints.txt`](../constraints.txt).
 
 Surprise is optional; the core notebooks do not require it. The zero-filled `TruncatedSVD` demonstration is not factorization optimized on observed ratings.
 
@@ -234,7 +233,7 @@ python -m jupyterlab
 
 Select the kernel for the active environment and check `sys.executable` in the notebook.
 
-Installed package versions may differ from those recorded in the December 12, 2026 validation. Dependency ranges do not constitute a fully locked environment.
+Reference versions are pinned in `../constraints.txt`. Historical environments may differ; revalidate when changing versions.
 
 **Before running the notebooks:** `datasets/ratings.csv` and `datasets/movies.csv` are included when cloning this repository. Notebook 16 generates its own synthetic book catalog and interactions; no additional book files are needed. Do not commit private academic materials or datasets of uncertain redistribution status.
 
@@ -251,8 +250,6 @@ See this study area's [validation results, recorded environments and limitations
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
-
-Successful execution establishes that cells completed in the tested environment, not scientific validity, freedom from data leakage or production predictive performance.
 
 **Evaluation principles.** Imputed zeros are not observed ratings (05–09); `TruncatedSVD` is not a substitute for factorization trained on observed ratings (09); MAE and RMSE do not replace Top-K ranking metrics (11–12); and full-dataset signals must not be reused as training information in held-out evaluation (14).
 
@@ -294,7 +291,7 @@ Check the active environment with `python -m pip check`. Follow the [installatio
 </details>
 
 > [!CAUTION]
-> Execution without errors does not prove scientific validity, leakage freedom or production performance. MovieLens and its derivatives remain subject to GroupLens terms; see [usage terms](#rights).
+> Execution without errors does not prove scientific validity, absence of data leakage or production performance. MovieLens and its derivatives remain subject to GroupLens terms; see [usage terms](#rights).
 
 ---
 

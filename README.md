@@ -7,7 +7,7 @@
 
 <p align="center"><a href="./README.pt-BR.md">Ler em português</a></p>
 
-*A structured collection of notebooks and technical references in Brazilian Portuguese, organized into 11 study areas covering programming, statistics, data analysis, machine learning and specialized applications.*
+*A structured collection of 137 notebooks and technical references in Brazilian Portuguese, organized into 11 study areas covering programming, statistics, data analysis, machine learning and specialized applications.*
 
 </div>
 
@@ -30,13 +30,13 @@ Each study area provides notebooks, technical guides and curated reading, suppor
 
 | # | Area | Focus | Notebooks | Open Library |
 |:---:|---|---|:---:|:---:|
-| 00 | [Supplementary Resources](./00_supplementary_resources/README.md) | Development environments, documentation, widgets and Polars. | 4 | [Reading](./00_supplementary_resources/README.md#open-library) |
+| 00 | [Supplementary Resources](./00_supplementary_resources/README.md) | Development environments and scientific documentation. | 2 | [Reading](./00_supplementary_resources/README.md#open-library) |
 | 01 | [Python Programming](./01_python_programming/README.md) | Python foundations, collections, NumPy, pandas and OOP. | 6 | [Reading](./01_python_programming/README.md#open-library) |
 | 02 | [Data Analysis & Visualization](./02_data_analysis_visualization/README.md) | Exploratory analysis, ETL, time series and visualization. | 7 | [Reading](./02_data_analysis_visualization/README.md#open-library) |
 | 03 | [Statistics](./03_statistics/README.md) | Probability, inference, hypothesis testing and statistical models. | 10 | [Reading](./03_statistics/README.md#open-library) |
 | 04 | [Relational & NoSQL Databases](./04_relational_nosql_databases/README.md) | SQL, data modeling and optional database laboratories. | 10 | [Reading](./04_relational_nosql_databases/README.md#open-library) |
 | 05 | [Machine Learning](./05_machine_learning/README.md) | Classical machine learning, evaluation and interpretability. | 17 | [Reading](./05_machine_learning/README.md#open-library) |
-| 06 | [Natural Language Processing](./06_natural_language_processing/README.md) | Text processing, classification, retrieval and NLP concepts. | 17 | [Reading](./06_natural_language_processing/README.md#open-library) |
+| 06 | [Natural Language Processing](./06_natural_language_processing/README.md) | Text processing, classification, information retrieval and NLP concepts. | 17 | [Reading](./06_natural_language_processing/README.md#open-library) |
 | 07 | [Deep Learning](./07_deep_learning/README.md) | Neural networks, training, regularization and attention architectures. | 20 | [Reading](./07_deep_learning/README.md#open-library) |
 | 08 | [Image Analysis & Classification](./08_image_analysis_classification/README.md) | Image processing, feature extraction, detection and classification. | 16 | [Reading](./08_image_analysis_classification/README.md#open-library) |
 | 09 | [Recommender Systems](./09_recommender_systems/README.md) | Collaborative filtering, recommendation ranking and evaluation. | 16 | [Reading](./09_recommender_systems/README.md#open-library) |
@@ -69,6 +69,8 @@ cd data-science-knowledge-base
 
 Consult the [setup guide](./CONTRIBUTING.md#setup) and the instructions specific to each study area.
 
+The root [`requirements.txt`](./requirements.txt) installs the common environment. Each study area incorporates the common environment dependencies and declares its own dependencies; reference versions are centralized in [`constraints.txt`](./constraints.txt). The validated reference uses Python 3.14.4 on Linux x86_64. Specialized optional laboratories have additional requirements described in their respective study areas.
+
 <details>
 <summary><strong>Repository tree (selected directories)</strong></summary>
 
@@ -84,6 +86,8 @@ data-science-knowledge-base/
 ├── SECURITY.md
 ├── CONTRIBUTING.md
 ├── VALIDATION.md
+├── requirements.txt
+├── constraints.txt
 ├── CITATION.cff
 ├── 00_supplementary_resources/
 │   ├── open_library/

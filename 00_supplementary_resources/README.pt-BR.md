@@ -8,7 +8,7 @@
 
 <p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
-*Ferramentas essenciais para análises de dados reprodutíveis, abrangendo ambientes Python, Markdown, notebooks interativos e análise de dados com Polars.*
+*Ferramentas essenciais para fluxos de trabalho reprodutíveis em ciência de dados, abrangendo ambientes Python, JupyterLab e documentação científica com Markdown.*
 
 </div>
 
@@ -24,36 +24,17 @@
 | --- | :---: |
 | [01 - Ambiente Python e JupyterLab](./01_ambiente_python_e_jupyterlab.ipynb) | [PDF](./reference_materials/ambientes_python_e_jupyterlab.pdf) |
 | [02 - Markdown e Documentação Científica](./02_markdown_e_documentacao_cientifica.ipynb) | [PDF](./reference_materials/markdown_e_documentacao.pdf) |
-| [03 - Widgets e Interatividade](./03_widgets_e_interatividade.ipynb) | [PDF](./reference_materials/widgets_e_interatividade.pdf) |
-| [04 - Polars e Análise de Dados](./04_polars_e_analise_de_dados.ipynb) | [PDF](./reference_materials/polars_e_analise_de_dados.pdf) |
 
 > [!TIP]
 > **Roteiro de estudo**
 >
 > 1. Configure o Python e o JupyterLab e confira o interpretador e o kernel.
 > 2. Estude os notebooks em ordem, usando os guias técnicos como referência.
-> 3. Documente um notebook com Markdown e conecte um controle interativo com ipywidgets a uma análise de dados.
-> 4. Compare as transformações de dados com Polars e pandas.
+> 3. Documente um notebook com Markdown, registrando o ambiente e os procedimentos de reprodução.
 
 #### Conjuntos de Dados e Resultados
 
 Todos os exemplos usam dados sintéticos criados para fins didáticos. Não é necessário obter conjuntos de dados externos.
-
-<details>
-<summary><strong>Resultados gerados</strong></summary>
-
-O notebook 04 demonstra operações com arquivos CSV e Parquet temporários e gera os seis arquivos abaixo na seção **Exportação de resultados**. A rotina valida os novos resultados antes de substituir os arquivos existentes e tenta restaurá-los em caso de falha na substituição. Execute o notebook na pasta da disciplina e evite gravações simultâneas.
-
-| Notebook | Arquivo | Formato |
-| :---: | --- | :---: |
-| [04](./04_polars_e_analise_de_dados.ipynb) | [Receita por categoria e mês](./outputs/polars_receita_categoria_mes.csv) | CSV |
-| [04](./04_polars_e_analise_de_dados.ipynb) | [Receita mensal](./outputs/polars_receita_mensal.csv) | CSV |
-| [04](./04_polars_e_analise_de_dados.ipynb) | [Receita por região](./outputs/polars_receita_por_regiao.csv) | CSV |
-| [04](./04_polars_e_analise_de_dados.ipynb) | [Unidades por produto](./outputs/polars_unidades_por_produto.csv) | CSV |
-| [04](./04_polars_e_analise_de_dados.ipynb) | [Dados de vendas de exemplo](./outputs/polars_vendas_exemplo.csv) | CSV |
-| [04](./04_polars_e_analise_de_dados.ipynb) | [Dados de vendas de exemplo](./outputs/polars_vendas_exemplo.parquet) | Parquet |
-
-</details>
 
 <a id="open-library"></a>
 
@@ -74,7 +55,7 @@ O notebook 04 demonstra operações com arquivos CSV e Parquet temporários e ge
 
 <a id="rights"></a>
 
-**Atribuição.** Joakim Sundnes, *Introduction to Scientific Programming with Python* (Springer, 2020), [DOI](https://doi.org/10.1007/978-3-030-50356-7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). O PDF oficial é compartilhado sem alterações, com os avisos originais preservados. A obra mantém sua própria licença, que não comprova permissão para reutilizar materiais de terceiros com créditos específicos.
+**Atribuição.** Joakim Sundnes, *Introduction to Scientific Programming with Python* (Springer, 2020), [DOI](https://doi.org/10.1007/978-3-030-50356-7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). O PDF oficial é compartilhado sem alterações, com os avisos originais preservados. A obra mantém sua própria licença, que não concede, por si só, permissão para reutilizar materiais de terceiros com créditos específicos.
 
 - [Markdown Guide](https://www.markdownguide.org/) — referência comunitária sobre a sintaxe Markdown.
 
@@ -87,12 +68,11 @@ O notebook 04 demonstra operações com arquivos CSV e Parquet temporários e ge
 | Categoria | Tecnologias |
 | --- | --- |
 | Programação | [Python](https://docs.python.org/3/) |
-| Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [IPython](https://ipython.readthedocs.io/), [ipykernel](https://ipykernel.readthedocs.io/), [ipywidgets](https://ipywidgets.readthedocs.io/) |
+| Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [IPython](https://ipython.readthedocs.io/), [ipykernel](https://ipykernel.readthedocs.io/) |
 | Documentação Científica | [Markdown](https://github.github.com/gfm/) |
-| Análise de Dados | [Polars](https://docs.pola.rs/), [pandas](https://pandas.pydata.org/docs/), [NumPy](https://numpy.org/doc/stable/) |
-| Visualização de Dados | [Matplotlib](https://matplotlib.org/stable/) |
+| Análise de Dados | [NumPy](https://numpy.org/doc/stable/) |
 
-As dependências Python estão listadas no arquivo [`requirements.txt`](./requirements.txt).
+As dependências da disciplina estão em [`requirements.txt`](./requirements.txt), que inclui o ambiente comum da raiz. As versões de referência estão em [`constraints.txt`](../constraints.txt).
 
 ---
 
@@ -113,19 +93,17 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-As versões das dependências podem variar entre instalações. Se houver problemas de compatibilidade, consulte o ambiente de referência na seção Testes e Validação.
+As versões de referência são fixadas em `../constraints.txt`; o ambiente histórico abaixo não define a instalação atual.
 
 #### 2. Inicie o JupyterLab e confira o kernel
 
-Inicie o JupyterLab na pasta da disciplina para que os caminhos relativos dos dados e resultados funcionem corretamente.
+Inicie o JupyterLab na pasta da disciplina para manter a consistência dos caminhos relativos.
 
 ```bash
 python -m jupyterlab
 ```
 
 Selecione o kernel do ambiente ativo e confira `sys.executable` no notebook 01. Use `ipykernel` para registrar um kernel com nome próprio apenas se necessário.
-
-O `pyarrow` não é necessário para os exemplos atuais. Algumas conversões entre Polars e pandas podem exigir essa dependência.
 
 ---
 
@@ -139,18 +117,11 @@ O `pyarrow` não é necessário para os exemplos atuais. Algumas conversões ent
 Consulte os [resultados, ambientes registrados e limites da validação](../VALIDATION.md#area-00-pt-br) desta disciplina. Os detalhes técnicos e os procedimentos de reprodução permanecem abaixo.
 
 <details>
-<summary><strong>Ambiente de referência</strong></summary>
+<summary><strong>Ambiente registrado</strong></summary>
 
-Python 3.14.4 · JupyterLab 4.6.7 · ipykernel 7.4.0 · ipywidgets 8.1.9 · NumPy 2.5.5 · pandas 3.1.2 · Polars 2.2.0.
+Python 3.14.4 · JupyterLab 4.6.7 · ipykernel 7.4.0 · NumPy 2.5.5 · pandas 3.1.2.
 
-Essas versões documentam o ambiente de referência, sem constituir requisitos exatos de instalação ou uma lista completa de dependências.
-
-</details>
-
-<details>
-<summary><strong>Detalhes técnicos da validação</strong></summary>
-
-A validação anterior confirmou que a receita líquida coincidia entre a tabela de vendas e os resumos por região, mês e categoria/mês. O notebook 04 prepara as tabelas, verifica seus esquemas e sua igualdade antes da exportação e compara o total de unidades por produto. Os resultados esperados são **oito registros de vendas, 24 unidades vendidas e receita líquida de 630,00**.
+Essas versões documentam o ambiente registrado, sem constituir requisitos exatos de instalação ou uma lista completa de dependências.
 
 </details>
 
@@ -163,12 +134,9 @@ Verifique o ambiente Python ativo:
 python -m pip check
 ```
 
-No JupyterLab, selecione o kernel correto e escolha **Restart Kernel → Run All Cells**. Inspecione as tabelas, os gráficos, os controles interativos e os arquivos exportados conforme o notebook.
+No JupyterLab, selecione o kernel correto e escolha **Restart Kernel → Run All Cells**. Confira o interpretador, o kernel, os resultados das verificações de pacotes e a renderização do Markdown, conforme o notebook.
 
 </details>
-
-> [!CAUTION]
-> Os valores de vendas são ilustrativos, não observações reais. Verifique novamente a exibição dos widgets ao usar outra interface ou outro ambiente.
 
 ---
 

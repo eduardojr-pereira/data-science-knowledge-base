@@ -7,8 +7,8 @@
 <p align="center"><a href="#portugues">Ler em português</a></p>
 
 <p align="center">
-<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/code-scanning"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/codeql_enabled.svg" alt="CodeQL — Enabled"></a>
-<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/dependabot"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/dependabot_enabled.svg" alt="Dependabot — Enabled"></a>
+<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/actions/workflows/github-code-scanning/codeql"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/codeql_enabled.svg" alt="CodeQL — Enabled"></a>
+<img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/dependabot_enabled.svg" alt="Dependabot — Enabled">
 <a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/private_reporting_enabled.svg" alt="Private Reporting — Enabled"></a>
 </p>
 
@@ -80,8 +80,8 @@ Coordinate public disclosure through the private report. If the issue involves t
 <p align="center"><a href="#english">Read in English</a></p>
 
 <p align="center">
-<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/code-scanning"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/codeql_enabled.svg" alt="CodeQL — Enabled"></a>
-<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/dependabot"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/dependabot_enabled.svg" alt="Dependabot — Enabled"></a>
+<a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/actions/workflows/github-code-scanning/codeql"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/codeql_enabled.svg" alt="CodeQL — Enabled"></a>
+<img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/dependabot_enabled.svg" alt="Dependabot — Enabled">
 <a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/private_reporting_enabled.svg" alt="Private Reporting — Enabled"></a>
 </p>
 

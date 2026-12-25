@@ -7,7 +7,7 @@
 
 <p align="center"><a href="./README.md">Read in English</a></p>
 
-*Acervo estruturado de notebooks e referências técnicas, organizado em 11 áreas de estudo que abrangem programação, estatística, análise de dados, aprendizado de máquina e aplicações especializadas.*
+*Acervo estruturado de 137 notebooks e referências técnicas em português brasileiro, organizado em 11 áreas de estudo que abrangem programação, estatística, análise de dados, aprendizado de máquina e aplicações especializadas.*
 
 </div>
 
@@ -30,7 +30,7 @@ Cada área de estudo reúne notebooks, guias técnicos e leituras selecionadas, 
 
 | # | Área | Foco | Notebooks | Biblioteca Aberta |
 |:---:|---|---|:---:|:---:|
-| 00 | [Recursos Complementares](./00_supplementary_resources/README.pt-BR.md) | Ambientes de desenvolvimento, documentação, widgets e Polars. | 4 | [Leituras](./00_supplementary_resources/README.pt-BR.md#open-library) |
+| 00 | [Recursos Complementares](./00_supplementary_resources/README.pt-BR.md) | Ambientes de desenvolvimento e documentação científica. | 2 | [Leituras](./00_supplementary_resources/README.pt-BR.md#open-library) |
 | 01 | [Programação Python](./01_python_programming/README.pt-BR.md) | Fundamentos de Python, coleções, NumPy, pandas e orientação a objetos. | 6 | [Leituras](./01_python_programming/README.pt-BR.md#open-library) |
 | 02 | [Análise e Visualização de Dados](./02_data_analysis_visualization/README.pt-BR.md) | Análise exploratória, ETL, séries temporais e visualização. | 7 | [Leituras](./02_data_analysis_visualization/README.pt-BR.md#open-library) |
 | 03 | [Estatística](./03_statistics/README.pt-BR.md) | Probabilidade, inferência, testes de hipóteses e modelos estatísticos. | 10 | [Leituras](./03_statistics/README.pt-BR.md#open-library) |
@@ -40,12 +40,12 @@ Cada área de estudo reúne notebooks, guias técnicos e leituras selecionadas, 
 | 07 | [Aprendizado Profundo](./07_deep_learning/README.pt-BR.md) | Redes neurais, treinamento, regularização e arquiteturas de atenção. | 20 | [Leituras](./07_deep_learning/README.pt-BR.md#open-library) |
 | 08 | [Análise e Classificação de Imagens](./08_image_analysis_classification/README.pt-BR.md) | Processamento de imagens, extração de características, detecção e classificação. | 16 | [Leituras](./08_image_analysis_classification/README.pt-BR.md#open-library) |
 | 09 | [Sistemas de Recomendação](./09_recommender_systems/README.pt-BR.md) | Filtragem colaborativa, ranqueamento de recomendações e avaliação. | 16 | [Leituras](./09_recommender_systems/README.pt-BR.md#open-library) |
-| 10 | [Big Data e Processamento Distribuído](./10_big_data_distributed_processing/README.pt-BR.md) | MapReduce, Hadoop, Spark e fluxos de engenharia de dados. | 16 | [Leituras](./10_big_data_distributed_processing/README.pt-BR.md#open-library) |
+| 10 | [Big Data e Processamento Distribuído](./10_big_data_distributed_processing/README.pt-BR.md) | MapReduce, Hadoop, Spark e fluxos de trabalho em engenharia de dados. | 16 | [Leituras](./10_big_data_distributed_processing/README.pt-BR.md#open-library) |
 
 <a id="validation-limits"></a>
 <a id="validation"></a>
 
-Consulte os [resultados e limites das validações](./VALIDATION.md#portugues) de todas as disciplinas.
+Consulte os [resultados e limitações das validações](./VALIDATION.md#portugues) de todas as disciplinas.
 
 > [!CAUTION]
 > A reprodutibilidade dos notebooks depende da disponibilidade dos dados e do ambiente de execução. Os materiais são destinados ao aprendizado; o uso em produção requer validação independente.
@@ -69,10 +69,12 @@ cd data-science-knowledge-base
 
 Consulte o [guia de instalação](./CONTRIBUTING.md#setup-pt-br) e as instruções específicas de cada disciplina.
 
+O [`requirements.txt`](./requirements.txt) da raiz instala o ambiente comum. Cada disciplina incorpora as dependências do ambiente comum e declara suas dependências próprias; as versões de referência estão em [`constraints.txt`](./constraints.txt). O ambiente de referência homologado utiliza Python 3.14.4 em Linux x86_64. Os laboratórios opcionais especializados possuem requisitos adicionais descritos nas respectivas disciplinas.
+
 <details>
 <summary><strong>Árvore do repositório (diretórios selecionados)</strong></summary>
 
-Notebooks, READMEs e `requirements.txt` foram omitidos dentro de cada área para concisão.
+Para simplificar a apresentação, os notebooks, READMEs e arquivos `requirements.txt` de cada disciplina foram omitidos.
 
 ```text
 data-science-knowledge-base/
@@ -84,6 +86,8 @@ data-science-knowledge-base/
 ├── SECURITY.md
 ├── CONTRIBUTING.md
 ├── VALIDATION.md
+├── requirements.txt
+├── constraints.txt
 ├── CITATION.cff
 ├── 00_supplementary_resources/
 │   ├── open_library/
@@ -147,4 +151,4 @@ Os materiais de terceiros permanecem sujeitos aos respectivos termos de licencia
 
 Contribuições são bem-vindas. Consulte as [Diretrizes de Contribuição](./CONTRIBUTING.md#portugues) antes de abrir issues ou pull requests.
 
-Para reportar vulnerabilidades de segurança, siga a [Política de Segurança](./SECURITY.md#portugues).
+Para comunicar vulnerabilidades de segurança, siga a [Política de Segurança](./SECURITY.md#portugues).

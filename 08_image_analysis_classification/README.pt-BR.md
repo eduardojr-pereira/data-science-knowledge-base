@@ -94,14 +94,14 @@ As figuras e os resultados numéricos estão incorporados aos notebooks. O noteb
 | Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
 | Computação Numérica | [NumPy](https://numpy.org/doc/stable/), [SciPy](https://docs.scipy.org/doc/scipy/) |
 | Visualização de Dados | [Matplotlib](https://matplotlib.org/stable/) |
-| Processamento de Imagens | [scikit-image](https://scikit-image.org/docs/stable/), [OpenCV 4.x](https://docs.opencv.org/4.x/), [OpenCV 5.x](https://docs.opencv.org/5.x/) |
+| Processamento de Imagens | [scikit-image](https://scikit-image.org/docs/stable/), [OpenCV 4.13.0](https://docs.opencv.org/4.13.0/), [OpenCV 5.x](https://docs.opencv.org/5.x/) |
 | Aprendizado de Máquina | [scikit-learn](https://scikit-learn.org/stable/) |
 | Detecção de Objetos (opcional) | [dlib](https://dlib.net/) |
-| Aprendizado Profundo (opcional) | [TensorFlow](https://www.tensorflow.org/guide), [Keras](https://keras.io/guides/) |
-| Inferência de Modelos (opcional) | [ONNX Runtime](https://onnxruntime.ai/docs/) |
+| Aprendizado Profundo (opcional) | [TensorFlow CPU](https://www.tensorflow.org/guide) 2.22.0, [Keras](https://keras.io/guides/) 3.16.0 |
+| Inferência de Modelos (opcional) | [ONNX](https://onnx.ai/), [ONNX Runtime](https://onnxruntime.ai/docs/) |
 
 > [!NOTE]
-> As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Consulte [Instalação e Configuração](#installation) para conferir as demais ferramentas e os requisitos.
+> As dependências da disciplina estão em [`requirements.txt`](./requirements.txt), que inclui o ambiente comum da raiz. As versões de referência estão em [`constraints.txt`](../constraints.txt).
 
 ---
 
@@ -118,7 +118,7 @@ cd 08_image_analysis_classification
 **Windows sem ativação:** Se a ativação do ambiente virtual estiver bloqueada, utilize estes comandos em vez dos comandos de instalação e abertura do JupyterLab nas etapas abaixo. Confira o kernel conforme indicado na etapa 2.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt ipykernel
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
@@ -126,17 +126,15 @@ cd 08_image_analysis_classification
 #### 1. Instale as dependências e verifique o ambiente
 
 ```bash
-python -m pip install -r requirements.txt ipykernel
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-A versão mínima do JupyterLab corresponde à referência de segurança registrada, mas não garante segurança integral nem instalação bem-sucedida em todas as plataformas.
-
-O JupyterLab está incluído nos requisitos e o ipykernel é instalado juntamente com eles. As dependências principais não têm versões fixadas; não se trata de uma especificação de dependências validada para várias plataformas. Registre as versões instaladas e confira a compatibilidade antes de executar os notebooks.
+As versões de referência, incluindo JupyterLab, estão centralizadas em `../constraints.txt`. Elas não garantem segurança nem compatibilidade em todas as plataformas. Use um ambiente isolado e verifique a compatibilidade antes de executar os notebooks.
 
 #### 2. Inicie o JupyterLab e confira o kernel
 
-Se precisar de um kernel com nome próprio, registre-o antes de iniciar o JupyterLab.
+Se precisar de um kernel identificado por um nome específico, registre-o antes de iniciar o JupyterLab.
 
 ```bash
 python -m ipykernel install --user --name ds-08 --display-name "Data Science 08"
@@ -150,9 +148,40 @@ python -m jupyterlab
 
 Selecione o kernel do ambiente ativo e confira `sys.executable` no notebook.
 
-No notebook 10, o arquivo `haarcascade_frontalface_default.xml` é obtido via `cv2.data.haarcascades`, da instalação local do OpenCV. Não se exige webcam, download externo nem dados biométricos privados. A compatibilidade de versões deve ser verificada no ambiente efetivamente utilizado.
+No notebook 10, o arquivo `haarcascade_frontalface_default.xml` é obtido via `cv2.data.haarcascades`, da instalação local do OpenCV. Não é necessário utilizar webcam, baixar dados externos ou fornecer dados biométricos pessoais. A compatibilidade de versões deve ser verificada no ambiente efetivamente utilizado.
 
 #### Laboratórios Opcionais
+
+Na homologação de 24/12/2026 (Linux x86_64, Python 3.14.4), o dlib 20.0.1 foi compilado localmente a partir da distribuição fonte oficial do PyPI, com CUDA e FFmpeg desativados. Confira o SHA-256 da fonte antes de compilar: `7cb2a09467de032332c743bc967007f016598c66c9c9ebc54a5b66d3d9e46d54`. O wheel local resultante teve SHA-256 `23955267d7d37b94981a38633a4570ac7bdb5a1ec1c7fe200f52490e84d31e53`; novas compilações podem produzir hashes diferentes. Não utilize wheels de terceiros não verificados.
+
+Para reproduzir a compilação em CPU, execute a partir do diretório da disciplina, com Python 3.14.4, GCC/G++ 15.2.0 e um ambiente acadêmico já ativado. O ambiente temporário de compilação é independente. O comando abaixo é uma reconstrução do procedimento homologado, não uma nova execução.
+
+```bash
+BUILD=$(mktemp -d)
+python -m venv "$BUILD/venv"
+"$BUILD/venv/bin/python" -m pip install cmake==4.5.1 setuptools==84.2.1 wheel==0.48.0 packaging==26.4
+"$BUILD/venv/bin/python" -m pip download --no-deps --no-binary=:all: --no-build-isolation --index-url https://pypi.org/simple -d "$BUILD" dlib==20.0.1
+printf '%s  %s\n' '7cb2a09467de032332c743bc967007f016598c66c9c9ebc54a5b66d3d9e46d54' "$BUILD/dlib-20.0.1.tar.gz" | sha256sum -c -
+tar -xzf "$BUILD/dlib-20.0.1.tar.gz" -C "$BUILD"
+mkdir -p "$BUILD/wheels"
+(
+  cd "$BUILD/dlib-20.0.1"
+  export PATH="$BUILD/venv/bin:$PATH"
+  "$BUILD/venv/bin/python" setup.py bdist_wheel --dist-dir "$BUILD/wheels" --no DLIB_USE_CUDA --no DLIB_USE_FFMPEG
+)
+sha256sum "$BUILD"/wheels/*.whl
+python -m pip install -c ../constraints.txt "$BUILD"/wheels/*.whl
+python -m pip check
+python -c 'import dlib; assert not dlib.DLIB_USE_CUDA; print(dlib.__version__)'
+```
+
+```bash
+python -m pip install -c ../constraints.txt --only-binary=:all: tensorflow-cpu keras
+# ONNX
+python -m pip install -c ../constraints.txt --only-binary=:all: onnx onnxruntime
+python -m pip check
+```
+
 
 Selecione o kernel do seu ambiente virtual isolado (por exemplo, `.venv`). OpenCV e scikit-image são obrigatórios nos notebooks que os importam. Os laboratórios opcionais dos notebooks 13–15 ficam desativados por padrão; instale apenas os pacotes compatíveis necessários ao laboratório escolhido. Não há instalação automática.
 
@@ -162,9 +191,9 @@ Selecione o kernel do seu ambiente virtual isolado (por exemplo, `.venv`). OpenC
 | 14 | TensorFlow/Keras | `EXECUTAR_CNN` |
 | 15 | ONNX e ONNX Runtime | `EXECUTAR_ONNX` |
 
-Confira a compatibilidade com o Python e a plataforma. Utilize somente pacotes compatíveis e autorizados ou artefatos locais verificados. Os ambientes e versões dos [procedimentos registrados](#optional-validation) são históricos, não requisitos ou garantias de instalação. Não execute os comandos históricos de ativação. Se faltar uma dependência, mantenha o laboratório desativado e registre que ele não foi executado.
+Verifique a compatibilidade com sua versão do Python e sua plataforma. Utilize apenas pacotes compatíveis e autorizados ou artefatos locais verificados. Os [registros de validação](#optional-validation) descrevem o ambiente testado e não garantem compatibilidade com outras configurações. Se faltar uma dependência, mantenha o laboratório desativado e registre que ele não foi executado.
 
-Habilite a variável correspondente apenas para execução manual deliberada em uma cópia temporária, após conferir o interpretador do ambiente virtual ativo. Não modifique os notebooks publicados, nem publique variáveis habilitadas ou substitua os resultados padrão originais pelos resultados opcionais. Um laboratório não executado não conta como aprovado. Verifique separadamente outras plataformas e configurações de ambiente.
+Habilite a variável correspondente somente para executar intencionalmente o laboratório em uma cópia temporária, após conferir o interpretador do ambiente virtual ativo. Não modifique os notebooks publicados, nem publique variáveis habilitadas ou substitua os resultados padrão originais pelos resultados opcionais. Um laboratório não executado não conta como aprovado. Verifique separadamente outras plataformas e configurações de ambiente.
 
 ---
 
@@ -183,134 +212,39 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 
 #### Evidências Técnicas — novembro de 2026
 
-**Processamento de imagens e execução dos notebooks.** Após a revisão de 14/11, todos os notebooks principais foram reexecutados em cópias isoladas (**16/16 aprovados**). O autor também confirmou a execução local, sem erros, das correções científicas dos notebooks [02](./02_pixels_amostragem_quantizacao.ipynb) e [11](./11_deteccao_facial_pipeline.ipynb). O notebook 02 distingue reamostragem espacial de **quantização de intensidades em 2 e 4 bits**, com comparações de reconstrução. O notebook 11 trata caixas XYXY inválidas ou sem área no cálculo de **interseção sobre união (IoU)**.
+**Processamento de imagens e execução dos notebooks.** Após a revisão de 14/11, todos os notebooks principais foram reexecutados em cópias isoladas (**16/16 aprovados**). O autor também confirmou a execução local, sem erros, das correções científicas dos notebooks [02](./02_pixels_amostragem_quantizacao.ipynb) e [11](./11_deteccao_facial_pipeline.ipynb). O notebook 02 distingue reamostragem espacial de **quantização de intensidades em 2 e 4 bits**, com comparações de reconstrução. O notebook 11 trata caixas XYXY inválidas ou sem área no cálculo de **razão entre a interseção e a união (IoU)**.
 
-**Detecção de objetos e faces.** As detecções Haar utilizam caixas XYWH; converta-as para XYXY antes de aplicar a função IoU do notebook 11. A função rejeita caixas malformadas, com valores não finitos ou invertidos, e retorna zero quando a união tem área nula. As caixas do exemplo são sintéticas. Detecções candidatas em imagens demonstrativas não comprovam acurácia de detecção ou desempenho de identificação biométrica.
+**Detecção de objetos e faces.** As detecções Haar utilizam caixas XYWH; converta-as para XYXY antes de aplicar a função IoU do notebook 11. A função rejeita caixas malformadas, com coordenadas não finitas ou limites invertidos, e retorna zero quando a união tem área nula. As caixas do exemplo são sintéticas. Detecções candidatas em imagens demonstrativas não comprovam acurácia de detecção ou desempenho de identificação biométrica.
 
 **Classificação visual.** Os exemplos de dígitos comparam fluxos de processamento distintos: HOG + LinearSVC e pixels escalonados + SVC RBF utilizam a mesma divisão estratificada registrada, enquanto PCA + LDA utiliza outra semente. As diferenças são descritivas e não isolam o efeito das características. PCA + LDA ilustra a matemática dos descritores faciais utilizando dígitos; não constitui uma avaliação de reconhecimento facial nem validação empírica do LBPH.
 
 **Avaliação e equidade.** Os exemplos de bootstrap ilustram como a reamostragem por pessoa preserva a dependência entre observações do mesmo indivíduo, ao contrário da reamostragem independente. Amostras pequenas e rótulos sintéticos não sustentam conclusões de equidade demográfica nem uma garantia geral de cobertura.
 
-**Laboratórios opcionais integrados.** Historicamente, os laboratórios dos notebooks 13–15 eram executados em ambientes separados acionados a partir do kernel principal. Seus resultados registrados são apresentados abaixo:
+#### Laboratórios opcionais integrados — dezembro de 2026
+
+Os três laboratórios passaram em modo padrão e ativo, em ambiente isolado de CPU com as dependências comuns (18 células executadas).
 
 | Notebook | Novo experimento integrado | Resultado observado e alcance científico |
 |---|---|---|
-| [13 — dlib](./13_hog_dlib_detectores.ipynb) | Detector facial HOG em `~/dlib-env` | dlib **20.0.1**; uma face candidata na imagem demonstrativa; zero no controle vazio. **Sem referência anotada ou medida de acurácia de reconhecimento facial**. |
-| [14 — CNN](./14_cnn_transfer_learning_visual.ipynb) | CNN pequena treinada do zero em `~/deep-learning-env` | TensorFlow **2.22.0-rc0**; **2 épocas**, 60 amostras sintéticas de treino e 20 de teste; acurácia 1,0 no teste sintético. **Sem pesos pré-treinados, avaliação em imagens reais ou aprendizado por transferência validado**. |
-| [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | Grafo aritmético ONNX com tensor de imagem em `~/onnx-env` | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; diferença numérica máxima em relação ao NumPy **0,0**. **Não é um classificador de imagens**. |
+| [13 — dlib](./13_hog_dlib_detectores.ipynb) | Detector facial HOG | dlib **20.0.1**; uma face candidata na imagem demonstrativa; nenhuma detecção na imagem de controle vazia. **Sem anotações de referência (ground truth) ou medida de acurácia de reconhecimento facial**. |
+| [14 — CNN](./14_cnn_transfer_learning_visual.ipynb) | CNN pequena treinada do zero | TensorFlow **2.22.0**; **2 épocas**, 60 amostras sintéticas de treino e 20 de teste; acurácia 1,0 no teste sintético. **Sem pesos pré-treinados, avaliação em imagens reais ou validação de aprendizado por transferência**. |
+| [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | Grafo computacional ONNX que realiza operações aritméticas sobre um tensor de imagem | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; diferença numérica máxima em relação ao NumPy **0,0**. **Não é um classificador de imagens**. |
 
-Os ambientes acima descrevem execuções históricas. Um ambiente opcional indisponível não pode ser considerado um laboratório aprovado. Os notebooks preservam as saídas das execuções padrão; os resultados opcionais são documentados separadamente. Não são necessários conjuntos de dados externos, artefatos exportados obrigatórios, downloads de pesos ou novos arquivos em `outputs/`. As demonstrações não comprovam acurácia, robustez, equidade ou identificação biométrica em produção.
+Um ambiente opcional indisponível não pode ser considerado um laboratório aprovado. Os notebooks preservam as saídas das execuções padrão; os resultados opcionais são documentados separadamente. Não são necessários conjuntos de dados externos, artefatos exportados obrigatórios, downloads de pesos ou novos arquivos em `outputs/`. As demonstrações não comprovam acurácia, robustez, equidade ou identificação biométrica em produção.
 
 **Treinamento da CNN e inferência com ONNX.** A CNN opcional é treinada do zero em 80 imagens RGB sintéticas com listras horizontais ou verticais: 60 imagens de treino, 20 de teste, duas épocas e nenhum conjunto de validação separado. A acurácia registrada de 100% se aplica apenas a esse exemplo. O exercício ONNX verifica a organização do tensor e a concordância aritmética com NumPy, não a classificação visual nem a inferência com um modelo pré-treinado.
 
-**Nota histórica.** Os testes básicos de funcionamento abaixo foram registrados em 14/11, antes da integração dos três laboratórios aos notebooks. Permanecem documentados para reprodutibilidade.
 
 </details>
 
 <a id="optional-validation"></a>
 
-<details>
-<summary><strong>Verificações históricas dos laboratórios opcionais (procedimentos de arquivo)</strong></summary>
-
-##### Procedimentos reproduzíveis dos laboratórios opcionais — 14 de novembro de 2026
-
-O autor realizou os **três testes básicos de funcionamento** abaixo separadamente, após a revisão dos notebooks principais. Eles verificam a instalação funcional e a inferência básica em ambientes Python isolados, não o treinamento, a acurácia preditiva ou o desempenho em imagens reais. Os testes ocorreram fora dos notebooks, sem modificar suas células executáveis.
-
-| Notebook | Ambiente isolado | Evidência observada | Limitação |
-|---|---|---|---|
-| 13 — dlib | `~/dlib-env` · dlib 20.0.1 | `fhog_object_detector`, nenhuma detecção numa imagem RGB vazia de 128×128 | Inicialização e execução; **não** mede acurácia de detecção facial |
-| 14 — TensorFlow/Keras | `~/deep-learning-env` · Python 3.14.4 · TensorFlow 2.22.0-rc0 · CPU | CNN de quatro camadas construída (3.826 parâmetros), saída `(1, 2)` e probabilidades `[0.17734568, 0.82265437]` | Inferência sintética de uma rede **não treinada** |
-| 15 — ONNX Runtime | `~/onnx-env` · `CPUExecutionProvider` | Entrada `[[1., 2., 3.]]` → saída `[[3., 5., 7.]]`, igual ao NumPy | Carregamento do grafo e inferência em CPU; **não** avalia modelo de imagens |
-
-Os ambientes permaneceram separados: o `jupyter-env` executava as células principais, enquanto o TensorFlow foi testado com o kernel `Python 3.14 — Deep Learning`. Não é necessário instalar as dependências opcionais juntas nem adicioná-las ao `requirements.txt` principal.
-
-**A. TensorFlow/Keras — notebook 14 (ambiente `deep-learning-env`):**
-
-```bash
-source "$HOME/deep-learning-env/bin/activate"
-python -c 'import tensorflow as tf; print(tf.__version__, tf.config.list_physical_devices())'
-```
-
-Em uma célula temporária do JupyterLab com o kernel Deep Learning, ou numa sessão Python desse ambiente:
-
-```python
-import tensorflow as tf
-import numpy as np
-
-model = tf.keras.Sequential([
-    tf.keras.Input(shape=(32, 32, 3)),
-    tf.keras.layers.Conv2D(8, 3, activation="relu"),
-    tf.keras.layers.MaxPooling2D(),
-    tf.keras.layers.Flatten(),
-    tf.keras.layers.Dense(2, activation="softmax"),
-])
-model.summary()
-y = model(tf.random.uniform((1, 32, 32, 3)), training=False).numpy()
-assert y.shape == (1, 2)
-assert np.isfinite(y).all()
-assert np.allclose(y.sum(axis=1), 1, atol=1e-5)
-print("Formato da saída:", y.shape, "Probabilidades:", y)
-```
-
-Um `ModuleNotFoundError` relacionado a `skimage`, ao executar **todo** o notebook com `deep-learning-env`, indica apenas que o ambiente de TensorFlow não contém as bibliotecas principais de processamento de imagens. Não invalida o teste isolado do TensorFlow. Evite `Run All` com o kernel inadequado.
-
-**B. ONNX Runtime — notebook 15 (ambiente `onnx-env`):**
-
-```bash
-source "$HOME/onnx-env/bin/activate"
-python -m pip check
-```
-
-```python
-import numpy as np
-import onnx
-import onnxruntime as ort
-from onnx import TensorProto, helper
-
-x = helper.make_tensor_value_info("X", TensorProto.FLOAT, [1, 3])
-y = helper.make_tensor_value_info("Y", TensorProto.FLOAT, [1, 3])
-a = helper.make_tensor("two", TensorProto.FLOAT, [1], [2.0])
-b = helper.make_tensor("one", TensorProto.FLOAT, [1], [1.0])
-graph = helper.make_graph([
-    helper.make_node("Mul", ["X", "two"], ["tmp"]),
-    helper.make_node("Add", ["tmp", "one"], ["Y"]),
-], "onnx_smoke_test", [x], [y], initializer=[a, b])
-model = helper.make_model(graph, opset_imports=[helper.make_operatorsetid("", 13)])
-model.ir_version = 9
-onnx.checker.check_model(model)
-session = ort.InferenceSession(model.SerializeToString(), providers=["CPUExecutionProvider"])
-data = np.array([[1., 2., 3.]], dtype=np.float32)
-output = session.run(None, {"X": data})[0]
-assert output.shape == (1, 3) and np.allclose(output, data * 2 + 1)
-print("Provedores:", session.get_providers(), "Saída:", output)
-```
-
-**C. dlib — notebook 13 (ambiente `dlib-env`):**
-
-```bash
-source "$HOME/dlib-env/bin/activate"
-python -m pip check
-```
-
-```python
-import dlib
-import numpy as np
-
-detector = dlib.get_frontal_face_detector()
-blank_image = np.zeros((128, 128, 3), dtype=np.uint8)
-faces = detector(blank_image, 0)
-assert len(faces) == 0
-print("dlib:", dlib.__version__, "Detector:", type(detector).__name__, "Faces:", len(faces))
-```
-
-**Interpretação:** o autor confirmou que os 16 notebooks principais foram executados localmente no JupyterLab em 14/11/2026, além destes três testes independentes de funcionamento. Isso não equivale a reprodução externa nem a benchmark. Para reavaliar os notebooks principais, selecione o kernel Python padrão e use **Restart Kernel → Run All Cells**, conferindo resultados, gráficos, dependências e avisos.
-
-</details>
+Consulte os [registros de validação](../VALIDATION.md#area-08-pt-br). Utilize um ambiente especializado isolado que inclua as dependências comuns e mantenha os laboratórios desativados por padrão.
 
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Confira o ambiente ativo com `python -m pip check`. Selecione o kernel do seu ambiente virtual no JupyterLab e reinicie-o antes de executar todas as células. Para os laboratórios opcionais, consulte as instruções atuais de instalação e as [validações registradas](#optional-validation); não execute comandos históricos. Examine os resultados reais e documente diferenças.
+Confira o ambiente ativo com `python -m pip check`. No JupyterLab, selecione o kernel do seu ambiente virtual e reinicie-o antes de executar todas as células. Para os laboratórios opcionais, siga as instruções de instalação e compare seus resultados com os [registros de validação](#optional-validation). Documente eventuais diferenças.
 
 </details>
 

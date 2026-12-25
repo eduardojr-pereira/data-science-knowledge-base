@@ -1,0 +1,12 @@
+# Common academic environment for Python 3.14.4.
+# Install discipline-specific dependencies from their requirements files.
+-c constraints.txt
+
+# Notebook environment
+ipykernel
+ipython
+jupyterlab
+
+# Notebook validation and execution
+nbclient
+nbformat

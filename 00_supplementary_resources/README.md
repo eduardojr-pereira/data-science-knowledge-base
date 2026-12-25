@@ -8,7 +8,7 @@
 
 <p align="center"><a href="../README.md#study-areas">← Study Areas</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
-*Essential tools for reproducible data science workflows, covering Python environments, Markdown, interactive notebooks and data analysis with Polars.*
+*Essential tools for reproducible data science workflows, covering Python environments, JupyterLab and scientific documentation with Markdown.*
 
 </div>
 
@@ -27,36 +27,17 @@
 | --- | :---: |
 | [01 - Python Environment and JupyterLab](./01_ambiente_python_e_jupyterlab.ipynb) | [PDF](./reference_materials/ambientes_python_e_jupyterlab.pdf) |
 | [02 - Markdown and Scientific Documentation](./02_markdown_e_documentacao_cientifica.ipynb) | [PDF](./reference_materials/markdown_e_documentacao.pdf) |
-| [03 - Widgets and Interactivity](./03_widgets_e_interatividade.ipynb) | [PDF](./reference_materials/widgets_e_interatividade.pdf) |
-| [04 - Polars and Data Analysis](./04_polars_e_analise_de_dados.ipynb) | [PDF](./reference_materials/polars_e_analise_de_dados.pdf) |
 
 > [!TIP]
 > **Suggested study sequence**
 >
 > 1. Set up Python and JupyterLab, then check the interpreter and kernel.
 > 2. Work through the notebooks in order, using the technical guides as references.
-> 3. Document a notebook with Markdown and connect an ipywidgets control to a data analysis.
-> 4. Compare data transformations in Polars and pandas.
+> 3. Document a notebook with Markdown, recording the environment and reproduction steps.
 
 #### Datasets and Outputs
 
 All examples use synthetic data created for learning. No external datasets are needed.
-
-<details>
-<summary><strong>Generated outputs</strong></summary>
-
-Notebook 04 demonstrates CSV and Parquet operations using temporary files and exports the six files below in **Exportação de resultados**. The export routine validates the new results before replacing existing files and attempts to restore affected files if replacement fails. Run the notebook from this study area directory and avoid simultaneous writes.
-
-| Notebook | File | Format |
-| :---: | --- | :---: |
-| [04](./04_polars_e_analise_de_dados.ipynb) | [Revenue by category and month](./outputs/polars_receita_categoria_mes.csv) | CSV |
-| [04](./04_polars_e_analise_de_dados.ipynb) | [Monthly revenue](./outputs/polars_receita_mensal.csv) | CSV |
-| [04](./04_polars_e_analise_de_dados.ipynb) | [Revenue by region](./outputs/polars_receita_por_regiao.csv) | CSV |
-| [04](./04_polars_e_analise_de_dados.ipynb) | [Units by product](./outputs/polars_unidades_por_produto.csv) | CSV |
-| [04](./04_polars_e_analise_de_dados.ipynb) | [Example sales data](./outputs/polars_vendas_exemplo.csv) | CSV |
-| [04](./04_polars_e_analise_de_dados.ipynb) | [Example sales data](./outputs/polars_vendas_exemplo.parquet) | Parquet |
-
-</details>
 
 <a id="open-library"></a>
 
@@ -90,12 +71,11 @@ Notebook 04 demonstrates CSV and Parquet operations using temporary files and ex
 | Category | Technologies |
 | --- | --- |
 | Programming | [Python](https://docs.python.org/3/) |
-| Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [IPython](https://ipython.readthedocs.io/), [ipykernel](https://ipykernel.readthedocs.io/), [ipywidgets](https://ipywidgets.readthedocs.io/) |
+| Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [IPython](https://ipython.readthedocs.io/), [ipykernel](https://ipykernel.readthedocs.io/) |
 | Scientific Documentation | [Markdown](https://github.github.com/gfm/) |
-| Data Analysis | [Polars](https://docs.pola.rs/), [pandas](https://pandas.pydata.org/docs/), [NumPy](https://numpy.org/doc/stable/) |
-| Data Visualization | [Matplotlib](https://matplotlib.org/stable/) |
+| Data Analysis | [NumPy](https://numpy.org/doc/stable/) |
 
-Python dependencies are listed in [`requirements.txt`](./requirements.txt).
+Study-area dependencies are listed in [`requirements.txt`](./requirements.txt), which includes the common root environment. Reference versions are centralized in [`constraints.txt`](../constraints.txt).
 
 ---
 
@@ -116,19 +96,17 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Dependency versions can vary between installations. If compatibility issues arise, consult the recorded environment under Testing and Validation.
+Reference versions are pinned in `../constraints.txt`; the historical environment below does not define the current installation.
 
 #### 2. Start JupyterLab and verify the kernel
 
-Start JupyterLab from this study area directory so relative paths to data and outputs work correctly.
+Start JupyterLab from this study area directory to keep relative paths consistent.
 
 ```bash
 python -m jupyterlab
 ```
 
 Select the kernel for your active environment and check `sys.executable` in notebook 01. Register a named kernel with `ipykernel` only if needed.
-
-`pyarrow` is not required for the current examples. Some conversions between Polars and pandas may require it.
 
 ---
 
@@ -144,16 +122,9 @@ See this study area's [validation results, recorded environments and limitations
 <details>
 <summary><strong>Recorded Environment</strong></summary>
 
-Python 3.14.4 · JupyterLab 4.6.7 · ipykernel 7.4.0 · ipywidgets 8.1.9 · NumPy 2.5.5 · pandas 3.1.2 · Polars 2.2.0.
+Python 3.14.4 · JupyterLab 4.6.7 · ipykernel 7.4.0 · NumPy 2.5.5 · pandas 3.1.2.
 
 These versions document the recorded environment; they are not exact installation requirements or a complete dependency list.
-
-</details>
-
-<details>
-<summary><strong>Technical validation details</strong></summary>
-
-The previous validation confirmed that net revenue matched across the source sales table and the regional, monthly and category/month summaries. Notebook 04 prepares the tables, checks their schemas and equality before exporting, and compares total units by product. The expected results are **eight sales records, 24 units sold and net revenue of 630.00**.
 
 </details>
 
@@ -166,12 +137,9 @@ Check the active Python environment:
 python -m pip check
 ```
 
-In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All Cells**. Inspect tables, plots, interactive controls and exported files as appropriate to the notebook.
+In JupyterLab, select the correct kernel and choose **Restart Kernel → Run All Cells**. Inspect the interpreter, kernel, package checks and Markdown rendering as appropriate to the notebook.
 
 </details>
-
-> [!CAUTION]
-> The sales figures are illustrative, not real-world observations. Recheck widget rendering when using a different frontend or environment.
 
 ---
 

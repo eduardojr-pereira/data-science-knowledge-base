@@ -138,7 +138,7 @@ The notebook export sections generate 24 CSV tables and 15 PNG figures. The hist
 
 | Work | Author(s) | Year | Access |
 |---|---|:---:|---|
-| OpenIntro Statistics (4th ed.) | Diez, Çetinkaya-Rundel & Barr | 2019 | [Online](https://www.openintro.org/book/os/index.php) |
+| OpenIntro Statistics (4th ed.) | Diez, Çetinkaya-Rundel & Barr | 2019 | [Online](https://www.openintro.org/book/os/) |
 | Think Stats (3rd ed.) | Allen B. Downey | 2025 | [Online](https://allendowney.github.io/ThinkStats/) |
 
 ##### Further Reading
@@ -163,7 +163,7 @@ The notebook export sections generate 24 CSV tables and 15 PNG figures. The hist
 | Data Visualization | [Matplotlib](https://matplotlib.org/stable/) |
 | Image Processing | [Pillow](https://pillow.readthedocs.io/) |
 
-Python dependencies are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for additional tools. Pillow is used to check PNG integrity.
+Study-area dependencies are listed in [`requirements.txt`](./requirements.txt), which includes the common root environment. Reference versions are centralized in [`constraints.txt`](../constraints.txt). Pillow is used to check PNG integrity.
 
 ---
 
@@ -184,7 +184,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-The minimum JupyterLab version reflects the recorded security baseline, not a guarantee of security or successful installation on every platform.
+The reference JupyterLab version is pinned in `../constraints.txt`; this does not guarantee security or compatibility on every platform.
 
 #### 2. Start JupyterLab and verify the kernel
 
@@ -220,7 +220,7 @@ See this study area's [validation results, recorded environments and limitations
 
 Compare AIC only for models fitted to the same response and observations with comparable likelihoods. The negative-binomial example fixes alpha at 1.0; it is not a comparison with an estimated dispersion parameter. The logistic model belongs to a separate response group. A lower AIC does not establish out-of-sample performance or causality.
 
-**Statistical inference.** Frequentist confidence intervals describe long-run coverage under the assumed procedure; Bayesian credible intervals describe posterior probability conditional on the model and prior. The coverage simulation in notebook 07 is independent of its example sample; notebook 09 compares assumed synthetic posterior distributions.
+**Statistical inference.** Frequentist confidence intervals describe long-run coverage under the assumed procedure; Bayesian credible intervals describe posterior probability conditional on the model and prior. The coverage simulation in notebook 07 is independent of its example sample; notebook 09 compares posterior distributions assumed for the synthetic example, without attributing observed counts or priors to them.
 
 **Sampling and experiments.** The simple and deliberately selective samples both use sampling without replacement. The stratified example compares unweighted means and means weighted by population shares. Selected CSV schemas identify statistical events, contrasts, simulation parameters and comparable model groups.
 

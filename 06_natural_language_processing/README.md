@@ -18,7 +18,7 @@
 
 ### Contents
 
-**Scope of the local examples.** The notebooks illustrate representations based on SVD, attention with NumPy, bigram sampling, LSA retrieval and extractive evidence selection. The recorded run did not use Word2Vec, BERT, a pretrained sentence encoder or a neural text generator. Lemmatization and part-of-speech (POS) tagging with spaCy and its Portuguese model are optional and were not executed in the recorded environment.
+**Scope of the local examples.** The notebooks illustrate representations based on SVD, attention with NumPy, bigram sampling, LSA retrieval and extractive evidence selection. The recorded run did not use Word2Vec, BERT, a pretrained sentence encoder or a neural text generator. Lemmatization and part-of-speech (POS) tagging with spaCy and its Portuguese model are optional and were validated in an isolated environment.
 
 > [!NOTE]
 > Notebooks and technical guides are written in Brazilian Portuguese.
@@ -101,13 +101,14 @@ The local corpus contains eight demonstration sentences. The three CSV files use
 | --- | --- |
 | Programming | [Python](https://docs.python.org/3/), [3.14 documentation](https://docs.python.org/3.14/) |
 | Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
-| Numerical Computing | [NumPy](https://numpy.org/doc/stable/), [SciPy](https://docs.scipy.org/doc/scipy/) |
+| Numerical Computing | [NumPy](https://numpy.org/doc/stable/) |
 | Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
 | Natural Language Processing | [NLTK](https://www.nltk.org/) |
 | Machine Learning | [scikit-learn](https://scikit-learn.org/stable/) |
 | Linguistic Processing (optional) | [spaCy](https://spacy.io/usage) |
+| Neural representations (optional) | [sentence-transformers](https://www.sbert.net/) |
 
-Core NLP package versions are pinned in [`requirements.txt`](./requirements.txt). JupyterLab and ipykernel are installed separately at the recorded versions in step 3 of [Setup and Installation](#installation). Python 3.14.4 is the recorded version, not a validated minimum. Compatibility with other environments and clean installations remains unverified.
+Study-area dependencies are listed in [`requirements.txt`](./requirements.txt), which includes the common root environment. Reference versions are centralized in [`constraints.txt`](../constraints.txt). SciPy is available as a transitive dependency of scikit-learn, not declared directly by this study area.
 
 ---
 
@@ -124,7 +125,7 @@ cd 06_natural_language_processing
 **Windows without activation:** If virtual environment activation is blocked, use these commands instead of the installation and JupyterLab launch commands in the steps below. Verify the kernel as described in step 2.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt jupyterlab==4.6.7 ipykernel==7.4.0
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
@@ -132,7 +133,7 @@ cd 06_natural_language_processing
 #### 1. Install dependencies and verify the environment
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab==4.6.7 ipykernel==7.4.0
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
@@ -155,6 +156,24 @@ Select the kernel for the active environment and check `sys.executable` in the n
 spaCy and its language models are optional and are not required for the core workflow.
 
 The core requirements do not include torch, transformers or sentence-transformers; the local demonstrations do not require downloading neural model weights.
+
+On December 24, 2026, validation in isolated Linux x86_64 environments with Python 3.14.4 verified spaCy 3.8.21 with the Portuguese model 3.8.0 and, separately, sentence-transformers 6.3.0 availability with CPU PyTorch. Run from the study area directory after installing the core requirements.
+
+```bash
+python -m pip install -c ../constraints.txt --only-binary=:all: spacy
+python -m pip install -c ../constraints.txt https://github.com/explosion/spacy-models/releases/download/pt_core_news_sm-3.8.0/pt_core_news_sm-3.8.0-py3-none-any.whl
+python -m pip check
+```
+
+In a separate isolated environment, use the recorded official CPU wheel:
+
+```bash
+python -m pip install -c ../constraints.txt --only-binary=:all: "torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl#sha256=829879eec072385f61e5bd371a2e55fd8e6e23068e58eb6562ea5c933a3fd47e"
+python -m pip install -c ../constraints.txt --only-binary=:all: sentence-transformers
+python -m pip check
+```
+
+Notebook 14 checks availability; it does not run a neural encoder. Do not download additional model weights to reproduce the core examples.
 
 ---
 
@@ -200,7 +219,7 @@ Reproduce from an isolated copy of the area directory. The three CSV export cell
 </details>
 
 > [!CAUTION]
-> Small educational corpora do not justify real-world performance claims. External neural models and optional spaCy model weights were not validated in the recorded local run.
+> Small educational corpora do not justify real-world performance claims. The Portuguese spaCy model was validated; sentence-transformers availability was checked without running a neural encoder.
 
 ---
 

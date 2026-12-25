@@ -1,6 +1,8 @@
+# Academic dependencies for Python 3.14.4.
+# Versions are centralized in ../constraints.txt.
+
 # Notebook environment
-ipykernel
-jupyterlab>=4.6.7
+-r ../requirements.txt
 
 # Data processing
 numpy

@@ -46,7 +46,7 @@
 
 #### Conjuntos de Dados e Resultados
 
-A pasta `datasets/` contém dois arquivos CSV utilizados pelos notebooks e um CSV histórico preservado como referência de proveniência. Quando faltam evidências, esta documentação **não comprova autoria, integridade em relação à fonte ou autorização para redistribuição**.
+A pasta `datasets/` contém dois arquivos CSV utilizados pelos notebooks e um CSV histórico preservado como referência de proveniência. Quando faltam evidências, esta documentação **não comprova titularidade dos direitos, integridade em relação à fonte ou autorização para redistribuição**.
 
 | Arquivo versionado | Registros | Notebooks | Evidências de origem e limitações |
 |---|---:|---|---|
@@ -54,7 +54,7 @@ A pasta `datasets/` contém dois arquivos CSV utilizados pelos notebooks e um CS
 | [`tx_desocupacao_estados_br_original.csv`](./datasets/tx_desocupacao_estados_br_original.csv) | 27 unidades da Federação | Arquivo histórico; não lido pelo notebook 02 atual | Taxas estaduais selecionadas coincidem com as explicitamente informadas para o **2º trimestre de 2020** na notícia da [PNAD Contínua do IBGE](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28700-desemprego-avanca-em-11-estados-no-2-trimestre-amapa-e-para-tem-queda). A comparação integral com a tabela oficial, a cadeia de custódia e a autorização de redistribuição permanecem sem verificação nesta auditoria. |
 | [`tx_desocupacao_estados_br.csv`](./datasets/tx_desocupacao_estados_br.csv) | 27 unidades da Federação | 02 | Cópia normalizada do arquivo anterior: removidos BOM UTF-8 e espaços excedentes, separador alterado de ponto e vírgula para vírgula; taxas históricas preservadas. |
 
-O resumo de desocupação descreve a distribuição das taxas entre 27 unidades da Federação. Sua média simples (aproximadamente 13,44%) não é a taxa nacional de desocupação, cuja agregação exige os denominadores pertinentes da força de trabalho.
+O resumo de desocupação descreve a distribuição das taxas entre 27 unidades da Federação. Sua média simples (aproximadamente 13,44%) não é a taxa nacional de desocupação, cujo cálculo exige ponderação pelo tamanho da força de trabalho de cada unidade da Federação.
 
 <a id="rights"></a>
 
@@ -63,7 +63,7 @@ O resumo de desocupação descreve a distribuição das taxas entre 27 unidades 
 
 - Os CSVs históricos **já estavam publicados** antes desta revisão. Este documento **não autoriza de forma independente a redistribuição** de conteúdos de terceiros nem aplica MIT ou CC BY-NC do repositório a dados externos.
 - **Registros de candidatos:** a base sintética independente substitui a dependência histórica na revisão publicada. A origem e os direitos da base anterior continuam sem comprovação; sua preservação privada e a eventual presença no histórico Git não equivalem a autorização de redistribuição.
-- Sexo, idade, escolaridade e histórico de empregos são usados apenas como **variáveis ilustrativas**, sem inferência sobre populações reais. Os dados não sustentam afirmações sobre indivíduos identificáveis.
+- Sexo, idade, escolaridade e histórico de empregos são usados apenas como **variáveis ilustrativas**, sem inferência sobre populações reais. Os dados não sustentam estimativas sobre populações reais nem afirmações sobre indivíduos identificáveis.
 - As taxas do IBGE correspondem ao **2º trimestre de 2020**, não ao desemprego atual. A referência sustenta comparabilidade numérica histórica, mas não uma cadeia de proveniência ininterrupta nem a licença de qualquer arquivo derivado.
 
 Execute os notebooks a partir de `03_statistics/` e preserve os CSVs em `datasets/`. Os exemplos escrevem os resultados gerados em `outputs/`; não sobrescreva os dados de entrada. Os hashes abaixo identificam a **cópia arquivada local conferida nesta documentação**, não são hashes oficiais das fontes.
@@ -74,7 +74,7 @@ Execute os notebooks a partir de `03_statistics/` e preserve os CSVs em `dataset
 | `tx_desocupacao_estados_br_original.csv` | `1bbbec63b2b759efa1ce770dfafe4bdb672df71becbbba95027f77d72c665d59` |
 | `tx_desocupacao_estados_br.csv` | `420d3f7f077f74dab0470fdc6f9d2b4d67f1e0152bb018781bab9d6c6eb692d0` |
 
-Os direitos de origem e as limitações metodológicas prevalecem sobre a facilidade de acesso. Consulte o [escopo da licença de conteúdo](../LICENSE.md#cc-by-nc-4-0-pt-br).
+Os direitos associados aos dados de origem e as limitações metodológicas prevalecem sobre a facilidade de acesso. Consulte o [escopo da licença de conteúdo](../LICENSE.md#cc-by-nc-4-0-pt-br).
 
 </details>
 
@@ -135,7 +135,7 @@ As seções de exportação dos notebooks geram 24 tabelas CSV e 15 figuras PNG.
 
 | Obra | Autor(es) | Ano | Acesso |
 |---|---|:---:|---|
-| OpenIntro Statistics (4ª ed.) | Diez, Çetinkaya-Rundel & Barr | 2019 | [Online](https://www.openintro.org/book/os/index.php) |
+| OpenIntro Statistics (4ª ed.) | Diez, Çetinkaya-Rundel & Barr | 2019 | [Online](https://www.openintro.org/book/os/) |
 | Think Stats (3ª ed.) | Allen B. Downey | 2025 | [Online](https://allendowney.github.io/ThinkStats/) |
 
 ##### Leituras Complementares
@@ -160,7 +160,7 @@ As seções de exportação dos notebooks geram 24 tabelas CSV e 15 figuras PNG.
 | Visualização de Dados | [Matplotlib](https://matplotlib.org/stable/) |
 | Processamento de Imagens | [Pillow](https://pillow.readthedocs.io/) |
 
-As dependências Python estão listadas no arquivo [`requirements.txt`](./requirements.txt). Consulte [Instalação e Configuração](#installation) para conhecer as demais ferramentas. Pillow é usado para verificar a integridade dos arquivos PNG.
+As dependências da disciplina estão em [`requirements.txt`](./requirements.txt), que inclui o ambiente comum da raiz. As versões de referência estão em [`constraints.txt`](../constraints.txt). Pillow é usado para verificar a integridade dos arquivos PNG.
 
 ---
 
@@ -181,7 +181,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-A versão mínima do JupyterLab segue a referência de segurança registrada, sem garantir segurança ou instalação bem-sucedida em todas as plataformas.
+A versão de referência do JupyterLab está fixada em `../constraints.txt`; isso não garante segurança nem compatibilidade em todas as plataformas.
 
 #### 2. Inicie o JupyterLab e confira o kernel
 
@@ -217,11 +217,11 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 
 Compare AIC apenas entre modelos ajustados à mesma resposta e às mesmas observações, com verossimilhanças comparáveis. O exemplo binomial negativo fixa alfa em 1,0; não se trata de uma comparação com parâmetro de dispersão estimado. O modelo logístico pertence a um grupo de resposta separado. Um AIC menor não comprova desempenho fora da amostra nem causalidade.
 
-**Inferência estatística.** Intervalos de confiança frequentistas descrevem a cobertura de longo prazo do procedimento assumido; intervalos de credibilidade bayesianos expressam a probabilidade posterior condicionada ao modelo e à distribuição a priori. A simulação de cobertura do notebook 07 é independente da amostra de exemplo; o notebook 09 compara distribuições posteriores sintéticas assumidas.
+**Inferência estatística.** Intervalos de confiança frequentistas descrevem a cobertura de longo prazo do procedimento assumido; intervalos de credibilidade bayesianos expressam a probabilidade posterior condicionada ao modelo e à distribuição a priori. A simulação de cobertura do notebook 07 é independente da amostra de exemplo; o notebook 09 compara distribuições posteriores assumidas para o exemplo sintético, sem atribuir a elas contagens observadas ou distribuições a priori.
 
-**Amostragem e experimentos.** As amostras simples e intencionalmente seletiva são ambas sem reposição. O exemplo estratificado compara médias não ponderadas e médias ponderadas pelas proporções populacionais. Alguns CSVs explicitam eventos, contrastes, parâmetros de simulação e grupos de modelos comparáveis.
+**Amostragem e experimentos.** Tanto a amostra simples quanto a intencionalmente seletiva são obtidas sem reposição. O exemplo estratificado compara médias não ponderadas e médias ponderadas pelas proporções populacionais. Alguns CSVs explicitam eventos, contrastes, parâmetros de simulação e grupos de modelos comparáveis.
 
-**Validação da exportação.** A rotina confere nomes de arquivos, estrutura CSV e integridade PNG antes de substituir os resultados existentes. A restauração cobre falhas comuns de substituição, mas não garante uma substituição atômica de todo o lote nem protege contra interrupções abruptas.
+**Validação da exportação.** A rotina confere nomes de arquivos, estrutura CSV e integridade PNG antes de substituir os resultados existentes. O mecanismo de restauração permite recuperar os arquivos em caso de falhas comuns durante a substituição, mas não garante uma substituição atômica de todo o lote nem protege contra interrupções abruptas.
 
 </details>
 

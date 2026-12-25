@@ -106,7 +106,7 @@ If you downloaded only this study area, use the online source or add `00_supplem
 | Data Visualization | [Matplotlib](https://matplotlib.org/stable/) |
 | Spreadsheet Processing | [openpyxl](https://openpyxl.readthedocs.io/) |
 
-Direct dependencies, including JupyterLab, are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for additional tools.
+Study-area dependencies are listed in [`requirements.txt`](./requirements.txt), which includes the common root environment. Reference versions are centralized in [`constraints.txt`](../constraints.txt).
 
 ---
 
@@ -127,7 +127,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-The minimum JupyterLab version reflects the recorded security baseline, not a guarantee of security or successful installation on every platform.
+The reference JupyterLab version is pinned in `../constraints.txt`; this does not guarantee security or compatibility on every platform.
 
 #### 2. Start JupyterLab and verify the kernel
 

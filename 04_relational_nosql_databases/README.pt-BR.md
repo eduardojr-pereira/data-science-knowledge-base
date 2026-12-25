@@ -102,14 +102,13 @@ O CSV de rollback registra as verificações do SQLite: 72 registros antes e dep
 | Programação | [Python](https://docs.python.org/3/), [documentação 3.14](https://docs.python.org/3.14/) |
 | Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
 | Análise de Dados | [pandas](https://pandas.pydata.org/docs/) |
-| Visualização de Dados | [Matplotlib](https://matplotlib.org/stable/) |
 | Banco de Dados Local | [SQLite](https://www.sqlite.org/docs.html) |
 | Banco de Dados Relacional (laboratório opcional) | [PostgreSQL](https://www.postgresql.org/docs/) |
 | Banco de Dados Documental (laboratório opcional) | [MongoDB](https://www.mongodb.com/docs/) |
 | Banco de Dados de Colunas Largas (laboratório opcional) | [Apache Cassandra](https://cassandra.apache.org/doc/latest/) |
 | Infraestrutura de Laboratórios (opcional) | [Docker Compose](https://docs.docker.com/compose/) |
 
-As dependências dos exercícios principais, incluindo o suporte declarado de visualização com Matplotlib, estão listadas no arquivo [`requirements.txt`](./requirements.txt). Os drivers opcionais estão documentados como comentários e são instalados separadamente para o laboratório escolhido, somente quando autorizado. Consulte [Instalação e Configuração](#installation) para conhecer as restrições dos serviços externos.
+As dependências da disciplina estão em [`requirements.txt`](./requirements.txt), que inclui o ambiente comum da raiz. As versões de referência estão em [`constraints.txt`](../constraints.txt). Os drivers opcionais são instalados separadamente, conforme o laboratório autorizado.
 
 #### Referências Complementares
 
@@ -122,7 +121,7 @@ As dependências dos exercícios principais, incluindo o suporte declarado de vi
 ### Instalação e Configuração
 
 > [!CAUTION]
-> Os laboratórios com bancos de dados reais ficam desativados por padrão. Use apenas um projeto descartável dedicado. As instruções de ambiente virtual para Windows aplicam-se ao núcleo, não ao procedimento dos laboratórios reais.
+> Os laboratórios com serviços de banco de dados ativos ficam desativados por padrão. Use apenas um projeto descartável dedicado. As instruções de ambiente virtual para Windows aplicam-se aos notebooks do ambiente comum, não ao procedimento dos laboratórios com serviços ativos.
 
 Siga as etapas 1 e 2 do [guia geral de instalação](../CONTRIBUTING.md#setup-pt-br), utilizando a pasta desta disciplina. Se estiver na raiz de uma cópia que já contém a disciplina, acesse-a com o comando abaixo. Depois, siga as instruções específicas de instalação e de configuração do kernel.
 
@@ -137,7 +136,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-A versão mínima do JupyterLab segue a referência de segurança registrada, sem garantir segurança ou instalação bem-sucedida em todas as plataformas.
+A versão de referência do JupyterLab está fixada em `../constraints.txt`; isso não garante segurança nem compatibilidade em todas as plataformas.
 
 #### 2. Inicie o JupyterLab e confira o kernel
 
@@ -159,27 +158,27 @@ Selecione o kernel do ambiente ativo e confira `sys.executable` no notebook.
 > Nunca use bancos compartilhados ou de produção. Os laboratórios a seguir exigem isolamento verificado e confirmação explícita.
 
 <details>
-<summary><strong>Laboratórios opcionais com bancos reais</strong></summary>
+<summary><strong>Laboratórios opcionais com serviços de banco de dados ativos</strong></summary>
 
-Por padrão, os notebooks executam exemplos locais sem serviços externos. Os laboratórios opcionais exigem Docker Engine local acessível em `/var/run/docker.sock`, Docker Compose e permissão para inspecionar esse daemon. Não contorne a guarda de isolamento em plataformas incompatíveis. MongoDB e Cassandra neste Compose não configuram autenticação; o vínculo a loopback não protege contra outros processos locais. Utilize somente ambiente descartável confiável.
+Por padrão, os notebooks executam exemplos locais sem serviços externos. Os laboratórios opcionais exigem Docker Engine local acessível em `/var/run/docker.sock`, Docker Compose e permissão para inspecionar esse daemon. Não contorne o mecanismo de verificação de isolamento em plataformas incompatíveis. MongoDB e Cassandra neste Compose não configuram autenticação; a vinculação das portas à interface de loopback não protege contra outros processos locais. Utilize somente ambiente descartável confiável.
 
 > [!CAUTION]
-> O Compose agora fixa PostgreSQL 16.16, MongoDB 7.0.50 e Cassandra 5.0.9 por digests imutáveis dos índices multiplataforma. Em 14/12/2026, os três passaram nos testes locais Linux/AMD64 de identidade da imagem, saúde, conectividade TCP, CRUD com dados fictícios e limpeza, com verificações de isolamento por transporte administrativo do Docker. Nenhum ramo real dos notebooks foi executado nesta rodada. A guarda Python nativa sem privilégios permaneceu bloqueada pelas permissões do socket Docker; as camadas das imagens não passaram por análise de vulnerabilidades. Mantenha os laboratórios reais desativados até resolver essas condições de segurança e acesso e a guarda nativa conseguir verificar o isolamento. Não execute o JupyterLab como root nem contorne a guarda. Os comandos abaixo documentam o procedimento, não uma autorização para executá-lo.
+> Os cinco laboratórios com serviços ativos passaram na validação isolada em Linux x86_64, com PostgreSQL 16.16, MongoDB 7.0.50 e Cassandra 5.0.9 fixados por digests imutáveis. As camadas das imagens não passaram por análise de vulnerabilidades. Mantenha os laboratórios desativados por padrão; exija revisão de segurança, autorização explícita e verificação de isolamento em ambiente descartável. Não execute JupyterLab como root nem contorne o mecanismo de isolamento.
 
 **Drivers opcionais**
 
-Somente após resolver as condições de segurança e acesso nativo descritas acima e verificar a compatibilidade da plataforma, instale apenas o driver do laboratório selecionado.
+Após revisar a segurança e verificar a compatibilidade da plataforma, instale apenas o driver do laboratório selecionado.
 
 ```bash
-python -m pip install "psycopg[binary]>=3.2,<4"  # PostgreSQL
+python -m pip install -c ../constraints.txt "psycopg[binary]"  # PostgreSQL
 ```
 
 ```bash
-python -m pip install "pymongo>=4.6,<5"  # MongoDB
+python -m pip install -c ../constraints.txt "pymongo"  # MongoDB
 ```
 
 ```bash
-python -m pip install "cassandra-driver>=3.29,<4"  # Cassandra
+python -m pip install -c ../constraints.txt "cassandra-driver"  # Cassandra
 ```
 
 Após instalar o driver, confira o ambiente:
@@ -188,7 +187,7 @@ Após instalar o driver, confira o ambiente:
 python -m pip check
 ```
 
-Somente após resolver as condições restantes de segurança e acesso nativo, em **ambiente isolado de estudos e previamente verificado** (nunca bases compartilhadas ou de produção), utilize o driver selecionado já instalado e inicie **um serviço de cada vez**, a partir de `04_relational_nosql_databases/`:
+Após verificar a segurança e o acesso local ao Docker, em **ambiente isolado de estudos e previamente verificado** (nunca bases compartilhadas ou de produção), utilize o driver selecionado já instalado e inicie **um serviço de cada vez**, a partir de `04_relational_nosql_databases/`:
 
 ```bash
 # PostgreSQL: configure POSTGRES_USER, POSTGRES_DB e POSTGRES_PASSWORD antes de iniciar.
@@ -212,7 +211,7 @@ docker --host unix:///var/run/docker.sock compose -p "$EP04_LAB_PROJECT" -f infr
 
 Os volumes e objetos persistentes criados com sucesso permanecem após o desligamento; não reutilize o projeto para outro laboratório.
 
-Os scripts independentes são exemplos de referência, não as transações protegidas dos notebooks. `sql/03_postgres.sql` confirma uma transferência com COMMIT em tabela persistente e não é idempotente; não o reexecute para restaurar saldos. `sql/04_cassandra.cql` cria keyspace nomeado e tabelas persistentes. Execute-os apenas após resolver as condições restantes de segurança e acesso à infraestrutura e concluir verificações explícitas de isolamento em banco descartável dedicado; não os execute automaticamente na validação do núcleo.
+Os scripts independentes são exemplos de referência, não as transações protegidas dos notebooks. `sql/03_postgres.sql` confirma uma transferência com COMMIT em tabela persistente e não é idempotente; não o reexecute para restaurar saldos. `sql/04_cassandra.cql` cria keyspace nomeado e tabelas persistentes. Execute-os apenas após revisar a segurança e o acesso à infraestrutura e concluir verificações explícitas de isolamento em banco descartável dedicado; não os execute automaticamente na validação do núcleo.
 
 O `ping` do MongoDB não comprova eleição de replica set nem sharding; testar isolamento no PostgreSQL exige sessões concorrentes; `SimpleStrategy` com fator de replicação 1 no Cassandra é apenas um exemplo de nó único, não uma implantação de produção. Consulte as [limitações documentadas dos laboratórios](#validation).
 
@@ -237,14 +236,14 @@ A revisão editorial anterior corrigiu e validou dez guias técnicos.
 - **MongoDB:** os notebooks 07–08 criam coleções persistentes com nomes exclusivos para os laboratórios; o notebook 09 apenas inspeciona o servidor.
 - **Cassandra:** o laboratório cria um keyspace persistente exclusivo.
 
-Quando uma criação confirmada é seguida de falha, o código tenta remover apenas o objeto recém-criado. Criações ambíguas ou falhas de limpeza exigem inspeção manual. Os objetos criados com sucesso permanecem disponíveis para inspeção.
+Quando uma criação confirmada é seguida de falha, o código tenta remover apenas o objeto recém-criado. Operações de criação cujo resultado não pôde ser confirmado ou falhas de limpeza exigem inspeção manual. Os objetos criados com sucesso permanecem disponíveis para inspeção.
 
 </details>
 
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Para reexecutar o núcleo, encerre a sessão JupyterLab dedicada ao laboratório real e inicie um novo servidor com `RUN_LIVE_DB`, `EP04_LAB_CONFIRM` e `EP04_LAB_PROJECT` não definidas. Mantenha os laboratórios reais desativados. Alterações em outro terminal não modificam o ambiente do servidor existente.
+Para reexecutar o núcleo, encerre a sessão JupyterLab dedicada ao laboratório com serviços ativos e inicie um novo servidor com `RUN_LIVE_DB`, `EP04_LAB_CONFIRM` e `EP04_LAB_PROJECT` não definidas. Mantenha os laboratórios com serviços ativos desativados. Alterações em outro terminal não modificam o ambiente do servidor existente.
 
 ```bash
 unset RUN_LIVE_DB EP04_LAB_CONFIRM EP04_LAB_PROJECT
@@ -257,12 +256,12 @@ Confira o ambiente Python ativo:
 python -m pip check
 ```
 
-Em uma cópia de trabalho isolada, selecione o kernel correto e utilize **Restart Kernel → Run All Cells**. Inspecione tabelas, gráficos e arquivos exportados.
+Em uma cópia de trabalho isolada, selecione o kernel correto e utilize **Restart Kernel → Run All Cells**. Inspecione tabelas, resultados das consultas e arquivos exportados.
 
 </details>
 
 > [!CAUTION]
-> Testes isolados realizados pelo autor não comprovam reprodução independente, desempenho em produção ou tolerância a falhas distribuída. O MongoDB era standalone (sem eleição de replica set ou sharding real); o Cassandra operou em nó único (sem replicação ou resiliência distribuída demonstrada). Nunca execute laboratórios reais em bases compartilhadas ou de produção.
+> Testes isolados realizados pelo autor não comprovam reprodução independente, desempenho em produção ou tolerância a falhas distribuída. O MongoDB foi executado em instância independente (standalone, sem eleição de replica set ou sharding real); o Cassandra operou em nó único (sem replicação ou resiliência distribuída demonstrada). Nunca execute laboratórios com serviços ativos em bases compartilhadas ou de produção.
 
 ---
 
