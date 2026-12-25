@@ -47,7 +47,7 @@ Não é necessário obter conjuntos de dados externos. O notebook 05 gera dados 
 
 O notebook 05 cria e valida arquivos CSV e Excel temporários e exporta os dez arquivos de demonstração abaixo na seção **Exportação de resultados**. Ao repetir a exportação, a rotina valida os novos arquivos antes de substituir os resultados existentes e tenta restaurar o diretório anterior em caso de falha na substituição. Use uma cópia de trabalho isolada.
 
-O exercício de imputação de oito linhas é independente do CSV de vendas simuladas de 40 linhas. O notebook 04 exibe os gráficos do Matplotlib no próprio notebook, sem exportar imagens separadas.
+O exercício de imputação em um conjunto de oito registros é independente do CSV de vendas simuladas de 40 linhas. O notebook 04 exibe os gráficos do Matplotlib no próprio notebook, sem exportar imagens separadas.
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
@@ -103,7 +103,7 @@ Se você baixou apenas esta disciplina, consulte a fonte online ou adicione `00_
 | Visualização de Dados | [Matplotlib](https://matplotlib.org/stable/) |
 | Manipulação de Planilhas | [openpyxl](https://openpyxl.readthedocs.io/) |
 
-As dependências diretas, incluindo o JupyterLab, estão listadas no arquivo [`requirements.txt`](./requirements.txt). Consulte [Instalação e Configuração](#installation) para conhecer as demais ferramentas.
+As dependências da disciplina estão em [`requirements.txt`](./requirements.txt), que inclui o ambiente comum da raiz. As versões de referência estão em [`constraints.txt`](../constraints.txt).
 
 ---
 
@@ -124,11 +124,11 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-A versão mínima do JupyterLab segue a referência de segurança registrada, sem garantir segurança ou instalação bem-sucedida em todas as plataformas.
+A versão de referência do JupyterLab está fixada em `../constraints.txt`; isso não garante segurança nem compatibilidade em todas as plataformas.
 
 #### 2. Inicie o JupyterLab e confira o kernel
 
-Se precisar de um kernel com nome próprio, registre-o antes de iniciar o JupyterLab.
+Se precisar de um kernel com um nome específico, registre-o antes de iniciar o JupyterLab.
 
 ```bash
 python -m ipykernel install --user --name ds-01 --display-name "Data Science 01"
@@ -160,7 +160,7 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 
 A auditoria anterior verificou a estrutura dos arquivos, os cálculos e a consistência com as versões anteriores dos resultados.
 
-No exercício de imputação de oito linhas (`resultado.xlsx`), as duas quantidades de produtos ausentes são preenchidas com a média arredondada das quantidades observadas: 25 unidades cada. As quantidades são armazenadas como números inteiros, e um indicador booleano identifica os valores imputados. A receita original permanece inalterada, sem ser recalculada a partir das quantidades imputadas.
+No exercício de imputação em um conjunto de oito registros (`resultado.xlsx`), os dois valores ausentes na coluna de quantidade de produtos são preenchidos com a média arredondada das quantidades observadas: 25 unidades cada. As quantidades são armazenadas como números inteiros, e um indicador booleano identifica os valores imputados. A receita original permanece inalterada, sem ser recalculada a partir das quantidades imputadas.
 
 O CSV de vendas simuladas de 40 linhas tem suas próprias verificações de receita. O notebook 05 também verifica as dimensões e transformações de matrizes, os nomes das abas do Excel, o saldo ilustrativo de movimentações (2.340) e as duas quantidades imputadas.
 

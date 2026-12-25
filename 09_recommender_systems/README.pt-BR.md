@@ -145,7 +145,7 @@ Os arquivos MovieLens incluídos seguem os termos de uso da GroupLens descritos 
 <details>
 <summary><strong>Condições de Uso da Fonte</strong></summary>
 
-Os dados **não** estão cobertos pela licença MIT do código nem pela CC BY-NC do conteúdo didático autoral deste repositório. Consulte os [termos oficiais da GroupLens](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html) antes de reutilizar ou derivar arquivos. Entre as condições estão:
+Os dados **não** estão cobertos pela licença MIT do código nem pela CC BY-NC do conteúdo didático autoral deste repositório. Consulte os [termos oficiais da GroupLens](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html) antes de reutilizar os dados ou produzir arquivos derivados. Entre as condições estão:
 
 - Reconhecer o uso do dataset nas publicações resultantes (referência abaixo).
 - Não alegar nem sugerir endosso da GroupLens ou da Universidade de Minnesota.
@@ -187,12 +187,11 @@ Rankings, predições e resumos derivados publicados em `outputs/` também podem
 | Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
 | Computação Numérica | [NumPy](https://numpy.org/doc/stable/), [SciPy](https://docs.scipy.org/doc/scipy/) |
 | Análise de Dados | [pandas](https://pandas.pydata.org/docs/) |
-| Visualização de Dados | [Matplotlib](https://matplotlib.org/stable/) |
 | Aprendizado de Máquina | [scikit-learn](https://scikit-learn.org/stable/) |
 | Sistemas de Recomendação (opcional) | [Surprise](https://surprise.readthedocs.io/) |
 
 > [!NOTE]
-> As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Consulte [Instalação e Configuração](#installation) para conferir as demais ferramentas e os requisitos.
+> As dependências da disciplina estão em [`requirements.txt`](./requirements.txt), que inclui o ambiente comum da raiz. As versões de referência estão em [`constraints.txt`](../constraints.txt).
 
 Surprise é opcional; os notebooks principais não dependem dele. A demonstração `TruncatedSVD` com preenchimento por zero não é fatoração otimizada sobre notas observadas.
 
@@ -217,7 +216,7 @@ python -m pip check
 
 #### 2. Inicie o JupyterLab e confira o kernel
 
-Se precisar de um kernel com nome próprio, registre-o antes de iniciar o JupyterLab.
+Se precisar de um kernel identificado por um nome específico, registre-o antes de iniciar o JupyterLab.
 
 ```bash
 python -m ipykernel install --user --name ds-09 --display-name "Data Science 09"
@@ -231,7 +230,7 @@ python -m jupyterlab
 
 Selecione o kernel do ambiente ativo e confira `sys.executable` no notebook.
 
-As versões instaladas podem diferir daquelas registradas na validação de 12/12/2026. Os intervalos de versões das dependências não constituem um ambiente com todas as versões fixadas.
+As versões de referência estão fixadas em `../constraints.txt`. Os ambientes históricos podem diferir; revalide ao alterar versões.
 
 **Antes de executar os notebooks:** `datasets/ratings.csv` e `datasets/movies.csv` já acompanham o clone do repositório. O notebook 16 cria seu próprio catálogo e interações fictícias de livros; nenhum outro arquivo é necessário. Não versione materiais acadêmicos privados nem datasets com direitos de redistribuição indefinidos.
 
@@ -249,19 +248,17 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A execução sem erros confirma que as células foram concluídas no ambiente testado, não a validade científica, a ausência de vazamento de dados ou o desempenho preditivo em produção.
-
-**Princípios de avaliação.** Zeros imputados não são notas observadas (05–09); `TruncatedSVD` não substitui a fatoração treinada sobre notas observadas (09); MAE e RMSE não substituem as métricas de ranking Top-K (11–12); e informações do conjunto completo de dados não devem ser reaproveitadas no treinamento de uma avaliação fora da amostra (14).
+**Princípios de avaliação.** Os zeros utilizados no preenchimento da matriz não representam avaliações observadas (05–09); `TruncatedSVD` não substitui a fatoração treinada sobre notas observadas (09); MAE e RMSE não substituem as métricas de ranking Top-K (11–12); e informações do conjunto completo de dados não devem ser reaproveitadas no treinamento de uma avaliação fora da amostra (14).
 
 **Fatoração de matrizes.** Após uma divisão aleatória, o exemplo seleciona os 250 filmes mais populares do conjunto de treino. O RMSE é calculado sobre 5.801 pares de usuários e itens conhecidos (28,76% das 20.168 interações do conjunto de teste completo). O filtro de catálogo exclui 14.366 interações, e um par no teste filtrado contém usuário ou item desconhecido. Nesse mesmo subconjunto, o RMSE é de 0,8246 para o modelo de fatores e 0,9640 para a média do treino. Não são resultados do conjunto de teste completo nem de cold start.
 
 **Avaliação temporal.** O notebook 10 separa as predições exportadas do teste aleatório da avaliação por corte temporal global (80.669 interações de treino e 20.167 de teste). Apenas 1.310 interações de teste (6,50%) têm ambos os identificadores conhecidos no treino. A tabela temporal apresenta erros globais e segmentados, incluindo estratégias alternativas para identificadores desconhecidos. Os protocolos aleatório e temporal são distintos e não podem ser comparados diretamente com a fatoração no subconjunto de usuários e itens conhecidos nem com o ranking cronológico por usuário.
 
-**Ranking Top-10 e cobertura.** A avaliação cronológica por usuário exige pelo menos cinco itens distintos no treino e considera as notas observadas no teste iguais ou superiores a 4 como aproximação de interações positivas. Dos 610 usuários elegíveis pelo treino, 590 apresentam positivos observados elegíveis e são avaliados (96,72% de cobertura); 19 não têm positivos observados e um não possui positivos elegíveis. As médias de P@10, R@10 condicional e NDCG@10 são, respectivamente, 0,0500, 0,0403 e 0,0643. Para os mesmos 590 usuários, o recall médio, considerando todos os positivos observados no teste, é de 0,0394. Apresente a cobertura junto às métricas condicionais. Trata-se de uma aproximação offline sem registros de exposição, não de uma medida de satisfação. O exemplo de um único usuário é ilustrativo e foi selecionado pelos positivos do teste.
+**Ranking Top-10 e cobertura.** A avaliação cronológica por usuário exige pelo menos cinco itens distintos no treino e considera as notas observadas no teste iguais ou superiores a 4 como aproximação de interações positivas. Dos 610 usuários que atendem aos critérios de elegibilidade no conjunto de treino, 590 apresentam interações positivas observadas que atendem aos critérios de elegibilidade e são avaliados (96,72% de cobertura); 19 não têm positivos observados e um não possui positivos elegíveis. As médias de P@10, R@10 condicional e NDCG@10 são, respectivamente, 0,0500, 0,0403 e 0,0643. Para os mesmos 590 usuários, o recall médio, considerando todos os positivos observados no teste, é de 0,0394. Apresente a cobertura junto às métricas condicionais. Trata-se de uma aproximação offline sem registros de exposição, não de uma medida de satisfação. O exemplo de um único usuário é ilustrativo e foi selecionado com base nas interações positivas do conjunto de teste.
 
-**Estimativas por bootstrap.** O notebook 11 utiliza reamostragem exploratória por usuário, com 116 usuários de teste, 20.167 interações e 500 replicações. A diferença de MAE entre a média por item e a média global é de −0,0443, com intervalo percentil de [−0,0710; −0,0159]. O intervalo é condicionado ao teste observado e não comprova desempenho futuro.
+**Estimativas por bootstrap.** O notebook 11 utiliza reamostragem exploratória por usuário, com 116 usuários de teste, 20.167 interações e 500 réplicas bootstrap. A diferença de MAE entre a média por item e a média global é de −0,0443, com intervalo percentil de [−0,0710; −0,0159]. O intervalo é condicionado ao teste observado e não comprova desempenho futuro.
 
-**Diversidade e recomendação híbrida.** O exemplo MMR compara a diversidade de gêneros em um conjunto fixo de 100 candidatos (K=10, lambda=0,8); a distância média de Jaccard entre pares passa de 0,7679 para 0,7825. O exemplo híbrido utiliza interações de treino e exclui itens já vistos. O conjunto observado é apenas uma aproximação da disponibilidade histórica, e o histórico dos metadados não foi verificado. Ambos os rankings são descritivos, não evidência de maior satisfação ou eficácia fora da amostra.
+**Diversidade e recomendação híbrida.** O exemplo MMR compara a diversidade de gêneros em um conjunto fixo de 100 candidatos (K=10, lambda=0,8); a distância média de Jaccard entre pares passa de 0,7679 para 0,7825. O exemplo híbrido utiliza interações de treino e exclui itens já vistos. O conjunto observado de itens candidatos é apenas uma aproximação da disponibilidade histórica, e o histórico dos metadados não foi verificado. Ambos os rankings são descritivos, não evidência de maior satisfação ou eficácia fora da amostra.
 
 #### Reprodutibilidade e Integridade dos Dados
 
@@ -279,14 +276,14 @@ python -c "import hashlib, sys; from pathlib import Path; print('\n'.join(f'{has
 
 Compare os valores com a tabela. Um SHA-256 igual comprova integridade em relação à **cópia publicada no repositório**, não ao download original da GroupLens. Para interpretar métricas de recomendação, mantenha separação explícita entre treino, validação e teste e consulte as seções de [instalação](#installation) e validação desta página.
 
-**Reprodutibilidade do ranking.** O notebook 15 registra hashes da cópia de entrada, do ranking serializado e do código-fonte salvo nas células. A reexecução relatada como idêntica byte a byte refere-se ao ranking descritivo de popularidade no ambiente registrado, não ao estado do kernel, à fixação integral das dependências ou ao desempenho fora da amostra.
+**Reprodutibilidade do ranking.** O notebook 15 registra hashes da cópia de entrada, do ranking serializado e do código-fonte salvo nas células. A reexecução relatada como idêntica byte a byte refere-se ao ranking descritivo de popularidade no ambiente registrado, não ao estado do kernel, à fixação das versões de todas as dependências ou ao desempenho fora da amostra.
 
 </details>
 
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Confira o ambiente ativo com `python -m pip check`. Siga as [instruções de instalação](#installation). Reproduza os experimentos em uma cópia isolada da disciplina, mantendo os dados e os nomes originais dos notebooks. Salve o código pretendido, selecione o kernel apropriado, reinicie-o e execute os notebooks em ordem a partir da pasta da disciplina. Depois, confira os resultados, avisos e hashes. As reexecuções podem sobrescrever os resultados dessa cópia. Compare-os com a versão publicada antes de adicionar qualquer arquivo ao commit, mediante autorização específica. Documente as diferenças.
+Confira o ambiente ativo com `python -m pip check`. Siga as [instruções de instalação](#installation). Reproduza os experimentos em uma cópia isolada da disciplina, mantendo os dados e os nomes originais dos notebooks. Salve a versão do código que será executada, selecione o kernel apropriado, reinicie-o e execute os notebooks em ordem a partir da pasta da disciplina. Depois, confira os resultados, avisos e hashes. As reexecuções podem sobrescrever os resultados dessa cópia. Compare-os com a versão publicada antes de adicionar qualquer arquivo ao commit, mediante autorização específica. Documente as diferenças.
 
 </details>
 

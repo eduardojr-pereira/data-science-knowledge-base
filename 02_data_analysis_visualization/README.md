@@ -37,7 +37,7 @@
 > **Suggested study sequence**
 >
 > 1. Set up the environment and work through the notebooks in order, exploring missing values and duplicates.
-> 2. Prepare and transform data through extraction, transformation and loading (ETL).
+> 2. Practice extraction, transformation and loading (ETL).
 > 3. Compare groups, filters and aggregation methods, checking the denominators.
 > 4. Investigate temporal patterns and explore different static chart types.
 > 5. Interpret the results and develop and compare interactive visualizations. Use the technical guides at each stage.
@@ -113,7 +113,7 @@ The notebooks export the ten files below. The auxiliary Plotly iframe files in `
 | Interactive Visualization | [Plotly](https://plotly.com/python/), [Bokeh](https://docs.bokeh.org/), [Altair](https://altair-viz.github.io/) |
 | Image Processing | Pillow |
 
-Python dependencies are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for additional tools. scikit-learn supports supplementary ETL exercises, and Pillow is used to validate PNG exports.
+Study-area dependencies are listed in [`requirements.txt`](./requirements.txt), which includes the common root environment. Reference versions are centralized in [`constraints.txt`](../constraints.txt). scikit-learn supports supplementary ETL examples, and Pillow is used to validate PNG exports.
 
 ---
 
@@ -150,7 +150,7 @@ python -m jupyterlab
 
 Select the kernel for the active environment and check `sys.executable` in the notebook.
 
-The requirements specify minimum versions (and an Altair upper bound), not a locked environment. Recheck compatibility if package versions change.
+Reference versions are pinned in `../constraints.txt`. Historical environments may differ; revalidate when changing versions.
 
 ---
 

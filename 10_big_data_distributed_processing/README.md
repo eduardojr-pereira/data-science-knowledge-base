@@ -68,7 +68,7 @@ The three input files below are included in the published snapshot. Their record
 
 - **Flights:** the November 19, 2026 audit matched all 10,000 records, including duplicate multiplicities, against the 162,049 records in the fixed upstream source. The [`DESCRIPTION` at that commit](https://github.com/ismayc/pnwflights14/blob/0a122d90c17075aad22ecedfade7d581310e0fcc/DESCRIPTION) declares CC0 according to the audit record; the original sampling method is unknown. The November 24 copy matches the audited hash.
 - **Airports:** the historical package published July 22, 2014 declares CC0 and identifies [OpenFlights](https://openflights.org/data.php) as the source downloaded June 27, 2014. Full comparison of `airports.rda` with the CSV on November 24, 2026: 1,397 rows, seven columns, 9,779 values, four decimal-rounding differences below 1e-10 and no substantive differences. The CSV represents the historical database; to preserve upstream terms, redistribution adopts ODbL/DbCL (currently declared by OpenFlights). The complete intermediate chain of custody is unknown. Historical data, not a current airport directory.
-- **Credit:** J. R. Quinlan, [Credit Approval, UCI](https://doi.org/10.24432/C5FS30), CC BY 4.0. The renamed local file was validated for schema, 690 records and 16 fields; full upstream byte identity was not demonstrated in this remediation. The exercise is educational and does not support real credit decisions. The source licence requires attribution and indication of changes where applicable; the review does not establish new redistribution clearance for the local copy.
+- **Credit:** J. R. Quinlan, [Credit Approval, UCI](https://doi.org/10.24432/C5FS30), CC BY 4.0. The renamed local file was validated for schema, 690 records and 16 fields; byte identity with the original source file was not demonstrated. The exercise is educational and does not support real credit decisions. The source licence requires attribution and indication of changes where applicable; the review does not establish new redistribution clearance for the local copy.
 
 The credit notebook examines the structure of the local 690-row snapshot, including missing-value markers and historical labels. It does not interpret anonymized or coded attributes or train a model for operational credit decisions. Preserve the documented provenance gaps and source-specific terms, and require explicit review before any new redistribution.
 
@@ -161,15 +161,16 @@ Before any local dataset or derivative is approved for a public commit, document
 | --- | --- |
 | Programming | [Python](https://docs.python.org/3/), [3.14 documentation](https://docs.python.org/3.14/) |
 | Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
-| Numerical Computing | [NumPy](https://numpy.org/doc/stable/), [SciPy](https://docs.scipy.org/doc/scipy/) |
+| Numerical Computing | [NumPy](https://numpy.org/doc/stable/) |
 | Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
 | Database Management | [SQLite](https://www.sqlite.org/docs.html) |
 | Machine Learning | [scikit-learn](https://scikit-learn.org/stable/) |
 | Distributed Computing Concepts | [Apache Hadoop](https://hadoop.apache.org/docs/) |
 | Distributed Data Processing (optional) | [Apache Spark](https://spark.apache.org/docs/latest/), [PySpark](https://spark.apache.org/docs/latest/api/python/), [Spark 4.1.4](https://spark.apache.org/docs/4.1.4/), [PySpark 4.1.4](https://spark.apache.org/docs/4.1.4/api/python/getting_started/index.html) |
+| Optional Spark components | [Java](https://openjdk.org/), [Py4J](https://www.py4j.org/) |
 
 > [!NOTE]
-> Python dependencies are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for additional tools and requirements.
+> Study-area dependencies are listed in [`requirements.txt`](./requirements.txt), which includes the common root environment. Reference versions are centralized in [`constraints.txt`](../constraints.txt). SciPy is available as a transitive dependency of scikit-learn, not declared directly by this study area.
 
 PySpark 4.1.4 and Java 17 were used for optional local Spark laboratories; Hadoop/HDFS examples are conceptual rather than a real cluster deployment.
 
@@ -211,16 +212,16 @@ Select the kernel for the active environment and check `sys.executable` in the n
 Optional additional installation (only for the corresponding labs; check platform compatibility):
 
 ```bash
-python -m pip install "pyspark==4.1.4" "py4j==0.10.9.9"
+python -m pip install -c ../constraints.txt "pyspark" "py4j"
 python -m pip check
 ```
 
-The single `requirements.txt` file installs the core dependencies. The optional Spark versions are recorded in its comments and in the command above. Spark execution requires a compatible Java installation.
+Reference versions are centralized in `../constraints.txt`. Use an isolated environment and check compatibility before running the notebooks. Java 17 is required for the Spark laboratories.
 
 **Before running the notebooks,** check the three files in `datasets/` and their hashes under [Provenance](#dataset-provenance). The published snapshot includes the three audited input copies. Verify their hashes and preserve the applicable release-review requirements.
 
 <details>
-<summary><strong>Optional real Spark laboratories</strong></summary>
+<summary><strong>Optional local Spark laboratories</strong></summary>
 
 **Recorded local Spark environment (Linux):** use the same trusted environment selected in the kernel. The recorded run used Python 3.14.4, Java 17, PySpark 4.1.4 and Py4J 0.10.9.9.
 
@@ -256,11 +257,11 @@ See this study area's [validation results, recorded environments and limitations
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-**Recorded environment.** Python 3.14.4, JupyterLab 4.6.7, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 and Py4J 0.10.9.9. A clean installation and manual kernel invocation were not demonstrated. Historical JVM/Hadoop/BLAS warnings and the warning about unencrypted kernel TCP transport were retained.
+**Validated environment.** Linux x86_64, Python 3.14.4, JupyterLab 4.7.0, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 and Py4J 0.10.9.9. Isolated installation and all 16 notebooks in default mode were validated, as were nine active Spark laboratories.
 
-**Targeted solver update.** A later compatibility check replaced the deprecated `liblinear` solver with `lbfgs`, retaining the temporal split and features. All 2,387 test classifications were unchanged, while probabilities and ranking metrics differed slightly. The two classification CSVs and notebook previews were updated from the targeted computation; neither the export cells nor the full notebooks were rerun.
+**Temporal classification.** Logistic regression with `lbfgs` used the documented temporal split and features. Validation reproduced all three CSV files. The two classification files report the same experiment.
 
-**Scope and limitations.** These records do not establish cluster scalability, multi-node fault tolerance, persistent streaming recovery or predictive generalization. Exercises and extensions were reviewed editorially, not run independently.
+**Scope and limitations.** Exercises and extensions were reviewed editorially, not run independently.
 
 **Local Spark experiments.** These checks demonstrate API behavior and selected invariants. Notebook 08 checks the schema example for all 10,000 rows and an illustrative test fixture. Notebook 09 compares joins using the first 300 flight rows and a fixture. The Spark ML examples in notebooks 12 and 13 use separate synthetic data, not the temporal flight classifier. `local[2]` does not establish scalability or fault tolerance across multiple nodes.
 
@@ -289,7 +290,7 @@ Compare with the provenance table; do not use `git add -f` to bypass other exclu
 <details>
 <summary><strong>Reproduce the validation</strong></summary>
 
-Check the active environment with `python -m pip check`. Reproduce in an isolated copy of the area, preserving relative paths and filenames. Select the appropriate kernel and restart it before running all cells; follow the installation instructions for optional labs. The export cells may replace individual CSVs; verify the new outputs against the recorded hashes and metrics before considering any publication. Individual replacement does not provide a transaction across all three files. Document differences.
+Check the active environment with `python -m pip check`. Reproduce in an isolated copy of the area, preserving relative paths and filenames. Select the appropriate kernel and restart it before running all cells; follow the installation instructions for optional labs. The export cells may replace individual CSVs; verify the new outputs against the recorded hashes and metrics before considering any publication. Replacing files individually does not guarantee an atomic update of the three CSV files. Document differences.
 
 </details>
 

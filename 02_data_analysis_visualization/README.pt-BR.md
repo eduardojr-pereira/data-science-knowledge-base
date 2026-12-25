@@ -34,7 +34,7 @@
 > **Roteiro de estudo**
 >
 > 1. Configure o ambiente e explore os notebooks em ordem, identificando valores ausentes e duplicados.
-> 2. Prepare e transforme os dados por meio de extração, transformação e carga (ETL).
+> 2. Pratique a extração, transformação e carga (ETL).
 > 3. Compare grupos, filtros e critérios de agregação, conferindo os denominadores.
 > 4. Investigue padrões temporais e explore diferentes tipos de gráficos estáticos.
 > 5. Interprete os resultados, desenvolva e compare visualizações interativas. Consulte os guias técnicos a cada etapa.
@@ -50,7 +50,7 @@ Os quatro arquivos CSV em `datasets/` contêm dados sintéticos elaborados para 
 | [regioes_exemplo.csv](./datasets/regioes_exemplo.csv) | 4 | Referência e metas regionais |
 | [vendas_exemplo.csv](./datasets/vendas_exemplo.csv) | 49 | Transações de vendas ilustrativas |
 
-O exercício de ETL remove uma duplicata exata, conforme a hipótese didática documentada (49 registros passam a 48). Regiões ausentes permanecem em uma categoria não informada. Um preço unitário ausente significa que a respectiva receita é desconhecida, não zero; por isso, os resumos incluem apenas a receita conhecida.
+O exercício de ETL remove uma duplicata exata, conforme a hipótese didática documentada (49 registros passam a 48). Registros sem informação de região permanecem em uma categoria de região desconhecida. Um preço unitário ausente significa que a respectiva receita é desconhecida, não zero; por isso, os resumos incluem apenas a receita conhecida.
 
 <details>
 <summary><strong>Resultados gerados</strong></summary>
@@ -59,7 +59,7 @@ Os notebooks exportam os dez arquivos abaixo. Os arquivos auxiliares de iframe d
 
 | Notebook | Arquivo | Formato |
 | :---: | --- | :---: |
-| [02](./02_etl_e_preparacao_de_dados.ipynb) | [Receita conhecida mensal](./outputs/receita_mensal.csv) | CSV |
+| [02](./02_etl_e_preparacao_de_dados.ipynb) | [Receita mensal conhecida](./outputs/receita_mensal.csv) | CSV |
 | [02](./02_etl_e_preparacao_de_dados.ipynb) | [Resumo por região](./outputs/resumo_por_regiao.csv) | CSV |
 | [02](./02_etl_e_preparacao_de_dados.ipynb) | [Auditoria de ETL](./outputs/auditoria_v2.csv) | CSV |
 | [05](./05_visualizacao_com_matplotlib_e_seaborn.ipynb) | [Temperatura diária](./outputs/temperatura_diaria.png) | PNG |
@@ -110,7 +110,7 @@ Os notebooks exportam os dez arquivos abaixo. Os arquivos auxiliares de iframe d
 | Visualização Interativa | [Plotly](https://plotly.com/python/), [Bokeh](https://docs.bokeh.org/), [Altair](https://altair-viz.github.io/) |
 | Processamento de Imagens | Pillow |
 
-As dependências Python estão listadas no arquivo [`requirements.txt`](./requirements.txt). Consulte [Instalação e Configuração](#installation) para conhecer as demais ferramentas. O scikit-learn auxilia os exercícios complementares de ETL, e Pillow é usado na validação das exportações PNG.
+As dependências da disciplina estão em [`requirements.txt`](./requirements.txt), que inclui o ambiente comum da raiz. As versões de referência estão em [`constraints.txt`](../constraints.txt). O scikit-learn auxilia os exemplos complementares de ETL, e Pillow é usado na validação das exportações PNG.
 
 ---
 
@@ -147,7 +147,7 @@ python -m jupyterlab
 
 Selecione o kernel do ambiente ativo e confira `sys.executable` no notebook.
 
-Os requisitos especificam versões mínimas e um limite superior para o Altair, sem fixar todas as versões do ambiente. Verifique novamente a compatibilidade quando atualizar os pacotes.
+As versões de referência estão fixadas em `../constraints.txt`. Os ambientes históricos podem diferir; revalide ao alterar versões.
 
 ---
 
@@ -163,7 +163,7 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A auditoria anterior verificou a equivalência dos CSVs, a assinatura do PNG e se os seis arquivos HTML finais existiam e continham dados. Antes da publicação dos resultados, os notebooks revisados conferem o conteúdo dos CSVs, decodificam o PNG e inspecionam a estrutura e as referências a scripts externos dos seis arquivos HTML. Essas verificações de arquivos não comprovam a renderização no navegador, a interatividade nem a segurança.
+A auditoria anterior verificou a equivalência dos CSVs, a assinatura do PNG e se os seis arquivos HTML finais existiam e não estavam vazios. Antes da publicação dos resultados, os notebooks revisados conferem o conteúdo dos CSVs, decodificam o PNG e inspecionam a estrutura e as referências a scripts externos dos seis arquivos HTML. Essas verificações de arquivos não comprovam a renderização no navegador, a interatividade nem a segurança.
 
 </details>
 
@@ -176,7 +176,7 @@ Verifique o ambiente Python ativo:
 python -m pip check
 ```
 
-Em uma cópia de trabalho isolada, selecione o kernel correto no JupyterLab e escolha **Restart Kernel → Run All Cells**. Inspecione as asserções, tabelas, gráficos e arquivos exportados. Teste separadamente a renderização no navegador e os controles interativos, incluindo visualizações que dependem de rede. Reexecutar células de exportação pode substituir resultados existentes.
+Em uma cópia de trabalho isolada, selecione o kernel correto no JupyterLab e escolha **Restart Kernel → Run All Cells**. Inspecione as asserções, tabelas, gráficos e arquivos exportados. Teste separadamente a renderização no navegador e os controles interativos, incluindo visualizações que dependem de acesso à rede. Reexecutar células de exportação pode substituir resultados existentes.
 
 </details>
 

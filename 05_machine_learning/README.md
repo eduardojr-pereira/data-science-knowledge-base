@@ -56,7 +56,7 @@
 
 No mandatory input dataset is distributed in this study area. The notebooks generate or load examples from the installed libraries. The recorded isolated run required no new dataset downloads.
 
-The examples use four datasets bundled with scikit-learn (Iris, Wine, Breast Cancer Wisconsin and Diabetes), along with synthetic and generated data. The [library's dataset documentation](https://scikit-learn.org/stable/datasets/toy_dataset.html) describes their origins, variables and usage conditions. These educational examples do not establish clinical or operational validity.
+The examples use four datasets bundled with scikit-learn (Iris, Wine, Breast Cancer Wisconsin and Diabetes), along with synthetic data generated in the notebooks. The [library's dataset documentation](https://scikit-learn.org/stable/datasets/toy_dataset.html) describes their origins, variables and usage conditions. These educational examples do not establish clinical or operational validity.
 
 The Diabetes examples in notebooks 01, 09 and 12 use the library's default scaled input. Features are centered and scaled using the full dataset before splitting, a preprocessing limitation that does not by itself establish inflated metrics. For a protocol that keeps training and test data separate, load with `scaled=False` and fit learned transformations on training data or within training folds.
 
@@ -111,7 +111,7 @@ The K-means and DBSCAN figures use separate synthetic visualization examples (18
 | Data Visualization | [Matplotlib](https://matplotlib.org/stable/) |
 | Image Processing | [Pillow](https://pillow.readthedocs.io/en/stable/) |
 
-Python dependencies are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for additional tools. Pillow is used to validate PNG exports.
+Study-area dependencies are listed in [`requirements.txt`](./requirements.txt), which includes the common root environment. Reference versions are centralized in [`constraints.txt`](../constraints.txt). Pillow is used to validate PNG exports.
 
 ---
 
@@ -132,9 +132,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-The JupyterLab requirement (4.6.7 or later, below 5) reflects the recorded security baseline, not a guarantee of security or successful installation on every platform.
-
-The requirements specify version ranges, not a fully pinned environment or compatibility with every combination. R2 records scikit-learn 1.10.0. Consult the recorded environment and revalidate when package versions change.
+Validated reference versions, including scikit-learn 1.9.1, are pinned in `../constraints.txt`. Historical environments may differ; revalidate when changing versions. The reference does not guarantee security or compatibility on every platform.
 
 #### 2. Start JupyterLab and verify the kernel
 

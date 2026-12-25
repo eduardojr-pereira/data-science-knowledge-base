@@ -8,7 +8,7 @@
 
 <p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
-*Aprendizado supervisionado e não supervisionado, da preparação dos dados e do planejamento experimental à avaliação e interpretabilidade dos modelos.*
+*Aprendizado supervisionado e não supervisionado, da preparação dos dados e do planejamento experimental à avaliação e à interpretabilidade dos modelos.*
 
 </div>
 
@@ -44,7 +44,7 @@
 > **Roteiro de estudo**
 >
 > 1. Configure o ambiente e revise os fundamentos matemáticos e a metodologia experimental.
-> 2. Prepare as divisões de treino e teste e construa pipelines de pré-processamento. Ajuste as transformações aprendidas nas partições de treino para reduzir o vazamento de dados.
+> 2. Separe os dados em conjuntos de treino e teste e construa pipelines de pré-processamento. Estime os parâmetros das transformações exclusivamente nas partições de treino para reduzir o vazamento de dados.
 > 3. Compare modelos de classificação e regressão com modelos de referência, usando métricas adequadas a cada tarefa. Ajuste hiperparâmetros apenas com dados de treino.
 > 4. Explore a redução de dimensionalidade com PCA e os agrupamentos com K-means, métodos hierárquicos e DBSCAN, considerando a escala dos atributos e os pressupostos dos agrupamentos.
 > 5. Avalie o modelo final nos dados reservados, interprete os resultados e documente as sementes aleatórias, condições de reprodutibilidade e limitações. Consulte os guias técnicos durante o estudo.
@@ -53,9 +53,9 @@
 
 Não há conjunto de dados de entrada obrigatório distribuído nesta disciplina. Os notebooks geram ou carregam exemplos das bibliotecas instaladas. A execução isolada registrada não exigiu novos downloads de dados.
 
-Os exemplos utilizam quatro conjuntos de dados incluídos no scikit-learn (Iris, Wine, Breast Cancer Wisconsin e Diabetes), além de dados sintéticos e gerados. A [documentação dos conjuntos de dados da biblioteca](https://scikit-learn.org/stable/datasets/toy_dataset.html) descreve suas origens, variáveis e condições de uso. Esses exemplos educacionais não comprovam validade clínica ou operacional.
+Os exemplos utilizam quatro conjuntos de dados incluídos no scikit-learn (Iris, Wine, Breast Cancer Wisconsin e Diabetes), além de dados sintéticos gerados nos notebooks. A [documentação dos conjuntos de dados da biblioteca](https://scikit-learn.org/stable/datasets/toy_dataset.html) descreve suas origens, variáveis e condições de uso. Esses exemplos educacionais não comprovam validade clínica ou operacional.
 
-Os exemplos do conjunto Diabetes nos notebooks 01, 09 e 12 usam a entrada escalonada padrão da biblioteca. A centralização e o escalonamento dos atributos utilizam o conjunto completo antes da divisão, uma limitação do pré-processamento que, por si só, não comprova métricas infladas. Para um protocolo que mantém treino e teste separados, carregue os dados com `scaled=False` e ajuste as transformações aprendidas nos dados ou nas partições de treino.
+Os exemplos do conjunto Diabetes nos notebooks 01, 09 e 12 usam a entrada escalonada padrão da biblioteca. A centralização e o escalonamento dos atributos utilizam o conjunto completo antes da divisão, uma limitação do pré-processamento que, por si só, não comprova métricas infladas. Para um protocolo que mantém treino e teste separados, carregue os dados com `scaled=False` e ajuste as transformações exclusivamente no conjunto de treino ou nas respectivas partições de treinamento durante a validação cruzada.
 
 <details>
 <summary><strong>Resultados gerados</strong></summary>
@@ -108,7 +108,7 @@ As figuras de K-means e DBSCAN usam exemplos sintéticos de visualização indep
 | Visualização de Dados | [Matplotlib](https://matplotlib.org/stable/) |
 | Processamento de Imagens | [Pillow](https://pillow.readthedocs.io/en/stable/) |
 
-As dependências Python estão listadas no arquivo [`requirements.txt`](./requirements.txt). Consulte [Instalação e Configuração](#installation) para conhecer as demais ferramentas. Pillow é usado na validação das exportações PNG.
+As dependências da disciplina estão em [`requirements.txt`](./requirements.txt), que inclui o ambiente comum da raiz. As versões de referência estão em [`constraints.txt`](../constraints.txt). A biblioteca Pillow é utilizada para validar os arquivos PNG exportados.
 
 ---
 
@@ -129,13 +129,11 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-O requisito do JupyterLab (4.6.7 ou posterior, inferior a 5) segue a referência de segurança registrada, sem garantir segurança ou instalação bem-sucedida em todas as plataformas.
-
-Os requisitos especificam intervalos de versões, sem fixar todo o ambiente ou garantir compatibilidade com todas as combinações. A revisão R2 registra scikit-learn 1.10.0. Consulte o ambiente de referência e refaça a validação quando as versões dos pacotes mudarem.
+As versões de referência homologadas, incluindo scikit-learn 1.9.1, estão fixadas em `../constraints.txt`. Os ambientes históricos podem diferir; revalide ao alterar versões. A referência não garante segurança ou compatibilidade em todas as plataformas.
 
 #### 2. Inicie o JupyterLab e confira o kernel
 
-Se precisar de um kernel com nome próprio, registre-o antes de iniciar o JupyterLab.
+Se precisar de um kernel identificado por um nome específico, registre-o antes de iniciar o JupyterLab.
 
 ```bash
 python -m ipykernel install --user --name ds-05 --display-name "Data Science 05"
@@ -169,7 +167,7 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 
 **Avaliação de classificadores.** No notebook 07, a classe positiva é benigna (rótulo 1). O limiar é escolhido pelo F1 na validação e mantido fixo antes da avaliação no teste. A precisão, o recall e o F1 binários referem-se, portanto, a casos benignos, não à detecção de malignidade. As curvas precisão–recall no conjunto de teste do notebook 10 são descritivas e não devem orientar a seleção do limiar.
 
-**Interpretabilidade.** A importância dos atributos por permutação no notebook 17 descreve o modelo em desenvolvimento nos dados de validação, não o modelo final retreinado. As métricas de subgrupos artificiais são omitidas abaixo do mínimo didático de cinco observações por classe. Esse limite não certifica precisão estatística, equidade ou causalidade.
+**Interpretabilidade.** A importância dos atributos por permutação no notebook 17 descreve o modelo em desenvolvimento nos dados de validação, não o modelo final reajustado. As métricas dos subgrupos artificiais são omitidas quando há menos de cinco observações por classe, conforme o limite didático. Esse limite não certifica precisão estatística, equidade ou causalidade.
 
 </details>
 

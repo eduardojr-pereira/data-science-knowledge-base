@@ -114,12 +114,13 @@ The CSVs from notebooks 07, 09 and 11 contain results from scikit-learn MLP exer
 | Numerical Computing | [NumPy](https://numpy.org/doc/stable/) |
 | Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
 | Data Visualization | [Matplotlib](https://matplotlib.org/stable/) |
+| Image processing | [Pillow](https://pillow.readthedocs.io/) |
 | Machine Learning | [scikit-learn](https://scikit-learn.org/stable/) |
 | Model Persistence | [joblib](https://joblib.readthedocs.io/) |
 | Deep Learning (optional) | [TensorFlow](https://www.tensorflow.org/guide), [Keras](https://keras.io/guides/) |
 
 > [!NOTE]
-> Core Python dependency versions are pinned in [`requirements.txt`](./requirements.txt). JupyterLab is installed separately. TensorFlow CPU and Keras are optional; the versions tested in the shared environment are documented under [Setup and Installation](#installation).
+> Study-area dependencies are listed in [`requirements.txt`](./requirements.txt), which includes the common root environment. Reference versions are centralized in [`constraints.txt`](../constraints.txt). TensorFlow CPU and Keras are optional.
 
 #### Additional references
 
@@ -140,7 +141,7 @@ cd 07_deep_learning
 **Windows without activation:** If virtual environment activation is blocked, use these commands instead of the installation and JupyterLab launch commands in the steps below. Verify the kernel as described in step 2.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt "jupyterlab==4.6.7"
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
@@ -148,7 +149,7 @@ cd 07_deep_learning
 #### 1. Install dependencies and verify the environment
 
 ```bash
-python -m pip install --only-binary=:all: -r requirements.txt "jupyterlab==4.6.7"
+python -m pip install --only-binary=:all: -r requirements.txt
 python -m pip check
 ```
 
@@ -168,21 +169,21 @@ python -m jupyterlab
 
 Select the kernel for the active environment and check `sys.executable` in the notebook.
 
-The following optional installation command is a candidate: use it only after checking compatible wheels and the authenticated installation plan in an isolated environment. Stop if binary-only resolution fails. A successful `pip check` does not by itself establish runtime compatibility.
+The optional installation below was validated on Linux x86_64 with Python 3.14.4 on December 24, 2026. Use an isolated environment and stop if dependencies cannot be resolved using binary packages. Other platforms require separate validation.
 
 ```bash
-python -m pip install --only-binary=:all: "tensorflow-cpu==2.22.0" "keras==3.16.0"
+python -m pip install -c ../constraints.txt --only-binary=:all: "tensorflow-cpu" "keras"
 python -m pip check
 ```
 
 <details>
 <summary><strong>Unified environment and optional neural laboratories</strong></summary>
 
-**Reference environment:** `kb-env`, Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Core exercises and optional neural laboratories use the same kernel. Earlier saved outputs were produced with prerelease dependencies.
+**Reference environment:** Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Core exercises and optional neural laboratories use the same kernel.
 
-On December 13, 2026, targeted regression tests of 20 cells across 17 notebooks passed in an isolated environment using stable versions. The subsequent official update passed dependency checks and targeted tests of the shared environment. No new full execution of this study area, clean installation or validation on other platforms is claimed.
+Validation in an isolated CPU environment covered all 20 notebooks. The specialized run covered 17 notebooks, executed 67 cells and produced nine artifacts. All 20 neural cells and all eight export cells passed validation. Other platforms require separate validation.
 
-The `requirements.txt` file pins direct dependencies, not every transitive dependency. Check conflicts before installing packages into an existing environment and avoid indiscriminate upgrades or downgrades.
+Reference versions are centralized in `../constraints.txt`. Use an isolated environment and check compatibility before running the notebooks.
 
 Choose core exercises only, neural execution, or neural execution with isolated export before starting a new server. Close the previous server and clear the existing authorization variables in a dedicated terminal in the study area directory. The following commands use Bash on Linux.
 
@@ -234,13 +235,13 @@ See this study area's [validation results, recorded environments and limitations
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-**Notebook preservation.** All 74 code-cell sources and IDs were preserved in the manual stage.
+**Notebook preservation.** The sources and IDs of all 74 code cells from the validated run, before the new version-recording cells, were preserved in the manual stage.
 
-**MLP convergence and evaluation.** Three convergence issues were resolved; the iteration limits and actual iteration counts were 1,500/179, 1,600/1,299 and 800/421. The regressor scales its target using training data only. All three experiments disable internal early stopping and retain the external test set.
+**MLP convergence and evaluation.** Three convergence issues were resolved; the iteration limits and actual iteration counts were 1,500/179, 1,600/1,299 and 800/421. The regressor standardizes its target using training data only. All three experiments disable internal early stopping and retain the external test set.
 
 **Model persistence.** Keras and Joblib persistence was demonstrated only with models created in the session. No historical binary was deserialized.
 
-**Warnings and limitations.** The CNN output contains five memory-allocation warnings but no execution errors. Keras/NumPy deprecation warnings from earlier reruns remain a limitation of the version combination. Historical page locations for chapters 06–20 were not confirmed, and the PDFs were not revised in this stage. Clean installation, external generalization and actual transfer learning with pretrained weights were not evaluated.
+**Warnings and limitations.** The CNN output contains five memory-allocation warnings but no execution errors. Keras/NumPy deprecation warnings from earlier reruns remain a limitation of the version combination. Historical page locations for chapters 06–20 were not confirmed, and the PDFs were not revised in this stage. External generalization and actual transfer learning with pretrained weights were not evaluated.
 
 **CNN training and evaluation.** The recorded experiment uses 160 synthetic 12×12 grayscale images with horizontal or vertical bars and noise, not MNIST, Fashion-MNIST or CIFAR. The training, validation and test sets contain 96, 24 and 40 images, respectively. The CSV records training and validation history only; accuracy on the separate 40-image test set is recorded in the notebook's standard output. The experiment does not establish generalization to real images or a direct comparison with the separate linear baseline.
 

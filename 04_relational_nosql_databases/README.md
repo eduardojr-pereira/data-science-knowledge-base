@@ -105,14 +105,13 @@ The rollback CSV records the SQLite checks: 72 rows before and after, complete s
 | Programming | [Python](https://docs.python.org/3/), [3.14 documentation](https://docs.python.org/3.14/) |
 | Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/), [ipykernel](https://ipykernel.readthedocs.io/) |
 | Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
-| Data Visualization | [Matplotlib](https://matplotlib.org/stable/) |
 | Local Database | [SQLite](https://www.sqlite.org/docs.html) |
 | Relational Database (optional lab) | [PostgreSQL](https://www.postgresql.org/docs/) |
 | Document Database (optional lab) | [MongoDB](https://www.mongodb.com/docs/) |
 | Wide-Column Database (optional lab) | [Apache Cassandra](https://cassandra.apache.org/doc/latest/) |
 | Lab Infrastructure (optional) | [Docker Compose](https://docs.docker.com/compose/) |
 
-Core dependencies, including declared Matplotlib visualization support, are listed in [`requirements.txt`](./requirements.txt). Optional drivers are documented as comments and installed separately for the selected lab only when authorized. See [Setup and Installation](#installation) for restrictions on external services.
+Study-area dependencies are listed in [`requirements.txt`](./requirements.txt), which includes the common root environment. Reference versions are centralized in [`constraints.txt`](../constraints.txt). Optional drivers are installed separately for the authorized laboratory.
 
 #### Additional References
 
@@ -140,7 +139,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-The minimum JupyterLab version reflects the recorded security baseline, not a guarantee of security or successful installation on every platform.
+The reference JupyterLab version is pinned in `../constraints.txt`; this does not guarantee security or compatibility on every platform.
 
 #### 2. Start JupyterLab and verify the kernel
 
@@ -167,22 +166,22 @@ Select the kernel for the active environment and check `sys.executable` in the n
 Notebooks run local examples without external services by default. The optional labs require a local Docker Engine accessible at `/var/run/docker.sock`, Docker Compose and permission to inspect that daemon. Do not bypass the isolation guard on an incompatible platform. MongoDB and Cassandra in this Compose file do not configure authentication; loopback binding does not protect against other local processes. Use only a trusted disposable environment.
 
 > [!CAUTION]
-> The Compose file now pins PostgreSQL 16.16, MongoDB 7.0.50 and Cassandra 5.0.9 by immutable multi-platform index digests. On 14 December 2026, all three passed local Linux/AMD64 image identity, health, TCP connectivity, synthetic CRUD and cleanup tests, with isolation checks using an administrative Docker transport. No notebook live branch was executed in this round. The native unprivileged Python guard remained blocked by Docker socket permissions; the image layers have not undergone a vulnerability scan. Keep live labs disabled until these remaining security and access conditions are resolved and the native guard can verify isolation. Do not run JupyterLab as root or bypass the guard. The commands below document the procedure, not authorization to execute it.
+> All five live-service laboratories passed isolated validation on Linux x86_64, with PostgreSQL 16.16, MongoDB 7.0.50 and Cassandra 5.0.9 pinned by immutable digests. Image layers have not undergone a vulnerability scan. Keep labs disabled by default; require security review, explicit authorization and isolation checks in a disposable environment. Do not run JupyterLab as root or bypass the isolation guard.
 
 **Optional drivers**
 
-Only after the pending security and native-access conditions above are resolved, and after checking platform compatibility, install only the driver for the selected lab.
+After reviewing security and checking platform compatibility, install only the driver for the selected lab.
 
 ```bash
-python -m pip install "psycopg[binary]>=3.2,<4"  # PostgreSQL
+python -m pip install -c ../constraints.txt "psycopg[binary]"  # PostgreSQL
 ```
 
 ```bash
-python -m pip install "pymongo>=4.6,<5"  # MongoDB
+python -m pip install -c ../constraints.txt "pymongo"  # MongoDB
 ```
 
 ```bash
-python -m pip install "cassandra-driver>=3.29,<4"  # Cassandra
+python -m pip install -c ../constraints.txt "cassandra-driver"  # Cassandra
 ```
 
 After installing that driver, check the environment:
@@ -191,7 +190,7 @@ After installing that driver, check the environment:
 python -m pip check
 ```
 
-Only after the remaining security and native-access conditions are resolved, in a **verified, isolated study environment** (never a shared or production database), use the selected installed driver and start **one service at a time** from the `04_relational_nosql_databases/` directory:
+After checking security and local Docker access, in a **verified, isolated study environment** (never a shared or production database), use the selected installed driver and start **one service at a time** from the `04_relational_nosql_databases/` directory:
 
 ```bash
 # PostgreSQL: configure POSTGRES_USER, POSTGRES_DB and POSTGRES_PASSWORD before up.
@@ -215,7 +214,7 @@ docker --host unix:///var/run/docker.sock compose -p "$EP04_LAB_PROJECT" -f infr
 
 Volumes and successfully created persistent objects remain after shutdown; do not reuse the project for another lab.
 
-The standalone scripts are reference examples, not the guarded notebook transactions. `sql/03_postgres.sql` commits a transfer in a persistent table and is not idempotent; do not rerun it to reset balances. `sql/04_cassandra.cql` creates a persistent named keyspace and tables. Run either only after the remaining infrastructure security and access conditions are resolved and explicit isolation checks are completed in a dedicated disposable database; do not execute them automatically during core validation.
+The standalone scripts are reference examples, not the guarded notebook transactions. `sql/03_postgres.sql` commits a transfer in a persistent table and is not idempotent; do not rerun it to reset balances. `sql/04_cassandra.cql` creates a persistent named keyspace and tables. Run either only after infrastructure security and access have been reviewed and explicit isolation checks are completed in a dedicated disposable database; do not execute them automatically during core validation.
 
 A MongoDB `ping` proves neither replica-set election nor sharding; PostgreSQL isolation tests require concurrent sessions; Cassandra `SimpleStrategy` with replication factor 1 is a single-node illustration, not a production deployment. Review the [documented lab limitations](#validation) before relying on these experiments.
 
@@ -260,7 +259,7 @@ Check the active Python environment:
 python -m pip check
 ```
 
-In an isolated working copy, choose the appropriate kernel and **Restart Kernel → Run All Cells**. Inspect tables, plots and exported files.
+In an isolated working copy, choose the appropriate kernel and **Restart Kernel → Run All Cells**. Inspect tables, query results and exported files.
 
 </details>
 

@@ -14,7 +14,7 @@
 
 ### Validation Scope
 
-The 11 study areas cover 139 notebooks. The results come from runs on different dates and revisions. In each record, “current revision” refers to the version examined at the time.
+The 11 study areas currently cover 137 notebooks. The results come from runs on different dates and revisions. In each record, “current revision” refers to the version examined at the time.
 
 <details>
 <summary><strong>Results by study area</strong></summary>
@@ -41,6 +41,23 @@ Each result applies to the check described. Inspecting saved outputs or testing 
 
 The study areas report using Python 3.14.4. Package versions and kernels vary across areas and revisions. Check the relevant record and study area README before reproducing a result. Fresh installations and other platforms require separate verification.
 
+The current architecture centralizes reference versions in [`constraints.txt`](./constraints.txt) and the common environment in [`requirements.txt`](./requirements.txt). Historical records below describe their original environments.
+
+#### Dependency architecture validation — December 24, 2026
+
+| Verification | Result |
+| --- | --- |
+| Notebook reproduction before the architecture change | 137/137 passed, including separately tested optional modes |
+| Environment logging and initialization checks | 194/194 passed across 137 notebooks |
+| Conventional dependency sufficiency | 61/61 notebooks passed in five independently installed study-area environments (00, 04, 06, 09, 10) |
+| Removed direct declarations | Seven; SciPy remains transitive in areas 06 and 10 |
+
+The reference platform is Linux x86_64 with Python 3.14.4. Specialized CPU environments were tested separately; this does not establish GPU or cross-platform compatibility. Constraints govern package resolution, not installation of every listed package.
+
+The editorial link audit checked 92 distinct external URLs: 82 returned HTTP 200, nine returned other HTTP responses (403, 406 or 503), and one failed certificate verification. No HTTP 404 or 410 was observed. These results describe the audited snapshot before the OpenIntro and OpenCV URL adjustments; they do not certify subsequent availability or external anchors.
+
+Saved scientific outputs retain their historical provenance. Newly added version-reporting cells identify the environment when executed; they do not retroactively identify the environment that produced earlier outputs. The 16 revised Big Data initialization cells also require execution to refresh their saved records. Validation runs were performed on copies, not by overwriting the published notebooks.
+
 ---
 
 ### Reproduction and Interpretation
@@ -65,11 +82,11 @@ Follow the [setup guide](./CONTRIBUTING.md#setup) and the instructions for your 
 | Generated outputs | **Passed** | 6/6 files (5 CSV, 1 Parquet) |
 | Data integrity and consistency | **Passed** | Dimensions, schemas, CSV/Parquet equivalence and sales aggregation checks |
 
-*Validation recorded on November 16, 2026, for a previous revision. Results apply to that revision only.*
+*Validation recorded on November 16, 2026, for a previous revision. Results apply to that revision only. Notebooks 03 and 04 and their associated outputs have since been retired; the current area contains two notebooks.*
 
 #### Recorded Notebook Execution
 
-The four published notebooks contain execution records for all 57 code cells and no stored error outputs. These records describe past runs; they do not constitute a new validation or guarantee the same results on other systems.
+At the recorded revision, the four notebooks contained execution records for all 57 code cells and no stored error outputs. These records describe past runs; they do not constitute a new validation or guarantee the same results on other systems.
 
 [Technical details and reproduction procedures](./00_supplementary_resources/README.md#validation)
 
@@ -349,6 +366,10 @@ The December 12 validation applies to the corrected candidate revision. A subseq
 
 ### 10 — Big Data & Distributed Processing
 
+**Targeted solver update.** A later compatibility check replaced the deprecated `liblinear` solver with `lbfgs`, retaining the temporal split and features. All 2,387 test classifications were unchanged, while probabilities and ranking metrics differed slightly. The two classification CSVs and notebook previews were updated from the targeted computation; the subsequent validation reproduced all three CSVs.
+
+**Historical warnings.** The earlier recorded run retained JVM/Hadoop/BLAS warnings and a warning about unencrypted kernel TCP transport. These are historical observations, not a claim that the later validation reproduced them.
+
 #### Validation Results
 
 | Verification | Status | Result |
@@ -387,7 +408,7 @@ The December 13 execution record reports 87 saved outputs. A subsequent static i
 
 ### Escopo da Validação
 
-As 11 disciplinas reúnem 139 notebooks. Os resultados vieram de execuções em datas e revisões diferentes. Em cada registro, “revisão atual” indica a versão examinada na época.
+As 11 disciplinas reúnem atualmente 137 notebooks. Os resultados vieram de execuções em datas e revisões diferentes. Em cada registro, “revisão atual” indica a versão examinada na época.
 
 <details>
 <summary><strong>Resultados por disciplina</strong></summary>
@@ -414,6 +435,23 @@ Cada resultado vale para a verificação descrita. Uma inspeção das saídas sa
 
 As disciplinas registram o uso do Python 3.14.4. As versões dos pacotes e os kernels variam conforme a disciplina e a revisão. Antes de reproduzir um resultado, consulte o registro correspondente e o README da disciplina. A compatibilidade com uma instalação do zero ou em outra plataforma exige verificação própria.
 
+A arquitetura atual centraliza as versões de referência em [`constraints.txt`](./constraints.txt) e o ambiente comum em [`requirements.txt`](./requirements.txt). Os registros históricos abaixo descrevem seus ambientes originais.
+
+#### Validação da arquitetura de dependências — 24/12/2026
+
+| Verificação | Resultado |
+| --- | --- |
+| Reprodução dos notebooks antes da mudança de arquitetura | 137/137 aprovados, incluindo modos opcionais testados separadamente |
+| Verificações de registro de ambiente e inicialização | 194/194 aprovadas em 137 notebooks |
+| Suficiência das dependências convencionais | 61/61 notebooks aprovados em cinco ambientes de disciplinas instalados independentemente (00, 04, 06, 09, 10) |
+| Declarações diretas removidas | Sete; SciPy permanece transitivo nas disciplinas 06 e 10 |
+
+A plataforma de referência é Linux x86_64 com Python 3.14.4. Os ambientes especializados em CPU foram testados separadamente; isso não comprova compatibilidade com GPU ou outras plataformas. As restrições governam a resolução de pacotes, sem instalar todos os pacotes listados.
+
+A auditoria editorial de links verificou 92 URLs externas distintas: 82 retornaram HTTP 200, nove retornaram outras respostas HTTP (403, 406 ou 503) e uma apresentou falha na verificação do certificado. Não houve HTTP 404 ou 410. Esses resultados descrevem o recorte auditado antes dos ajustes nas URLs do OpenIntro e OpenCV; não certificam a disponibilidade posterior nem as âncoras externas.
+
+As saídas científicas salvas preservam sua proveniência histórica. As novas células de registro de versões identificam o ambiente quando executadas, sem atribuir retroativamente esse ambiente às saídas anteriores. As 16 células de inicialização revisadas de Big Data também precisam ser executadas para atualizar seus registros salvos. As validações foram realizadas em cópias, sem sobrescrever os notebooks publicados.
+
 ---
 
 ### Reprodução e Interpretação
@@ -438,11 +476,11 @@ Siga o [guia de instalação](./CONTRIBUTING.md#setup-pt-br) e as instruções d
 | Resultados gerados | **Aprovado** | 6/6 arquivos (5 CSV, 1 Parquet) |
 | Integridade e consistência dos dados | **Aprovado** | Dimensões, esquemas, equivalência CSV/Parquet e verificações das agregações de vendas |
 
-*Validação registrada em 16/11/2026, em uma revisão anterior. Os resultados se aplicam somente àquela revisão.*
+*Validação registrada em 16/11/2026, em uma revisão anterior. Os resultados se aplicam somente àquela revisão. Os notebooks 03 e 04 e suas respectivas saídas foram descontinuados; a disciplina atual contém dois notebooks.*
 
 #### Registros de Execução dos Notebooks
 
-Os quatro notebooks publicados contêm registros de execução das 57 células de código, sem saídas de erro armazenadas. São registros de execuções anteriores, não uma nova validação nem garantia dos mesmos resultados em outros sistemas.
+Na revisão registrada, os quatro notebooks continham registros de execução das 57 células de código, sem saídas de erro armazenadas. São registros de execuções anteriores, não uma nova validação nem garantia dos mesmos resultados em outros sistemas.
 
 [Detalhes técnicos e procedimentos de reprodução](./00_supplementary_resources/README.pt-BR.md#validation)
 
@@ -721,6 +759,10 @@ A validação de 12/12 refere-se à versão candidata com as correções. A insp
 <a id="area-10-pt-br"></a>
 
 ### 10 — Big Data e Processamento Distribuído
+
+**Atualização pontual do solver.** Uma verificação posterior de compatibilidade substituiu o solver descontinuado `liblinear` por `lbfgs`, preservando a divisão temporal e os atributos. As 2.387 classificações de teste permaneceram iguais; as probabilidades e métricas de ordenação diferiram ligeiramente. Os dois CSVs de classificação e as prévias dos notebooks foram atualizados com os resultados do cálculo direcionado. A validação reproduziu os três CSVs.
+
+**Avisos históricos.** A execução anteriormente registrada preservava avisos da JVM/Hadoop/BLAS e um aviso sobre o transporte TCP não criptografado do kernel. São observações históricas, não uma afirmação de que a validação posterior as reproduziu.
 
 #### Resultados da Validação
 

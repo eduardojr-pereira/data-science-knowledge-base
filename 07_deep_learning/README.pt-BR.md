@@ -8,7 +8,7 @@
 
 <p align="center"><a href="../README.pt-BR.md#study-areas">← Áreas de Estudo</a> | <a href="./README.md">Read in English</a></p>
 
-*Dos fundamentos e da otimização de redes neurais às arquiteturas convolucionais e recorrentes, mecanismos de atenção e avaliação de modelos.*
+*Dos fundamentos e da otimização de redes neurais às arquiteturas convolucionais e recorrentes, aos mecanismos de atenção e à avaliação de modelos.*
 
 </div>
 
@@ -35,8 +35,8 @@
 | [11 - Regularização, BatchNorm, Dropout e callbacks](./11_regularizacao_callbacks.ipynb) | [PDF](./reference_materials/11_regularizacao_callbacks.pdf) |
 | [12 - Persistência de modelos e reprodutibilidade](./12_persistencia_reproducibilidade.ipynb) | [PDF](./reference_materials/12_persistencia_reproducibilidade.pdf) |
 | [13 - Fundamentos matemáticos de convolução e CNNs](./13_convolucao_cnn_matematica.ipynb) | [PDF](./reference_materials/13_convolucao_cnn_matematica.pdf) |
-| [14 - CNNs na prática: MNIST, Fashion-MNIST e CIFAR](./14_cnn_na_pratica.ipynb) | [PDF](./reference_materials/14_cnn_na_pratica.pdf) |
-| [15 - Data augmentation e avaliação robusta em visão](./15_augmentation_robustez.ipynb) | [PDF](./reference_materials/15_augmentation_robustez.pdf) |
+| [14 - Redes Convolucionais na Prática](./14_cnn_na_pratica.ipynb) | [PDF](./reference_materials/14_cnn_na_pratica.pdf) |
+| [15 - Aumento de Dados (Data Augmentation) e Avaliação Robusta em Visão](./15_augmentation_robustez.ipynb) | [PDF](./reference_materials/15_augmentation_robustez.pdf) |
 | [16 - Arquiteturas clássicas e transferência de aprendizado](./16_arquiteturas_transfer_learning.ipynb) | [PDF](./reference_materials/16_arquiteturas_transfer_learning.pdf) |
 | [17 - Interpretabilidade visual e detecção de objetos](./17_interpretabilidade_visao.ipynb) | [PDF](./reference_materials/17_interpretabilidade_visao.pdf) |
 | [18 - Redes recorrentes, LSTM e GRU](./18_rnn_lstm_gru.ipynb) | [PDF](./reference_materials/18_rnn_lstm_gru.pdf) |
@@ -111,12 +111,13 @@ Os CSVs dos notebooks 07, 09 e 11 registram resultados dos exercícios de MLP co
 | Computação Numérica | [NumPy](https://numpy.org/doc/stable/) |
 | Análise de Dados | [pandas](https://pandas.pydata.org/docs/) |
 | Visualização de Dados | [Matplotlib](https://matplotlib.org/stable/) |
+| Processamento de imagens | [Pillow](https://pillow.readthedocs.io/) |
 | Aprendizado de Máquina | [scikit-learn](https://scikit-learn.org/stable/) |
 | Persistência de Modelos | [joblib](https://joblib.readthedocs.io/) |
 | Aprendizado Profundo (opcional) | [TensorFlow](https://www.tensorflow.org/guide), [Keras](https://keras.io/guides/) |
 
 > [!NOTE]
-> As versões das dependências principais de Python estão fixadas em [`requirements.txt`](./requirements.txt). O JupyterLab é instalado separadamente. TensorFlow CPU e Keras são opcionais; as versões testadas no ambiente compartilhado estão descritas em [Instalação e Configuração](#installation).
+> As dependências da disciplina estão em [`requirements.txt`](./requirements.txt), que inclui o ambiente comum da raiz. As versões de referência estão em [`constraints.txt`](../constraints.txt). TensorFlow CPU e Keras são opcionais.
 
 #### Referências complementares
 
@@ -137,7 +138,7 @@ cd 07_deep_learning
 **Windows sem ativação:** Se a ativação do ambiente virtual estiver bloqueada, utilize estes comandos em vez dos comandos de instalação e abertura do JupyterLab nas etapas abaixo. Confira o kernel conforme indicado na etapa 2.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt "jupyterlab==4.6.7"
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
@@ -145,13 +146,13 @@ cd 07_deep_learning
 #### 1. Instale as dependências e verifique o ambiente
 
 ```bash
-python -m pip install --only-binary=:all: -r requirements.txt "jupyterlab==4.6.7"
+python -m pip install --only-binary=:all: -r requirements.txt
 python -m pip check
 ```
 
 #### 2. Inicie o JupyterLab e confira o kernel
 
-Se precisar de um kernel com nome próprio, registre-o antes de iniciar o JupyterLab.
+Se precisar de um kernel identificado por um nome específico, registre-o antes de iniciar o JupyterLab.
 
 ```bash
 python -m ipykernel install --user --name ds-07 --display-name "Data Science 07"
@@ -165,21 +166,21 @@ python -m jupyterlab
 
 Selecione o kernel do ambiente ativo e confira `sys.executable` no notebook.
 
-O comando abaixo é uma opção de instalação ainda sujeita à conferência dos pacotes binários compatíveis e do plano de instalação autenticado, em ambiente isolado. Interrompa se não for possível instalar exclusivamente a partir de binários. Um `pip check` bem-sucedido, por si só, não comprova compatibilidade de execução.
+A instalação opcional abaixo foi homologada em Linux x86_64 com Python 3.14.4 em 24/12/2026. Utilize ambiente isolado e interrompa a instalação caso não seja possível resolver as dependências utilizando pacotes binários. Outras plataformas exigem validação própria.
 
 ```bash
-python -m pip install --only-binary=:all: "tensorflow-cpu==2.22.0" "keras==3.16.0"
+python -m pip install -c ../constraints.txt --only-binary=:all: "tensorflow-cpu" "keras"
 python -m pip check
 ```
 
 <details>
 <summary><strong>Ambiente unificado e laboratórios neurais opcionais</strong></summary>
 
-**Ambiente de referência:** `kb-env`, Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 e wrapt 2.5.2. Os exercícios principais e os laboratórios neurais opcionais utilizam o mesmo kernel. Os resultados históricos foram produzidos com versões preliminares das dependências.
+**Ambiente de referência:** Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 e wrapt 2.5.2. Os exercícios principais e os laboratórios neurais opcionais utilizam o mesmo kernel.
 
-Em 13 de dezembro de 2026, os testes de regressão de 20 células em 17 notebooks foram aprovados em ambiente isolado com versões estáveis. A atualização oficial posterior passou nas verificações das dependências e nos testes pontuais do ambiente compartilhado. Isso não representa nova execução integral da disciplina, instalação do zero ou validação em outras plataformas.
+A validação em ambiente isolado de CPU abrangeu os 20 notebooks. Nos 17 notebooks em modo especializado, foram executadas 67 células e gerados nove artefatos. As 20 células neurais e as oito células de exportação passaram na validação. Outras plataformas exigem validação própria.
 
-O arquivo `requirements.txt` fixa as versões das dependências diretas, não de todas as dependências transitivas. Verifique conflitos antes de instalar pacotes em um ambiente existente e evite atualizar ou rebaixar versões indiscriminadamente.
+As versões de referência estão centralizadas em `../constraints.txt`. Use um ambiente isolado e verifique a compatibilidade antes de executar os notebooks.
 
 Escolha entre os exercícios principais, a execução neural ou a execução neural com exportação isolada antes de iniciar outro servidor. Encerre o servidor anterior e remova as variáveis de autorização existentes em um terminal dedicado na pasta da disciplina. Os comandos a seguir utilizam Bash no Linux.
 
@@ -187,7 +188,7 @@ Escolha entre os exercícios principais, a execução neural ou a execução neu
 unset KBA_A07_NEURAL KBA_A07_EXPORT KBA_A07_NOTEBOOK_ROOT KBA_A07_EXPORT_DIR
 ```
 
-Para o núcleo, prossiga diretamente ao lançamento abaixo. Para execução neural em CPU, defina:
+Para executar apenas os exemplos convencionais, prossiga diretamente ao lançamento abaixo. Para execução neural em CPU, defina:
 
 ```bash
 export KBA_A07_NEURAL=1
@@ -231,9 +232,9 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-**Preservação dos notebooks.** O código-fonte e os identificadores das 74 células foram preservados na etapa manual.
+**Preservação dos notebooks.** O código-fonte e os identificadores das 74 células de código da execução homologada, antes das novas células de versões, foram preservados na etapa manual.
 
-**Convergência e avaliação das MLPs.** Os três problemas de convergência foram resolvidos; os limites e os números de iterações efetivas foram 1.500/179, 1.600/1.299 e 800/421. O modelo de regressão padroniza o alvo usando somente os dados de treino. Os três experimentos desativam o early stopping interno e preservam o conjunto de teste externo.
+**Convergência e avaliação das MLPs.** Os três problemas de convergência foram resolvidos; os limites máximos e as quantidades de iterações realizadas foram 1.500/179, 1.600/1.299 e 800/421. O modelo de regressão padroniza o alvo usando somente os dados de treino. Os três experimentos desativam o early stopping interno e preservam o conjunto de teste externo.
 
 **Persistência de modelos.** A persistência com Keras e Joblib foi demonstrada apenas com modelos criados na sessão. Nenhum binário histórico foi desserializado.
 
@@ -241,14 +242,14 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 
 **Treinamento e avaliação da CNN.** O experimento registrado utiliza 160 imagens sintéticas de 12×12 pixels em escala de cinza, com barras horizontais ou verticais e ruído, não MNIST, Fashion-MNIST ou CIFAR. Os conjuntos de treino, validação e teste contêm, respectivamente, 96, 24 e 40 imagens. O CSV registra apenas o histórico de treino e validação; a acurácia no teste independente de 40 imagens consta na saída padrão do notebook. O experimento não comprova generalização em imagens reais nem permite comparação direta com o modelo linear de referência do outro experimento.
 
-**Previsão de séries temporais.** O notebook 19 avalia previsões de um passo à frente com valores anteriores observados, para 46 alvos de teste em ordem cronológica. O CSV publicado apresenta MAE aproximado de 0,18873 para Ridge e 0,18949 para o modelo de referência baseado no último valor observado. Os resultados quase iguais não demonstram melhoria relevante nem previsão recursiva de longo horizonte.
+**Previsão de séries temporais.** O notebook 19 avalia previsões de um passo à frente com valores anteriores observados, para 46 valores-alvo de teste em ordem cronológica. O CSV publicado apresenta MAE aproximado de 0,18873 para Ridge e 0,18949 para o modelo de referência baseado no último valor observado. Os resultados quase iguais não demonstram melhoria relevante nem previsão recursiva de longo prazo.
 
 </details>
 
 <details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
-Confira o ambiente com `python -m pip check`. Selecione o kernel e o modo de execução descrito na [instalação](#installation), autorizando os laboratórios opcionais ou a exportação isolada apenas quando necessário. Reinicie o kernel antes de executar cada notebook e examine métricas, avisos, tabelas, gráficos e hashes. Modelos e históricos de treinamento podem ser não determinísticos; não exija igualdade byte a byte.
+Confira o ambiente com `python -m pip check`. Selecione o kernel e o modo de execução descrito na [instalação](#installation), autorizando os laboratórios opcionais ou a exportação isolada apenas quando necessário. Reinicie o kernel antes de executar cada notebook e examine métricas, avisos, tabelas, gráficos e hashes. Modelos e históricos de treinamento podem ser não determinísticos; não exija identidade binária entre execuções.
 
 </details>
 
