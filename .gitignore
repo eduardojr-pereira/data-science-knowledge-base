@@ -1,24 +1,15 @@
-# Python: caches and local environments
+# Python, Jupyter and local environments
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.ipynb_checkpoints/
+.virtual_documents/
 .venv/
 venv/
 env/
 jupyter-env/
-kb-env/
-
-# Jupyter, operating systems and editors
-.ipynb_checkpoints/
-.virtual_documents/
-.DS_Store
-Thumbs.db
-*~
-*.swp
-.vscode/
-.idea/
 
 # Credentials and local settings
 .env
@@ -33,7 +24,13 @@ secrets.json
 credentials.json
 service-account*.json
 
-# Temporary files and non-curated legacy output directories
+# Editors, operating systems and temporary files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*~
+*.swp
 *.tmp
 *.log
 *.bak
@@ -41,6 +38,8 @@ service-account*.json
 *.old
 *.orig
 .readme_backups/
+
+# Non-curated legacy output directories
 **/saidas/
 /02_data_analysis_visualization/iframe_figures/
 
