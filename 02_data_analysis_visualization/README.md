@@ -48,10 +48,10 @@ The four CSV files in `datasets/` contain synthetic data created for learning. R
 
 | Dataset | Rows | Purpose |
 | --- | :---: | --- |
-| [clima_sintetico.csv](./datasets/clima_sintetico.csv) | 180 | Weather indicators |
-| [reclamacoes_sinteticas.csv](./datasets/reclamacoes_sinteticas.csv) | 160 | Complaints and response times |
-| [regioes_exemplo.csv](./datasets/regioes_exemplo.csv) | 4 | Regional reference and targets |
-| [vendas_exemplo.csv](./datasets/vendas_exemplo.csv) | 49 | Illustrative sales transactions |
+| [Synthetic weather](./datasets/clima_sintetico.csv) | 180 | Weather indicators |
+| [Synthetic complaints](./datasets/reclamacoes_sinteticas.csv) | 160 | Complaints and response times |
+| [Example regions](./datasets/regioes_exemplo.csv) | 4 | Regional reference and targets |
+| [Example sales](./datasets/vendas_exemplo.csv) | 49 | Illustrative sales transactions |
 
 The ETL exercise removes one exact duplicate under a documented teaching assumption (49 records become 48). Missing regions remain in an unknown category. One missing unit price means its revenue is unknown, not zero; the summaries therefore include only known revenue.
 

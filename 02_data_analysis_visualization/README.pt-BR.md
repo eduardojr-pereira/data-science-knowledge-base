@@ -45,10 +45,10 @@ Os quatro arquivos CSV em `datasets/` contêm dados sintéticos elaborados para 
 
 | Conjunto de dados | Registros | Finalidade |
 | --- | :---: | --- |
-| [clima_sintetico.csv](./datasets/clima_sintetico.csv) | 180 | Indicadores climáticos |
-| [reclamacoes_sinteticas.csv](./datasets/reclamacoes_sinteticas.csv) | 160 | Reclamações e tempos de resposta |
-| [regioes_exemplo.csv](./datasets/regioes_exemplo.csv) | 4 | Referência e metas regionais |
-| [vendas_exemplo.csv](./datasets/vendas_exemplo.csv) | 49 | Transações de vendas ilustrativas |
+| [Clima sintético](./datasets/clima_sintetico.csv) | 180 | Indicadores climáticos |
+| [Reclamações sintéticas](./datasets/reclamacoes_sinteticas.csv) | 160 | Reclamações e tempos de resposta |
+| [Regiões de exemplo](./datasets/regioes_exemplo.csv) | 4 | Referência e metas regionais |
+| [Vendas de exemplo](./datasets/vendas_exemplo.csv) | 49 | Transações de vendas ilustrativas |
 
 O exercício de ETL remove uma duplicata exata, conforme a hipótese didática documentada (49 registros passam a 48). Registros sem informação de região permanecem em uma categoria de região desconhecida. Um preço unitário ausente significa que a respectiva receita é desconhecida, não zero; por isso, os resumos incluem apenas a receita conhecida.
 
