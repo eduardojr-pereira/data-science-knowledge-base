@@ -103,7 +103,7 @@ At the recorded revision, the four notebooks contained execution records for all
 | Notebook execution | **Passed** | 6/6 re-executed in local JupyterLab |
 | Generated outputs | **Passed** | 10/10 audited (5 CSV, 5 Excel) |
 | Historical comparison | **Passed** | 9 analytically equivalent files; 1 intentional change in `resultado.xlsx` |
-| Saved output scan | **Passed** | No sensitive local paths identified in the recorded scan |
+| Output scan | **Passed** | No sensitive local paths identified in the recorded scan |
 
 *Validation recorded on November 16, 2026, for a previous revision. Results apply to that revision only.*
 
@@ -127,8 +127,8 @@ Notebook metadata records Python 3.14.4, but this is not a minimum Python requir
 | --- | :---: | --- |
 | Notebook execution | **Passed** | 7/7 re-executed in JupyterLab (author-confirmed) |
 | CSV audit | **Passed** | 3/3 equivalent to the prior Git revision |
-| Image and HTML file checks | **Passed** | PNG signature and 6 nonempty final HTML files checked |
-| Saved output scan | **Passed** | No sensitive saved output detected in the recorded audit |
+| PNG and HTML files | **Passed** | PNG signature and 6 nonempty final HTML files checked |
+| Output scan | **Passed** | No sensitive saved output detected in the recorded audit |
 | Browser interactivity | **Pending** | File validation does not establish visual or interactive behavior in a new environment |
 
 *Validation recorded on November 16, 2026, for a previous revision. Results apply to that revision only.*
@@ -193,12 +193,12 @@ The published notebooks contain execution records for all 75 code cells and no s
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Core notebook execution (current revision) | **Passed** | 10/10 notebooks; 75 code cells; no errors |
-| Core CSV exports (current revision) | **Passed** | 8 preserved; 2 expected changes (rollback and sharding) |
-| PostgreSQL (05) (historical) | **Passed** | Connection, CHECK, SAVEPOINT, transfer and rollback; temporary table, no COMMIT |
-| MongoDB (07–08) (historical) | **Passed** | CRUD, aggregation, compound index and query-plan inspection |
-| MongoDB topology (09) (historical) | **Passed** | Inspection only; standalone server |
-| Cassandra (10) (historical) | **Passed** | Single-node lab: dedicated keyspace, two tables, inserts and CQL queries |
+| Core notebooks (current revision) | **Passed** | 10/10 notebooks; 75 code cells; no errors |
+| Core CSVs (current revision) | **Passed** | 8 preserved; 2 expected changes (rollback and sharding) |
+| PostgreSQL (05, historical) | **Passed** | Connection, CHECK, SAVEPOINT, transfer and rollback; temporary table, no COMMIT |
+| MongoDB (07–08, historical) | **Passed** | CRUD, aggregation, compound index and query-plan inspection |
+| MongoDB topology (09, historical) | **Passed** | Inspection only; standalone server |
+| Cassandra (10, historical) | **Passed** | Single-node lab: dedicated keyspace, two tables, inserts and CQL queries |
 | PostgreSQL (incremental) | **Passed** | Verified isolated target, temporary table, rollback and two SQL executions; total balance conserved |
 | MongoDB (incremental) | **Passed** | Positive/negative healthcheck, compensation after real writes, aggregation and index creation; no performance claim |
 | Cassandra (incremental) | **Passed** | Single-node consistency ONE, C1/C2 content and order, compensation after real write |
@@ -497,7 +497,7 @@ Na revisão registrada, os quatro notebooks continham registros de execução da
 | Execução dos notebooks | **Aprovado** | 6/6 reexecutados no JupyterLab local |
 | Resultados gerados | **Aprovado** | 10/10 auditados (5 CSV, 5 Excel) |
 | Comparação histórica | **Aprovado** | 9 arquivos analiticamente equivalentes; 1 mudança intencional em `resultado.xlsx` |
-| Inspeção das saídas armazenadas | **Aprovado** | Nenhum caminho local sensível identificado na inspeção registrada |
+| Inspeção das saídas | **Aprovado** | Nenhum caminho local sensível identificado na inspeção registrada |
 
 *Validação registrada em 16/11/2026, em uma revisão anterior. Os resultados se aplicam somente àquela revisão.*
 
@@ -521,8 +521,8 @@ Os metadados dos notebooks registram Python 3.14.4, mas isso não estabelece uma
 | --- | :---: | --- |
 | Execução dos notebooks | **Aprovado** | 7/7 reexecutados no JupyterLab (confirmado pelo autor) |
 | Auditoria dos CSVs | **Aprovado** | 3/3 equivalentes à revisão anterior do Git |
-| Verificação dos arquivos de imagem e HTML | **Aprovado** | Assinatura PNG e 6 HTMLs finais não vazios conferidos |
-| Inspeção das saídas armazenadas | **Aprovado** | Nenhuma saída sensível detectada na auditoria registrada |
+| Arquivos PNG e HTML | **Aprovado** | Assinatura PNG e 6 HTMLs finais não vazios conferidos |
+| Inspeção das saídas | **Aprovado** | Nenhuma saída sensível detectada na auditoria registrada |
 | Interatividade no navegador | **Pendente** | A validação dos arquivos não comprova o comportamento visual ou interativo em outro ambiente |
 
 *Validação registrada em 16/11/2026, em uma revisão anterior. Os resultados se aplicam somente àquela revisão.*
@@ -587,12 +587,12 @@ Os notebooks publicados contêm registros de execução das 75 células de códi
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
-| Execução dos notebooks principais (revisão atual) | **Aprovado** | 10/10 notebooks; 75 células de código; nenhum erro |
-| Exportações CSV principais (revisão atual) | **Aprovado** | 8 preservadas; 2 alterações previstas (rollback e sharding) |
-| PostgreSQL (05) (histórico) | **Aprovado** | Conexão, CHECK, SAVEPOINT, transferência e rollback; tabela temporária, sem COMMIT |
-| MongoDB (07–08) (histórico) | **Aprovado** | CRUD, agregação, índice composto e inspeção do plano de consulta |
-| Topologia MongoDB (09) (histórico) | **Aprovado** | Apenas inspeção; servidor standalone |
-| Cassandra (10) (histórico) | **Aprovado** | Laboratório em nó único: keyspace exclusivo, duas tabelas, inserções e consultas CQL |
+| Notebooks principais (revisão atual) | **Aprovado** | 10/10 notebooks; 75 células de código; nenhum erro |
+| CSVs principais (revisão atual) | **Aprovado** | 8 preservadas; 2 alterações previstas (rollback e sharding) |
+| PostgreSQL (05, histórico) | **Aprovado** | Conexão, CHECK, SAVEPOINT, transferência e rollback; tabela temporária, sem COMMIT |
+| MongoDB (07–08, histórico) | **Aprovado** | CRUD, agregação, índice composto e inspeção do plano de consulta |
+| Topologia MongoDB (09, histórico) | **Aprovado** | Apenas inspeção; servidor standalone |
+| Cassandra (10, histórico) | **Aprovado** | Laboratório em nó único: keyspace exclusivo, duas tabelas, inserções e consultas CQL |
 | PostgreSQL (incremental) | **Aprovado** | Destino isolado verificado, tabela temporária, rollback e duas execuções SQL; soma dos saldos preservada |
 | MongoDB (incremental) | **Aprovado** | Healthcheck positivo/negativo, compensação após escritas reais, agregação e criação de índice; sem alegação de desempenho |
 | Cassandra (incremental) | **Aprovado** | Nó único, consistência ONE, conteúdo e ordem de C1/C2, compensação após escrita real |
