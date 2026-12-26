@@ -163,7 +163,7 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A auditoria anterior verificou a equivalência dos CSVs, a assinatura do PNG e se os seis arquivos HTML finais existiam e não estavam vazios. Antes da publicação dos resultados, os notebooks revisados conferem o conteúdo dos CSVs, decodificam o PNG e inspecionam a estrutura e as referências a scripts externos dos seis arquivos HTML. Essas verificações de arquivos não comprovam a renderização no navegador, a interatividade nem a segurança.
+Antes da publicação dos resultados, os notebooks revisados conferem o conteúdo dos CSVs, decodificam o PNG e inspecionam a estrutura e as referências a scripts externos dos seis arquivos HTML. Essas verificações de arquivos não comprovam a renderização no navegador, a interatividade nem a segurança.
 
 </details>
 

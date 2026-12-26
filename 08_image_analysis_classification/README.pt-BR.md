@@ -152,7 +152,7 @@ No notebook 10, o arquivo `haarcascade_frontalface_default.xml` é obtido via `c
 
 #### Laboratórios Opcionais
 
-Na homologação de 24/12/2026 (Linux x86_64, Python 3.14.4), o dlib 20.0.1 foi compilado localmente a partir da distribuição fonte oficial do PyPI, com CUDA e FFmpeg desativados. Confira o SHA-256 da fonte antes de compilar: `7cb2a09467de032332c743bc967007f016598c66c9c9ebc54a5b66d3d9e46d54`. O wheel local resultante teve SHA-256 `23955267d7d37b94981a38633a4570ac7bdb5a1ec1c7fe200f52490e84d31e53`; novas compilações podem produzir hashes diferentes. Não utilize wheels de terceiros não verificados.
+Na homologação de 24/12/2026 (Linux x86_64, Python 3.14.4), o dlib 20.0.1 foi compilado localmente a partir da distribuição fonte oficial do PyPI, com CUDA e FFmpeg desativados. Confira o SHA-256 da fonte antes de compilar: `7cb2a09467de032332c743bc967007f016598c66c9c9ebc54a5b66d3d9e46d54`. O hash do wheel histórico consta em [Validação](../VALIDATION.md#area-08-pt-br); novas compilações podem produzir hashes diferentes. Não utilize wheels de terceiros não verificados.
 
 Para reproduzir a compilação em CPU, execute a partir do diretório da disciplina, com Python 3.14.4, GCC/G++ 15.2.0 e um ambiente acadêmico já ativado. O ambiente temporário de compilação é independente. O comando abaixo é uma reconstrução do procedimento homologado, não uma nova execução.
 
@@ -181,7 +181,6 @@ python -m pip install -c ../constraints.txt --only-binary=:all: tensorflow-cpu k
 python -m pip install -c ../constraints.txt --only-binary=:all: onnx onnxruntime
 python -m pip check
 ```
-
 
 Selecione o kernel do seu ambiente virtual isolado (por exemplo, `.venv`). OpenCV e scikit-image são obrigatórios nos notebooks que os importam. Os laboratórios opcionais dos notebooks 13–15 ficam desativados por padrão; instale apenas os pacotes compatíveis necessários ao laboratório escolhido. Não há instalação automática.
 
@@ -222,18 +221,11 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 
 #### Laboratórios opcionais integrados — dezembro de 2026
 
-Os três laboratórios passaram em modo padrão e ativo, em ambiente isolado de CPU com as dependências comuns (18 células executadas).
-
-| Notebook | Novo experimento integrado | Resultado observado e alcance científico |
-| --- | --- | --- |
-| [13 — dlib](./13_hog_dlib_detectores.ipynb) | Detector facial HOG | dlib **20.0.1**; uma face candidata na imagem demonstrativa; nenhuma detecção na imagem de controle vazia. **Sem anotações de referência (ground truth) ou medida de acurácia de reconhecimento facial**. |
-| [14 — CNN](./14_cnn_transfer_learning_visual.ipynb) | CNN pequena treinada do zero | TensorFlow **2.22.0**; **2 épocas**, 60 amostras sintéticas de treino e 20 de teste; acurácia 1,0 no teste sintético. **Sem pesos pré-treinados, avaliação em imagens reais ou validação de aprendizado por transferência**. |
-| [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | Grafo computacional ONNX que realiza operações aritméticas sobre um tensor de imagem | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; diferença numérica máxima em relação ao NumPy **0,0**. **Não é um classificador de imagens**. |
+Consulte os [resultados registrados dos laboratórios integrados](../VALIDATION.md#area-08-pt-br). As execuções opcionais utilizam um ambiente isolado de CPU com as dependências comuns.
 
 Um ambiente opcional indisponível não pode ser considerado um laboratório aprovado. Os notebooks preservam as saídas das execuções padrão; os resultados opcionais são documentados separadamente. Não são necessários conjuntos de dados externos, artefatos exportados obrigatórios, downloads de pesos ou novos arquivos em `outputs/`. As demonstrações não comprovam acurácia, robustez, equidade ou identificação biométrica em produção.
 
-**Treinamento da CNN e inferência com ONNX.** A CNN opcional é treinada do zero em 80 imagens RGB sintéticas com listras horizontais ou verticais: 60 imagens de treino, 20 de teste, duas épocas e nenhum conjunto de validação separado. A acurácia registrada de 100% se aplica apenas a esse exemplo. O exercício ONNX verifica a organização do tensor e a concordância aritmética com NumPy, não a classificação visual nem a inferência com um modelo pré-treinado.
-
+**Treinamento da CNN e inferência com ONNX.** A CNN utiliza imagens RGB sintéticas com listras, sem conjunto de validação separado. O exercício ONNX verifica a organização do tensor e a concordância aritmética com NumPy, não a classificação visual nem a inferência pré-treinada. Consulte a [Validação](../VALIDATION.md#area-08-pt-br).
 
 </details>
 

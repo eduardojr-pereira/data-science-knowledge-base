@@ -66,13 +66,7 @@ O resumo de desocupação descreve a distribuição das taxas entre 27 unidades 
 - Sexo, idade, escolaridade e histórico de empregos são usados apenas como **variáveis ilustrativas**, sem inferência sobre populações reais. Os dados não sustentam estimativas sobre populações reais nem afirmações sobre indivíduos identificáveis.
 - As taxas do IBGE correspondem ao **2º trimestre de 2020**, não ao desemprego atual. A referência sustenta comparabilidade numérica histórica, mas não uma cadeia de proveniência ininterrupta nem a licença de qualquer arquivo derivado.
 
-Execute os notebooks a partir de `03_statistics/` e preserve os CSVs em `datasets/`. Os exemplos escrevem os resultados gerados em `outputs/`; não sobrescreva os dados de entrada. Os hashes abaixo identificam a **cópia arquivada local conferida nesta documentação**, não são hashes oficiais das fontes.
-
-| Arquivo de entrada local | SHA-256 dos bytes arquivados |
-| --- | --- |
-| `candidatos_sinteticos.csv` | `c6e249a3d335de0cd93e4721d1b96c689dc390917491432e1b4d28c266ae3c61` |
-| `tx_desocupacao_estados_br_original.csv` | `1bbbec63b2b759efa1ce770dfafe4bdb672df71becbbba95027f77d72c665d59` |
-| `tx_desocupacao_estados_br.csv` | `420d3f7f077f74dab0470fdc6f9d2b4d67f1e0152bb018781bab9d6c6eb692d0` |
+Execute os notebooks a partir de `03_statistics/` e preserve os CSVs em `datasets/`. Os exemplos escrevem os resultados gerados em `outputs/`; não sobrescreva os dados de entrada. Os hashes registrados em [Validação](../VALIDATION.md#area-03-pt-br) identificam a **cópia arquivada local conferida nesta documentação**, não são hashes oficiais das fontes.
 
 Os direitos associados aos dados de origem e as limitações metodológicas prevalecem sobre a facilidade de acesso. Consulte o [escopo da licença de conteúdo](../LICENSE.md#cc-by-nc-4-0-pt-br).
 

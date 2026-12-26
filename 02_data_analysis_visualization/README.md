@@ -166,7 +166,7 @@ See this study area's [validation results, recorded environments and limitations
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The previous audit checked CSV equivalence, the PNG file signature and whether all six final HTML exports existed and were nonempty. Before publishing results, the revised notebooks check CSV content, decode the PNG and inspect the structure and external script references of all six HTML files. These file checks do not establish browser rendering, interactive behavior or security.
+Before publishing results, the revised notebooks check CSV content, decode the PNG and inspect the structure and external script references of all six HTML files. These file checks do not establish browser rendering, interactive behavior or security.
 
 </details>
 

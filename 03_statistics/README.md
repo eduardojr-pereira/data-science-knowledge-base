@@ -69,13 +69,7 @@ The unemployment summary describes the distribution of rates across 27 federatio
 - Candidate sex, age, education and employment-history fields are used only as **illustrative variables**, with no inference about real populations. No external population estimates or identifiable individual claims are supported.
 - The IBGE figures refer to **2020 Q2**, not current unemployment. The source reference supports historical numerical comparability, not an unbroken provenance trail or a license for every archived derivative.
 
-Run the notebooks from `03_statistics/` and keep all files in `datasets/` unchanged. Examples write generated results to `outputs/`; do not overwrite input CSVs. The hashes below identify the **local archive snapshot checked for this documentation**; they are not official-source checksums.
-
-| Local input | SHA-256 of archived bytes |
-| --- | --- |
-| `candidatos_sinteticos.csv` | `c6e249a3d335de0cd93e4721d1b96c689dc390917491432e1b4d28c266ae3c61` |
-| `tx_desocupacao_estados_br_original.csv` | `1bbbec63b2b759efa1ce770dfafe4bdb672df71becbbba95027f77d72c665d59` |
-| `tx_desocupacao_estados_br.csv` | `420d3f7f077f74dab0470fdc6f9d2b4d67f1e0152bb018781bab9d6c6eb692d0` |
+Run the notebooks from `03_statistics/` and keep all files in `datasets/` unchanged. Examples write generated results to `outputs/`; do not overwrite input CSVs. The hashes recorded in [Validation](../VALIDATION.md#area-03) identify the **local archive snapshot checked for this documentation**; they are not official-source checksums.
 
 Source rights and methodological limitations take precedence over convenience of access. See the repository’s [content-license scope](../LICENSE.md#cc-by-nc-4-0).
 

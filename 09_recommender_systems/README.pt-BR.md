@@ -66,12 +66,7 @@ Os dois arquivos publicados registram 610 usuários ativos e 9.724 filmes avalia
 <details>
 <summary><strong>Proveniência e integridade</strong></summary>
 
-| Arquivo publicado | Linhas | Colunas | SHA-256 dos bytes publicados |
-| --- | ---: | --- | --- |
-| [`movies.csv`](./datasets/movies.csv) | 9.742 | `movieId`, `title`, `genres` | `5a5f32dd9bb3797b8e728a1b98958789d2b13f294a69fdfbc5727f8a9611aa07` |
-| [`ratings.csv`](./datasets/ratings.csv) | 100.836 | `userId`, `movieId`, `rating`, `timestamp` | `aa289ca83157595d0df6aea1be6a4ded676ddc4385472e8313a8ed9805352646` |
-
-Os hashes foram calculados a partir do acervo da disciplina e conferidos com os **objetos Git publicados no commit `4ff0a4a`**. As quantidades de registros e os esquemas coincidem com a documentação oficial, mas **não houve comparação independente, byte a byte, com o download original da GroupLens**. A data exata e o processo de obtenção não foram comprovados. Os valores verificam a integridade dos arquivos locais e publicados, não correspondem a checksums oficiais da fonte.
+As quantidades de registros e os esquemas coincidem com a documentação oficial, mas não houve comparação independente, byte a byte, com o download original da GroupLens. A data exata e o processo de obtenção não foram comprovados. Consulte a [evidência de integridade registrada](../VALIDATION.md#area-09-pt-br).
 
 </details>
 
@@ -124,13 +119,6 @@ O notebook [`16_estudo_integrador_movielens_livros.ipynb`](./16_estudo_integrado
 Os dois CSVs gerados no notebook 16 passaram por revisão individual de conteúdo e proveniência e foram incluídos no repositório. O `.gitignore` da raiz continua bloqueando os arquivos históricos derivados de Book-Crossing (`16_ranking_livros_amostra.csv` e `16_resumo_feedback_livros.csv`) até que os direitos de reutilização sejam comprovados. Revise também os demais resultados novos antes de versioná-los.
 
 Esses exemplos didáticos independentes contêm 12 interações: nove avaliações explícitas e três interações sem nota. Os hashes publicados identificam somente esses arquivos e não conferem direitos sobre dados históricos de terceiros.
-
-**Arquivos sintéticos revisados (SHA-256):**
-
-| Arquivo | Registros | SHA-256 |
-| --- | ---: | --- |
-| [`16_ranking_livros_sintetico.csv`](./outputs/16_ranking_livros_sintetico.csv) | 5 livros fictícios | `ba8e2513cf5152e798d9be0545ae5993d45989324255cad862c9a61783c8c043` |
-| [`16_resumo_feedback_livros_sintetico.csv`](./outputs/16_resumo_feedback_livros_sintetico.csv) | 1 resumo (12 interações) | `15600176828031a28080ca67d31a307b168fc458eab6baa3e6896dff4de55193` |
 
 Os dois arquivos derivam exclusivamente de registros fictícios criados no notebook, não de avaliações de livros do MovieLens ou Book-Crossing. São exemplos de técnicas de recomendação, não evidências de eficácia.
 
@@ -250,15 +238,15 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 
 **Princípios de avaliação.** Os zeros utilizados no preenchimento da matriz não representam avaliações observadas (05–09); `TruncatedSVD` não substitui a fatoração treinada sobre notas observadas (09); MAE e RMSE não substituem as métricas de ranking Top-K (11–12); e informações do conjunto completo de dados não devem ser reaproveitadas no treinamento de uma avaliação fora da amostra (14).
 
-**Fatoração de matrizes.** Após uma divisão aleatória, o exemplo seleciona os 250 filmes mais populares do conjunto de treino. O RMSE é calculado sobre 5.801 pares de usuários e itens conhecidos (28,76% das 20.168 interações do conjunto de teste completo). O filtro de catálogo exclui 14.366 interações, e um par no teste filtrado contém usuário ou item desconhecido. Nesse mesmo subconjunto, o RMSE é de 0,8246 para o modelo de fatores e 0,9640 para a média do treino. Não são resultados do conjunto de teste completo nem de cold start.
+**Fatoração de matrizes.** A avaliação com divisão aleatória usa os 250 itens mais populares do treino e apenas pares de usuários e itens conhecidos. O RMSE registrado não abrange todo o teste nem cold start. Consulte os [resultados registrados](../VALIDATION.md#area-09-pt-br).
 
-**Avaliação temporal.** O notebook 10 separa as predições exportadas do teste aleatório da avaliação por corte temporal global (80.669 interações de treino e 20.167 de teste). Apenas 1.310 interações de teste (6,50%) têm ambos os identificadores conhecidos no treino. A tabela temporal apresenta erros globais e segmentados, incluindo estratégias alternativas para identificadores desconhecidos. Os protocolos aleatório e temporal são distintos e não podem ser comparados diretamente com a fatoração no subconjunto de usuários e itens conhecidos nem com o ranking cronológico por usuário.
+**Avaliação temporal.** O notebook 10 distingue as exportações do teste aleatório da avaliação por corte temporal global, com erros segmentados e alternativas para IDs desconhecidos. Esses protocolos não são diretamente comparáveis à fatoração ou ao ranking cronológico por usuário. Consulte os [resultados registrados](../VALIDATION.md#area-09-pt-br).
 
-**Ranking Top-10 e cobertura.** A avaliação cronológica por usuário exige pelo menos cinco itens distintos no treino e considera as notas observadas no teste iguais ou superiores a 4 como aproximação de interações positivas. Dos 610 usuários que atendem aos critérios de elegibilidade no conjunto de treino, 590 apresentam interações positivas observadas que atendem aos critérios de elegibilidade e são avaliados (96,72% de cobertura); 19 não têm positivos observados e um não possui positivos elegíveis. As médias de P@10, R@10 condicional e NDCG@10 são, respectivamente, 0,0500, 0,0403 e 0,0643. Para os mesmos 590 usuários, o recall médio, considerando todos os positivos observados no teste, é de 0,0394. Apresente a cobertura junto às métricas condicionais. Trata-se de uma aproximação offline sem registros de exposição, não de uma medida de satisfação. O exemplo de um único usuário é ilustrativo e foi selecionado com base nas interações positivas do conjunto de teste.
+**Ranking Top-10 e cobertura.** O protocolo cronológico por usuário usa notas observadas no teste de pelo menos 4 como aproximação de positivos e exige pelo menos cinco itens distintos no treino. Apresente a cobertura junto às métricas condicionais. Essa aproximação offline não dispõe de registros de exposição nem mede satisfação; o usuário ilustrativo foi selecionado com base nos positivos do teste. Consulte os [resultados registrados](../VALIDATION.md#area-09-pt-br).
 
-**Estimativas por bootstrap.** O notebook 11 utiliza reamostragem exploratória por usuário, com 116 usuários de teste, 20.167 interações e 500 réplicas bootstrap. A diferença de MAE entre a média por item e a média global é de −0,0443, com intervalo percentil de [−0,0710; −0,0159]. O intervalo é condicionado ao teste observado e não comprova desempenho futuro.
+**Estimativas por bootstrap.** O notebook 11 usa reamostragem exploratória por usuário. O intervalo percentil é condicionado ao teste observado e não comprova desempenho futuro. Consulte os [resultados registrados](../VALIDATION.md#area-09-pt-br).
 
-**Diversidade e recomendação híbrida.** O exemplo MMR compara a diversidade de gêneros em um conjunto fixo de 100 candidatos (K=10, lambda=0,8); a distância média de Jaccard entre pares passa de 0,7679 para 0,7825. O exemplo híbrido utiliza interações de treino e exclui itens já vistos. O conjunto observado de itens candidatos é apenas uma aproximação da disponibilidade histórica, e o histórico dos metadados não foi verificado. Ambos os rankings são descritivos, não evidência de maior satisfação ou eficácia fora da amostra.
+**Diversidade e recomendação híbrida.** O MMR compara a diversidade de gêneros em um conjunto fixo de candidatos; o híbrido usa interações de treino e exclui itens vistos. A disponibilidade histórica é aproximada e o histórico dos metadados não foi verificado. Ambos os rankings são descritivos, não evidência de satisfação ou eficácia fora da amostra. Consulte os [resultados registrados](../VALIDATION.md#area-09-pt-br).
 
 #### Reprodutibilidade e Integridade dos Dados
 
@@ -274,9 +262,7 @@ Como alternativa multiplataforma, execute no ambiente Python ativo:
 python -c "import hashlib, sys; from pathlib import Path; print('\n'.join(f'{hashlib.sha256(Path(path).read_bytes()).hexdigest()} {path}' for path in sys.argv[1:]))" datasets/movies.csv datasets/ratings.csv
 ```
 
-Compare os valores com a tabela. Um SHA-256 igual comprova integridade em relação à **cópia publicada no repositório**, não ao download original da GroupLens. Para interpretar métricas de recomendação, mantenha separação explícita entre treino, validação e teste e consulte as seções de [instalação](#installation) e validação desta página.
-
-**Reprodutibilidade do ranking.** O notebook 15 registra hashes da cópia de entrada, do ranking serializado e do código-fonte salvo nas células. A reexecução relatada como idêntica byte a byte refere-se ao ranking descritivo de popularidade no ambiente registrado, não ao estado do kernel, à fixação das versões de todas as dependências ou ao desempenho fora da amostra.
+Compare os valores com [Validação](../VALIDATION.md#area-09-pt-br). Um SHA-256 igual comprova integridade em relação à **cópia publicada no repositório**, não ao download original da GroupLens. Para interpretar métricas de recomendação, mantenha separação explícita entre treino, validação e teste e consulte as seções de [instalação](#installation) e validação desta página.
 
 </details>
 

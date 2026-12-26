@@ -117,15 +117,6 @@ Selecione o kernel do ambiente ativo e confira `sys.executable` no notebook 01. 
 Consulte os [resultados, ambientes registrados e limites da validação](../VALIDATION.md#area-00-pt-br) desta disciplina. Os detalhes técnicos e os procedimentos de reprodução permanecem abaixo.
 
 <details>
-<summary><strong>Ambiente registrado</strong></summary>
-
-Python 3.14.4 · JupyterLab 4.6.7 · ipykernel 7.4.0 · NumPy 2.5.5 · pandas 3.1.2.
-
-Essas versões documentam o ambiente registrado, sem constituir requisitos exatos de instalação ou uma lista completa de dependências.
-
-</details>
-
-<details>
 <summary><strong>Reproduzir a validação</strong></summary>
 
 Verifique o ambiente Python ativo:

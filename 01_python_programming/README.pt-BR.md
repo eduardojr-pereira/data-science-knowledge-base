@@ -158,8 +158,6 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A auditoria anterior verificou a estrutura dos arquivos, os cálculos e a consistência com as versões anteriores dos resultados.
-
 No exercício de imputação em um conjunto de oito registros (`resultado.xlsx`), os dois valores ausentes na coluna de quantidade de produtos são preenchidos com a média arredondada das quantidades observadas: 25 unidades cada. As quantidades são armazenadas como números inteiros, e um indicador booleano identifica os valores imputados. A receita original permanece inalterada, sem ser recalculada a partir das quantidades imputadas.
 
 O CSV de vendas simuladas de 40 linhas tem suas próprias verificações de receita. O notebook 05 também verifica as dimensões e transformações de matrizes, os nomes das abas do Excel, o saldo ilustrativo de movimentações (2.340) e as duas quantidades imputadas.

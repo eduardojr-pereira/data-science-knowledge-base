@@ -75,6 +75,17 @@ Follow the [setup guide](./CONTRIBUTING.md#setup) and the instructions for your 
 
 ### 00 — Supplementary Resources
 
+**Additional documentary evidence.**
+
+<details>
+<summary><strong>Recorded Environment</strong></summary>
+
+Python 3.14.4 · JupyterLab 4.6.7 · ipykernel 7.4.0 · NumPy 2.5.5 · pandas 3.1.2.
+
+These versions document the recorded environment; they are not exact installation requirements or a complete dependency list.
+
+</details>
+
 #### Validation Results
 
 | Verification | Status | Result |
@@ -97,6 +108,10 @@ At the recorded revision, the four notebooks contained execution records for all
 <a id="area-01"></a>
 
 ### 01 — Python Programming
+
+**Additional documentary evidence.**
+
+The previous audit checked file structure, calculations and consistency with earlier versions of the results.
 
 #### Validation Results
 
@@ -151,6 +166,14 @@ Notebook metadata records Python 3.14.4, but this is not a minimum Python requir
 
 ### 03 — Statistics
 
+**Additional documentary evidence.**
+
+| Local input | SHA-256 of archived bytes |
+| --- | --- |
+| `candidatos_sinteticos.csv` | `c6e249a3d335de0cd93e4721d1b96c689dc390917491432e1b4d28c266ae3c61` |
+| `tx_desocupacao_estados_br_original.csv` | `1bbbec63b2b759efa1ce770dfafe4bdb672df71becbbba95027f77d72c665d59` |
+| `tx_desocupacao_estados_br.csv` | `420d3f7f077f74dab0470fdc6f9d2b4d67f1e0152bb018781bab9d6c6eb692d0` |
+
 #### Validation Results
 
 The results below refer to a previous revision. Re-run all ten notebooks to regenerate the outputs and verify the current execution and scientific checks separately.
@@ -182,11 +205,15 @@ Notebook metadata records Python 3.14.4, but this is not a minimum Python requir
 
 ### 04 — Relational & NoSQL Databases
 
+**Additional documentary evidence.**
+
+The previous editorial review corrected and validated ten technical guides.
+
 #### Validation Results
 
 The validation record distinguishes four scopes:
 
-- **Local exercises:** 10 notebooks and 75 code cells ran in the `kb-env` kernel without recorded errors, with live services disabled. Eight of the 10 CSV files were preserved; two changed as intended (rollback and sharding).
+- **Local exercises:** the recorded run used the `kb-env` kernel with live services disabled; notebook and CSV results are listed below.
 - **Historical labs:** recorded PostgreSQL, MongoDB and Cassandra tests, with the limitations in the table below.
 - **Incremental labs:** later tests checked the revised safeguards and recovery paths on isolated real PostgreSQL, MongoDB and Cassandra services.
 - **Infrastructure:** on December 14, 2026, tests passed for all three pinned images. These infrastructure-only tests did not extend the historical notebook execution claims or establish that the images were free of vulnerabilities.
@@ -263,14 +290,14 @@ R2 updates the solver and regularization API for logistic regression, reports AR
 
 | Verification | Status | Result |
 | --- | :---: | --- |
-| Saved notebook code cells | **Passed** | 17 notebooks, 43 code cells with sequential counters, nonempty outputs and no error outputs |
+| Saved notebook code cells (static inspection) | **Passed** | 17 notebooks, 43 code cells with sequential counters, nonempty outputs and no error outputs |
 | Targeted functional tests | **Passed** | 18/18 groups in the local environment |
 | Independent stdout replay | **Passed** | 18/18 cells in six affected notebooks; saved stdout matched |
 | CSV round-trip and regression | **Passed** | 3/3 files reported byte-identical to the authenticated collection baseline and both local reproductions; no pre-collection hash available. |
 
-During R2, 11 notebooks were preserved byte-for-byte from R1. The targeted tests and stdout replay in R2 produced no standard error output (stderr). The three CSV files have an authenticated collection baseline, but no pre-collection hash. Optional models, real-world generalization and clean-environment installation were not validated.
+During R2, 11 notebooks were preserved byte-for-byte from R1. The targeted tests and stdout replay in R2 produced no standard error output (stderr). Optional models, real-world generalization and clean-environment installation were not validated.
 
-Static inspection confirms 43 sequential execution counters, nonempty saved outputs and no stored error outputs. These records do not independently establish manual kernel invocation or a new runtime test.
+The saved notebook records above were checked by static inspection. They do not independently establish manual kernel invocation or a new runtime test.
 
 [Technical details and reproduction procedures](./06_natural_language_processing/README.md#validation)
 
@@ -279,6 +306,26 @@ Static inspection confirms 43 sequential execution counters, nonempty saved outp
 <a id="area-07"></a>
 
 ### 07 — Deep Learning
+
+**Additional documentary evidence.**
+
+**Notebook preservation.** The sources and IDs of all 74 code cells from the validated run, before the new version-recording cells, were preserved in the manual stage.
+
+**Historical serialization traceability (notebook 12):** the historical export-cell output records Python 3.14.4, scikit-learn 1.9.1 and NumPy 2.5.4. The Joblib version is not established. The [historical artifact](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/3f902438354cd571712bb69d91ce527e496ff5e6/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib) is 1,409 bytes, Git blob `a554cb241754c2e11eccfe1fa913cf3a7b277b6a`. The scikit-learn version is also present in the binary bytes. This is a historical record, not a reproduced environment or dependency lock; it does not establish binary identity with a new execution. The historical model was not deserialized in this review.
+
+Current published pair (baseline 789c68c): the 1,418-byte Joblib artifact has Git blob d10ca32c08384771407651b5a85040bc1620b58c and SHA-256 2a17e3bdddf825a54edb936a4604b0625ba9ed01dc936d35321de444cca024fe, matching the published JSON manifest. The manifest records Python 3.14.4, scikit-learn 1.10.0, NumPy 2.5.5 and Joblib 1.6.0. This is distinct from the historical artifact above. Byte integrity does not establish safe deserialization or independent reproduction.
+
+**Reference environment:** Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Core exercises and optional neural laboratories use the same kernel.
+
+Validation in an isolated CPU environment covered all 20 notebooks. The specialized run covered 17 notebooks, executed 67 cells and produced nine artifacts. All 20 neural cells and all eight export cells passed validation. Other platforms require separate validation.
+
+#### Recorded experimental results
+
+**MLP convergence and evaluation.** Three convergence issues were resolved; the iteration limits and actual iteration counts were 1,500/179, 1,600/1,299 and 800/421. The regressor standardizes its target using training data only. All three experiments disable internal early stopping and retain the external test set.
+
+**Time series forecasting.** Notebook 19 evaluates one-step-ahead forecasts using observed preceding values, with 46 chronological test targets. The published CSV yields an MAE of approximately 0.18873 for Ridge and 0.18949 for the last-value baseline. These nearly equal results do not demonstrate a meaningful improvement or recursive long-horizon forecasting.
+
+**Warnings and limitations.** The CNN output contains five memory-allocation warnings but no execution errors. Keras/NumPy deprecation warnings from earlier reruns remain a limitation of the version combination. Historical page locations for chapters 06–20 were not confirmed, and the PDFs were not revised in this stage. A clean installation, external generalization and actual transfer learning with pretrained weights were not evaluated.
 
 #### Recorded full-scope evidence (December 12, 2026)
 
@@ -303,6 +350,10 @@ On December 13, 2026, targeted regression tests covered 20 cells in 17 notebooks
 
 ### 08 — Image Analysis & Classification
 
+**Additional documentary evidence.**
+
+Local build on December 24, 2026: The resulting local wheel had SHA-256 `23955267d7d37b94981a38633a4570ac7bdb5a1ec1c7fe200f52490e84d31e53`; new builds may produce different hashes.
+
 #### P36 validation — December 12–13, 2026
 
 | Verification | Status | Result |
@@ -320,7 +371,15 @@ The November results remain historical. These tests do not establish performance
 
 **Stable environment update.** The earlier full run used prerelease versions. On December 13, 2026, the official `~/kb-env` adopted TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Targeted CNN and ONNX execution tests passed in the updated environment (synthetic accuracy 1.0 and arithmetic error 0.0). All 159 other distribution versions were preserved and `pip check` passed. The full 16-notebook run and the optional dlib evidence predate this update; the saved outputs were retained, not presented as a new full run.
 
-**Saved execution records.** A subsequent static review found 41/41 saved execution counters across 16 notebooks, no stored error outputs and all three optional execution flags disabled. This inspection does not reproduce the optional tests or authenticate their original receipts.
+#### Integrated optional laboratories — December 2026
+
+All three laboratories passed in default and active modes in an isolated CPU environment containing the common dependencies (18 executed cells).
+
+| Notebook | New integrated experiment | Observed result and scientific scope |
+| --- | --- | --- |
+| [13 — dlib](./08_image_analysis_classification/13_hog_dlib_detectores.ipynb) | HOG frontal-face detector | dlib **20.0.1**; one candidate on the sample image; zero on an empty control. **No ground truth or face-recognition accuracy**. |
+| [14 — CNN](./08_image_analysis_classification/14_cnn_transfer_learning_visual.ipynb) | Small CNN trained from scratch | TensorFlow **2.22.0**; **2 epochs**, 80 synthetic RGB images with horizontal or vertical stripes (60 training, 20 test; no separate validation split); 1.0 synthetic test accuracy. **No pretrained weights, real-image benchmark, or validated transfer learning**. |
+| [15 — ONNX](./08_image_analysis_classification/15_onnx_inferencia_moderna.ipynb) | ONNX computational graph performing arithmetic on an image tensor | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; tensor layout checked; maximum numerical difference from NumPy **0.0**. **Not an image-classification model**. |
 
 #### Historical Validation — November 2026
 
@@ -333,7 +392,7 @@ The November results remain historical. These tests do not establish performance
 
 *Validation recorded in November 2026, following the initial review on November 14. These results describe earlier executions, not a new execution audit.*
 
-**File check (`d12c6f4`).** All 41 code cells across 16 notebooks have saved execution counters. The dlib, CNN and ONNX flags are disabled. The stable environment checks covered CNN and ONNX only. The full run and dlib test belong to the earlier environment.
+**File check (`d12c6f4`).** A subsequent static review found 41/41 saved execution counters across 16 notebooks, no stored error outputs and all three optional execution flags disabled. The stable environment checks covered CNN and ONNX only. The full run and dlib test belong to the earlier environment. Static inspection neither reproduces the optional tests nor authenticates their original receipts.
 
 [Technical details and reproduction procedures](./08_image_analysis_classification/README.md#validation)
 
@@ -342,6 +401,36 @@ The November results remain historical. These tests do not establish performance
 <a id="area-09"></a>
 
 ### 09 — Recommender Systems
+
+**Additional documentary evidence.**
+
+| Published file | Rows | Columns | SHA-256 of published bytes |
+| --- | ---: | --- | --- |
+| [`movies.csv`](./09_recommender_systems/datasets/movies.csv) | 9,742 | `movieId`, `title`, `genres` | `5a5f32dd9bb3797b8e728a1b98958789d2b13f294a69fdfbc5727f8a9611aa07` |
+| [`ratings.csv`](./09_recommender_systems/datasets/ratings.csv) | 100,836 | `userId`, `movieId`, `rating`, `timestamp` | `aa289ca83157595d0df6aea1be6a4ded676ddc4385472e8313a8ed9805352646` |
+
+The hashes were calculated from the study area archive and verified against the **Git blobs published in commit `4ff0a4a`**. Record counts and schemas agree with the official documentation, but there has been **no independent byte-for-byte comparison with the original GroupLens download**. The exact download date and acquisition steps remain unverified. These checks establish the integrity of the local/published files, not official upstream checksums.
+
+**Reviewed synthetic outputs (SHA-256 of the publication candidates):**
+
+| Output | Rows | SHA-256 |
+| --- | ---: | --- |
+| [`16_ranking_livros_sintetico.csv`](./09_recommender_systems/outputs/16_ranking_livros_sintetico.csv) | 5 fictional books | `ba8e2513cf5152e798d9be0545ae5993d45989324255cad862c9a61783c8c043` |
+| [`16_resumo_feedback_livros_sintetico.csv`](./09_recommender_systems/outputs/16_resumo_feedback_livros_sintetico.csv) | 1 aggregate record (12 interactions) | `15600176828031a28080ca67d31a307b168fc458eab6baa3e6896dff4de55193` |
+
+**Ranking reproducibility.** Notebook 15 records hashes of the input snapshot, serialized ranking and saved code-cell sources. The reported byte-identical recomputation applies to the descriptive popularity ranking in the recorded environment, not the live kernel state, a full dependency lock or held-out model performance.
+
+#### Recorded experimental results
+
+**Matrix factorization.** After a random split, the example selects the 250 most popular items from the training set. RMSE is calculated for 5,801 test pairs with both user and item known (28.76% of the full 20,168-interaction holdout). The catalog filter excludes 14,366 interactions, and one pair in the filtered test is cold. On this same subset, RMSE is 0.8246 for the factor model and 0.9640 for the training-mean baseline. These are not results for the full holdout or for cold-start recommendation.
+
+**Temporal evaluation.** Notebook 10 separates the random-test prediction export from evaluation using a global timestamp cutoff (80,669 training and 20,167 test interactions). Only 1,310 test interactions (6.50%) have both IDs known in training. The temporal table includes overall and segmented errors and fallback strategies for unknown IDs. The random and temporal protocols differ and are not directly comparable with the known-user/item subset used in factorization or the per-user chronological ranking protocol.
+
+**Top-10 ranking and coverage.** The per-user chronological evaluation requires at least five distinct training items and treats observed test ratings of at least 4 as proxies for positives. Of the 610 training-eligible users, 590 have eligible observed positives and were evaluated (96.72% coverage); 19 have no observed positives and one has no eligible positives. Mean P@10, conditional R@10 and NDCG@10 are 0.0500, 0.0403 and 0.0643, respectively. Across the same 590 users, mean recall using all observed test positives is 0.0394. Report coverage alongside conditional metrics. This is an offline proxy without exposure logs, not a measure of user satisfaction. The single-user example is illustrative and was selected using test positives.
+
+**Bootstrap estimates.** Notebook 11 uses exploratory bootstrap resampling by user: 116 test users, 20,167 interactions and 500 replicates. The MAE difference between the item-mean and global-mean baselines is −0.0443, with a percentile interval of [−0.0710, −0.0159]. This interval is conditional on the observed test data and does not establish future performance.
+
+**Diversity and hybrid recommendation.** The MMR example compares genre diversity using a fixed set of 100 candidates (K=10, lambda=0.8); mean pairwise Jaccard distance changes from 0.7679 to 0.7825. The hybrid example uses training interactions and excludes previously seen items. The observed candidate set is only a proxy for historical availability, and the metadata history remains unverified. Both rankings are descriptive, not evidence of improved satisfaction or held-out effectiveness.
 
 #### Validation Results
 
@@ -356,7 +445,7 @@ The November results remain historical. These tests do not establish performance
 
 #### Published files and evaluation limits
 
-The December 12 validation applies to the corrected candidate revision. A subsequent static review of the published snapshot found 16 notebooks with 103 non-null execution counters, no stored error outputs and no recorded stderr streams. This does not constitute a new execution or authenticate the original validation receipt. Establish the identity of the candidate and published snapshot before attributing the earlier run to the current files.
+The December 12 validation applies to the corrected candidate revision. The later static inspection of the published snapshot does not constitute a new execution or authenticate the original validation receipt. Establish the identity of the candidate and published snapshot before attributing the earlier run to the current files.
 
 **File check (`d12c6f4`).** All 16 notebook files have identical Git blob IDs in `e964e87`, `789c68c` and `d12c6f4`. The 103 code cells have saved execution counters, with no saved errors or stderr streams. Linking these files to the December 12 run still requires the original candidate manifest.
 
@@ -367,6 +456,24 @@ The December 12 validation applies to the corrected candidate revision. A subseq
 <a id="area-10"></a>
 
 ### 10 — Big Data & Distributed Processing
+
+**Additional documentary evidence.**
+
+| File | SHA-256 of local copy |
+| --- | --- |
+| `flights.csv` | `1c627a069e38eff38094abd6a5251820e37af77396048531f1664f5112b53f38` |
+| `airports.csv` | `5eaf5da8a3a8417a0c8261599ea05813c28eb72976accfa23eec4fc4f192fe8c` |
+| `crx_data.data` | `fff49bc186cbddb3ace7371d40d9fbbb3af4f126019c13ff3f562249b1454f4d` |
+
+| Published derived output | Records | SHA-256 |
+| --- | ---: | --- |
+| [`12_avaliacao_temporal.csv`](./10_big_data_distributed_processing/outputs/12_avaliacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
+| [`13_metricas_classificacao_temporal.csv`](./10_big_data_distributed_processing/outputs/13_metricas_classificacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
+| [`16_resumo_distancia_por_companhia.csv`](./10_big_data_distributed_processing/outputs/16_resumo_distancia_por_companhia.csv) | 11 carriers; 10,000 flights | `df5250feb324f5330970808c00cf44db579787349f91f062debbdd66884e632b` |
+
+**Validated environment.** Linux x86_64, Python 3.14.4, JupyterLab 4.7.0, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 and Py4J 0.10.9.9. Isolated installation and all 16 notebooks in default mode were validated, as were nine active Spark laboratories.
+
+**Scope and limitations.** Exercises and extensions were reviewed editorially, not run independently.
 
 **Targeted solver update.** A later compatibility check replaced the deprecated `liblinear` solver with `lbfgs`, retaining the temporal split and features. All 2,387 test classifications were unchanged, while probabilities and ranking metrics differed slightly. The two classification CSVs and notebook previews were updated from the targeted computation; the subsequent validation reproduced all three CSVs.
 
@@ -384,11 +491,9 @@ The December 12 validation applies to the corrected candidate revision. A subseq
 
 #### Saved outputs and execution environment
 
-The December 13 execution record reports 87 saved outputs. A subsequent static inspection of the published snapshot found 63 code cells with execution counters, 85 output objects, no stored error outputs and all nine saved Spark success markers.
+**File check (`d12c6f4`).** The 16 notebook files have identical Git blob IDs in `e964e87`, `789c68c` and `d12c6f4`. Static inspection found 63 code cells with execution counters, all nine saved Spark success markers and 85 objects in the code cells’ `outputs` arrays in each revision. Nine are stderr streams; none has type `error`.
 
-**Pending reconciliation:** the difference of two outputs must be checked against the original receipts and counting convention. The static inspection is not a new execution, and the later `lbfgs` update remains a targeted check.
-
-**File check (`d12c6f4`).** The 16 notebook files have identical Git blob IDs in `e964e87`, `789c68c` and `d12c6f4`. Summing the lengths of the code cells’ `outputs` arrays yields 85 objects in each revision. Nine are stderr streams. No object has type `error`. The historical count of 87 remains unresolved.
+**Pending reconciliation:** the December 13 execution record reports 87 saved outputs. The difference of two must be checked against the original receipts and counting convention. Static inspection is not a new execution, and the later `lbfgs` update remains a targeted check.
 
 [Technical details and reproduction procedures](./10_big_data_distributed_processing/README.md#validation)
 
@@ -471,6 +576,17 @@ Siga o [guia de instalação](./CONTRIBUTING.md#setup-pt-br) e as instruções d
 
 ### 00 — Recursos Complementares
 
+**Evidências documentais complementares.**
+
+<details>
+<summary><strong>Ambiente registrado</strong></summary>
+
+Python 3.14.4 · JupyterLab 4.6.7 · ipykernel 7.4.0 · NumPy 2.5.5 · pandas 3.1.2.
+
+Essas versões documentam o ambiente registrado, sem constituir requisitos exatos de instalação ou uma lista completa de dependências.
+
+</details>
+
 #### Resultados da Validação
 
 | Verificação | Status | Resultado |
@@ -493,6 +609,10 @@ Na revisão registrada, os quatro notebooks continham registros de execução da
 <a id="area-01-pt-br"></a>
 
 ### 01 — Programação Python
+
+**Evidências documentais complementares.**
+
+A auditoria anterior verificou a estrutura dos arquivos, os cálculos e a consistência com as versões anteriores dos resultados.
 
 #### Resultados da Validação
 
@@ -547,6 +667,14 @@ Os metadados dos notebooks registram Python 3.14.4, mas isso não estabelece uma
 
 ### 03 — Estatística
 
+**Evidências documentais complementares.**
+
+| Arquivo de entrada local | SHA-256 dos bytes arquivados |
+| --- | --- |
+| `candidatos_sinteticos.csv` | `c6e249a3d335de0cd93e4721d1b96c689dc390917491432e1b4d28c266ae3c61` |
+| `tx_desocupacao_estados_br_original.csv` | `1bbbec63b2b759efa1ce770dfafe4bdb672df71becbbba95027f77d72c665d59` |
+| `tx_desocupacao_estados_br.csv` | `420d3f7f077f74dab0470fdc6f9d2b4d67f1e0152bb018781bab9d6c6eb692d0` |
+
 #### Resultados da Validação
 
 Os resultados abaixo se referem a uma revisão anterior. Reexecute os dez notebooks para regenerar os resultados e confira separadamente a execução e as verificações científicas da revisão atual.
@@ -578,11 +706,15 @@ Os metadados dos notebooks registram Python 3.14.4, mas isso não estabelece uma
 
 ### 04 — Bancos de Dados Relacionais e NoSQL
 
+**Evidências documentais complementares.**
+
+A revisão editorial anterior corrigiu e validou dez guias técnicos.
+
 #### Resultados da Validação
 
 Os registros de validação distinguem quatro escopos:
 
-- **Exercícios locais:** 10 notebooks e 75 células de código executados no kernel `kb-env`, sem erros registrados e com os serviços externos desativados. Dos 10 arquivos CSV, oito foram preservados e dois foram atualizados conforme as correções de rollback e sharding.
+- **Exercícios locais:** a execução registrada utilizou o kernel `kb-env`, com serviços externos desativados; os resultados dos notebooks e CSVs estão na tabela abaixo.
 - **Laboratórios históricos:** testes registrados de PostgreSQL, MongoDB e Cassandra, com as limitações descritas na tabela abaixo.
 - **Laboratórios incrementais:** testes posteriores verificaram os mecanismos de proteção e recuperação revisados em serviços reais isolados de PostgreSQL, MongoDB e Cassandra.
 - **Infraestrutura:** em 14/12/2026, os testes passaram nas três imagens fixadas. Esses testes de infraestrutura não ampliam as evidências históricas de execução dos notebooks nem comprovam que as imagens estão livres de vulnerabilidades.
@@ -659,14 +791,14 @@ A R2 atualiza a API do solver e da regularização da regressão logística, exp
 
 | Verificação | Status | Resultado |
 | --- | :---: | --- |
-| Células de código salvas | **Aprovado** | 17 notebooks, 43 células de código com contadores sequenciais, saídas não vazias e sem outputs de erro |
+| Células de código salvas (inspeção estática) | **Aprovado** | 17 notebooks, 43 células de código com contadores sequenciais, saídas não vazias e sem outputs de erro |
 | Testes funcionais direcionados | **Aprovado** | 18/18 grupos no ambiente local |
 | Reprodução independente de stdout | **Aprovado** | 18/18 células em seis notebooks afetados; stdout salvo coincidente |
 | Releitura e regressão CSV | **Aprovado** | 3/3 arquivos relatados como idênticos byte a byte à referência autenticada da coleta e às duas reproduções locais; sem hash anterior à coleta. |
 
-Durante a R2, 11 notebooks da R1 foram preservados byte a byte. Os testes pontuais e a reprodução de stdout na R2 não produziram mensagens na saída de erro (stderr). Os três arquivos CSV têm uma referência autenticada da coleta, mas não um hash anterior à coleta. Modelos opcionais, generalização em dados reais e instalações do zero não foram validados.
+Durante a R2, 11 notebooks da R1 foram preservados byte a byte. Os testes pontuais e a reprodução de stdout na R2 não produziram mensagens na saída de erro (stderr). Modelos opcionais, generalização em dados reais e instalações do zero não foram validados.
 
-A inspeção estática confirma 43 contadores sequenciais de execução, saídas salvas não vazias e nenhuma saída de erro armazenada. Esses registros não comprovam de forma independente a invocação manual do kernel nem constituem novo teste de execução.
+Os registros salvos dos notebooks acima foram conferidos por inspeção estática. Eles não comprovam de forma independente a invocação manual do kernel nem constituem novo teste de execução.
 
 [Detalhes técnicos e procedimentos de reprodução](./06_natural_language_processing/README.pt-BR.md#validation)
 
@@ -675,6 +807,26 @@ A inspeção estática confirma 43 contadores sequenciais de execução, saídas
 <a id="area-07-pt-br"></a>
 
 ### 07 — Aprendizado Profundo
+
+**Evidências documentais complementares.**
+
+**Preservação dos notebooks.** O código-fonte e os identificadores das 74 células de código da execução homologada, antes das novas células de versões, foram preservados na etapa manual.
+
+**Rastreabilidade histórica da serialização (notebook 12):** a saída histórica da célula de exportação registra Python 3.14.4, scikit-learn 1.9.1 e NumPy 2.5.4. A versão do Joblib não está estabelecida. O [artefato histórico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/3f902438354cd571712bb69d91ce527e496ff5e6/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib) tem 1.409 bytes e blob Git `a554cb241754c2e11eccfe1fa913cf3a7b277b6a`. A versão do scikit-learn também consta nos bytes do binário. Trata-se de registro histórico, não de ambiente reproduzido ou lock de dependências; não comprova identidade binária com uma nova execução. Nenhuma desserialização do modelo histórico foi realizada nesta revisão.
+
+Par atualmente publicado (baseline 789c68c): o artefato Joblib de 1.418 bytes tem blob Git d10ca32c08384771407651b5a85040bc1620b58c e SHA-256 2a17e3bdddf825a54edb936a4604b0625ba9ed01dc936d35321de444cca024fe, coincidente com o manifesto JSON publicado. O manifesto registra Python 3.14.4, scikit-learn 1.10.0, NumPy 2.5.5 e Joblib 1.6.0. Trata-se de artefato distinto do histórico acima. Integridade dos bytes não comprova desserialização segura nem reprodução independente.
+
+**Ambiente de referência:** Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 e wrapt 2.5.2. Os exercícios principais e os laboratórios neurais opcionais utilizam o mesmo kernel.
+
+A validação em ambiente isolado de CPU abrangeu os 20 notebooks. Nos 17 notebooks em modo especializado, foram executadas 67 células e gerados nove artefatos. As 20 células neurais e as oito células de exportação passaram na validação. Outras plataformas exigem validação própria.
+
+#### Resultados experimentais registrados
+
+**Convergência e avaliação das MLPs.** Os três problemas de convergência foram resolvidos; os limites máximos e as quantidades de iterações realizadas foram 1.500/179, 1.600/1.299 e 800/421. O modelo de regressão padroniza o alvo usando somente os dados de treino. Os três experimentos desativam o early stopping interno e preservam o conjunto de teste externo.
+
+**Previsão de séries temporais.** O notebook 19 avalia previsões de um passo à frente com valores anteriores observados, para 46 valores-alvo de teste em ordem cronológica. O CSV publicado apresenta MAE aproximado de 0,18873 para Ridge e 0,18949 para o modelo de referência baseado no último valor observado. Os resultados quase iguais não demonstram melhoria relevante nem previsão recursiva de longo prazo.
+
+**Avisos e limitações.** A saída da CNN contém cinco avisos de alocação de memória, sem erros de execução. Os avisos de depreciação do Keras/NumPy observados em reexecuções anteriores continuam sendo uma limitação da combinação de versões. As localizações históricas das páginas dos capítulos 06–20 não foram confirmadas e os PDFs não foram revisados nesta etapa. A instalação do zero, a generalização externa e o aprendizado por transferência com pesos pré-treinados não foram avaliados.
 
 #### Evidências registradas de escopo integral (12/12/2026)
 
@@ -699,6 +851,10 @@ Em 13/12/2026, foram realizados testes de regressão de 20 células em 17 notebo
 
 ### 08 — Análise e Classificação de Imagens
 
+**Evidências documentais complementares.**
+
+Compilação local de 24/12/2026: O wheel local resultante teve SHA-256 `23955267d7d37b94981a38633a4570ac7bdb5a1ec1c7fe200f52490e84d31e53`; novas compilações podem produzir hashes diferentes.
+
 #### Validação P36 — 12–13 de dezembro de 2026
 
 | Verificação | Status | Resultado |
@@ -716,7 +872,15 @@ Os resultados de novembro permanecem históricos. Esses testes não comprovam de
 
 **Atualização do ambiente estável.** A execução integral anterior utilizou versões preliminares das dependências. Em 13/12/2026, o `~/kb-env` oficial adotou TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 e wrapt 2.5.2. Os testes direcionados de execução da CNN e do ONNX foram aprovados no ambiente atualizado (acurácia sintética de 1,0 e erro aritmético de 0,0). As versões das outras 159 distribuições foram preservadas e o `pip check` foi aprovado. A execução integral dos 16 notebooks e as evidências do laboratório dlib são anteriores à atualização; os resultados salvos foram preservados, sem representar uma nova execução integral.
 
-**Registros de execução salvos.** Uma revisão estática posterior encontrou 41/41 contadores de execução salvos nos 16 notebooks, nenhuma saída de erro armazenada e as três variáveis de execução opcional desativadas. Essa inspeção não reproduz os testes opcionais nem autentica seus registros originais.
+#### Laboratórios opcionais integrados — dezembro de 2026
+
+Os três laboratórios passaram em modo padrão e ativo, em ambiente isolado de CPU com as dependências comuns (18 células executadas).
+
+| Notebook | Novo experimento integrado | Resultado observado e alcance científico |
+| --- | --- | --- |
+| [13 — dlib](./08_image_analysis_classification/13_hog_dlib_detectores.ipynb) | Detector facial HOG | dlib **20.0.1**; uma face candidata na imagem demonstrativa; nenhuma detecção na imagem de controle vazia. **Sem anotações de referência (ground truth) ou medida de acurácia de reconhecimento facial**. |
+| [14 — CNN](./08_image_analysis_classification/14_cnn_transfer_learning_visual.ipynb) | CNN pequena treinada do zero | TensorFlow **2.22.0**; **2 épocas**, 80 imagens RGB sintéticas com listras horizontais ou verticais (60 de treino, 20 de teste; sem conjunto de validação separado); acurácia 1,0 no teste sintético. **Sem pesos pré-treinados, avaliação em imagens reais ou validação de aprendizado por transferência**. |
+| [15 — ONNX](./08_image_analysis_classification/15_onnx_inferencia_moderna.ipynb) | Grafo computacional ONNX que realiza operações aritméticas sobre um tensor de imagem | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; organização do tensor verificada; diferença numérica máxima em relação ao NumPy **0,0**. **Não é um classificador de imagens**. |
 
 #### Validação Histórica — novembro de 2026
 
@@ -729,7 +893,7 @@ Os resultados de novembro permanecem históricos. Esses testes não comprovam de
 
 *Validação registrada em novembro de 2026, após a revisão inicial de 14/11. Os resultados descrevem execuções anteriores, não uma nova auditoria de execução.*
 
-**Conferência dos arquivos (`d12c6f4`).** As 41 células de código dos 16 notebooks têm contadores de execução salvos. As opções de dlib, CNN e ONNX estão desativadas. No ambiente estável, os testes direcionados cobriram CNN e ONNX. A execução completa e o teste de dlib ocorreram no ambiente anterior.
+**Conferência dos arquivos (`d12c6f4`).** Uma revisão estática posterior encontrou 41/41 contadores de execução salvos nos 16 notebooks, nenhuma saída de erro armazenada e as três variáveis de execução opcional desativadas. No ambiente estável, os testes direcionados cobriram CNN e ONNX. A execução completa e o teste de dlib ocorreram no ambiente anterior. A inspeção estática não reproduz os testes opcionais nem autentica seus registros originais.
 
 [Detalhes técnicos e procedimentos de reprodução](./08_image_analysis_classification/README.pt-BR.md#validation)
 
@@ -738,6 +902,36 @@ Os resultados de novembro permanecem históricos. Esses testes não comprovam de
 <a id="area-09-pt-br"></a>
 
 ### 09 — Sistemas de Recomendação
+
+**Evidências documentais complementares.**
+
+| Arquivo publicado | Linhas | Colunas | SHA-256 dos bytes publicados |
+| --- | ---: | --- | --- |
+| [`movies.csv`](./09_recommender_systems/datasets/movies.csv) | 9.742 | `movieId`, `title`, `genres` | `5a5f32dd9bb3797b8e728a1b98958789d2b13f294a69fdfbc5727f8a9611aa07` |
+| [`ratings.csv`](./09_recommender_systems/datasets/ratings.csv) | 100.836 | `userId`, `movieId`, `rating`, `timestamp` | `aa289ca83157595d0df6aea1be6a4ded676ddc4385472e8313a8ed9805352646` |
+
+Os hashes foram calculados a partir do acervo da disciplina e conferidos com os **objetos Git publicados no commit `4ff0a4a`**. As quantidades de registros e os esquemas coincidem com a documentação oficial, mas **não houve comparação independente, byte a byte, com o download original da GroupLens**. A data exata e o processo de obtenção não foram comprovados. Os valores verificam a integridade dos arquivos locais e publicados, não correspondem a checksums oficiais da fonte.
+
+**Arquivos sintéticos revisados (SHA-256 dos candidatos à publicação):**
+
+| Arquivo | Registros | SHA-256 |
+| --- | ---: | --- |
+| [`16_ranking_livros_sintetico.csv`](./09_recommender_systems/outputs/16_ranking_livros_sintetico.csv) | 5 livros fictícios | `ba8e2513cf5152e798d9be0545ae5993d45989324255cad862c9a61783c8c043` |
+| [`16_resumo_feedback_livros_sintetico.csv`](./09_recommender_systems/outputs/16_resumo_feedback_livros_sintetico.csv) | 1 resumo (12 interações) | `15600176828031a28080ca67d31a307b168fc458eab6baa3e6896dff4de55193` |
+
+**Reprodutibilidade do ranking.** O notebook 15 registra hashes da cópia de entrada, do ranking serializado e do código-fonte salvo nas células. A reexecução relatada como idêntica byte a byte refere-se ao ranking descritivo de popularidade no ambiente registrado, não ao estado do kernel, à fixação das versões de todas as dependências ou ao desempenho fora da amostra.
+
+#### Resultados experimentais registrados
+
+**Fatoração de matrizes.** Após uma divisão aleatória, o exemplo seleciona os 250 filmes mais populares do conjunto de treino. O RMSE é calculado sobre 5.801 pares de usuários e itens conhecidos (28,76% das 20.168 interações do conjunto de teste completo). O filtro de catálogo exclui 14.366 interações, e um par no teste filtrado contém usuário ou item desconhecido. Nesse mesmo subconjunto, o RMSE é de 0,8246 para o modelo de fatores e 0,9640 para a média do treino. Não são resultados do conjunto de teste completo nem de cold start.
+
+**Avaliação temporal.** O notebook 10 separa as predições exportadas do teste aleatório da avaliação por corte temporal global (80.669 interações de treino e 20.167 de teste). Apenas 1.310 interações de teste (6,50%) têm ambos os identificadores conhecidos no treino. A tabela temporal apresenta erros globais e segmentados, incluindo estratégias alternativas para identificadores desconhecidos. Os protocolos aleatório e temporal são distintos e não podem ser comparados diretamente com a fatoração no subconjunto de usuários e itens conhecidos nem com o ranking cronológico por usuário.
+
+**Ranking Top-10 e cobertura.** A avaliação cronológica por usuário exige pelo menos cinco itens distintos no treino e considera as notas observadas no teste iguais ou superiores a 4 como aproximação de interações positivas. Dos 610 usuários que atendem aos critérios de elegibilidade no conjunto de treino, 590 apresentam interações positivas observadas que atendem aos critérios de elegibilidade e são avaliados (96,72% de cobertura); 19 não têm positivos observados e um não possui positivos elegíveis. As médias de P@10, R@10 condicional e NDCG@10 são, respectivamente, 0,0500, 0,0403 e 0,0643. Para os mesmos 590 usuários, o recall médio, considerando todos os positivos observados no teste, é de 0,0394. Apresente a cobertura junto às métricas condicionais. Trata-se de uma aproximação offline sem registros de exposição, não de uma medida de satisfação. O exemplo de um único usuário é ilustrativo e foi selecionado com base nas interações positivas do conjunto de teste.
+
+**Estimativas por bootstrap.** O notebook 11 utiliza reamostragem exploratória por usuário, com 116 usuários de teste, 20.167 interações e 500 réplicas bootstrap. A diferença de MAE entre a média por item e a média global é de −0,0443, com intervalo percentil de [−0,0710; −0,0159]. O intervalo é condicionado ao teste observado e não comprova desempenho futuro.
+
+**Diversidade e recomendação híbrida.** O exemplo MMR compara a diversidade de gêneros em um conjunto fixo de 100 candidatos (K=10, lambda=0,8); a distância média de Jaccard entre pares passa de 0,7679 para 0,7825. O exemplo híbrido utiliza interações de treino e exclui itens já vistos. O conjunto observado de itens candidatos é apenas uma aproximação da disponibilidade histórica, e o histórico dos metadados não foi verificado. Ambos os rankings são descritivos, não evidência de maior satisfação ou eficácia fora da amostra.
 
 #### Resultados da Validação
 
@@ -752,7 +946,7 @@ Os resultados de novembro permanecem históricos. Esses testes não comprovam de
 
 #### Arquivos publicados e limites da avaliação
 
-A validação de 12/12 refere-se à versão candidata com as correções. A inspeção estática posterior da versão publicada identificou 16 notebooks com 103 contadores de execução não nulos, nenhuma saída de erro armazenada e nenhum registro de stderr. Isso não representa nova execução nem autenticação do registro original de validação. Confirme a identidade entre a versão candidata e a publicada antes de atribuir a execução anterior aos arquivos atuais.
+A validação de 12/12 refere-se à versão candidata com as correções. A inspeção estática posterior da versão publicada não representa nova execução nem autenticação do registro original de validação. Confirme a identidade entre a versão candidata e a publicada antes de atribuir a execução anterior aos arquivos atuais.
 
 **Conferência dos arquivos (`d12c6f4`).** Os 16 notebooks têm os mesmos identificadores de blob Git em `e964e87`, `789c68c` e `d12c6f4`. As 103 células de código têm contadores de execução, sem erros salvos ou registros de stderr. Para vincular esses arquivos à execução de 12 de dezembro, ainda é necessário o manifesto original da versão candidata.
 
@@ -763,6 +957,24 @@ A validação de 12/12 refere-se à versão candidata com as correções. A insp
 <a id="area-10-pt-br"></a>
 
 ### 10 — Big Data e Processamento Distribuído
+
+**Evidências documentais complementares.**
+
+| Arquivo | SHA-256 da cópia local |
+| --- | --- |
+| `flights.csv` | `1c627a069e38eff38094abd6a5251820e37af77396048531f1664f5112b53f38` |
+| `airports.csv` | `5eaf5da8a3a8417a0c8261599ea05813c28eb72976accfa23eec4fc4f192fe8c` |
+| `crx_data.data` | `fff49bc186cbddb3ace7371d40d9fbbb3af4f126019c13ff3f562249b1454f4d` |
+
+| Resultado derivado publicado | Registros | SHA-256 |
+| --- | ---: | --- |
+| [`12_avaliacao_temporal.csv`](./10_big_data_distributed_processing/outputs/12_avaliacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
+| [`13_metricas_classificacao_temporal.csv`](./10_big_data_distributed_processing/outputs/13_metricas_classificacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
+| [`16_resumo_distancia_por_companhia.csv`](./10_big_data_distributed_processing/outputs/16_resumo_distancia_por_companhia.csv) | 11 companhias; 10.000 voos | `df5250feb324f5330970808c00cf44db579787349f91f062debbdd66884e632b` |
+
+**Ambiente homologado.** Linux x86_64, Python 3.14.4, JupyterLab 4.7.0, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 e Py4J 0.10.9.9. A instalação isolada e os 16 notebooks em modo padrão foram validados, assim como nove laboratórios Spark ativos.
+
+**Escopo e limitações.** Exercícios e extensões foram revisados editorialmente, não executados individualmente.
 
 **Atualização pontual do solver.** Uma verificação posterior de compatibilidade substituiu o solver descontinuado `liblinear` por `lbfgs`, preservando a divisão temporal e os atributos. As 2.387 classificações de teste permaneceram iguais; as probabilidades e métricas de ordenação diferiram ligeiramente. Os dois CSVs de classificação e as prévias dos notebooks foram atualizados com os resultados do cálculo direcionado. A validação reproduziu os três CSVs.
 
@@ -780,10 +992,8 @@ A validação de 12/12 refere-se à versão candidata com as correções. A insp
 
 #### Saídas salvas e ambiente de execução
 
-O registro de execução de 13/12 informa 87 saídas salvas. Uma inspeção estática posterior da versão publicada encontrou 63 células de código com contadores de execução, 85 objetos de saída, nenhuma saída de erro armazenada e os nove marcadores de sucesso do Spark.
+**Conferência dos arquivos (`d12c6f4`).** Os 16 notebooks têm os mesmos identificadores de blob Git em `e964e87`, `789c68c` e `d12c6f4`. A inspeção estática encontrou 63 células de código com contadores de execução, os nove marcadores de sucesso do Spark e 85 objetos nas listas `outputs` das células de código por revisão. Nove são fluxos de stderr; nenhum é do tipo `error`.
 
-**Reconciliação pendente:** a diferença de duas saídas deve ser conferida com os registros originais e a convenção de contagem. A inspeção estática não constitui nova execução, e a atualização posterior para `lbfgs` permanece uma verificação direcionada.
-
-**Conferência dos arquivos (`d12c6f4`).** Os 16 notebooks têm os mesmos identificadores de blob Git em `e964e87`, `789c68c` e `d12c6f4`. A soma dos tamanhos das listas `outputs` das células de código resulta em 85 objetos por revisão. Nove são fluxos de stderr. Nenhum objeto é do tipo `error`. A diferença em relação às 87 saídas históricas continua em aberto.
+**Reconciliação pendente:** o registro de execução de 13/12 informa 87 saídas salvas. A diferença de duas deve ser conferida com os registros originais e a convenção de contagem. A inspeção estática não constitui nova execução, e a atualização posterior para `lbfgs` permanece uma verificação direcionada.
 
 [Detalhes técnicos e procedimentos de reprodução](./10_big_data_distributed_processing/README.pt-BR.md#validation)

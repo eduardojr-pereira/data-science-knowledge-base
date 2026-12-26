@@ -155,7 +155,7 @@ Notebook 10 reads `haarcascade_frontalface_default.xml` from the installed OpenC
 
 #### Optional Laboratories
 
-During validation on December 24, 2026 (Linux x86_64, Python 3.14.4), dlib 20.0.1 was built locally from the official PyPI source distribution with CUDA and FFmpeg disabled. Verify the source SHA-256 before building: `7cb2a09467de032332c743bc967007f016598c66c9c9ebc54a5b66d3d9e46d54`. The resulting local wheel had SHA-256 `23955267d7d37b94981a38633a4570ac7bdb5a1ec1c7fe200f52490e84d31e53`; new builds may produce different hashes. Do not use unverified third-party wheels.
+During validation on December 24, 2026 (Linux x86_64, Python 3.14.4), dlib 20.0.1 was built locally from the official PyPI source distribution with CUDA and FFmpeg disabled. Verify the source SHA-256 before building: `7cb2a09467de032332c743bc967007f016598c66c9c9ebc54a5b66d3d9e46d54`. The historical wheel hash is recorded in [Validation](../VALIDATION.md#area-08); new builds may produce different hashes. Do not use unverified third-party wheels.
 
 To reproduce the CPU build, run from the study area directory with Python 3.14.4, GCC/G++ 15.2.0 and an activated academic environment. The temporary build environment is independent. The commands below reconstruct the validated procedure; they are not a new execution.
 
@@ -184,7 +184,6 @@ python -m pip install -c ../constraints.txt --only-binary=:all: tensorflow-cpu k
 python -m pip install -c ../constraints.txt --only-binary=:all: onnx onnxruntime
 python -m pip check
 ```
-
 
 Select the kernel of your isolated virtual environment (for example, `.venv`). OpenCV and scikit-image are required in the notebooks that import them. The optional laboratories in notebooks 13–15 are disabled by default; install only the compatible packages needed for the selected laboratory. No packages are installed automatically.
 
@@ -225,18 +224,11 @@ See this study area's [validation results, recorded environments and limitations
 
 #### Integrated optional laboratories — December 2026
 
-All three laboratories passed in default and active modes in an isolated CPU environment containing the common dependencies (18 executed cells).
-
-| Notebook | New integrated experiment | Observed result and scientific scope |
-| --- | --- | --- |
-| [13 — dlib](./13_hog_dlib_detectores.ipynb) | HOG frontal-face detector | dlib **20.0.1**; one candidate on the sample image; zero on an empty control. **No ground truth or face-recognition accuracy**. |
-| [14 — CNN](./14_cnn_transfer_learning_visual.ipynb) | Small CNN trained from scratch | TensorFlow **2.22.0**; **2 epochs**, 60 training and 20 test synthetic samples; 1.0 synthetic test accuracy. **No pretrained weights, real-image benchmark, or validated transfer learning**. |
-| [15 — ONNX](./15_onnx_inferencia_moderna.ipynb) | ONNX computational graph performing arithmetic on an image tensor | ONNX Runtime **1.32.0**, `CPUExecutionProvider`; maximum numerical difference from NumPy **0.0**. **Not an image-classification model**. |
+See [the recorded integrated-laboratory results](../VALIDATION.md#area-08). The optional runs use an isolated CPU environment with the common dependencies.
 
 An unavailable optional environment must not be counted as a successful laboratory run. The notebooks retain outputs from default runs; optional results are documented separately. No external datasets, mandatory exported artifacts, model-weight downloads or new `outputs/` files are required. These demonstrations do not establish production accuracy, robustness, fairness or biometric identification.
 
-**CNN training and ONNX inference.** The optional CNN trains from scratch on 80 synthetic RGB images with horizontal or vertical stripes: 60 training images, 20 test images, two epochs and no separate validation split. The recorded 100% accuracy applies only to this example. The ONNX exercise checks tensor layout and arithmetic agreement with NumPy, not visual classification or pretrained inference.
-
+**CNN training and ONNX inference.** The CNN uses synthetic RGB striped images, without a separate validation split. The ONNX exercise checks tensor layout and arithmetic agreement with NumPy, not visual classification or pretrained inference. See [Validation](../VALIDATION.md#area-08).
 
 </details>
 
