@@ -120,15 +120,6 @@ Select the kernel for your active environment and check `sys.executable` in note
 See this study area's [validation results, recorded environments and limitations](../VALIDATION.md#area-00). Technical details and reproduction procedures remain below.
 
 <details>
-<summary><strong>Recorded Environment</strong></summary>
-
-Python 3.14.4 · JupyterLab 4.6.7 · ipykernel 7.4.0 · NumPy 2.5.5 · pandas 3.1.2.
-
-These versions document the recorded environment; they are not exact installation requirements or a complete dependency list.
-
-</details>
-
-<details>
 <summary><strong>Reproduce the validation</strong></summary>
 
 Check the active Python environment:

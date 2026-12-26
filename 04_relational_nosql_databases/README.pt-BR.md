@@ -230,8 +230,6 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A revisão editorial anterior corrigiu e validou dez guias técnicos.
-
 - **PostgreSQL:** o notebook usa uma tabela temporária e desfaz as alterações por rollback. O script SQL independente é um exemplo persistente separado.
 - **MongoDB:** os notebooks 07–08 criam coleções persistentes com nomes exclusivos para os laboratórios; o notebook 09 apenas inspeciona o servidor.
 - **Cassandra:** o laboratório cria um keyspace persistente exclusivo.

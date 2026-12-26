@@ -69,12 +69,7 @@ The two published files record 610 active users and 9,724 rated movies (18 catal
 <details>
 <summary><strong>Provenance and integrity</strong></summary>
 
-| Published file | Rows | Columns | SHA-256 of published bytes |
-| --- | ---: | --- | --- |
-| [`movies.csv`](./datasets/movies.csv) | 9,742 | `movieId`, `title`, `genres` | `5a5f32dd9bb3797b8e728a1b98958789d2b13f294a69fdfbc5727f8a9611aa07` |
-| [`ratings.csv`](./datasets/ratings.csv) | 100,836 | `userId`, `movieId`, `rating`, `timestamp` | `aa289ca83157595d0df6aea1be6a4ded676ddc4385472e8313a8ed9805352646` |
-
-The hashes were calculated from the study area archive and verified against the **Git blobs published in commit `4ff0a4a`**. Record counts and schemas agree with the official documentation, but there has been **no independent byte-for-byte comparison with the original GroupLens download**. The exact download date and acquisition steps remain unverified. These checks establish the integrity of the local/published files, not official upstream checksums.
+Record counts and schemas agree with the official documentation, but there has been no independent byte-for-byte comparison with the original GroupLens download. The exact download date and acquisition steps remain unverified. See [the recorded integrity evidence](../VALIDATION.md#area-09).
 
 </details>
 
@@ -127,13 +122,6 @@ Notebook [`16_estudo_integrador_movielens_livros.ipynb`](./16_estudo_integrador_
 The two CSVs produced by notebook 16 passed individual content and provenance review and are included in the repository. The root `.gitignore` still excludes the historical Book-Crossing-derived files (`16_ranking_livros_amostra.csv` and `16_resumo_feedback_livros.csv`) pending clearance of reuse rights. Review all other new outputs before staging.
 
 These independent teaching examples contain 12 interactions: nine explicit ratings and three interactions without ratings. The published hashes identify these files only and confer no rights over historical third-party data.
-
-**Reviewed synthetic outputs (SHA-256 of the publication candidates):**
-
-| Output | Rows | SHA-256 |
-| --- | ---: | --- |
-| [`16_ranking_livros_sintetico.csv`](./outputs/16_ranking_livros_sintetico.csv) | 5 fictional books | `ba8e2513cf5152e798d9be0545ae5993d45989324255cad862c9a61783c8c043` |
-| [`16_resumo_feedback_livros_sintetico.csv`](./outputs/16_resumo_feedback_livros_sintetico.csv) | 1 aggregate record (12 interactions) | `15600176828031a28080ca67d31a307b168fc458eab6baa3e6896dff4de55193` |
 
 The two files are derived exclusively from fictional book records created in the notebook, not MovieLens or Book-Crossing book ratings. They illustrate recommendation methods, not evidence of recommendation effectiveness.
 
@@ -253,15 +241,15 @@ See this study area's [validation results, recorded environments and limitations
 
 **Evaluation principles.** Imputed zeros are not observed ratings (05–09); `TruncatedSVD` is not a substitute for factorization trained on observed ratings (09); MAE and RMSE do not replace Top-K ranking metrics (11–12); and full-dataset signals must not be reused as training information in held-out evaluation (14).
 
-**Matrix factorization.** After a random split, the example selects the 250 most popular items from the training set. RMSE is calculated for 5,801 test pairs with both user and item known (28.76% of the full 20,168-interaction holdout). The catalog filter excludes 14,366 interactions, and one pair in the filtered test is cold. On this same subset, RMSE is 0.8246 for the factor model and 0.9640 for the training-mean baseline. These are not results for the full holdout or for cold-start recommendation.
+**Matrix factorization.** The random-split evaluation uses the 250 most popular training items and known user/item pairs only. The reported RMSE does not cover the full holdout or cold start. See the [recorded results](../VALIDATION.md#area-09).
 
-**Temporal evaluation.** Notebook 10 separates the random-test prediction export from evaluation using a global timestamp cutoff (80,669 training and 20,167 test interactions). Only 1,310 test interactions (6.50%) have both IDs known in training. The temporal table includes overall and segmented errors and fallback strategies for unknown IDs. The random and temporal protocols differ and are not directly comparable with the known-user/item subset used in factorization or the per-user chronological ranking protocol.
+**Temporal evaluation.** Notebook 10 distinguishes random-test exports from a global timestamp cutoff, with segmented errors and fallbacks for unknown IDs. These protocols are not directly comparable with factorization or per-user chronological ranking. See the [recorded results](../VALIDATION.md#area-09).
 
-**Top-10 ranking and coverage.** The per-user chronological evaluation requires at least five distinct training items and treats observed test ratings of at least 4 as proxies for positives. Of the 610 training-eligible users, 590 have eligible observed positives and were evaluated (96.72% coverage); 19 have no observed positives and one has no eligible positives. Mean P@10, conditional R@10 and NDCG@10 are 0.0500, 0.0403 and 0.0643, respectively. Across the same 590 users, mean recall using all observed test positives is 0.0394. Report coverage alongside conditional metrics. This is an offline proxy without exposure logs, not a measure of user satisfaction. The single-user example is illustrative and was selected using test positives.
+**Top-10 ranking and coverage.** The per-user chronological protocol uses observed test ratings of at least 4 as positive proxies and requires at least five distinct training items. Report coverage alongside conditional metrics. This offline proxy lacks exposure logs and does not measure satisfaction; the illustrative user was selected using test positives. See the [recorded results](../VALIDATION.md#area-09).
 
-**Bootstrap estimates.** Notebook 11 uses exploratory bootstrap resampling by user: 116 test users, 20,167 interactions and 500 replicates. The MAE difference between the item-mean and global-mean baselines is −0.0443, with a percentile interval of [−0.0710, −0.0159]. This interval is conditional on the observed test data and does not establish future performance.
+**Bootstrap estimates.** Notebook 11 uses exploratory user-level resampling. The percentile interval is conditional on the observed test data and does not establish future performance. See the [recorded results](../VALIDATION.md#area-09).
 
-**Diversity and hybrid recommendation.** The MMR example compares genre diversity using a fixed set of 100 candidates (K=10, lambda=0.8); mean pairwise Jaccard distance changes from 0.7679 to 0.7825. The hybrid example uses training interactions and excludes previously seen items. The observed candidate set is only a proxy for historical availability, and the metadata history remains unverified. Both rankings are descriptive, not evidence of improved satisfaction or held-out effectiveness.
+**Diversity and hybrid recommendation.** MMR compares genre diversity on a fixed candidate set; the hybrid uses training interactions and excludes seen items. Historical availability is approximated and metadata history is unverified. Both rankings are descriptive, not evidence of satisfaction or held-out effectiveness. See the [recorded results](../VALIDATION.md#area-09).
 
 #### Dataset Reproducibility and Integrity
 
@@ -277,9 +265,7 @@ As a cross-platform alternative, run the following in the active Python environm
 python -c "import hashlib, sys; from pathlib import Path; print('\n'.join(f'{hashlib.sha256(Path(path).read_bytes()).hexdigest()} {path}' for path in sys.argv[1:]))" datasets/movies.csv datasets/ratings.csv
 ```
 
-Compare these values with the table. A matching SHA-256 validates your copy against the **repository snapshot**, not against an independently obtained GroupLens archive. Use explicit train/validation/test separation when interpreting recommendation metrics, and consult the [installation](#installation) and validation sections on this page.
-
-**Ranking reproducibility.** Notebook 15 records hashes of the input snapshot, serialized ranking and saved code-cell sources. The reported byte-identical recomputation applies to the descriptive popularity ranking in the recorded environment, not the live kernel state, a full dependency lock or held-out model performance.
+Compare these values with [Validation](../VALIDATION.md#area-09). A matching SHA-256 validates your copy against the **repository snapshot**, not against an independently obtained GroupLens archive. Use explicit train/validation/test separation when interpreting recommendation metrics, and consult the [installation](#installation) and validation sections on this page.
 
 </details>
 

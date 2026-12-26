@@ -233,8 +233,6 @@ See this study area's [validation results, recorded environments and limitations
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The previous editorial review corrected and validated ten technical guides.
-
 - **PostgreSQL:** the notebook uses a temporary table and rolls back changes. The standalone SQL script is a separate persistent example.
 - **MongoDB:** notebooks 07–08 create uniquely named persistent lab collections; notebook 09 only inspects the server.
 - **Cassandra:** the lab creates a dedicated persistent keyspace.

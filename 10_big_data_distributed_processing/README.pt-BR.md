@@ -69,12 +69,6 @@ Os três arquivos de entrada abaixo integram a versão publicada. A proveniênci
 
 O notebook de crédito examina a estrutura da cópia local de 690 registros, incluindo marcadores de valores ausentes e rótulos históricos. Não interpreta o significado dos atributos anonimizados ou codificados nem treina um modelo para decisões operacionais de crédito. Preserve as lacunas de proveniência e os termos específicos das fontes; qualquer nova redistribuição exige revisão explícita.
 
-| Arquivo | SHA-256 da cópia local |
-| --- | --- |
-| `flights.csv` | `1c627a069e38eff38094abd6a5251820e37af77396048531f1664f5112b53f38` |
-| `airports.csv` | `5eaf5da8a3a8417a0c8261599ea05813c28eb72976accfa23eec4fc4f192fe8c` |
-| `crx_data.data` | `fff49bc186cbddb3ace7371d40d9fbbb3af4f126019c13ff3f562249b1454f4d` |
-
 **Não se deve deduzir uma licença pela semelhança de nomes, esquemas, número de linhas ou possível projeto de origem.** As licenças [MIT para código](../LICENSE.md#mit-pt-br) e [CC BY-NC 4.0 para conteúdo](../LICENSE.md#cc-by-nc-4-0-pt-br) deste repositório não se estendem automaticamente a datasets de terceiros.
 
 </details>
@@ -90,19 +84,13 @@ Os três resumos CSV publicados utilizam registros correspondentes à fonte `pnw
 | [13](./13_ml_classificacao.ipynb) | [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | CSV |
 | [16](./16_estudo_integrador.ipynb) | [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | CSV |
 
-A regressão logística apresenta **acurácia balanceada de 0,500**, **ROC AUC de aproximadamente 0,552** e **average precision de aproximadamente 0,174** (prevalência no teste de aproximadamente 0,159). O desempenho preditivo limitado é mantido como exemplo didático, não como classificador adequado à produção. O resumo por companhia cobre todos os 10.000 voos locais. Consulte a [proveniência dos dados](#dataset-provenance) para identificar o commit da fonte.
+A regressão logística apresenta **acurácia balanceada de 0,500**, **ROC AUC de aproximadamente 0,552** e **average precision de aproximadamente 0,174** (prevalência no teste de aproximadamente 0,159). O desempenho preditivo limitado é mantido como exemplo didático, não como classificador adequado à produção. Consulte a [proveniência dos dados](#dataset-provenance) para identificar o commit da fonte.
 
 **Avaliação temporal.** O experimento inclui voos com atraso de chegada observado, datas e atributos válidos: 9.925 de 10.000 registros (75 excluídos). O treino utiliza 7.538 registros até 30/09/2014, e o teste utiliza 2.387 a partir de 01/10/2014. O alvo é `arr_delay > 15` minutos; os únicos preditores são `carrier`, `origin` e `distance`, com pré-processamento ajustado nos dados de treino. O experimento não avalia cancelamentos nem estabelece validade externa.
 
 **Integridade dos Resultados Revisados**
 
-Os três CSVs publicados foram reproduzidos localmente e reconciliados na validação registrada. São resultados derivados, não arquivos de entrada. Confira o rastreamento e as regras de exclusão do Git antes de qualquer nova publicação:
-
-| Resultado derivado publicado | Registros | SHA-256 |
-| --- | ---: | --- |
-| [`12_avaliacao_temporal.csv`](./outputs/12_avaliacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
-| [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
-| [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | 11 companhias; 10.000 voos | `df5250feb324f5330970808c00cf44db579787349f91f062debbdd66884e632b` |
+Os três CSVs são resultados derivados, não arquivos de entrada. Consulte a [reprodução e os hashes registrados](../VALIDATION.md#area-10-pt-br). Confira o rastreamento e as regras de exclusão do Git antes de qualquer nova publicação.
 
 **Resultados da classificação.** Os notebooks 12 e 13 exportam resumos idênticos do mesmo experimento temporal, não de validações independentes. Na regra de decisão avaliada, a regressão logística e o modelo de referência baseado na classe majoritária do treino classificam todos os 2.387 registros de teste como voos sem atraso (379 atrasos observados; recall da classe positiva igual a zero). Os pequenos ganhos em ROC AUC e average precision dizem respeito à ordenação dos escores, não à melhoria da classificação nessa regra.
 
@@ -215,7 +203,7 @@ python -m pip check
 
 As versões de referência estão centralizadas em `../constraints.txt`. Use um ambiente isolado e verifique a compatibilidade antes de executar os notebooks. Java 17 é necessário para os laboratórios Spark.
 
-**Antes de executar os notebooks,** confira os três arquivos em `datasets/` e os respectivos hashes na seção [Proveniência](#dataset-provenance). A versão publicada contém os três arquivos de entrada auditados. Verifique os hashes e preserve os requisitos de revisão aplicáveis a novas publicações.
+**Antes de executar os notebooks,** confira os três arquivos em `datasets/` e os respectivos hashes na seção [Validação](../VALIDATION.md#area-10-pt-br). A versão publicada contém os três arquivos de entrada auditados. Verifique os hashes e preserve os requisitos de revisão aplicáveis a novas publicações.
 
 <details>
 <summary><strong>Laboratórios opcionais com execução local do Spark</strong></summary>
@@ -254,11 +242,7 @@ Consulte os [resultados, ambientes registrados e limites da validação](../VALI
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-**Ambiente homologado.** Linux x86_64, Python 3.14.4, JupyterLab 4.7.0, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 e Py4J 0.10.9.9. A instalação isolada e os 16 notebooks em modo padrão foram validados, assim como nove laboratórios Spark ativos.
-
-**Classificação temporal.** A regressão logística com `lbfgs` utilizou a divisão temporal e os atributos documentados. A validação reproduziu os três CSVs. Os dois arquivos de classificação descrevem o mesmo experimento.
-
-**Escopo e limitações.** Exercícios e extensões foram revisados editorialmente, não executados individualmente.
+**Classificação temporal.** A regressão logística com `lbfgs` utilizou a divisão temporal e os atributos documentados. Consulte a [Validação](../VALIDATION.md#area-10-pt-br).
 
 **Experimentos locais com Spark.** Os controles demonstram o comportamento das APIs e verificam propriedades específicas. O notebook 08 confere a aplicação do esquema explícito aos 10.000 registros e um conjunto de teste ilustrativo. O notebook 09 compara junções nas primeiras 300 linhas dos voos e em outro exemplo de teste. Os exemplos Spark ML dos notebooks 12 e 13 utilizam dados sintéticos separados, não o classificador temporal de voos. A execução `local[2]` não demonstra escalabilidade ou tolerância a falhas em múltiplos nós.
 
@@ -280,7 +264,7 @@ Como alternativa multiplataforma, execute no ambiente Python ativo:
 python -c "import hashlib, sys; from pathlib import Path; print('\n'.join(f'{hashlib.sha256(Path(path).read_bytes()).hexdigest()} {path}' for path in sys.argv[1:]))" datasets/flights.csv datasets/airports.csv datasets/crx_data.data
 ```
 
-Compare com a tabela de proveniência; não use `git add -f` para contornar outras proteções.
+Compare com [Validação](../VALIDATION.md#area-10-pt-br); não use `git add -f` para contornar outras proteções.
 
 </details>
 

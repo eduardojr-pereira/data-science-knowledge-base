@@ -181,7 +181,7 @@ python -m pip check
 
 **Reference environment:** Python 3.14.4, Linux x86_64, TensorFlow CPU 2.22.0, Keras 3.16.0, Protobuf 7.37.0 and wrapt 2.5.2. Core exercises and optional neural laboratories use the same kernel.
 
-Validation in an isolated CPU environment covered all 20 notebooks. The specialized run covered 17 notebooks, executed 67 cells and produced nine artifacts. All 20 neural cells and all eight export cells passed validation. Other platforms require separate validation.
+See [the recorded specialized validation](../VALIDATION.md#area-07). Other platforms require separate validation.
 
 Reference versions are centralized in `../constraints.txt`. Use an isolated environment and check compatibility before running the notebooks.
 
@@ -235,17 +235,15 @@ See this study area's [validation results, recorded environments and limitations
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-**Notebook preservation.** The sources and IDs of all 74 code cells from the validated run, before the new version-recording cells, were preserved in the manual stage.
-
-**MLP convergence and evaluation.** Three convergence issues were resolved; the iteration limits and actual iteration counts were 1,500/179, 1,600/1,299 and 800/421. The regressor standardizes its target using training data only. All three experiments disable internal early stopping and retain the external test set.
+**MLP convergence and evaluation.** All three convergence issues were resolved. The regressor standardizes its target using training data only; all three experiments disable internal early stopping and retain the external test set. See the [recorded results](../VALIDATION.md#area-07).
 
 **Model persistence.** Keras and Joblib persistence was demonstrated only with models created in the session. No historical binary was deserialized.
 
-**Warnings and limitations.** The CNN output contains five memory-allocation warnings but no execution errors. Keras/NumPy deprecation warnings from earlier reruns remain a limitation of the version combination. Historical page locations for chapters 06–20 were not confirmed, and the PDFs were not revised in this stage. A clean installation, external generalization and actual transfer learning with pretrained weights were not evaluated.
+**Warnings and limitations.** Memory-allocation and Keras/NumPy deprecation warnings limit the recorded environment. A clean installation, external generalization and transfer learning with pretrained weights were not evaluated. See [Validation](../VALIDATION.md#area-07).
 
 **CNN training and evaluation.** The recorded experiment uses 160 synthetic 12×12 grayscale images with horizontal or vertical bars and noise, not MNIST, Fashion-MNIST or CIFAR. The training, validation and test sets contain 96, 24 and 40 images, respectively. The CSV records training and validation history only; accuracy on the separate 40-image test set is recorded in the notebook's standard output. The experiment does not establish generalization to real images or a direct comparison with the separate linear baseline.
 
-**Time series forecasting.** Notebook 19 evaluates one-step-ahead forecasts using observed preceding values, with 46 chronological test targets. The published CSV yields an MAE of approximately 0.18873 for Ridge and 0.18949 for the last-value baseline. These nearly equal results do not demonstrate a meaningful improvement or recursive long-horizon forecasting.
+**Time series forecasting.** Notebook 19 evaluates one-step-ahead forecasts using observed preceding values. The nearly equal MAEs do not demonstrate meaningful improvement or recursive long-horizon forecasting. See the [recorded results](../VALIDATION.md#area-07).
 
 </details>
 
@@ -258,10 +256,6 @@ Check the environment with `python -m pip check`. Select its kernel and the exec
 
 > [!CAUTION]
 > Results are educational; they are not production-performance validation. Never deserialize untrusted `.joblib` files.
-
-**Historical serialization traceability (notebook 12):** the historical export-cell output records Python 3.14.4, scikit-learn 1.9.1 and NumPy 2.5.4. The Joblib version is not established. The [historical artifact](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/3f902438354cd571712bb69d91ce527e496ff5e6/07_deep_learning/outputs/12_pipeline_logistic_regression.joblib) is 1,409 bytes, Git blob `a554cb241754c2e11eccfe1fa913cf3a7b277b6a`. The scikit-learn version is also present in the binary bytes. This is a historical record, not a reproduced environment or dependency lock; it does not establish binary identity with a new execution. The historical model was not deserialized in this review.
-
-Current published pair (baseline 789c68c): the 1,418-byte Joblib artifact has Git blob d10ca32c08384771407651b5a85040bc1620b58c and SHA-256 2a17e3bdddf825a54edb936a4604b0625ba9ed01dc936d35321de444cca024fe, matching the published JSON manifest. The manifest records Python 3.14.4, scikit-learn 1.10.0, NumPy 2.5.5 and Joblib 1.6.0. This is distinct from the historical artifact above. Byte integrity does not establish safe deserialization or independent reproduction.
 
 ---
 

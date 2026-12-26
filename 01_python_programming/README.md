@@ -161,8 +161,6 @@ See this study area's [validation results, recorded environments and limitations
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The previous audit checked file structure, calculations and consistency with earlier versions of the results.
-
 In the eight-row imputation exercise (`resultado.xlsx`), the two missing product quantities are filled with the rounded mean of observed quantities: 25 units each. Quantities are stored as integers, and a Boolean indicator identifies the imputed values. Original revenue remains unchanged; it is not recalculated using imputed quantities.
 
 The separate 40-row simulated sales CSV has its own revenue checks. Notebook 05 also checks matrix dimensions and transformations, Excel sheet names, the illustrative transaction balance (2,340) and the two imputed quantities.

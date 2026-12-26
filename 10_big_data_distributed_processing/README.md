@@ -72,12 +72,6 @@ The three input files below are included in the published snapshot. Their record
 
 The credit notebook examines the structure of the local 690-row snapshot, including missing-value markers and historical labels. It does not interpret anonymized or coded attributes or train a model for operational credit decisions. Preserve the documented provenance gaps and source-specific terms, and require explicit review before any new redistribution.
 
-| File | SHA-256 of local copy |
-| --- | --- |
-| `flights.csv` | `1c627a069e38eff38094abd6a5251820e37af77396048531f1664f5112b53f38` |
-| `airports.csv` | `5eaf5da8a3a8417a0c8261599ea05813c28eb72976accfa23eec4fc4f192fe8c` |
-| `crx_data.data` | `fff49bc186cbddb3ace7371d40d9fbbb3af4f126019c13ff3f562249b1454f4d` |
-
 **Do not infer a license from a matching filename, schema, row count, or possible upstream project.** The repository's [MIT code license](../LICENSE.md#mit) and [CC BY-NC 4.0 content license](../LICENSE.md#cc-by-nc-4-0) do not automatically apply to third-party datasets.
 
 </details>
@@ -93,19 +87,13 @@ The three published CSV summaries use records matched to the CC0-licensed `pnwfl
 | [13](./13_ml_classificacao.ipynb) | [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | CSV |
 | [16](./16_estudo_integrador.ipynb) | [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | CSV |
 
-The logistic regression achieves **balanced accuracy of 0.500**, **ROC AUC of approximately 0.552** and **average precision of approximately 0.174** (test prevalence approximately 0.159). These limited predictive results are retained as an educational example, not a production-ready classifier. The carrier summary covers all 10,000 local flight records. See [data provenance](#dataset-provenance) for the fixed upstream commit.
+The logistic regression achieves **balanced accuracy of 0.500**, **ROC AUC of approximately 0.552** and **average precision of approximately 0.174** (test prevalence approximately 0.159). These limited predictive results are retained as an educational example, not a production-ready classifier. See [data provenance](#dataset-provenance) for the fixed upstream commit.
 
 **Temporal evaluation.** The experiment includes flights with observed arrival delays, valid dates and valid features: 9,925 of 10,000 records (75 excluded). Training uses 7,538 records through September 30, 2014; testing uses 2,387 records from October 1, 2014. The target is `arr_delay > 15` minutes; the only predictors are `carrier`, `origin` and `distance`, with preprocessing fitted on the training data. This experiment does not evaluate cancellations or establish external validity.
 
 **Integrity of Reviewed Results**
 
-The three published CSVs were reproduced locally and reconciled in the recorded validation. They are derived results, not inputs. Review Git tracking and ignore rules before any new release:
-
-| Published derived output | Records | SHA-256 |
-| --- | ---: | --- |
-| [`12_avaliacao_temporal.csv`](./outputs/12_avaliacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
-| [`13_metricas_classificacao_temporal.csv`](./outputs/13_metricas_classificacao_temporal.csv) | 2 | `8306dfc074fcfe91cbc7e1da68c1211a82ec573fd0b78ebc1c9b635987a02074` |
-| [`16_resumo_distancia_por_companhia.csv`](./outputs/16_resumo_distancia_por_companhia.csv) | 11 carriers; 10,000 flights | `df5250feb324f5330970808c00cf44db579787349f91f062debbdd66884e632b` |
+These three CSVs are derived results, not inputs. See [the recorded reproduction and hashes](../VALIDATION.md#area-10). Review Git tracking and ignore rules before any new release.
 
 **Classification results.** Notebooks 12 and 13 export identical summaries of the same temporal experiment, not independent validations. At the evaluated decision rule, both logistic regression and the training-majority baseline classify all 2,387 test records as non-delayed (379 observed delays; positive-class recall 0). The slight gains in ROC AUC and average precision reflect score ranking, not improved classification at that decision rule.
 
@@ -218,7 +206,7 @@ python -m pip check
 
 Reference versions are centralized in `../constraints.txt`. Use an isolated environment and check compatibility before running the notebooks. Java 17 is required for the Spark laboratories.
 
-**Before running the notebooks,** check the three files in `datasets/` and their hashes under [Provenance](#dataset-provenance). The published snapshot includes the three audited input copies. Verify their hashes and preserve the applicable release-review requirements.
+**Before running the notebooks,** check the three files in `datasets/` and their hashes under [Validation](../VALIDATION.md#area-10). The published snapshot includes the three audited input copies. Verify their hashes and preserve the applicable release-review requirements.
 
 <details>
 <summary><strong>Optional local Spark laboratories</strong></summary>
@@ -257,11 +245,7 @@ See this study area's [validation results, recorded environments and limitations
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-**Validated environment.** Linux x86_64, Python 3.14.4, JupyterLab 4.7.0, ipykernel 7.4.0, Java 17.0.21.1, PySpark 4.1.4 and Py4J 0.10.9.9. Isolated installation and all 16 notebooks in default mode were validated, as were nine active Spark laboratories.
-
-**Temporal classification.** Logistic regression with `lbfgs` used the documented temporal split and features. Validation reproduced all three CSV files. The two classification files report the same experiment.
-
-**Scope and limitations.** Exercises and extensions were reviewed editorially, not run independently.
+**Temporal classification.** Logistic regression with `lbfgs` used the documented temporal split and features. See [Validation](../VALIDATION.md#area-10).
 
 **Local Spark experiments.** These checks demonstrate API behavior and selected invariants. Notebook 08 checks the schema example for all 10,000 rows and an illustrative test fixture. Notebook 09 compares joins using the first 300 flight rows and a fixture. The Spark ML examples in notebooks 12 and 13 use separate synthetic data, not the temporal flight classifier. `local[2]` does not establish scalability or fault tolerance across multiple nodes.
 
@@ -283,7 +267,7 @@ As a cross-platform alternative, run the following in the active Python environm
 python -c "import hashlib, sys; from pathlib import Path; print('\n'.join(f'{hashlib.sha256(Path(path).read_bytes()).hexdigest()} {path}' for path in sys.argv[1:]))" datasets/flights.csv datasets/airports.csv datasets/crx_data.data
 ```
 
-Compare with the provenance table; do not use `git add -f` to bypass other exclusions.
+Compare with [Validation](../VALIDATION.md#area-10); do not use `git add -f` to bypass other exclusions.
 
 </details>
 
