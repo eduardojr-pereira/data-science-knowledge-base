@@ -52,7 +52,7 @@
 
 #### Conjuntos de Dados e Resultados
 
-O repositório inclui dois arquivos CSV do MovieLens Latest Small, desenvolvido pelo GroupLens Research, da Universidade de Minnesota. O [README oficial](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html) descreve a versão gerada em 26 de setembro de 2018. São disponibilizados apenas `movies.csv` e `ratings.csv`; os arquivos `links.csv` e `tags.csv` do pacote oficial não estão incluídos.
+Os arquivos abaixo provêm do MovieLens Latest Small, desenvolvido pelo GroupLens Research, da Universidade de Minnesota. O [README oficial](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html) descreve a versão gerada em 26 de setembro de 2018. São disponibilizados apenas `movies.csv` e `ratings.csv`; os arquivos `links.csv` e `tags.csv` do pacote oficial não estão incluídos.
 
 A GroupLens descreve o Latest Small como um conjunto de dados voltado ao desenvolvimento e sujeito a mudanças, não como uma referência fixa para pesquisas compartilhadas.
 

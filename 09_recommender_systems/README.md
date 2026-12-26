@@ -55,7 +55,7 @@
 
 #### Datasets and Outputs
 
-This repository includes two CSV files from MovieLens Latest Small, developed by GroupLens Research at the University of Minnesota. The [official dataset README](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html) describes the snapshot generated on September 26, 2018. The repository includes `movies.csv` and `ratings.csv` only; `links.csv` and `tags.csv` from the official archive are not included.
+The files below come from MovieLens Latest Small, developed by GroupLens Research at the University of Minnesota. The [official dataset README](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html) describes the snapshot generated on September 26, 2018. The repository includes `movies.csv` and `ratings.csv` only; `links.csv` and `tags.csv` from the official archive are not included.
 
 GroupLens describes Latest Small as a development dataset that may change, rather than a fixed shared research benchmark.
 

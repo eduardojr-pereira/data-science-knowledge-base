@@ -53,7 +53,7 @@
 
 #### Datasets and Outputs
 
-The notebooks use the built-in datasets and illustrative examples below. No external dataset or local `datasets/` files are required.
+No external dataset or local `datasets/` files are required.
 
 | Source | Notebooks |
 | --- | :---: |

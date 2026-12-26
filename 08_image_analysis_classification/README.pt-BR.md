@@ -50,7 +50,7 @@
 
 #### Conjuntos de Dados e Resultados
 
-Os notebooks utilizam os conjuntos de dados das bibliotecas e os exemplos ilustrativos abaixo. Não é necessário obter dados externos ou arquivos locais em `datasets/`.
+Não é necessário obter dados externos ou arquivos locais em `datasets/`.
 
 | Fonte | Notebooks |
 | --- | :---: |
