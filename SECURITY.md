@@ -8,7 +8,7 @@
 
 <p align="center">
 <a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/actions/workflows/github-code-scanning/codeql"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/codeql_enabled.svg" alt="CodeQL — Enabled"></a>
-<img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/dependabot_enabled.svg" alt="Dependabot — Enabled">
+<a href="https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/dependabot-quickstart"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/dependabot_enabled.svg" alt="Dependabot — Enabled"></a>
 <a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/private_reporting_enabled.svg" alt="Private Reporting — Enabled"></a>
 </p>
 
@@ -81,7 +81,7 @@ Coordinate public disclosure through the private report. If the issue involves t
 
 <p align="center">
 <a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/actions/workflows/github-code-scanning/codeql"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/codeql_enabled.svg" alt="CodeQL — Enabled"></a>
-<img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/dependabot_enabled.svg" alt="Dependabot — Enabled">
+<a href="https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/dependabot-quickstart"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/dependabot_enabled.svg" alt="Dependabot — Enabled"></a>
 <a href="https://github.com/eduardojr-pereira/data-science-knowledge-base/security/advisories/new"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/private_reporting_enabled.svg" alt="Private Reporting — Enabled"></a>
 </p>
 
