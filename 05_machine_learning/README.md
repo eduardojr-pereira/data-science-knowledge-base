@@ -54,7 +54,7 @@
 
 #### Datasets and Outputs
 
-No mandatory input dataset is distributed in this study area. The notebooks generate or load examples from the installed libraries. The recorded isolated run required no new dataset downloads.
+No mandatory input dataset is distributed in this study area. The recorded isolated run required no new dataset downloads.
 
 The examples use four datasets bundled with scikit-learn (Iris, Wine, Breast Cancer Wisconsin and Diabetes), along with synthetic data generated in the notebooks. The [library's dataset documentation](https://scikit-learn.org/stable/datasets/toy_dataset.html) describes their origins, variables and usage conditions. These educational examples do not establish clinical or operational validity.
 

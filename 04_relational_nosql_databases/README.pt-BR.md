@@ -44,7 +44,7 @@
 
 #### Conjuntos de Dados e Resultados
 
-Os exercícios locais utilizam dois arquivos de entrada ilustrativos.
+Os exercícios locais utilizam os arquivos de entrada ilustrativos abaixo.
 
 | Conjunto de dados | Registros | Finalidade |
 | --- | :---: | --- |

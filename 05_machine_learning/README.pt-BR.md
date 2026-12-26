@@ -51,7 +51,7 @@
 
 #### Conjuntos de Dados e Resultados
 
-Não há conjunto de dados de entrada obrigatório distribuído nesta disciplina. Os notebooks geram ou carregam exemplos das bibliotecas instaladas. A execução isolada registrada não exigiu novos downloads de dados.
+Não há conjunto de dados de entrada obrigatório distribuído nesta disciplina. A execução isolada registrada não exigiu novos downloads de dados.
 
 Os exemplos utilizam quatro conjuntos de dados incluídos no scikit-learn (Iris, Wine, Breast Cancer Wisconsin e Diabetes), além de dados sintéticos gerados nos notebooks. A [documentação dos conjuntos de dados da biblioteca](https://scikit-learn.org/stable/datasets/toy_dataset.html) descreve suas origens, variáveis e condições de uso. Esses exemplos educacionais não comprovam validade clínica ou operacional.
 

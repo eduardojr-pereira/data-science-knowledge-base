@@ -47,7 +47,7 @@
 
 #### Datasets and Outputs
 
-The local exercises use two illustrative input files.
+The local exercises use the illustrative input files below.
 
 | Dataset | Records | Purpose |
 | --- | :---: | --- |
