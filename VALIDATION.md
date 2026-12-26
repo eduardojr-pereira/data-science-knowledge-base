@@ -43,6 +43,8 @@ The study areas report using Python 3.14.4. Package versions and kernels vary ac
 
 The current architecture centralizes reference versions in [`constraints.txt`](./constraints.txt) and the common environment in [`requirements.txt`](./requirements.txt). Historical records below describe their original environments.
 
+The [structural validation workflow](./.github/workflows/ci.yml) defines checks for notebook and PDF structure, Markdown and HTML, local paths and anchors, bilingual structure, manifests and source preservation. It does not execute notebooks, build PDFs or certify external availability. See the [contribution guide](./CONTRIBUTING.md#setup) for the validation environment. Describing the workflow does not establish a successful hosted run.
+
 #### Dependency architecture validation — December 24, 2026
 
 | Verification | Result |
@@ -436,6 +438,8 @@ Cada resultado vale para a verificação descrita. Uma inspeção das saídas sa
 As disciplinas registram o uso do Python 3.14.4. As versões dos pacotes e os kernels variam conforme a disciplina e a revisão. Antes de reproduzir um resultado, consulte o registro correspondente e o README da disciplina. A compatibilidade com uma instalação do zero ou em outra plataforma exige verificação própria.
 
 A arquitetura atual centraliza as versões de referência em [`constraints.txt`](./constraints.txt) e o ambiente comum em [`requirements.txt`](./requirements.txt). Os registros históricos abaixo descrevem seus ambientes originais.
+
+O [workflow de validação estrutural](./.github/workflows/ci.yml) prevê conferências de estrutura de notebooks e PDFs, Markdown e HTML, caminhos e âncoras locais, organização bilíngue, manifestos e preservação das fontes. Não executa notebooks, não gera PDFs nem certifica disponibilidade externa. Consulte o [guia de contribuição](./CONTRIBUTING.md#setup-pt-br) para o ambiente de validação. A descrição do workflow não comprova uma execução hospedada.
 
 #### Validação da arquitetura de dependências — 24/12/2026
 

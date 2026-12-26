@@ -1,0 +1,6 @@
+-c ../../constraints.txt
+
+nbformat
+packaging
+markdown-it-py
+pypdf==7.4.2

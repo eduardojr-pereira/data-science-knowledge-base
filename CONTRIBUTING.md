@@ -30,6 +30,8 @@ Contributions to documentation, code and reproducibility are welcome. Respect th
 
 Use a virtual environment. The root `requirements.txt` installs the common environment; each study area includes it and declares its own dependencies. Reference versions are centralized in `constraints.txt`. Install from the complete repository, preserving its directory structure. The reference constraints are specific to Python 3.14.4 on Linux x86_64 and do not guarantee compatibility on other platforms.
 
+Repository structural validation uses a separate environment declared in [`.github/validation/requirements.txt`](./.github/validation/requirements.txt), subject to `constraints.txt`. From the root of a complete, clean checkout, use a virtual environment outside the source tree. Install with `python -m pip install -r .github/validation/requirements.txt`, run `python -m pip check`, and follow the [CI workflow](./.github/workflows/ci.yml) for the entry point and report outside the source tree. This procedure does not replace scientific reproduction.
+
 Already in your study area's directory? Skip to step 2. Otherwise, choose one option below. Replace `00_supplementary_resources` with the folder listed for your [study area](./README.md#study-areas).
 
 #### 1. Get the study files (Git 2.26 or later)
@@ -231,6 +233,8 @@ Contribuições à documentação, ao código e à reprodutibilidade são bem-vi
 ### Instalação e Configuração
 
 Use um ambiente virtual. O `requirements.txt` da raiz instala o ambiente comum; cada disciplina o inclui e declara suas dependências próprias. As versões de referência estão centralizadas em `constraints.txt`. Instale a partir do repositório completo, preservando sua estrutura de diretórios. As restrições de referência são específicas do Python 3.14.4 em Linux x86_64 e não garantem compatibilidade em outras plataformas.
+
+A validação estrutural do repositório utiliza ambiente independente, declarado em [`.github/validation/requirements.txt`](./.github/validation/requirements.txt), sujeito a `constraints.txt`. A partir da raiz do repositório completo (checkout limpo), utilize um ambiente virtual fora da árvore de fontes. Instale com `python -m pip install -r .github/validation/requirements.txt`, execute `python -m pip check` e siga o [workflow de CI](./.github/workflows/ci.yml) para o ponto de entrada e o relatório externo à árvore. Esse procedimento não substitui a reprodução científica.
 
 Já está na pasta da disciplina? Vá direto para a etapa 2. Caso contrário, escolha uma das opções abaixo. Substitua `00_supplementary_resources` pelo nome da pasta da [disciplina escolhida](./README.pt-BR.md#study-areas).
 
