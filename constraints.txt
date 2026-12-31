@@ -3,7 +3,7 @@
 # Optional CPU wheels and language models require their original sources.
 
 # Common environment and scientific dependencies
-altair==6.3.0
+altair==6.4.0
 anyio==4.16.0
 argon2-cffi==25.1.0
 argon2-cffi-bindings==26.2.0
