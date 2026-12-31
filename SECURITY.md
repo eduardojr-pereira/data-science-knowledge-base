@@ -61,6 +61,8 @@ When selecting updates, we consider compatibility and the reproducibility of res
 
 There is no guaranteed response time or bug bounty program.
 
+Dependabot proposes Python version updates monthly, with at most one open Python version-update pull request per repository. Compatible updates for the same dependency are grouped across configured directories when supported. Security updates are handled separately. Review proposed changes in pull requests and validate compatibility and reproducibility before merging; do not merge automatically.
+
 ---
 
 ### Responsible Disclosure
@@ -131,6 +133,8 @@ Analisamos relatos e alertas de dependências conforme a disponibilidade. Avalia
 Ao selecionar atualizações, consideramos a compatibilidade e a reprodutibilidade dos resultados. Enquanto não houver correção, acompanhamos o problema e avaliamos medidas temporárias, como evitar o uso da funcionalidade afetada.
 
 Não há prazo garantido de resposta nem programa de recompensa por vulnerabilidades.
+
+O Dependabot propõe atualizações de versões de dependências Python mensalmente, com no máximo um pull request aberto de atualização de versão Python por repositório. Atualizações compatíveis da mesma dependência são agrupadas entre os diretórios configurados quando houver suporte. As atualizações de segurança são tratadas separadamente. Revise as alterações propostas em pull requests e valide a compatibilidade e a reprodutibilidade antes do merge; não faça merge automático.
 
 ---
 
